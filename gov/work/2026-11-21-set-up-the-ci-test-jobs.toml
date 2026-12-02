@@ -9,7 +9,7 @@ started = "2026-11-21"
 completed = "2026-11-21"
 
 [content]
-description = "Create the CI jobs and tests on the existing OneDev server (AlmaLinux 9, `onedev.eusou.dev.br`), without creating or provisioning any machine. This covers container tests on OneDev's Docker executor over Podman, the job that mirrors the repository to GitHub as a read-only copy, and GitHub Actions runs for Windows, macOS, Android and iOS whose results are reported back in OneDev. Product tests come with later items."
+description = "Create the CI jobs and tests on the existing OneDev server (AlmaLinux 9, `onedev.raygun.dev.br`), without creating or provisioning any machine. This covers container tests on OneDev's Docker executor over Podman, the job that mirrors the repository to GitHub as a read-only copy, and GitHub Actions runs for Windows, macOS, Android and iOS whose results are reported back in OneDev. Product tests come with later items."
 
 [[content.acceptance_criteria]]
 text = "A 3-node rqlite test (kill one node, a new Leader is elected) runs as a OneDev job on the Docker executor over Podman."
