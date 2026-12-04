@@ -11,4 +11,5 @@ p12 -noout -nodes
 key=$(p12 -nocerts -nodes | openssl pkey -pubout | openssl sha256)
 crt=$(p12 -clcerts -nokeys | openssl x509 -pubkey -noout | openssl sha256)
 [ "$key" = "$crt" ] || { echo "FAIL: the private key does not match the certificate"; exit 1; }
+p12 -clcerts -nokeys | openssl x509 -noout -checkend 0 >/dev/null || { echo "FAIL: the certificate has expired"; exit 1; }
 echo "OK: certificate and key readable; $(p12 -clcerts -nokeys | openssl x509 -noout -enddate)"
