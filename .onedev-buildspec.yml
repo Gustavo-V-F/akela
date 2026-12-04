@@ -197,7 +197,10 @@ jobs:
         trap 'rm -rf "$CERT_DIR"' EXIT
         LOGIN=$(jq -n --arg r "$OPENBAO_ROLE_ID" --arg s "$OPENBAO_SECRET_ID" '{role_id: $r, secret_id: $s}')
         TOKEN=$(curl -fsS -X POST --data "$LOGIN" "$OPENBAO_URL/v1/auth/onedev/login" | jq -er .auth.client_token)
-        SECRET=$(curl -fsS -H "X-Vault-Token: $TOKEN" "$OPENBAO_URL/v1/certificates/data/e-cnpj")
+        SECRET=$(curl -fsS -H "X-Vault-Token: $TOKEN" "$OPENBAO_URL/v1/certificates/data/e-cnpj") || {
+          echo "FAIL: OpenBao refused the read; the token's policies are $(curl -fsS -H "X-Vault-Token: $TOKEN" "$OPENBAO_URL/v1/auth/token/lookup-self" | jq -c .data.policies)"
+          exit 1
+        }
         printf '%s' "$SECRET" | jq -er .data.data.base64 | base64 -d >"$CERT_DIR/cert.pfx"
         CERT_PASSWORD=$(printf '%s' "$SECRET" | jq -er .data.data.pass)
         CERT_PFX_PATH="$CERT_DIR/cert.pfx"
