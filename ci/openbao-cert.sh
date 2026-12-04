@@ -1,0 +1,14 @@
+#!/bin/sh
+# Proves a CI job read the e-CNPJ test certificate from OpenBao: the PKCS#12 opens with its password
+# and its private key matches its certificate. Prints nothing from the certificate except its expiry.
+# Needs openssl, CERT_PFX_PATH and CERT_PASSWORD.
+set -eu
+: "${CERT_PFX_PATH:?}" "${CERT_PASSWORD:?}"
+p12() { openssl pkcs12 -in "$CERT_PFX_PATH" -passin env:CERT_PASSWORD "$@"; }
+
+# Fails on a wrong password or a corrupt file; the pipelines below would hide that.
+p12 -noout -nodes
+key=$(p12 -nocerts -nodes | openssl pkey -pubout | openssl sha256)
+crt=$(p12 -clcerts -nokeys | openssl x509 -pubkey -noout | openssl sha256)
+[ "$key" = "$crt" ] || { echo "FAIL: the private key does not match the certificate"; exit 1; }
+echo "OK: certificate and key readable; $(p12 -clcerts -nokeys | openssl x509 -noout -enddate)"

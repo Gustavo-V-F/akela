@@ -40,6 +40,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       custody: ${{ steps.diff.outputs.custody }}
+      openbao: ${{ steps.diff.outputs.openbao }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -50,12 +51,41 @@ jobs:
         run: |
           # A new branch, or a previous commit this clone lacks, runs everything.
           if [ -z "${BEFORE//0/}" ] || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
-            echo "custody=true" >>"$GITHUB_OUTPUT"
-          elif git diff --name-only "$BEFORE" "$GITHUB_SHA" | grep -qE '^(ci/cert-custody/|\.github/workflows/)'; then
-            echo "custody=true" >>"$GITHUB_OUTPUT"
+            files=ALL
           else
-            echo "custody=false" >>"$GITHUB_OUTPUT"
+            files=$(git diff --name-only "$BEFORE" "$GITHUB_SHA")
           fi
+          changed() { [ "$files" = ALL ] || printf '%s\n' "$files" | grep -qE "$1"; }
+          changed '^(ci/cert-custody/|\.github/workflows/)' && echo "custody=true" >>"$GITHUB_OUTPUT" || echo "custody=false" >>"$GITHUB_OUTPUT"
+          changed '^(ci/openbao-cert\.sh|\.github/workflows/)' && echo "openbao=true" >>"$GITHUB_OUTPUT" || echo "openbao=false" >>"$GITHUB_OUTPUT"
+
+  # Reads the e-CNPJ test certificate from OpenBao with GitHub's OIDC token; OpenBao accepts only main.
+  # vault-action masks the values it reads; never print the decoded file.
+  openbao-cert:
+    needs: changes
+    if: needs.changes.outputs.openbao == 'true' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: hashicorp/vault-action@v3
+        with:
+          url: https://openbao.raygun.dev.br
+          method: jwt
+          path: github
+          role: cert-build
+          jwtGithubAudience: openbao
+          secrets: |
+            certificates/data/e-cnpj base64 | CERT_PFX_BASE64 ;
+            certificates/data/e-cnpj pass | CERT_PASSWORD
+      - run: |
+          umask 077
+          printf '%s' "$CERT_PFX_BASE64" | base64 -d >"$RUNNER_TEMP/cert.pfx"
+          CERT_PFX_PATH="$RUNNER_TEMP/cert.pfx" ci/openbao-cert.sh
+      - if: always()
+        run: rm -f "$RUNNER_TEMP/cert.pfx"
 
   # Issuer certificate custody (ADR-0005, WI-2026-11-22-001); Linux runs on OneDev.
   cert-custody-windows:
