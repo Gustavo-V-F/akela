@@ -30,6 +30,7 @@ Done when a 3-node rqlite test (kill one node, a new Leader is elected) runs on 
 
 **1.3 Fiscal paperwork.**
 - Get the test issuer's digital certificate.
+- Get the test issuer's state registration (IE) in its UF, which NF-e, CT-e and MDF-e require even in test environments. In SC, an issuer then registers in the DTEC (SC's electronic tax mailbox) within 60 days of the registration's activation, unless it opts for SIMEI (RNGDT/SC-84, art. 213-H, § 2º, IV).
 - Get test-environment access for:
   - NF-e and NFC-e, at the issuer state's SEFAZ, including the NFC-e CSC token. Where that SEFAZ accepts NFC-e only from a credentialed issuing software, even in its test environment (Santa Catarina: RICMS/SC Anexo 11, art. 94), NFC-e is tested instead in another UF's test environment: first in SEFAZ-AM's open developer environment, which needs no request, credential or state registration in Amazonas and uses a fixed CSC; if it fails or proves unstable, at SEFAZ-RS, which registers a company without an RS state registration for the test environment only, on request to GS1 Brasil's national fiscal-documents group (`nfe@gs1br.org`). If neither authorizes documents signed with the test issuer's certificate, NFC-e follows the rule in 2.2;
   - NFS-e, in the national restricted environment (Produção Restrita, Sefin Nacional/ADN);
