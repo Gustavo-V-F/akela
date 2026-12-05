@@ -62,6 +62,8 @@ First, certificate custody (ADR-0005). On Windows, macOS and Linux, an issuer ce
 - a PKCS#11 token;
 - on Windows, a smart card seen through the certificate store.
 
+Second, the test certificate (ADR-0007). The issuer certificate the tests below use lives only in OpenBao, and jobs on OneDev and GitHub Actions read it only from `main`, with short-lived credentials, without printing it.
+
 Then, in the authorizers' test environments, from Rust:
 - issue 1 NF-e;
 - issue 1 NFC-e, including in offline contingency;
@@ -72,7 +74,7 @@ Then, in the authorizers' test environments, from Rust:
 
 A document is left out of this step only when no test environment accepts it without a credential of the issuing software or its developer that Akela does not hold yet; it then moves to 3.3.
 
-Done when the certificate does both jobs from every store on every operating system, and every document and event above is authorized or registered, with an estimate of the in-house work remaining.
+Done when the certificate does both jobs from every store on every operating system, both CI platforms read the test certificate from OpenBao, and every document and event above is authorized or registered, with an estimate of the in-house work remaining.
 
 **2.3 Domain spec.** Products, stock, sales, finance and hierarchical access. Each operation gets its rules, its required data and the fiscal document it produces. Also defines the readable-code details left open by RFC-0001 (Location core architecture): the Location code, the type letters, the sequence width, what happens when a sequence overflows, and the normal generation format without a Central Registry.
 
