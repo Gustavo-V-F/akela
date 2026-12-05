@@ -14,4 +14,26 @@ text = """
 - **Ambiente Nacional**: the national NF-e environment that registers events not sent to the issuer's authorizer (NF-e EPEC, recipient acknowledgement) and runs the distribution service.
 - **Reference case**: a document, event or service request sent in the test environment of an authorizer or to the Ambiente Nacional, stored with the status code and reason returned.
 - **DPS**: the service declaration that the issuer sends to Sefin Nacional; Sefin Nacional validates it and generates the NFS-e.
-- **Reserved series**: a document series assigned to one machine for use only while it operates as primary after "Take over as primary" ([[RFC-0001:C-MANUAL-RECOVERY]])."""
+- **Reserved series**: a document series assigned to one machine for use only while it operates as primary after "Take over as primary" ([[RFC-0001:C-MANUAL-RECOVERY]]).
+- **SEFAZ / SEF**: a UF's tax authority; some UFs name it SEF (for example SEF/SC).
+- **IE**: state registration (inscrição estadual) of an ICMS taxpayer in a UF.
+- **CCC**: the national registry of state registrations that authorizers check; `indContribTeste` marks a taxpayer registered for the test environment only.
+- **Sintegra**: the public lookup of a state registration's status.
+- **Production environment**: an authorizer's environment with legal validity (`tpAmb` 1).
+- **CSC**: the taxpayer security code that generates the NFC-e QR code; each UF issues it per environment.
+- **DANFE**: the printed auxiliary document of an NF-e.
+- **EPEC**: a contingency event registered in advance at the Ambiente Nacional (NF-e) or at the SVC (CT-e) before the document is transmitted.
+- **FS-DA**: contingency in which the auxiliary document is printed on security paper, with no internet.
+- **MOC**: the taxpayer guidance manual of each document, with its layouts and validation rules.
+- **NT**: a Technical Note that changes a document's layouts or validation rules.
+- **PAF-NFC-e**: the NFC-e issuing software, which some UFs (for example SC) require to be credentialed.
+- **OTH**: an accredited technical body that analyses a PAF-NFC-e.
+- **LCL**: Laudo de Conformidade à Legislação, the conformity report an OTH issues for a PAF-NFC-e.
+- **Ato DIAT**: an act of SEF/SC's tax administration directorate.
+- **SAT**: SEF/SC's tax administration system.
+- **DTEC**: Domicílio Tributário Eletrônico do Contribuinte, SC's electronic tax mailbox within SAT.
+- **CCMEI**: the registration certificate of a MEI.
+- **CGSN**: the Simples Nacional managing committee, which issues the Simples Nacional and MEI resolutions.
+- **ICP-Brasil**: the Brazilian public-key infrastructure that accredits certification authorities.
+- **A1 / A3 certificate**: an ICP-Brasil certificate kept as a password-protected file (A1) or on a smart card or token (A3).
+- **GS1 Brasil**: the barcode association that coordinates the national fiscal-documents group, through which some UFs register test taxpayers."""
