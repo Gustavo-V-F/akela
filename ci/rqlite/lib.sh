@@ -6,7 +6,8 @@ set -eu
 
 dir=$(mktemp -d)
 TLS=""
-trap 'for f in "$dir"/*.pid; do [ -e "$f" ] && kill -9 "$(cat "$f")" 2>/dev/null; done; true' EXIT
+# kill -9 only sends the signal; wait until every node has exited, so the next test finds its ports free.
+trap 'for f in "$dir"/*.pid; do [ -e "$f" ] && kill -9 "$(cat "$f")" 2>/dev/null; done; wait; true' EXIT
 
 http_port() { echo $((3999 + 2 * $1)); }
 raft_port() { echo $((4000 + 2 * $1)); }
@@ -45,7 +46,13 @@ stop() {
 }
 
 # kill9 N: abrupt loss of node N.
-kill9() { kill -9 "$(cat "$dir/n$1.pid")"; rm -f "$dir/n$1.pid"; }
+kill9() {
+    local pid
+    pid=$(cat "$dir/n$1.pid")
+    kill -9 "$pid"
+    wait "$pid" 2>/dev/null || true
+    rm -f "$dir/n$1.pid"
+}
 
 # api N PATH [curl args...]: HTTP call to node N; with TLS=1 it presents the certificate of
 # node $AS (default N) and trusts $dir/trust.pem.
