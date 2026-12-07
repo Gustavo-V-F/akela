@@ -203,8 +203,9 @@ jobs:
         }
         printf '%s' "$SECRET" | jq -er .data.data.base64 | base64 -d >"$CERT_DIR/cert.pfx"
         CERT_PASSWORD=$(printf '%s' "$SECRET" | jq -er .data.data.pass)
+        CERT_IE=$(printf '%s' "$SECRET" | jq -er .data.data.ie)
         CERT_PFX_PATH="$CERT_DIR/cert.pfx"
-        export CERT_PFX_PATH CERT_PASSWORD
+        export CERT_PFX_PATH CERT_PASSWORD CERT_IE
         unset LOGIN TOKEN SECRET
         ci/openbao-cert.sh
     envVars:

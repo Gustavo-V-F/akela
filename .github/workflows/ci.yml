@@ -79,7 +79,8 @@ jobs:
           jwtGithubAudience: openbao
           secrets: |
             certificates/data/e-cnpj base64 | CERT_PFX_BASE64 ;
-            certificates/data/e-cnpj pass | CERT_PASSWORD
+            certificates/data/e-cnpj pass | CERT_PASSWORD ;
+            certificates/data/e-cnpj ie | CERT_IE
       - run: |
           umask 077
           printf '%s' "$CERT_PFX_BASE64" | base64 -d >"$RUNNER_TEMP/cert.pfx"
