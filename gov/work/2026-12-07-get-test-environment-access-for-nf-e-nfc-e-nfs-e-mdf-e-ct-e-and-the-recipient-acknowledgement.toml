@@ -14,7 +14,7 @@ refs = [
 ]
 
 [content]
-description = "Prove that the test issuer, with its e-CNPJ A1 certificate and its state registration (IE) in SC, can reach the test environment of every authorizer that roadmap 1.3 needs, so that [[RFC-0002:C-SUPPORTED-AUTHORIZER]] reference cases can later be produced in 2.2. For each document and for the recipient acknowledgement, a CI job sends one test request, authenticated with the test certificate in the mutual TLS connection, and gets an answer from the authorizer itself: NF-e, CT-e and MDF-e at SVRS, NFC-e at SEFAZ-AM's open developer environment (SEFAZ-RS through GS1 Brasil only if AM fails), NFS-e in the national Produção Restrita, and the recipient acknowledgement at the Ambiente Nacional. The certificate and the IE are read only from OpenBao, on `main`, as in [[ADR-0007]]. MDF-e has no published test-access rule in SC, so the SVRS answer decides whether it needs prior credentialing. Issuing documents and registering events, and storing them as reference cases, belong to 2.2, not to this item."
+description = "Prove that the test issuer, with its e-CNPJ A1 certificate and its state registration (IE) in SC, can reach the test environment of every authorizer that roadmap 1.3 needs, so that [[RFC-0002:C-SUPPORTED-AUTHORIZER]] reference cases can later be produced in 2.2. For each document and for the recipient acknowledgement, a CI job sends one test request, authenticated with the test certificate in the mutual TLS connection, and gets an answer from the authorizer itself: NF-e, CT-e and MDF-e at SVRS, NFC-e at SEFAZ-AM's open developer environment (SEFAZ-RS through GS1 Brasil only if AM fails), NFS-e in the national Produção Restrita, and the recipient acknowledgement at the Ambiente Nacional. The certificate and the IE are read only from OpenBao, on `main`, as in [[ADR-0007]]. MDF-e has no published test-access rule in SC, so the SVRS answer decides whether it needs prior credentialing. A status query cannot show whether the issuer may issue MDF-e at SVRS or NFC-e at SEFAZ-AM, so one authorization request each, signed with the test certificate, settles those two; issuing every document, registering events and storing reference cases belong to 2.2."
 notes = [
     "A status query does not check whether the issuer may issue at that authorizer; MDF-e credentialing for SC issuers at SVRS is settled by the first MDF-e authorization request in 2.2 (docs/fiscal-test-access.md).",
     "The NFC-e answer came from SEFAZ-AM's regular test environment (homnfce.sefaz.am.gov.br, version 4.00), not from the open developer environment, whose published URLs predate version 4.00.",
@@ -31,12 +31,12 @@ status = "done"
 category = "chore"
 
 [[content.acceptance_criteria]]
-text = "MDF-e: a request to SVRS's MDF-e test environment, authenticated with the test certificate, gets an answer from the authorizer, and that answer records whether an SC issuer can test MDF-e without prior credentialing."
+text = "MDF-e: one MDF-e authorization request at SVRS's test environment, signed with the test certificate, gets an answer from the authorizer that shows whether an SC issuer may authorize MDF-e there without prior credentialing."
 status = "pending"
 category = "chore"
 
 [[content.acceptance_criteria]]
-text = "NFC-e: a request to SEFAZ-AM's open developer environment, authenticated with the test certificate, gets an answer from the authorizer; if AM refuses the issuer or is unstable, the same holds at SEFAZ-RS after registration through GS1 Brasil."
+text = "NFC-e: one NFC-e authorization request at SEFAZ-AM's test environment, signed with the test certificate, gets an answer from the authorizer that shows whether SEFAZ-AM authorizes NFC-e from an issuer without an AM state registration."
 status = "pending"
 category = "chore"
 

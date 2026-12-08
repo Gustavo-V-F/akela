@@ -2,9 +2,9 @@
 # Roadmap 1.3 (WI-2026-12-07-001): sends one test request to each authorizer's test environment,
 # authenticated in mutual TLS with the e-CNPJ test certificate, and prints each authorizer's answer.
 # Prints nothing from the certificate, its password, the CNPJ or the IE.
-# Needs curl, openssl, unzip, CERT_PFX_PATH and CERT_PASSWORD.
+# Needs curl, openssl, unzip, gzip, xmlsec1, xmllint, CERT_PFX_PATH, CERT_PASSWORD and CERT_IE.
 set -eu
-: "${CERT_PFX_PATH:?}" "${CERT_PASSWORD:?}"
+: "${CERT_PFX_PATH:?}" "${CERT_PASSWORD:?}" "${CERT_IE:?}"
 umask 077
 WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT
@@ -43,9 +43,10 @@ soap() { # name url body-with-@NS@
 		"$(printf '%s' "$3" | sed "s|@NS@|$ns|")" >"$WORK/req.xml"
 	http=$(call "$2" 'application/soap+xml; charset=utf-8' "$WORK/req.xml")
 	cstat=$(grep -o '<cStat>[0-9]*</cStat>' "$WORK/resp" 2>/dev/null | head -1 | tr -dc '0-9' || true)
-	motivo=$(grep -o '<xMotivo>[^<]*</xMotivo>' "$WORK/resp" 2>/dev/null | head -1 | sed 's/<[^>]*>//g' || true)
+	# Every cStat/xMotivo pair: an authorization answer has one for the batch and one for the document.
+	motivo=$(grep -o '<cStat>[0-9]*</cStat>\|<xMotivo>[^<]*</xMotivo>' "$WORK/resp" 2>/dev/null | sed 's/<[^>]*>//g' | paste -sd' ' - | sed 's/\([0-9][0-9][0-9]\) \([^0-9]\)/cStat \1 \2/g' || true)
 	if [ -n "$cstat" ]; then
-		echo "OK: $1: HTTP $http, wsdl ns $ns, cStat $cstat, xMotivo: $motivo"
+		echo "OK: $1: HTTP $http, wsdl ns $ns, answer: $motivo"
 	else
 		fault=$(grep -o '<[a-z:]*Text[^>]*>[^<]*<' "$WORK/resp" 2>/dev/null | head -1 | sed 's/<[^>]*>//;s/<$//' || true)
 		echo "FAIL: $1: HTTP $http, wsdl ns $ns, no cStat; ${fault:-$(head -c 300 "$WORK/resp" 2>/dev/null | tr -d '\r\n')}"
@@ -76,4 +77,20 @@ http=$(curl -sS -m 60 -I --cert "$WORK/cert.pem" --key "$WORK/key.pem" --cacert 
 if [ "$http" != 000 ]; then echo "OK: NFS-e (Sefin Nacional, Produção Restrita): HTTP $http"
 else echo "FAIL: NFS-e (Sefin Nacional, Produção Restrita): no HTTP answer"; fails=$((fails + 1)); fi
 
+
+# MDF-e and NFC-e: one authorization request each, since a status query cannot show whether the issuer
+# may issue there. A rejection is an answer too; only a missing cStat counts as a failure.
+. "$(dirname "$0")/fiscal-docs.sh"
+if mdfe; then
+	soap "MDF-e authorization (SVRS)" https://mdfe-homologacao.svrs.rs.gov.br/ws/MDFeRecepcaoSinc/MDFeRecepcaoSinc.asmx \
+		"<mdfeDadosMsg xmlns=\"@NS@\">$(gzip -c "$WORK/mdfe.xml" | base64 -w0)</mdfeDadosMsg>"
+else fails=$((fails + 1)); fi
+if nfce; then
+	ENVI="<enviNFe xmlns=\"$NFE\" versao=\"4.00\"><idLote>1</idLote><indSinc>1</indSinc>$(cat "$WORK/nfce.xml")</enviNFe>"
+	soap "NFC-e authorization (SEFAZ-AM)" https://homnfce.sefaz.am.gov.br/nfce-services/services/NfeAutorizacao4 \
+		"<nfeDadosMsg xmlns=\"@NS@\">$ENVI</nfeDadosMsg>"
+	# SEFAZ-AM's developer environment, open to issuers from any UF (portalnfce.sefaz.am.gov.br/desenvolvedor).
+	soap "NFC-e authorization (SEFAZ-AM developer environment)" https://homnfce.sefaz.am.gov.br/nfce-services-nac/services/NfeAutorizacao \
+		"<nfeDadosMsg xmlns=\"@NS@\">$ENVI</nfeDadosMsg>"
+else fails=$((fails + 1)); fi
 [ "$fails" -eq 0 ] || { echo "$fails authorizer(s) gave no answer"; exit 1; }

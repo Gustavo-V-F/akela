@@ -1,0 +1,68 @@
+# Sourced by ci/fiscal-access.sh. Builds, signs and schema-validates one MDF-e and one NFC-e for the
+# authorizers' test environments (roadmap 1.3, WI-2026-12-07-001). Layouts: MOC MDF-e 3.00b and NF-e/NFC-e
+# MOC 7.0 with NT 2025.001/2025.002; schemas: the official SVRS packages downloaded below.
+# Needs WORK (with cert.pem, key.pem and ca.pem), CNPJ, CERT_IE, xmlsec1, xmllint, curl, unzip and gzip.
+
+# shortcut: fixed test addresses, vehicle and driver; the product takes them from the Location's data.
+MUN_SC=4205407 XMUN_SC=FLORIANOPOLIS MUN_AM=1302603 XMUN_AM=MANAUS
+
+dv11() { # access-key check digit: modulo 11, weights 2..9 from the right, remainder 0 or 1 gives 0
+	printf '%s\n' "$1" | awk '{s=0;w=2;for(i=length($0);i>0;i--){s+=substr($0,i,1)*w;w=(w==9)?2:w+1};r=s%11;print (r<2)?0:11-r}'
+}
+digits() { od -An -N8 -tu1 /dev/urandom | tr -s ' ' '\n' | grep . | awk '{printf "%d", $1 % 10}' | cut -c1-"$1"; }
+# xmlsec1 signs a template appended to the document: RSA-SHA1, SHA-1 digest, enveloped + C14N, and only
+# the end-entity certificate in KeyInfo (MOC: no X509IssuerSerial, X509SubjectName or chain).
+sign() { # file node-namespace node-name reference-id
+	tmpl="<Signature xmlns=\"http://www.w3.org/2000/09/xmldsig#\"><SignedInfo><CanonicalizationMethod Algorithm=\"http://www.w3.org/TR/2001/REC-xml-c14n-20010315\"/><SignatureMethod Algorithm=\"http://www.w3.org/2000/09/xmldsig#rsa-sha1\"/><Reference URI=\"#$4\"><Transforms><Transform Algorithm=\"http://www.w3.org/2000/09/xmldsig#enveloped-signature\"/><Transform Algorithm=\"http://www.w3.org/TR/2001/REC-xml-c14n-20010315\"/></Transforms><DigestMethod Algorithm=\"http://www.w3.org/2000/09/xmldsig#sha1\"/><DigestValue/></Reference></SignedInfo><SignatureValue/><KeyInfo><X509Data><X509Certificate/></X509Data></KeyInfo></Signature>"
+	sed "s|</$3>\$|$tmpl</$3>|" "$1" >"$1.tmpl"
+	xmlsec1 --sign --lax-key-search --privkey-pem "$WORK/key.pem,$WORK/cert.pem" --id-attr:Id "$2:inf$3" --output "$1" "$1.tmpl" 2>"$1.err" ||
+		{ echo "FAIL: signing $3: $(cat "$1.err")"; return 1; }
+	# xmlsec1 adds a declaration and line breaks inside base64 values; the authorizers accept neither.
+	sed '1{/^<?xml/d}' "$1" | tr -d '\r\n' >"$1.flat" && mv "$1.flat" "$1"
+}
+schemas() { # downloads and unzips the official SVRS schema packages once
+	[ -d "$WORK/xsd" ] && return
+	mkdir -p "$WORK/xsd/mdfe" "$WORK/xsd/nfe"
+	for p in "MDFE PL_MDFe_300b_NT012025_1.04.zip mdfe" "NFE PL_010i_v1.02.zip nfe"; do
+		set -- $p
+		curl -fsS --cacert "$WORK/ca.pem" -o "$WORK/xsd/$3.zip" \
+			"https://dfe-portal.svrs.rs.gov.br/$1/DownloadArquivoEstatico/?sistema=$1&tipoArquivo=2&nomeArquivo=$2"
+		unzip -q -o "$WORK/xsd/$3.zip" -d "$WORK/xsd/$3"
+	done
+}
+valid() { # file xsd-name: validates against the first schema of that name in the packages
+	xsd=$(find "$WORK/xsd" -name "$2" | head -1)
+	[ -n "$xsd" ] || { echo "FAIL: schema $2 not in the package"; return 1; }
+	xmllint --noout --schema "$xsd" "$1" 2>"$1.xsd.err" || { echo "FAIL: $(basename "$1") against $2:"; grep -v 'validates$' "$1.xsd.err" | head -10; return 1; }
+}
+
+mdfe() { # writes the signed MDF-e to $WORK/mdfe.xml and sets MDFE_KEY
+	aamm=$(date -u +%y%m) n=$(( $(date +%s) % 900000000 + 1 )) c=$(digits 8)
+	base="42$aamm${CNPJ}58001$(printf %09d "$n")1$c"
+	MDFE_KEY="$base$(dv11 "$base")"
+	nfe_base="42$aamm${CNPJ}55001$(printf %09d "$n")1$(digits 8)"
+	nfe_key="$nfe_base$(dv11 "$nfe_base")"
+	cat >"$WORK/mdfe.xml" <<-EOF
+	<MDFe xmlns="http://www.portalfiscal.inf.br/mdfe"><infMDFe versao="3.00" Id="MDFe$MDFE_KEY"><ide><cUF>42</cUF><tpAmb>2</tpAmb><tpEmit>2</tpEmit><mod>58</mod><serie>1</serie><nMDF>$n</nMDF><cMDF>$c</cMDF><cDV>$(dv11 "$base")</cDV><modal>1</modal><dhEmi>$DH_EMI</dhEmi><tpEmis>1</tpEmis><procEmi>0</procEmi><verProc>akela-ci</verProc><UFIni>SC</UFIni><UFFim>SC</UFFim><infMunCarrega><cMunCarrega>$MUN_SC</cMunCarrega><xMunCarrega>$XMUN_SC</xMunCarrega></infMunCarrega></ide><emit><CNPJ>$CNPJ</CNPJ><IE>$CERT_IE</IE><xNome>$XNOME</xNome><enderEmit><xLgr>RUA TESTE</xLgr><nro>1</nro><xBairro>CENTRO</xBairro><cMun>$MUN_SC</cMun><xMun>$XMUN_SC</xMun><UF>SC</UF></enderEmit></emit><infModal versaoModal="3.00"><rodo><veicTracao><placa>ABC1D23</placa><tara>5000</tara><condutor><xNome>MOTORISTA TESTE</xNome><CPF>12345678909</CPF></condutor><tpRod>02</tpRod><tpCar>02</tpCar><UF>SC</UF></veicTracao></rodo></infModal><infDoc><infMunDescarga><cMunDescarga>$MUN_SC</cMunDescarga><xMunDescarga>$XMUN_SC</xMunDescarga><infNFe><chNFe>$nfe_key</chNFe></infNFe></infMunDescarga></infDoc><tot><qNFe>1</qNFe><vCarga>10.00</vCarga><cUnid>01</cUnid><qCarga>10.0000</qCarga></tot></infMDFe><infMDFeSupl><qrCodMDFe>https://dfe-portal.svrs.rs.gov.br/mdfe/qrCode?chMDFe=$MDFE_KEY&amp;tpAmb=2</qrCodMDFe></infMDFeSupl></MDFe>
+	EOF
+	tr -d '\r\n' <"$WORK/mdfe.xml" >"$WORK/mdfe.tmp" && mv "$WORK/mdfe.tmp" "$WORK/mdfe.xml"
+	sign "$WORK/mdfe.xml" http://www.portalfiscal.inf.br/mdfe MDFe "MDFe$MDFE_KEY" && schemas && valid "$WORK/mdfe.xml" mdfe_v3.00.xsd || return 1
+	# The modal travels as xs:any; it has its own schema.
+	sed 's|.*<rodo>|<rodo xmlns="http://www.portalfiscal.inf.br/mdfe">|;s|</rodo>.*|</rodo>|' "$WORK/mdfe.xml" >"$WORK/rodo.xml"
+	valid "$WORK/rodo.xml" mdfeModalRodoviario_v3.00.xsd || return 1
+}
+
+nfce() { # writes the signed NFC-e to $WORK/nfce.xml and sets NFCE_KEY; QR code v3 online (NT 2025.001)
+	aamm=$(date -u +%y%m) n=$(( $(date +%s) % 900000000 + 1 )) c=$(digits 8)
+	base="13$aamm${CNPJ}65001$(printf %09d "$n")1$c"
+	NFCE_KEY="$base$(dv11 "$base")"
+	cat >"$WORK/nfce.xml" <<-EOF
+	<NFe xmlns="http://www.portalfiscal.inf.br/nfe"><infNFe versao="4.00" Id="NFe$NFCE_KEY"><ide><cUF>13</cUF><cNF>$c</cNF><natOp>VENDA</natOp><mod>65</mod><serie>1</serie><nNF>$n</nNF><dhEmi>$DH_EMI</dhEmi><tpNF>1</tpNF><idDest>1</idDest><cMunFG>$MUN_AM</cMunFG><tpImp>4</tpImp><tpEmis>1</tpEmis><cDV>$(dv11 "$base")</cDV><tpAmb>2</tpAmb><finNFe>1</finNFe><indFinal>1</indFinal><indPres>1</indPres><procEmi>0</procEmi><verProc>akela-ci</verProc></ide><emit><CNPJ>$CNPJ</CNPJ><xNome>$XNOME</xNome><enderEmit><xLgr>RUA TESTE</xLgr><nro>1</nro><xBairro>CENTRO</xBairro><cMun>$MUN_AM</cMun><xMun>$XMUN_AM</xMun><UF>AM</UF><CEP>69000000</CEP><cPais>1058</cPais><xPais>BRASIL</xPais></enderEmit><IE>$CERT_IE</IE><CRT>1</CRT></emit><det nItem="1"><prod><cProd>1</cProd><cEAN>SEM GTIN</cEAN><xProd>NOTA FISCAL EMITIDA EM AMBIENTE DE HOMOLOGACAO - SEM VALOR FISCAL</xProd><NCM>94036000</NCM><CFOP>5102</CFOP><uCom>UN</uCom><qCom>1.0000</qCom><vUnCom>10.00</vUnCom><vProd>10.00</vProd><cEANTrib>SEM GTIN</cEANTrib><uTrib>UN</uTrib><qTrib>1.0000</qTrib><vUnTrib>10.00</vUnTrib><indTot>1</indTot></prod><imposto><ICMS><ICMSSN102><orig>0</orig><CSOSN>102</CSOSN></ICMSSN102></ICMS></imposto></det><total><ICMSTot><vBC>0.00</vBC><vICMS>0.00</vICMS><vICMSDeson>0.00</vICMSDeson><vFCP>0.00</vFCP><vBCST>0.00</vBCST><vST>0.00</vST><vFCPST>0.00</vFCPST><vFCPSTRet>0.00</vFCPSTRet><vProd>10.00</vProd><vFrete>0.00</vFrete><vSeg>0.00</vSeg><vDesc>0.00</vDesc><vII>0.00</vII><vIPI>0.00</vIPI><vIPIDevol>0.00</vIPIDevol><vPIS>0.00</vPIS><vCOFINS>0.00</vCOFINS><vOutro>0.00</vOutro><vNF>10.00</vNF></ICMSTot></total><transp><modFrete>9</modFrete></transp><pag><detPag><tPag>01</tPag><vPag>10.00</vPag></detPag></pag></infNFe><infNFeSupl><qrCode>https://sistemas.sefaz.am.gov.br/nfceweb-hom/consultarNFCe.jsp?p=$NFCE_KEY|3|2</qrCode><urlChave>www.sefaz.am.gov.br/nfce/consulta</urlChave></infNFeSupl></NFe>
+	EOF
+	tr -d '\r\n' <"$WORK/nfce.xml" >"$WORK/nfce.tmp" && mv "$WORK/nfce.tmp" "$WORK/nfce.xml"
+	sign "$WORK/nfce.xml" http://www.portalfiscal.inf.br/nfe NFe "NFe$NFCE_KEY" && schemas && valid "$WORK/nfce.xml" nfe_v4.00.xsd
+}
+
+# Brazil has no daylight saving time since 2019; a minute in the past avoids the "future date" rejection.
+DH_EMI="$(date -u -d "@$(( $(date +%s) - 10860 ))" +%Y-%m-%dT%H:%M:%S)-03:00"
+XNOME=$(openssl x509 -in "$WORK/cert.pem" -noout -subject -nameopt multiline | sed -n 's/.*commonName *= \(.*\):[0-9]\{14\}$/\1/p' | sed 's/&/\&amp;/g;s/</\&lt;/g;s/>/\&gt;/g' | cut -c1-60)

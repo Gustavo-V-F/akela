@@ -252,7 +252,7 @@ jobs:
         # Never add set -x: OneDev masks only job secrets, not the token or the certificate.
         set -eu
         umask 077
-        apk add -q --no-cache curl jq openssl unzip ca-certificates
+        apk add -q --no-cache curl jq openssl unzip ca-certificates xmlsec libxml2-utils
         CERT_DIR=$(mktemp -d)
         trap 'rm -rf "$CERT_DIR"' EXIT
         LOGIN=$(jq -n --arg r "$OPENBAO_ROLE_ID" --arg s "$OPENBAO_SECRET_ID" '{role_id: $r, secret_id: $s}')
@@ -260,8 +260,9 @@ jobs:
         SECRET=$(curl -fsS -H "X-Vault-Token: $TOKEN" "$OPENBAO_URL/v1/certificates/data/e-cnpj")
         printf '%s' "$SECRET" | jq -er .data.data.base64 | base64 -d >"$CERT_DIR/cert.pfx"
         CERT_PASSWORD=$(printf '%s' "$SECRET" | jq -er .data.data.pass)
+        CERT_IE=$(printf '%s' "$SECRET" | jq -er .data.data.ie)
         CERT_PFX_PATH="$CERT_DIR/cert.pfx"
-        export CERT_PFX_PATH CERT_PASSWORD
+        export CERT_PFX_PATH CERT_PASSWORD CERT_IE
         unset LOGIN TOKEN SECRET
         timeout 600 ci/fiscal-access.sh
     envVars:
@@ -278,7 +279,7 @@ jobs:
   triggers:
   - type: BranchUpdateTrigger
     branches: main
-    paths: ci/fiscal-access.sh .onedev-buildspec.yml
+    paths: ci/fiscal-access.sh ci/fiscal-docs.sh .onedev-buildspec.yml
     userMatch: anyone
   retryCondition: never
   maxAttempts: 3
