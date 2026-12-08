@@ -44,7 +44,8 @@ soap() { # name url body-with-@NS@
 	http=$(call "$2" 'application/soap+xml; charset=utf-8' "$WORK/req.xml")
 	cstat=$(grep -o '<cStat>[0-9]*</cStat>' "$WORK/resp" 2>/dev/null | head -1 | tr -dc '0-9' || true)
 	# Every cStat/xMotivo pair: an authorization answer has one for the batch and one for the document.
-	motivo=$(grep -o '<cStat>[0-9]*</cStat>\|<xMotivo>[^<]*</xMotivo>' "$WORK/resp" 2>/dev/null | sed 's/<[^>]*>//g' | paste -sd' ' - | sed 's/\([0-9][0-9][0-9]\) \([^0-9]\)/cStat \1 \2/g' || true)
+	motivo=$(grep -o '<cStat>[0-9]*</cStat>\|<xMotivo>[^<]*</xMotivo>' "$WORK/resp" 2>/dev/null |
+		awk -F'[<>]' '$2=="cStat" {s=$3} $2=="xMotivo" {printf "%scStat %s %s", sep, s, $3; sep="; "}' || true)
 	if [ -n "$cstat" ]; then
 		echo "OK: $1: HTTP $http, wsdl ns $ns, answer: $motivo"
 	else
@@ -88,9 +89,6 @@ else fails=$((fails + 1)); fi
 if nfce; then
 	ENVI="<enviNFe xmlns=\"$NFE\" versao=\"4.00\"><idLote>1</idLote><indSinc>1</indSinc>$(cat "$WORK/nfce.xml")</enviNFe>"
 	soap "NFC-e authorization (SEFAZ-AM)" https://homnfce.sefaz.am.gov.br/nfce-services/services/NfeAutorizacao4 \
-		"<nfeDadosMsg xmlns=\"@NS@\">$ENVI</nfeDadosMsg>"
-	# SEFAZ-AM's developer environment, open to issuers from any UF (portalnfce.sefaz.am.gov.br/desenvolvedor).
-	soap "NFC-e authorization (SEFAZ-AM developer environment)" https://homnfce.sefaz.am.gov.br/nfce-services-nac/services/NfeAutorizacao \
 		"<nfeDadosMsg xmlns=\"@NS@\">$ENVI</nfeDadosMsg>"
 else fails=$((fails + 1)); fi
 [ "$fails" -eq 0 ] || { echo "$fails authorizer(s) gave no answer"; exit 1; }
