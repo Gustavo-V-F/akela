@@ -107,7 +107,7 @@ if [ -n "$found" ]; then
 	if printf '%s' "$routes" | grep -q '/dps/{[^}]*}'; then echo "OK: NFS-e API specification ($found) lists the DPS route; routes: $routes"
 	else echo "FAIL: NFS-e API specification ($found) has no /dps/{id} route; routes: $routes"; fails=$((fails + 1)); fi
 else
-	echo "FAIL: NFS-e API specification not found (docs page HTTP $dhttp; tried$tried; page mentions: $(grep -o '.\{0,80\}\.json.\{0,40\}' "$WORK/docs.html" 2>/dev/null | head -2 | tr '\n' ' '))"
+	echo "FAIL: NFS-e API specification not found (docs page HTTP $dhttp; tried$tried; scripts: $(grep -o '[^"'"'"' ]*\.js' "$WORK/docs.html" 2>/dev/null | tr '\n' ' '); context: $(cat "$WORK/docs.html" "$WORK/page.js" 2>/dev/null | grep -o '.\{0,120\}swagger\.json.\{0,60\}' | head -3 | tr '\n' ' '))"
 	fails=$((fails + 1))
 fi
 
