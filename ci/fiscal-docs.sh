@@ -4,7 +4,8 @@
 # Needs WORK (with cert.pem, key.pem and ca.pem), CNPJ, CERT_IE, xmlsec1, xmllint, curl, unzip and gzip.
 
 # shortcut: fixed test addresses, vehicle and driver; the product takes them from the Location's data.
-MUN_SC=4205407 XMUN_SC=FLORIANOPOLIS MUN_AM=1302603 XMUN_AM=MANAUS
+# The test issuer is in São José (SC).
+MUN_SC=4216602 XMUN_SC="SAO JOSE" MUN_AM=1302603 XMUN_AM=MANAUS
 
 dv11() { # access-key check digit: modulo 11, weights 2..9 from the right, remainder 0 or 1 gives 0
 	printf '%s\n' "$1" | awk '{s=0;w=2;for(i=length($0);i>0;i--){s+=substr($0,i,1)*w;w=(w==9)?2:w+1};r=s%11;print (r<2)?0:11-r}'
@@ -56,7 +57,7 @@ mdfe() { # writes the signed MDF-e to $WORK/mdfe.xml and sets MDFE_KEY
 }
 
 encerra() { # MDF-e-key protocol: writes the signed encerramento event (110112) for that MDF-e to $WORK/enc.xml
-	# Id: "ID" + tpEvento + key + nSeqEvento. Closed where the test MDF-e unloads (Florianópolis, SC), today.
+	# Id: "ID" + tpEvento + key + nSeqEvento. Closed where the test MDF-e unloads (São José, SC), today.
 	# dhEvento is taken now, not from DH_EMI, so it follows the authorization of an MDF-e sent seconds before.
 	id="ID110112${1}001" dh="$(date -u -d "@$(( $(date +%s) - 10800 ))" +%Y-%m-%dT%H:%M:%S)-03:00"
 	cat >"$WORK/enc.xml" <<-EOF

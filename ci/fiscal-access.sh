@@ -77,7 +77,7 @@ soap "Recipient documents (Ambiente Nacional)" https://hom1.nfe.fazenda.gov.br/N
 # Público API v1.2); the id (municipality 7, registration type 1, CNPJ 14, series 5, number 15) is of a DPS
 # that does not exist. HEAD has no body, so two more checks show what the status means: the same request
 # without a client certificate must not be served, and the API specification must list the route.
-DPS="42054072${CNPJ}00001000000000000001"
+DPS="42166022${CNPJ}00001000000000000001"
 http=$(curl -sS -m 60 -I --cert "$WORK/cert.pem" --key "$WORK/key.pem" --cacert "$WORK/ca.pem" -o /dev/null -w '%{http_code}' "$SEFIN/dps/$DPS" || true)
 nocert=$(curl -sS -m 60 -I --cacert "$WORK/ca.pem" -o /dev/null -w '%{http_code}' "$SEFIN/dps/$DPS" 2>/dev/null || true)
 if [ "$http" != 000 ] && [ "$nocert" != "$http" ]; then
