@@ -15,15 +15,19 @@ refs = [
 
 [content]
 description = "Prove that the test issuer, with its e-CNPJ A1 certificate and its state registration (IE) in SC, can reach the test environment of every authorizer that roadmap 1.3 needs, so that [[RFC-0002:C-SUPPORTED-AUTHORIZER]] reference cases can later be produced in 2.2. For each document and for the recipient acknowledgement, a CI job sends one test request, authenticated with the test certificate in the mutual TLS connection, and gets an answer from the authorizer itself: NF-e, CT-e and MDF-e at SVRS, NFC-e at SEFAZ-AM's open developer environment (SEFAZ-RS through GS1 Brasil only if AM fails), NFS-e in the national Produção Restrita, and the recipient acknowledgement at the Ambiente Nacional. The certificate and the IE are read only from OpenBao, on `main`, as in [[ADR-0007]]. MDF-e has no published test-access rule in SC, so the SVRS answer decides whether it needs prior credentialing. Issuing documents and registering events, and storing them as reference cases, belong to 2.2, not to this item."
+notes = [
+    "A status query does not check whether the issuer may issue at that authorizer; MDF-e credentialing for SC issuers at SVRS is settled by the first MDF-e authorization request in 2.2 (docs/fiscal-test-access.md).",
+    "The NFC-e answer came from SEFAZ-AM's regular test environment (homnfce.sefaz.am.gov.br, version 4.00), not from the open developer environment, whose published URLs predate version 4.00.",
+]
 
 [[content.acceptance_criteria]]
 text = "NF-e: a request to SVRS's NF-e test environment, authenticated with the test certificate, gets an answer from the authorizer with its status code and reason."
-status = "pending"
+status = "done"
 category = "chore"
 
 [[content.acceptance_criteria]]
 text = "CT-e: a request to SVRS's CT-e test environment, authenticated with the test certificate, gets an answer from the authorizer with its status code and reason."
-status = "pending"
+status = "done"
 category = "chore"
 
 [[content.acceptance_criteria]]
@@ -38,20 +42,20 @@ category = "chore"
 
 [[content.acceptance_criteria]]
 text = "NFS-e: a request to the national Produção Restrita, authenticated with the test certificate, gets an answer from Sefin Nacional/ADN."
-status = "pending"
+status = "done"
 category = "chore"
 
 [[content.acceptance_criteria]]
 text = "Recipient acknowledgement: a request to the Ambiente Nacional's test environment, authenticated with the test certificate, gets an answer with its status code and reason."
-status = "pending"
+status = "done"
 category = "chore"
 
 [[content.acceptance_criteria]]
 text = "The jobs read the certificate and the IE only from OpenBao, run only on main, and print neither the certificate, its password nor the IE."
-status = "pending"
+status = "done"
 category = "chore"
 
 [[content.acceptance_criteria]]
 text = "Each authorizer's answer (status code and reason) is recorded per document in the repository's test-access table."
-status = "pending"
+status = "done"
 category = "chore"
