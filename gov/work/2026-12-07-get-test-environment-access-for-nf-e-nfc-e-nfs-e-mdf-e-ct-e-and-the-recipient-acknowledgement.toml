@@ -79,5 +79,5 @@ category = "chore"
 
 [[content.acceptance_criteria]]
 text = "MDF-e: each authorization try closes the MDF-e it authorized, and any earlier one an authorization rejection (611) names as still open, with the encerramento event at SVRS's test environment, so later tries get a real answer."
-status = "pending"
+status = "done"
 category = "chore"

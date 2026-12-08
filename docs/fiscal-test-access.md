@@ -20,6 +20,8 @@ Authorization tries, from the manual `fiscal-authorize` job (`ci/fiscal-access.s
 | Document | Authorizer (test environment) | Request | Answer | Build |
 | --- | --- | --- | --- | --- |
 | MDF-e | SVRS | `MDFeRecepcaoSinc` 3.00, own cargo (`tpEmit` 2), road, SC to SC | cStat 100, Autorizado o uso do MDF-e | #161 |
+| MDF-e | SVRS | `MDFeRecepcaoEvento` 3.00, encerramento (110112) of the MDF-e from #161, which a 611 rejection named as still open | cStat 135, Evento registrado e vinculado ao MDF-e | #228 |
+| MDF-e | SVRS | `MDFeRecepcaoSinc` 3.00, a new MDF-e, then its encerramento | cStat 100, then cStat 135 | #228 |
 | NFC-e | SEFAZ-AM homologação (`homnfce.sefaz.am.gov.br/nfce-services/`) | `NFeAutorizacao4`, synchronous, QR code v3, IBS/CBS groups | cStat 104 (batch) and 203, Rejeicao: Emissor nao habilitado para emissao da NF-e | #167 |
 | NFC-e | SEFAZ-AM developer homologação (`homnfce.sefaz.am.gov.br/nfce-services-nac/`) | `NfeAutorizacao` with the `nfeCabecMsg` header (cUF 13, versaoDados 4.00), same document | cStat 104 (batch) and 100, Autorizado o uso da NF-e | #211 |
 
@@ -29,7 +31,7 @@ What the answers settle:
 - In 2026 the test environments require the IBS/CBS groups on NFC-e (rejection 1115 without them), even for CRT 1.
 
 Limits:
-- The authorized MDF-e is still open: a second MDF-e for the same plate is rejected with 611 until the first is closed. Closing it (encerramento) belongs to 2.2.
+- SVRS refuses a second open MDF-e for the same plate, issuer type and unloading UF (611, which names the open key and protocol). The `fiscal-authorize` job closes every MDF-e it authorizes, and first closes one a 611 names.
 - The Ambiente Nacional answers 656 (Consumo Indevido) when the distribution query repeats within an hour with nothing new.
 - The NFS-e answer is an HTTP status only: `HEAD` carries no body. Two checks give the 404 its meaning: the same request without a client certificate gets 403, so Sefin Nacional accepted the test certificate; and the API specification, read with that certificate from the URL its docs page names (`/SefinNacional/swagger/docs/v1`), lists `/dps/{id}`, so the 404 is a missing DPS, not a missing route.
 - Answers are printed with digit runs of 14 or more redacted, since access keys contain the CNPJ. Build #167's log, from before this redaction, shows the CNPJ inside an access key.
