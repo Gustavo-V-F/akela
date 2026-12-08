@@ -96,11 +96,20 @@ if [ -z "$url" ]; then
 		[ -z "$url" ] || break
 	done
 fi
-if [ -n "$url" ] && [ "$(spec api.json "$(abs "$url")")" = 200 ]; then
+# A relative URL may be resolved against the docs page or against the API root, depending on the page.
+found="" tried=""
+for u in ${url:+"$(abs "$url")" "$SEFIN/${url#./}"} "$SEFIN/swagger/v1/swagger.json" "$SEFIN/docs/v1/swagger.json"; do
+	c=$(spec api.json "$u"); tried="$tried $u=$c"
+	if [ "$c" = 200 ] && grep -q '"paths"' "$WORK/api.json"; then found=$u; break; fi
+done
+if [ -n "$found" ]; then
 	routes=$(grep -o '"/[^"]*"[[:space:]]*:' "$WORK/api.json" | cut -d'"' -f2 | sort -u | tr '\n' ' ')
-	if printf '%s' "$routes" | grep -q '/dps/{[^}]*}'; then echo "OK: NFS-e API specification ($(abs "$url")) lists the DPS route; routes: $routes"
-	else echo "FAIL: NFS-e API specification ($(abs "$url")) has no /dps/{id} route; routes: $routes"; fails=$((fails + 1)); fi
-else echo "FAIL: NFS-e API specification not found (docs page HTTP $dhttp, spec URL '${url:-none}')"; fails=$((fails + 1)); fi
+	if printf '%s' "$routes" | grep -q '/dps/{[^}]*}'; then echo "OK: NFS-e API specification ($found) lists the DPS route; routes: $routes"
+	else echo "FAIL: NFS-e API specification ($found) has no /dps/{id} route; routes: $routes"; fails=$((fails + 1)); fi
+else
+	echo "FAIL: NFS-e API specification not found (docs page HTTP $dhttp; tried$tried; page mentions: $(grep -o '.\{0,80\}\.json.\{0,40\}' "$WORK/docs.html" 2>/dev/null | head -2 | tr '\n' ' '))"
+	fails=$((fails + 1))
+fi
 
 
 else
