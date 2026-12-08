@@ -230,3 +230,59 @@ jobs:
   includeUpstreamWhenRebuild: false
   includeDownstreamWhenRebuild: false
   timeout: 600
+- name: fiscal-access
+  executeInSandbox: false
+  steps:
+  - type: CheckoutStep
+    name: checkout
+    cloneCredential:
+      type: DefaultCredential
+    withLfs: false
+    withSubmodules: false
+    condition: SUCCESSFUL
+    optional: false
+  - type: CommandStep
+    name: send one test request to each authorizer
+    runInContainer: true
+    image: alpine:3.24
+    interpreter:
+      type: PosixInterpreter
+      shell: sh
+      commands: |
+        # Never add set -x: OneDev masks only job secrets, not the token or the certificate.
+        set -eu
+        umask 077
+        apk add -q --no-cache curl jq openssl unzip ca-certificates
+        CERT_DIR=$(mktemp -d)
+        trap 'rm -rf "$CERT_DIR"' EXIT
+        LOGIN=$(jq -n --arg r "$OPENBAO_ROLE_ID" --arg s "$OPENBAO_SECRET_ID" '{role_id: $r, secret_id: $s}')
+        TOKEN=$(curl -fsS -X POST --data "$LOGIN" "$OPENBAO_URL/v1/auth/onedev/login" | jq -er .auth.client_token)
+        SECRET=$(curl -fsS -H "X-Vault-Token: $TOKEN" "$OPENBAO_URL/v1/certificates/data/e-cnpj")
+        printf '%s' "$SECRET" | jq -er .data.data.base64 | base64 -d >"$CERT_DIR/cert.pfx"
+        CERT_PASSWORD=$(printf '%s' "$SECRET" | jq -er .data.data.pass)
+        CERT_PFX_PATH="$CERT_DIR/cert.pfx"
+        export CERT_PFX_PATH CERT_PASSWORD
+        unset LOGIN TOKEN SECRET
+        timeout 600 ci/fiscal-access.sh
+    envVars:
+    - name: OPENBAO_URL
+      value: https://openbao.raygun.dev.br
+    - name: OPENBAO_ROLE_ID
+      value: '@secret:openbao-role-id@'
+    - name: OPENBAO_SECRET_ID
+      value: '@secret:openbao-secret-id@'
+    runAs: 0:0
+    useTTY: false
+    condition: SUCCESSFUL
+    optional: false
+  triggers:
+  - type: BranchUpdateTrigger
+    branches: main
+    paths: ci/fiscal-access.sh .onedev-buildspec.yml
+    userMatch: anyone
+  retryCondition: never
+  maxAttempts: 3
+  retryDelay: 30
+  includeUpstreamWhenRebuild: false
+  includeDownstreamWhenRebuild: false
+  timeout: 900
