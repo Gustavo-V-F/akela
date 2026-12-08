@@ -44,18 +44,20 @@ soap() { # name url body-with-@NS@
 	http=$(call "$2" 'application/soap+xml; charset=utf-8' "$WORK/req.xml")
 	cstat=$(grep -o '<cStat>[0-9]*</cStat>' "$WORK/resp" 2>/dev/null | head -1 | tr -dc '0-9' || true)
 	# Every cStat/xMotivo pair: an authorization answer has one for the batch and one for the document.
+	# Rejections may quote access keys, which contain the CNPJ, so long digit runs are redacted.
 	motivo=$(grep -o '<cStat>[0-9]*</cStat>\|<xMotivo>[^<]*</xMotivo>' "$WORK/resp" 2>/dev/null |
-		awk -F'[<>]' '$2=="cStat" {s=$3} $2=="xMotivo" {printf "%scStat %s %s", sep, s, $3; sep="; "}' || true)
+		awk -F'[<>]' '$2=="cStat" {s=$3} $2=="xMotivo" {printf "%scStat %s %s", sep, s, $3; sep="; "}' | sed -E 's/[0-9]{14,}/<redacted>/g' || true)
 	if [ -n "$cstat" ]; then
 		echo "OK: $1: HTTP $http, wsdl ns $ns, answer: $motivo"
 	else
 		fault=$(grep -o '<[a-z:]*Text[^>]*>[^<]*<' "$WORK/resp" 2>/dev/null | head -1 | sed 's/<[^>]*>//;s/<$//' || true)
-		echo "FAIL: $1: HTTP $http, wsdl ns $ns, no cStat; ${fault:-$(head -c 300 "$WORK/resp" 2>/dev/null | tr -d '\r\n')}"
+		echo "FAIL: $1: HTTP $http, wsdl ns $ns, no cStat; ${fault:-$(head -c 300 "$WORK/resp" 2>/dev/null | tr -d '\r\n')}" | sed -E 's/[0-9]{14,}/<redacted>/g'
 		fails=$((fails + 1))
 	fi
 }
 
 NFE='http://www.portalfiscal.inf.br/nfe'
+if [ "${1:-status}" = status ]; then
 # URLs: dfe-portal.svrs.rs.gov.br/{Nfe,Cte,Mdfe}/Servicos and portalnfce.sefaz.am.gov.br/desenvolvedor/enderecos-webservices.
 soap "NF-e status (SVRS)" https://nfe-homologacao.svrs.rs.gov.br/ws/NfeStatusServico/NfeStatusServico4.asmx \
 	"<nfeDadosMsg xmlns=\"@NS@\"><consStatServ xmlns=\"$NFE\" versao=\"4.00\"><tpAmb>2</tpAmb><cUF>42</cUF><xServ>STATUS</xServ></consStatServ></nfeDadosMsg>"
@@ -79,6 +81,7 @@ if [ "$http" != 000 ]; then echo "OK: NFS-e (Sefin Nacional, Produção Restrita
 else echo "FAIL: NFS-e (Sefin Nacional, Produção Restrita): no HTTP answer"; fails=$((fails + 1)); fi
 
 
+else
 # MDF-e and NFC-e: one authorization request each, since a status query cannot show whether the issuer
 # may issue there. A rejection is an answer too; only a missing cStat counts as a failure.
 . "$(dirname "$0")/fiscal-docs.sh"
@@ -91,4 +94,5 @@ if nfce; then
 	soap "NFC-e authorization (SEFAZ-AM)" https://homnfce.sefaz.am.gov.br/nfce-services/services/NfeAutorizacao4 \
 		"<nfeDadosMsg xmlns=\"@NS@\">$ENVI</nfeDadosMsg>"
 else fails=$((fails + 1)); fi
+fi
 [ "$fails" -eq 0 ] || { echo "$fails authorizer(s) gave no answer"; exit 1; }

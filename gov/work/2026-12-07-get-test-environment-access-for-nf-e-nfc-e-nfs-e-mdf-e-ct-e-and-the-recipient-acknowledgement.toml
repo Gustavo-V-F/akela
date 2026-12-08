@@ -32,12 +32,12 @@ category = "chore"
 
 [[content.acceptance_criteria]]
 text = "MDF-e: one MDF-e authorization request at SVRS's test environment, signed with the test certificate, gets an answer from the authorizer that shows whether an SC issuer may authorize MDF-e there without prior credentialing."
-status = "pending"
+status = "done"
 category = "chore"
 
 [[content.acceptance_criteria]]
 text = "NFC-e: one NFC-e authorization request at SEFAZ-AM's test environment, signed with the test certificate, gets an answer from the authorizer that shows whether SEFAZ-AM authorizes NFC-e from an issuer without an AM state registration."
-status = "pending"
+status = "done"
 category = "chore"
 
 [[content.acceptance_criteria]]

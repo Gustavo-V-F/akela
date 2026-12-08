@@ -4,7 +4,7 @@ Roadmap 1.3, WI-2026-12-07-001. The `fiscal-access` CI job (`ci/fiscal-access.sh
 
 Only NFS-e offers a REST API. The others are SOAP 1.2 without a SOAP header, and the authorities publish no REST or GraphQL alternative (MOC NF-e/NFC-e, CT-e 4.00 and MDF-e 3.00). Each SOAP body wrapper's namespace is read from the service's own WSDL.
 
-Results from OneDev build #155, 2026-12-07 (UTC-3):
+Status and access results from OneDev build #155, 2026-12-07 (UTC-3):
 
 | Document | Authorizer (test environment) | Request | Answer |
 | --- | --- | --- | --- |
@@ -15,6 +15,20 @@ Results from OneDev build #155, 2026-12-07 (UTC-3):
 | Recipient acknowledgement | Ambiente Nacional (`hom1.nfe.fazenda.gov.br`) | `NFeDistribuicaoDFe`, `distNSU` from 0 | cStat 137, Nenhum documento localizado |
 | NFS-e | Sefin Nacional, Produção Restrita | REST `HEAD /API/SefinNacional/dps/{id}` for a DPS that does not exist | HTTP 404 |
 
+Authorization tries, from the manual `fiscal-authorize` job (`ci/fiscal-access.sh authorize`, documents built and signed by `ci/fiscal-docs.sh` and validated against the official SVRS schema packages):
+
+| Document | Authorizer (test environment) | Request | Answer | Build |
+| --- | --- | --- | --- | --- |
+| MDF-e | SVRS | `MDFeRecepcaoSinc` 3.00, own cargo (`tpEmit` 2), road, SC to SC | cStat 100, Autorizado o uso do MDF-e | #161 |
+| NFC-e | SEFAZ-AM, regular test environment | `NFeAutorizacao4`, synchronous, QR code v3, IBS/CBS groups | cStat 104 (batch) and 203, Rejeicao: Emissor nao habilitado para emissao da NF-e | #167 |
+
+What the answers settle:
+- An SC issuer may authorize MDF-e at SVRS's test environment without prior credentialing.
+- SEFAZ-AM's regular test environment does not authorize NFC-e from an issuer without an AM registration (203). Its developer environment publishes only a service older than 4.00, which answered HTTP 500 to a 4.00 request. NFC-e moves to the fallback in roadmap 1.3: SEFAZ-RS, after registration through GS1 Brasil.
+- In 2026 the test environments require the IBS/CBS groups on NFC-e (rejection 1115 without them), even for CRT 1.
+
 Limits:
-- A status query does not check whether the issuer may issue there. Whether SC issuers need prior credentialing before MDF-e authorization at SVRS, and whether the regular SEFAZ-AM NFC-e test environment authorizes documents from an issuer without an AM state registration, is settled only by an authorization request in 2.2. SEFAZ-AM also documents a separate developer environment (fixed CSC `0123456789`, IdCSC `000001`) whose published URLs are for versions before 4.00.
+- The authorized MDF-e is still open: a second MDF-e for the same plate is rejected with 611 until the first is closed. Closing it (encerramento) belongs to 2.2.
+- The Ambiente Nacional answers 656 (Consumo Indevido) when the distribution query repeats within an hour with nothing new.
 - The NFS-e answer is an HTTP status only: `HEAD` carries no body, so the 404 shows that Sefin Nacional accepted the certificate and served the request, not a documented error code.
+- Answers are printed with digit runs of 14 or more redacted, since access keys contain the CNPJ. Build #167's log, from before this redaction, shows the CNPJ inside an access key.
