@@ -20,11 +20,12 @@ Authorization tries, from the manual `fiscal-authorize` job (`ci/fiscal-access.s
 | Document | Authorizer (test environment) | Request | Answer | Build |
 | --- | --- | --- | --- | --- |
 | MDF-e | SVRS | `MDFeRecepcaoSinc` 3.00, own cargo (`tpEmit` 2), road, SC to SC | cStat 100, Autorizado o uso do MDF-e | #161 |
-| NFC-e | SEFAZ-AM, regular test environment | `NFeAutorizacao4`, synchronous, QR code v3, IBS/CBS groups | cStat 104 (batch) and 203, Rejeicao: Emissor nao habilitado para emissao da NF-e | #167 |
+| NFC-e | SEFAZ-AM homologação (`homnfce.sefaz.am.gov.br/nfce-services/`) | `NFeAutorizacao4`, synchronous, QR code v3, IBS/CBS groups | cStat 104 (batch) and 203, Rejeicao: Emissor nao habilitado para emissao da NF-e | #167 |
+| NFC-e | SEFAZ-AM developer homologação (`homnfce.sefaz.am.gov.br/nfce-services-nac/`) | `NfeAutorizacao` with the `nfeCabecMsg` header (cUF 13, versaoDados 4.00), same document | cStat 104 (batch) and 100, Autorizado o uso da NF-e | #211 |
 
 What the answers settle:
 - An SC issuer may authorize MDF-e at SVRS's test environment without prior credentialing.
-- SEFAZ-AM's regular test environment does not authorize NFC-e from an issuer without an AM registration (203). Its developer environment publishes only a service older than 4.00, which answered HTTP 500 to a 4.00 request. NFC-e moves to the fallback in roadmap 1.3: SEFAZ-RS, after registration through GS1 Brasil.
+- SEFAZ-AM has two NFC-e homologação environments. The main one rejects an issuer without an AM registration (203). The developer one (portalnfce.sefaz.am.gov.br/desenvolvedor/ambiente-de-homologacao-para-desenvolvedores) takes issuers from any UF without credentialing and authorized the NFC-e (cStat 100). Its service predates the 4.00 WSDLs and requires the `nfeCabecMsg` SOAP header; without it, it answers HTTP 500 (build #161). The SEFAZ-RS fallback through GS1 Brasil is not needed.
 - In 2026 the test environments require the IBS/CBS groups on NFC-e (rejection 1115 without them), even for CRT 1.
 
 Limits:
