@@ -15,7 +15,10 @@ refs = [
 
 [content]
 description = "Prove that the test issuer, with its e-CNPJ A1 certificate and its state registration (IE) in SC, can reach the test environment of every authorizer that roadmap 1.3 needs, so that [[RFC-0002:C-SUPPORTED-AUTHORIZER]] reference cases can later be produced in 2.2. For each document and for the recipient acknowledgement, a CI job sends one test request, authenticated with the test certificate in the mutual TLS connection, and gets an answer from the authorizer itself: NF-e, CT-e and MDF-e at SVRS, NFC-e at SEFAZ-AM's open developer environment (SEFAZ-RS through GS1 Brasil only if AM fails), NFS-e in the national Produção Restrita, and the recipient acknowledgement at the Ambiente Nacional. The certificate and the IE are read only from OpenBao, on `main`, as in [[ADR-0007]]. MDF-e has no published test-access rule in SC, so the SVRS answer decides whether it needs prior credentialing. A status query cannot show whether the issuer may issue MDF-e at SVRS, NFC-e at SEFAZ-AM or NFS-e at Sefin Nacional, so one authorization request each, signed with the test certificate, settles those three; issuing every document, registering events and storing reference cases belong to 2.2."
-notes = ["SVRS authorized an MDF-e from the SC test issuer without prior credentialing (cStat 100). SEFAZ-AM's developer homologation environment authorized an NFC-e from the same issuer without an AM registration (cStat 100), while its other homologation environment rejected it with 203 (issuer not enabled); the developer environment's service predates the 4.00 WSDLs and requires the nfeCabecMsg SOAP header. The SEFAZ-RS fallback through GS1 Brasil is therefore not needed (docs/fiscal-test-access.md)."]
+notes = [
+    "SVRS authorized an MDF-e from the SC test issuer without prior credentialing (cStat 100). SEFAZ-AM's developer homologation environment authorized an NFC-e from the same issuer without an AM registration (cStat 100), while its other homologation environment rejected it with 203 (issuer not enabled); the developer environment's service predates the 4.00 WSDLs and requires the nfeCabecMsg SOAP header. The SEFAZ-RS fallback through GS1 Brasil is therefore not needed (docs/fiscal-test-access.md).",
+    "Sefin Nacional generated an NFS-e from the test issuer (MEI, São José SC) in Produção Restrita (HTTP 201 with chaveAcesso). It checks the DPS against real registries even there: the Simples Nacional option (E0160) and the issuer's municipality; it requires DPS layout 1.02 since 2026-12-07 (E1235 for 1.00 and 1.01, while the published schema package still lists only those) and the XML declaration (E1229). Other regimes need other real issuers, or a procuração to Akela's CNPJ (rule E0718).",
+]
 
 [[content.acceptance_criteria]]
 text = "NF-e: a request to SVRS's NF-e test environment, authenticated with the test certificate, gets an answer from the authorizer with its status code and reason."
@@ -69,7 +72,7 @@ category = "chore"
 
 [[content.acceptance_criteria]]
 text = "NFS-e: one DPS issuance request at Produção Restrita, signed with the test certificate, gets an answer from Sefin Nacional (an NFS-e or a documented rejection) that shows whether the test issuer may issue NFS-e there."
-status = "pending"
+status = "done"
 category = "chore"
 
 [[content.acceptance_criteria]]
