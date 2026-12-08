@@ -3,9 +3,10 @@
 [govctl]
 id = "WI-2026-12-07-001"
 title = "Get test-environment access for NF-e, NFC-e, NFS-e, MDF-e, CT-e and the recipient acknowledgement"
-status = "active"
+status = "done"
 created = "2026-12-07"
 started = "2026-12-07"
+completed = "2026-12-08"
 refs = [
     "RFC-0002",
     "RFC-0002:C-SUPPORTED-AUTHORIZER",
