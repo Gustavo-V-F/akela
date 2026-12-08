@@ -70,10 +70,11 @@ dps() { # writes the signed DPS to $WORK/dps.xml (layout: Anexo I SEFIN ADN DPS 
 	# Id: "DPS" + municipality 7 + registration type (2 = CNPJ) + CNPJ 14 + series 5 + number 15. Series
 	# 1 to 49999 is for the taxpayer's own software. Service 01.01.01 (systems development, LC 116/2003),
 	# ISSQN taxable and not withheld, no estimate of total taxes. No IBSCBS group: it is optional in the DPS.
+	# versao 1.00: Produção Restrita rejected 1.01 with E1235 although the published package accepts both.
 	n=$(( $(date +%s) % 900000000 + 1 ))
 	id="DPS${MUN_SC}2${CNPJ}00001$(printf %015d "$n")"
 	cat >"$WORK/dps.xml" <<-EOF
-	<DPS xmlns="http://www.sped.fazenda.gov.br/nfse" versao="1.01"><infDPS Id="$id"><tpAmb>2</tpAmb><dhEmi>$DH_EMI</dhEmi><verAplic>akela-ci</verAplic><serie>1</serie><nDPS>$n</nDPS><dCompet>$(echo "$DH_EMI" | cut -c1-10)</dCompet><tpEmit>1</tpEmit><finNFSe>0</finNFSe><cLocEmi>$MUN_SC</cLocEmi><prest><CNPJ>$CNPJ</CNPJ><regTrib><opSimpNac>1</opSimpNac><regEspTrib>0</regEspTrib></regTrib></prest><indDest>0</indDest><serv><locPrest><cLocPrestacao>$MUN_SC</cLocPrestacao></locPrest><cServ><cTribNac>010101</cTribNac><xDescServ>SERVICO DE TESTE EM PRODUCAO RESTRITA - SEM VALOR FISCAL</xDescServ></cServ></serv><valores><vServPrest><vServ>1.00</vServ></vServPrest><trib><tribMun><tribISSQN>1</tribISSQN><tpRetISSQN>1</tpRetISSQN></tribMun><totTrib><indTotTrib>0</indTotTrib></totTrib></trib></valores></infDPS></DPS>
+	<DPS xmlns="http://www.sped.fazenda.gov.br/nfse" versao="1.00"><infDPS Id="$id"><tpAmb>2</tpAmb><dhEmi>$DH_EMI</dhEmi><verAplic>akela-ci</verAplic><serie>1</serie><nDPS>$n</nDPS><dCompet>$(echo "$DH_EMI" | cut -c1-10)</dCompet><tpEmit>1</tpEmit><finNFSe>0</finNFSe><cLocEmi>$MUN_SC</cLocEmi><prest><CNPJ>$CNPJ</CNPJ><regTrib><opSimpNac>1</opSimpNac><regEspTrib>0</regEspTrib></regTrib></prest><indDest>0</indDest><serv><locPrest><cLocPrestacao>$MUN_SC</cLocPrestacao></locPrest><cServ><cTribNac>010101</cTribNac><xDescServ>SERVICO DE TESTE EM PRODUCAO RESTRITA - SEM VALOR FISCAL</xDescServ></cServ></serv><valores><vServPrest><vServ>1.00</vServ></vServPrest><trib><tribMun><tribISSQN>1</tribISSQN><tpRetISSQN>1</tpRetISSQN></tribMun><totTrib><indTotTrib>0</indTotTrib></totTrib></trib></valores></infDPS></DPS>
 	EOF
 	tr -d '\r\n' <"$WORK/dps.xml" >"$WORK/dps.tmp" && mv "$WORK/dps.tmp" "$WORK/dps.xml"
 	sign "$WORK/dps.xml" http://www.sped.fazenda.gov.br/nfse DPS "$id" && schemas && valid "$WORK/dps.xml" DPS_v1.01.xsd || return 1
