@@ -12,10 +12,10 @@ dv11() { # access-key check digit: modulo 11, weights 2..9 from the right, remai
 digits() { od -An -N8 -tu1 /dev/urandom | tr -s ' ' '\n' | grep . | awk '{printf "%d", $1 % 10}' | cut -c1-"$1"; }
 # xmlsec1 signs a template appended to the document: RSA-SHA1, SHA-1 digest, enveloped + C14N, and only
 # the end-entity certificate in KeyInfo (MOC: no X509IssuerSerial, X509SubjectName or chain).
-sign() { # file node-namespace node-name reference-id
+sign() { # file node-namespace root-name reference-id [signed-node-name, default inf<root-name>]
 	tmpl="<Signature xmlns=\"http://www.w3.org/2000/09/xmldsig#\"><SignedInfo><CanonicalizationMethod Algorithm=\"http://www.w3.org/TR/2001/REC-xml-c14n-20010315\"/><SignatureMethod Algorithm=\"http://www.w3.org/2000/09/xmldsig#rsa-sha1\"/><Reference URI=\"#$4\"><Transforms><Transform Algorithm=\"http://www.w3.org/2000/09/xmldsig#enveloped-signature\"/><Transform Algorithm=\"http://www.w3.org/TR/2001/REC-xml-c14n-20010315\"/></Transforms><DigestMethod Algorithm=\"http://www.w3.org/2000/09/xmldsig#sha1\"/><DigestValue/></Reference></SignedInfo><SignatureValue/><KeyInfo><X509Data><X509Certificate/></X509Data></KeyInfo></Signature>"
 	sed "s|</$3>\$|$tmpl</$3>|" "$1" >"$1.tmpl"
-	xmlsec1 --sign --lax-key-search --privkey-pem "$WORK/key.pem,$WORK/cert.pem" --id-attr:Id "$2:inf$3" --output "$1" "$1.tmpl" 2>"$1.err" ||
+	xmlsec1 --sign --lax-key-search --privkey-pem "$WORK/key.pem,$WORK/cert.pem" --id-attr:Id "$2:${5:-inf$3}" --output "$1" "$1.tmpl" 2>"$1.err" ||
 		{ echo "FAIL: signing $3: $(cat "$1.err")"; return 1; }
 	# xmlsec1 adds a declaration and line breaks inside base64 values; the authorizers accept neither.
 	sed '1{/^<?xml/d}' "$1" | tr -d '\r\n' >"$1.flat" && mv "$1.flat" "$1"
@@ -53,6 +53,20 @@ mdfe() { # writes the signed MDF-e to $WORK/mdfe.xml and sets MDFE_KEY
 	# The modal travels as xs:any; it has its own schema.
 	sed 's|.*<rodo>|<rodo xmlns="http://www.portalfiscal.inf.br/mdfe">|;s|</rodo>.*|</rodo>|' "$WORK/mdfe.xml" >"$WORK/rodo.xml"
 	valid "$WORK/rodo.xml" mdfeModalRodoviario_v3.00.xsd || return 1
+}
+
+encerra() { # MDF-e-key protocol: writes the signed encerramento event (110112) for that MDF-e to $WORK/enc.xml
+	# Id: "ID" + tpEvento + key + nSeqEvento. Closed where the test MDF-e unloads (Florianópolis, SC), today.
+	# dhEvento is taken now, not from DH_EMI, so it follows the authorization of an MDF-e sent seconds before.
+	id="ID110112${1}001" dh="$(date -u -d "@$(( $(date +%s) - 10800 ))" +%Y-%m-%dT%H:%M:%S)-03:00"
+	cat >"$WORK/enc.xml" <<-EOF
+	<eventoMDFe xmlns="http://www.portalfiscal.inf.br/mdfe" versao="3.00"><infEvento Id="$id"><cOrgao>42</cOrgao><tpAmb>2</tpAmb><CNPJ>$CNPJ</CNPJ><chMDFe>$1</chMDFe><dhEvento>$dh</dhEvento><tpEvento>110112</tpEvento><nSeqEvento>1</nSeqEvento><detEvento versaoEvento="3.00"><evEncMDFe><descEvento>Encerramento</descEvento><nProt>$2</nProt><dtEnc>$(echo "$dh" | cut -c1-10)</dtEnc><cUF>42</cUF><cMun>$MUN_SC</cMun></evEncMDFe></detEvento></infEvento></eventoMDFe>
+	EOF
+	tr -d '\r\n' <"$WORK/enc.xml" >"$WORK/enc.tmp" && mv "$WORK/enc.tmp" "$WORK/enc.xml"
+	sign "$WORK/enc.xml" http://www.portalfiscal.inf.br/mdfe eventoMDFe "$id" infEvento && schemas && valid "$WORK/enc.xml" eventoMDFe_v3.00.xsd || return 1
+	# The event detail travels as xs:any; it has its own schema.
+	sed 's|.*<evEncMDFe>|<evEncMDFe xmlns="http://www.portalfiscal.inf.br/mdfe">|;s|</evEncMDFe>.*|</evEncMDFe>|' "$WORK/enc.xml" >"$WORK/evenc.xml"
+	valid "$WORK/evenc.xml" evEncMDFe_v3.00.xsd || return 1
 }
 
 nfce() { # writes the signed NFC-e to $WORK/nfce.xml and sets NFCE_KEY; QR code v3 online (NT 2025.001)

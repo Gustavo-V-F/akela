@@ -100,17 +100,38 @@ else
 # MDF-e, NFC-e and NFS-e: one authorization request each, since a status query cannot show whether the issuer
 # may issue there. A rejection is an answer too; only a missing cStat counts as a failure.
 . "$(dirname "$0")/fiscal-docs.sh"
-if mdfe; then
-	soap "MDF-e authorization (SVRS)" https://mdfe-homologacao.svrs.rs.gov.br/ws/MDFeRecepcaoSinc/MDFeRecepcaoSinc.asmx \
+# An MDF-e stays open until its encerramento event, and SVRS refuses another one for the same plate and
+# unloading UF while it is (611, which names the open key and protocol). Each run closes what it
+# authorizes, and first closes an MDF-e left open by an earlier run.
+MDFE_WS=https://mdfe-homologacao.svrs.rs.gov.br/ws
+mdfe_send() {
+	soap "MDF-e authorization (SVRS)" "$MDFE_WS/MDFeRecepcaoSinc/MDFeRecepcaoSinc.asmx" \
 		"<mdfeDadosMsg xmlns=\"@NS@\">$(gzip -c "$WORK/mdfe.xml" | base64 -w0)</mdfeDadosMsg>"
+	last=$(grep -o '<cStat>[0-9]*' "$WORK/resp" 2>/dev/null | tail -1 | tr -dc '0-9' || true)
+}
+mdfe_close() { # key protocol
+	if encerra "$1" "$2"; then
+		soap "MDF-e encerramento (SVRS)" "$MDFE_WS/MDFeRecepcaoEvento/MDFeRecepcaoEvento.asmx" "<mdfeDadosMsg xmlns=\"@NS@\">$(cat "$WORK/enc.xml")</mdfeDadosMsg>"
+	else fails=$((fails + 1)); fi
+}
+if mdfe; then
+	mdfe_send
+	if [ "$last" = 611 ]; then
+		open=$(grep -o 'Encerrada:[0-9]\{44\}' "$WORK/resp" | head -1 | cut -d: -f2 || true)
+		prot=$(grep -o 'NroProtocolo:[0-9]*' "$WORK/resp" | head -1 | cut -d: -f2 || true)
+		if [ -n "$open" ] && [ -n "$prot" ]; then
+			mdfe_close "$open" "$prot"
+			if mdfe; then mdfe_send; else fails=$((fails + 1)); fi
+		else echo "FAIL: MDF-e: 611 without the open MDF-e's key and protocol"; fails=$((fails + 1)); fi
+	fi
+	if [ "$last" = 100 ]; then mdfe_close "$MDFE_KEY" "$(grep -o '<nProt>[0-9]*' "$WORK/resp" | tail -1 | tr -dc '0-9')"; fi
 else fails=$((fails + 1)); fi
 if nfce; then
 	ENVI="<enviNFe xmlns=\"$NFE\" versao=\"4.00\"><idLote>1</idLote><indSinc>1</indSinc>$(cat "$WORK/nfce.xml")</enviNFe>"
-	soap "NFC-e authorization (SEFAZ-AM)" https://homnfce.sefaz.am.gov.br/nfce-services/services/NfeAutorizacao4 \
-		"<nfeDadosMsg xmlns=\"@NS@\">$ENVI</nfeDadosMsg>"
-	# SEFAZ-AM's developer environment takes any issuer in the country without credentialing
-	# (portalnfce.sefaz.am.gov.br/desenvolvedor/ambiente-de-homologacao-para-desenvolvedores). Its service
-	# predates the 4.00 WSDLs and so still requires the nfeCabecMsg SOAP header.
+	# SEFAZ-AM's developer homologação takes any issuer in the country without credentialing
+	# (portalnfce.sefaz.am.gov.br/desenvolvedor/ambiente-de-homologacao-para-desenvolvedores); its main
+	# homologação answers 203 to an issuer without an AM registration. The developer service predates the
+	# 4.00 WSDLs and so still requires the nfeCabecMsg SOAP header.
 	soap "NFC-e authorization (SEFAZ-AM developer environment)" https://homnfce.sefaz.am.gov.br/nfce-services-nac/services/NfeAutorizacao \
 		"<nfeDadosMsg xmlns=\"@NS@\">$ENVI</nfeDadosMsg>" \
 		"<nfeCabecMsg xmlns=\"@NS@\"><cUF>13</cUF><versaoDados>4.00</versaoDados></nfeCabecMsg>"

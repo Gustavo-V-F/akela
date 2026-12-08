@@ -76,3 +76,8 @@ category = "chore"
 text = "NFC-e: one NFC-e authorization request at SEFAZ-AM's developer homologation environment, which takes issuers from any UF without credentialing, gets an answer from the authorizer with its status code and reason."
 status = "done"
 category = "chore"
+
+[[content.acceptance_criteria]]
+text = "MDF-e: each authorization try closes the MDF-e it authorized, and any earlier one an authorization rejection (611) names as still open, with the encerramento event at SVRS's test environment, so later tries get a real answer."
+status = "pending"
+category = "chore"
