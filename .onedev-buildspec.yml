@@ -299,7 +299,7 @@ jobs:
     condition: SUCCESSFUL
     optional: false
   - type: CommandStep
-    name: try one MDF-e and one NFC-e authorization
+    name: try one MDF-e, one NFC-e and one NFS-e authorization
     runInContainer: true
     image: alpine:3.24
     interpreter:

@@ -76,7 +76,9 @@ dps() { # writes the signed DPS to $WORK/dps.xml (layout: Anexo I SEFIN ADN DPS 
 	<DPS xmlns="http://www.sped.fazenda.gov.br/nfse" versao="1.01"><infDPS Id="$id"><tpAmb>2</tpAmb><dhEmi>$DH_EMI</dhEmi><verAplic>akela-ci</verAplic><serie>1</serie><nDPS>$n</nDPS><dCompet>$(echo "$DH_EMI" | cut -c1-10)</dCompet><tpEmit>1</tpEmit><finNFSe>0</finNFSe><cLocEmi>$MUN_SC</cLocEmi><prest><CNPJ>$CNPJ</CNPJ><regTrib><opSimpNac>1</opSimpNac><regEspTrib>0</regEspTrib></regTrib></prest><indDest>0</indDest><serv><locPrest><cLocPrestacao>$MUN_SC</cLocPrestacao></locPrest><cServ><cTribNac>010101</cTribNac><xDescServ>SERVICO DE TESTE EM PRODUCAO RESTRITA - SEM VALOR FISCAL</xDescServ></cServ></serv><valores><vServPrest><vServ>1.00</vServ></vServPrest><trib><tribMun><tribISSQN>1</tribISSQN><tpRetISSQN>1</tpRetISSQN></tribMun><totTrib><indTotTrib>0</indTotTrib></totTrib></trib></valores></infDPS></DPS>
 	EOF
 	tr -d '\r\n' <"$WORK/dps.xml" >"$WORK/dps.tmp" && mv "$WORK/dps.tmp" "$WORK/dps.xml"
-	sign "$WORK/dps.xml" http://www.sped.fazenda.gov.br/nfse DPS "$id" && schemas && valid "$WORK/dps.xml" DPS_v1.01.xsd
+	sign "$WORK/dps.xml" http://www.sped.fazenda.gov.br/nfse DPS "$id" && schemas && valid "$WORK/dps.xml" DPS_v1.01.xsd || return 1
+	# Unlike the SEFAZ services, Sefin Nacional requires the declaration (E1229 without it); it is outside the signature.
+	{ printf '<?xml version="1.0" encoding="UTF-8"?>'; cat "$WORK/dps.xml"; } >"$WORK/dps.tmp" && mv "$WORK/dps.tmp" "$WORK/dps.xml"
 }
 
 # Brazil has no daylight saving time since 2019; a minute in the past avoids the "future date" rejection.
