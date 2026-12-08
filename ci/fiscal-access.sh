@@ -2,7 +2,7 @@
 # Roadmap 1.3 (WI-2026-12-07-001): sends one test request to each authorizer's test environment,
 # authenticated in mutual TLS with the e-CNPJ test certificate, and prints each authorizer's answer.
 # Prints nothing from the certificate, its password, the CNPJ or the IE.
-# Needs curl, openssl, unzip, gzip, xmlsec1, xmllint, CERT_PFX_PATH, CERT_PASSWORD and CERT_IE.
+# Needs curl, openssl, unzip, gzip, jq, xmlsec1, xmllint, CERT_PFX_PATH, CERT_PASSWORD and CERT_IE.
 set -eu
 : "${CERT_PFX_PATH:?}" "${CERT_PASSWORD:?}" "${CERT_IE:?}"
 umask 077
@@ -58,6 +58,7 @@ soap() { # name url body-with-@NS@ [header-with-@NS@]
 }
 
 NFE='http://www.portalfiscal.inf.br/nfe'
+SEFIN=https://sefin.producaorestrita.nfse.gov.br/API/SefinNacional
 if [ "${1:-status}" = status ]; then
 # URLs: dfe-portal.svrs.rs.gov.br/{Nfe,Cte,Mdfe}/Servicos and portalnfce.sefaz.am.gov.br/desenvolvedor/enderecos-webservices.
 soap "NF-e status (SVRS)" https://nfe-homologacao.svrs.rs.gov.br/ws/NfeStatusServico/NfeStatusServico4.asmx \
@@ -76,7 +77,6 @@ soap "Recipient documents (Ambiente Nacional)" https://hom1.nfe.fazenda.gov.br/N
 # Público API v1.2); the id (municipality 7, registration type 1, CNPJ 14, series 5, number 15) is of a DPS
 # that does not exist. HEAD has no body, so two more checks show what the status means: the same request
 # without a client certificate must not be served, and the API specification must list the route.
-SEFIN=https://sefin.producaorestrita.nfse.gov.br/API/SefinNacional
 DPS="42054072${CNPJ}00001000000000000001"
 http=$(curl -sS -m 60 -I --cert "$WORK/cert.pem" --key "$WORK/key.pem" --cacert "$WORK/ca.pem" -o /dev/null -w '%{http_code}' "$SEFIN/dps/$DPS" || true)
 nocert=$(curl -sS -m 60 -I --cacert "$WORK/ca.pem" -o /dev/null -w '%{http_code}' "$SEFIN/dps/$DPS" 2>/dev/null || true)
@@ -97,7 +97,7 @@ else echo "FAIL: NFS-e API specification not read (docs page HTTP $dhttp, spec U
 
 
 else
-# MDF-e and NFC-e: one authorization request each, since a status query cannot show whether the issuer
+# MDF-e, NFC-e and NFS-e: one authorization request each, since a status query cannot show whether the issuer
 # may issue there. A rejection is an answer too; only a missing cStat counts as a failure.
 . "$(dirname "$0")/fiscal-docs.sh"
 if mdfe; then
@@ -114,6 +114,23 @@ if nfce; then
 	soap "NFC-e authorization (SEFAZ-AM developer environment)" https://homnfce.sefaz.am.gov.br/nfce-services-nac/services/NfeAutorizacao \
 		"<nfeDadosMsg xmlns=\"@NS@\">$ENVI</nfeDadosMsg>" \
 		"<nfeCabecMsg xmlns=\"@NS@\"><cUF>13</cUF><versaoDados>4.00</versaoDados></nfeCabecMsg>"
+else fails=$((fails + 1)); fi
+# NFS-e: one DPS sent to POST /nfse, GZip + Base64 in the JSON field that Sefin Nacional's own
+# specification (the URL its docs page names) declares for that request.
+if dps; then
+	curl -sS -m 60 --cert "$WORK/cert.pem" --key "$WORK/key.pem" --cacert "$WORK/ca.pem" -o "$WORK/api.json" \
+		https://sefin.producaorestrita.nfse.gov.br/SefinNacional/swagger/docs/v1 || true
+	ref=$(jq -r '.paths["/nfse"].post | ((.parameters // [])[] | select(.in == "body") | .schema), (.requestBody.content // {} | .[].schema) | ."$ref" // empty' "$WORK/api.json" 2>/dev/null | head -1 || true)
+	field=$(jq -r --arg r "${ref#'#/'}" 'getpath($r | split("/")) | .properties // {} | keys[]' "$WORK/api.json" 2>/dev/null | grep -i dps | head -1 || true)
+	if [ -z "$field" ]; then echo "FAIL: NFS-e authorization: no DPS field for POST /nfse in the specification (body schema '${ref:-none}')"; fails=$((fails + 1))
+	else
+		jq -n --arg f "$field" --arg v "$(gzip -c "$WORK/dps.xml" | base64 -w0)" '{($f): $v}' >"$WORK/dps.json"
+		http=$(call "$SEFIN/nfse" application/json "$WORK/dps.json")
+		answer=$(jq -c '[.. | objects | with_entries(select(.key | test("^(codigo|descricao|complemento|chaveAcesso|idDps)$"; "i"))) | select(length > 0)]' "$WORK/resp" 2>/dev/null ||
+			head -c 300 "$WORK/resp" 2>/dev/null | tr -d '\r\n' || true)
+		if [ "$http" != 000 ] && [ -n "$answer" ]; then echo "OK: NFS-e authorization (Sefin Nacional, Produção Restrita): HTTP $http, field $field, answer: $answer" | sed -E 's/[0-9]{14,}/<redacted>/g'
+		else echo "FAIL: NFS-e authorization (Sefin Nacional, Produção Restrita): HTTP $http, no answer"; fails=$((fails + 1)); fi
+	fi
 else fails=$((fails + 1)); fi
 fi
 [ "$fails" -eq 0 ] || { echo "$fails authorizer(s) gave no answer"; exit 1; }
