@@ -114,7 +114,7 @@ if [ -n "$found" ]; then
 	if printf '%s' "$routes" | grep -q '/dps/{[^}]*}'; then echo "OK: NFS-e API specification ($found) lists the DPS route; routes: $routes"
 	else echo "FAIL: NFS-e API specification ($found) has no /dps/{id} route; routes: $routes"; fails=$((fails + 1)); fi
 else
-	echo "FAIL: NFS-e API specification not found (docs page HTTP $dhttp; tried$tried; scripts: $(grep -o '[^"'"'"' ]*\.js' "$WORK/docs.html" 2>/dev/null | tr '\n' ' '); page: $(grep -io '.\{0,80\}\(spec\|redoc\).\{0,80\}' "$WORK/docs.html" 2>/dev/null | head -4 | tr '\n' ' '); inline scripts: $(tr -d '\r\n' <"$WORK/docs.html" 2>/dev/null | grep -o '<script[^>]*>[^<][^<]*' | head -c 1500))"
+	echo "FAIL: NFS-e API specification not found (docs page HTTP $dhttp; tried$tried; scripts: $(grep -o '[^"'"'"' ]*\.js' "$WORK/docs.html" 2>/dev/null | tr '\n' ' '); page: $(grep -io '.\{0,80\}\(spec\|redoc\).\{0,80\}' "$WORK/docs.html" 2>/dev/null | head -4 | tr '\n' ' '); docs page: $(tr -s '\r\n\t ' ' ' <"$WORK/docs.html" 2>/dev/null | head -c 3000))"
 	fails=$((fails + 1))
 fi
 
