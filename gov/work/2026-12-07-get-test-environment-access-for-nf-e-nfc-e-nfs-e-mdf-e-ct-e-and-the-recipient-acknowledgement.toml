@@ -14,11 +14,8 @@ refs = [
 ]
 
 [content]
-description = "Prove that the test issuer, with its e-CNPJ A1 certificate and its state registration (IE) in SC, can reach the test environment of every authorizer that roadmap 1.3 needs, so that [[RFC-0002:C-SUPPORTED-AUTHORIZER]] reference cases can later be produced in 2.2. For each document and for the recipient acknowledgement, a CI job sends one test request, authenticated with the test certificate in the mutual TLS connection, and gets an answer from the authorizer itself: NF-e, CT-e and MDF-e at SVRS, NFC-e at SEFAZ-AM's open developer environment (SEFAZ-RS through GS1 Brasil only if AM fails), NFS-e in the national Produção Restrita, and the recipient acknowledgement at the Ambiente Nacional. The certificate and the IE are read only from OpenBao, on `main`, as in [[ADR-0007]]. MDF-e has no published test-access rule in SC, so the SVRS answer decides whether it needs prior credentialing. A status query cannot show whether the issuer may issue MDF-e at SVRS or NFC-e at SEFAZ-AM, so one authorization request each, signed with the test certificate, settles those two; issuing every document, registering events and storing reference cases belong to 2.2."
-notes = [
-    "The NFC-e answer came from SEFAZ-AM's regular test environment (homnfce.sefaz.am.gov.br, version 4.00), not from the open developer environment, whose published URLs predate version 4.00.",
-    "SVRS authorized an MDF-e from the SC test issuer without prior credentialing (cStat 100); SEFAZ-AM's regular test environment rejected the NFC-e with 203 (issuer not enabled), so NFC-e moves to SEFAZ-RS through GS1 Brasil (docs/fiscal-test-access.md).",
-]
+description = "Prove that the test issuer, with its e-CNPJ A1 certificate and its state registration (IE) in SC, can reach the test environment of every authorizer that roadmap 1.3 needs, so that [[RFC-0002:C-SUPPORTED-AUTHORIZER]] reference cases can later be produced in 2.2. For each document and for the recipient acknowledgement, a CI job sends one test request, authenticated with the test certificate in the mutual TLS connection, and gets an answer from the authorizer itself: NF-e, CT-e and MDF-e at SVRS, NFC-e at SEFAZ-AM's open developer environment (SEFAZ-RS through GS1 Brasil only if AM fails), NFS-e in the national Produção Restrita, and the recipient acknowledgement at the Ambiente Nacional. The certificate and the IE are read only from OpenBao, on `main`, as in [[ADR-0007]]. MDF-e has no published test-access rule in SC, so the SVRS answer decides whether it needs prior credentialing. A status query cannot show whether the issuer may issue MDF-e at SVRS, NFC-e at SEFAZ-AM or NFS-e at Sefin Nacional, so one authorization request each, signed with the test certificate, settles those three; issuing every document, registering events and storing reference cases belong to 2.2."
+notes = ["SVRS authorized an MDF-e from the SC test issuer without prior credentialing (cStat 100); SEFAZ-AM's regular test environment rejected the NFC-e with 203 (issuer not enabled), so NFC-e moves to SEFAZ-RS through GS1 Brasil (docs/fiscal-test-access.md)."]
 
 [[content.acceptance_criteria]]
 text = "NF-e: a request to SVRS's NF-e test environment, authenticated with the test certificate, gets an answer from the authorizer with its status code and reason."
@@ -58,4 +55,24 @@ category = "chore"
 [[content.acceptance_criteria]]
 text = "Each authorizer's answer (status code and reason) is recorded per document in the repository's test-access table."
 status = "done"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "NFS-e: the same Produção Restrita request is refused without a client certificate and served with the test certificate, so the answer depends on the certificate being accepted."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "NFS-e: Sefin Nacional's API specification, read from Produção Restrita with the test certificate, lists the DPS query route the job calls."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "NFS-e: one DPS issuance request at Produção Restrita, signed with the test certificate, gets an answer from Sefin Nacional (an NFS-e or a documented rejection) that shows whether the test issuer may issue NFS-e there."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "NFC-e: one NFC-e authorization request at SEFAZ-AM's developer homologation environment, which takes issuers from any UF without credentialing, gets an answer from the authorizer with its status code and reason."
+status = "pending"
 category = "chore"

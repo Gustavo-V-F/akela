@@ -74,12 +74,33 @@ soap "Recipient documents (Ambiente Nacional)" https://hom1.nfe.fazenda.gov.br/N
 
 # NFS-e is REST. HEAD /dps/{id} answers any caller with a valid certificate (Manual Contribuintes Emissor
 # Público API v1.2); the id (municipality 7, registration type 1, CNPJ 14, series 5, number 15) is of a DPS
-# that does not exist, so any HTTP status from Sefin Nacional proves access.
+# that does not exist. HEAD has no body, so two more checks show what the status means: the same request
+# without a client certificate must not be served, and the API specification must list the route.
+SEFIN=https://sefin.producaorestrita.nfse.gov.br/API/SefinNacional
 DPS="42054072${CNPJ}00001000000000000001"
-http=$(curl -sS -m 60 -I --cert "$WORK/cert.pem" --key "$WORK/key.pem" --cacert "$WORK/ca.pem" -o /dev/null -w '%{http_code}' \
-	"https://sefin.producaorestrita.nfse.gov.br/API/SefinNacional/dps/$DPS" || true)
-if [ "$http" != 000 ]; then echo "OK: NFS-e (Sefin Nacional, Produção Restrita): HTTP $http"
-else echo "FAIL: NFS-e (Sefin Nacional, Produção Restrita): no HTTP answer"; fails=$((fails + 1)); fi
+http=$(curl -sS -m 60 -I --cert "$WORK/cert.pem" --key "$WORK/key.pem" --cacert "$WORK/ca.pem" -o /dev/null -w '%{http_code}' "$SEFIN/dps/$DPS" || true)
+nocert=$(curl -sS -m 60 -I --cacert "$WORK/ca.pem" -o /dev/null -w '%{http_code}' "$SEFIN/dps/$DPS" 2>/dev/null || true)
+if [ "$http" != 000 ] && [ "$nocert" != "$http" ]; then
+	echo "OK: NFS-e (Sefin Nacional, Produção Restrita): HTTP $http with the test certificate, HTTP $nocert without a client certificate"
+else echo "FAIL: NFS-e (Sefin Nacional, Produção Restrita): HTTP $http with the test certificate, HTTP $nocert without"; fails=$((fails + 1)); fi
+
+# The specification URL is not published; it is found in the Swagger UI page and its scripts.
+spec() { curl -sS -m 60 --cert "$WORK/cert.pem" --key "$WORK/key.pem" --cacert "$WORK/ca.pem" -o "$WORK/$1" -w '%{http_code}' "$2" || true; }
+abs() { case "$1" in http*) echo "$1" ;; /*) echo "https://sefin.producaorestrita.nfse.gov.br$1" ;; *) echo "$SEFIN/docs/${1#./}" ;; esac; }
+dhttp=$(spec docs.html "$SEFIN/docs/index")
+url=$(sed 's|\\/|/|g' "$WORK/docs.html" 2>/dev/null | grep -o '[^"'"'"' (=]*\.json' | head -1 || true)
+if [ -z "$url" ]; then
+	for js in $(grep -o '[^"'"'"' ]*\.js' "$WORK/docs.html" 2>/dev/null || true); do
+		spec page.js "$(abs "$js")" >/dev/null
+		url=$(sed 's|\\/|/|g' "$WORK/page.js" 2>/dev/null | grep -o '[^"'"'"' (=]*swagger[^"'"'"' ]*\.json' | head -1 || true)
+		[ -z "$url" ] || break
+	done
+fi
+if [ -n "$url" ] && [ "$(spec api.json "$(abs "$url")")" = 200 ]; then
+	routes=$(grep -o '"/[^"]*"[[:space:]]*:' "$WORK/api.json" | cut -d'"' -f2 | sort -u | tr '\n' ' ')
+	if printf '%s' "$routes" | grep -q '/dps/{[^}]*}'; then echo "OK: NFS-e API specification ($(abs "$url")) lists the DPS route; routes: $routes"
+	else echo "FAIL: NFS-e API specification ($(abs "$url")) has no /dps/{id} route; routes: $routes"; fails=$((fails + 1)); fi
+else echo "FAIL: NFS-e API specification not found (docs page HTTP $dhttp, spec URL '${url:-none}')"; fails=$((fails + 1)); fi
 
 
 else
