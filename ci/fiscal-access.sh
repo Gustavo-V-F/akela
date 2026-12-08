@@ -35,12 +35,13 @@ fails=0
 # Every service below is SOAP 1.2 with no SOAP header: the authorities offer no REST or GraphQL API for
 # them (MOC NF-e/NFC-e, CT-e 4.00 and MDF-e 3.00 at moc.sped.fazenda.pr.gov.br). The body wrapper's
 # namespace (@NS@ below) is read from the service's own WSDL instead of being guessed.
-soap() { # name url body-with-@NS@
+soap() { # name url body-with-@NS@ [header-with-@NS@]
 	http=$(call "$2?wsdl" 'text/xml')
 	ns=$(grep -o 'targetNamespace="[^"]*"' "$WORK/resp" 2>/dev/null | head -1 | cut -d'"' -f2 || true)
 	if [ -z "$ns" ]; then echo "FAIL: $1: WSDL not readable (HTTP $http)"; fails=$((fails + 1)); return; fi
-	printf '<?xml version="1.0" encoding="utf-8"?><soap12:Envelope xmlns:soap12="http://www.w3.org/2003/05/soap-envelope"><soap12:Body>%s</soap12:Body></soap12:Envelope>' \
-		"$(printf '%s' "$3" | sed "s|@NS@|$ns|")" >"$WORK/req.xml"
+	hdr=""; [ -z "${4:-}" ] || hdr="<soap12:Header>$4</soap12:Header>"
+	printf '<?xml version="1.0" encoding="utf-8"?><soap12:Envelope xmlns:soap12="http://www.w3.org/2003/05/soap-envelope">%s<soap12:Body>%s</soap12:Body></soap12:Envelope>' \
+		"$(printf '%s' "$hdr" | sed "s|@NS@|$ns|")" "$(printf '%s' "$3" | sed "s|@NS@|$ns|")" >"$WORK/req.xml"
 	http=$(call "$2" 'application/soap+xml; charset=utf-8' "$WORK/req.xml")
 	cstat=$(grep -o '<cStat>[0-9]*</cStat>' "$WORK/resp" 2>/dev/null | head -1 | tr -dc '0-9' || true)
 	# Every cStat/xMotivo pair: an authorization answer has one for the batch and one for the document.
@@ -93,6 +94,12 @@ if nfce; then
 	ENVI="<enviNFe xmlns=\"$NFE\" versao=\"4.00\"><idLote>1</idLote><indSinc>1</indSinc>$(cat "$WORK/nfce.xml")</enviNFe>"
 	soap "NFC-e authorization (SEFAZ-AM)" https://homnfce.sefaz.am.gov.br/nfce-services/services/NfeAutorizacao4 \
 		"<nfeDadosMsg xmlns=\"@NS@\">$ENVI</nfeDadosMsg>"
+	# SEFAZ-AM's developer environment takes any issuer in the country without credentialing
+	# (portalnfce.sefaz.am.gov.br/desenvolvedor/ambiente-de-homologacao-para-desenvolvedores). Its service
+	# predates the 4.00 WSDLs and so still requires the nfeCabecMsg SOAP header.
+	soap "NFC-e authorization (SEFAZ-AM developer environment)" https://homnfce.sefaz.am.gov.br/nfce-services-nac/services/NfeAutorizacao \
+		"<nfeDadosMsg xmlns=\"@NS@\">$ENVI</nfeDadosMsg>" \
+		"<nfeCabecMsg xmlns=\"@NS@\"><cUF>13</cUF><versaoDados>4.00</versaoDados></nfeCabecMsg>"
 else fails=$((fails + 1)); fi
 fi
 [ "$fails" -eq 0 ] || { echo "$fails authorizer(s) gave no answer"; exit 1; }
