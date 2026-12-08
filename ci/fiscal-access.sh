@@ -105,6 +105,7 @@ fi
 # A relative URL may be resolved against the docs page or against the API root, depending on the page.
 found="" tried=""
 for u in ${url:+"$(abs "$url")" "$SEFIN/${url#./}"} "$SEFIN/swagger/v1/swagger.json" "$SEFIN/docs/v1/swagger.json"; do
+	case "$u" in https://sefin.producaorestrita.nfse.gov.br/*) ;; *) tried="$tried $u=skipped"; continue ;; esac # never another host
 	c=$(spec api.json "$u"); tried="$tried $u=$c"
 	if [ "$c" = 200 ] && grep -q '"paths"' "$WORK/api.json"; then found=$u; break; fi
 done
@@ -113,7 +114,7 @@ if [ -n "$found" ]; then
 	if printf '%s' "$routes" | grep -q '/dps/{[^}]*}'; then echo "OK: NFS-e API specification ($found) lists the DPS route; routes: $routes"
 	else echo "FAIL: NFS-e API specification ($found) has no /dps/{id} route; routes: $routes"; fails=$((fails + 1)); fi
 else
-	echo "FAIL: NFS-e API specification not found (docs page HTTP $dhttp; tried$tried; scripts: $(grep -o '[^"'"'"' ]*\.js' "$WORK/docs.html" 2>/dev/null | tr '\n' ' '); page: $(grep -io '.\{0,80\}\(spec\|redoc\).\{0,80\}' "$WORK/docs.html" 2>/dev/null | head -4 | tr '\n' ' '); script: $(grep -io '.\{0,80\}\(init\|url\|spec\).\{0,80\}' "$WORK/page.js" 2>/dev/null | head -4 | tr '\n' ' '))"
+	echo "FAIL: NFS-e API specification not found (docs page HTTP $dhttp; tried$tried; scripts: $(grep -o '[^"'"'"' ]*\.js' "$WORK/docs.html" 2>/dev/null | tr '\n' ' '); page: $(grep -io '.\{0,80\}\(spec\|redoc\).\{0,80\}' "$WORK/docs.html" 2>/dev/null | head -4 | tr '\n' ' '); inline scripts: $(tr -d '\r\n' <"$WORK/docs.html" 2>/dev/null | grep -o '<script[^>]*>[^<][^<]*' | head -c 1500))"
 	fails=$((fails + 1))
 fi
 
