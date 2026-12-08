@@ -59,12 +59,12 @@ category = "chore"
 
 [[content.acceptance_criteria]]
 text = "NFS-e: the same Produção Restrita request is refused without a client certificate and served with the test certificate, so the answer depends on the certificate being accepted."
-status = "pending"
+status = "done"
 category = "chore"
 
 [[content.acceptance_criteria]]
 text = "NFS-e: Sefin Nacional's API specification, read from Produção Restrita with the test certificate, lists the DPS query route the job calls."
-status = "pending"
+status = "done"
 category = "chore"
 
 [[content.acceptance_criteria]]

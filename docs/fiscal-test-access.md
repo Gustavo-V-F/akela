@@ -13,7 +13,7 @@ Status and access results from OneDev build #155, 2026-12-07 (UTC-3):
 | CT-e | SVRS | `CTeStatusServicoV4`, cUF 42 | cStat 107, Servico em Operacao |
 | MDF-e | SVRS | `MDFeStatusServico` 3.00 | cStat 107, Servico em Operacao |
 | Recipient acknowledgement | Ambiente Nacional (`hom1.nfe.fazenda.gov.br`) | `NFeDistribuicaoDFe`, `distNSU` from 0 | cStat 137, Nenhum documento localizado |
-| NFS-e | Sefin Nacional, Produção Restrita | REST `HEAD /API/SefinNacional/dps/{id}` for a DPS that does not exist | HTTP 404 |
+| NFS-e | Sefin Nacional, Produção Restrita | REST `HEAD /API/SefinNacional/dps/{id}` for a DPS that does not exist, with and without a client certificate; the API specification named by the docs page | HTTP 404 with the test certificate, HTTP 403 without one; the specification lists `/dps/{id}` (build #203) |
 
 Authorization tries, from the manual `fiscal-authorize` job (`ci/fiscal-access.sh authorize`, documents built and signed by `ci/fiscal-docs.sh` and validated against the official SVRS schema packages):
 
@@ -30,5 +30,5 @@ What the answers settle:
 Limits:
 - The authorized MDF-e is still open: a second MDF-e for the same plate is rejected with 611 until the first is closed. Closing it (encerramento) belongs to 2.2.
 - The Ambiente Nacional answers 656 (Consumo Indevido) when the distribution query repeats within an hour with nothing new.
-- The NFS-e answer is an HTTP status only: `HEAD` carries no body, so the 404 shows that Sefin Nacional accepted the certificate and served the request, not a documented error code.
+- The NFS-e answer is an HTTP status only: `HEAD` carries no body. Two checks give the 404 its meaning: the same request without a client certificate gets 403, so Sefin Nacional accepted the test certificate; and the API specification, read with that certificate from the URL its docs page names (`/SefinNacional/swagger/docs/v1`), lists `/dps/{id}`, so the 404 is a missing DPS, not a missing route.
 - Answers are printed with digit runs of 14 or more redacted, since access keys contain the CNPJ. Build #167's log, from before this redaction, shows the CNPJ inside an access key.
