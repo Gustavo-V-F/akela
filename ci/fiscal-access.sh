@@ -84,17 +84,21 @@ if [ "$http" != 000 ] && [ "$nocert" != "$http" ]; then
 	echo "OK: NFS-e (Sefin Nacional, Produção Restrita): HTTP $http with the test certificate, HTTP $nocert without a client certificate"
 else echo "FAIL: NFS-e (Sefin Nacional, Produção Restrita): HTTP $http with the test certificate, HTTP $nocert without"; fails=$((fails + 1)); fi
 
-# The specification URL is not published; it is found in the Swagger UI page and its scripts.
+# The specification URL is not published; it is named in the docs page (ReDoc) or in its own scripts.
 spec() { curl -sS -m 60 --cert "$WORK/cert.pem" --key "$WORK/key.pem" --cacert "$WORK/ca.pem" -o "$WORK/$1" -w '%{http_code}' "$2" || true; }
 abs() { case "$1" in http*) echo "$1" ;; /*) echo "https://sefin.producaorestrita.nfse.gov.br$1" ;; *) echo "$SEFIN/docs/${1#./}" ;; esac; }
+specurl() { # file: ReDoc's spec-url or Redoc.init('...'), else any .json URL
+	u=$(grep -o 'spec-url=["'"'"'][^"'"'"']*\|Redoc\.init( *["'"'"'][^"'"'"']*' "$1" 2>/dev/null | head -1 | sed 's/^[^"'"'"']*["'"'"']//' || true)
+	[ -n "$u" ] || u=$(sed 's|\\/|/|g' "$1" 2>/dev/null | grep -o '[^"'"'"' (=]*\.json' | head -1 || true)
+	echo "$u"
+}
 dhttp=$(spec docs.html "$SEFIN/docs/index")
-# ReDoc names it in spec-url or Redoc.init('...'); Swagger UI in a .json URL in the page or its scripts.
-url=$(grep -o 'spec-url=["'"'"'][^"'"'"']*\|Redoc\.init( *["'"'"'][^"'"'"']*' "$WORK/docs.html" 2>/dev/null | head -1 | sed 's/^[^"'"'"']*["'"'"']//' || true)
-[ -n "$url" ] || url=$(sed 's|\\/|/|g' "$WORK/docs.html" 2>/dev/null | grep -o '[^"'"'"' (=]*\.json' | head -1 || true)
+url=$(specurl "$WORK/docs.html")
 if [ -z "$url" ]; then
 	for js in $(grep -o '[^"'"'"' ]*\.js' "$WORK/docs.html" 2>/dev/null || true); do
+		case "$js" in *redoc*|*swagger-ui*) continue ;; esac # libraries name only a default download file
 		spec page.js "$(abs "$js")" >/dev/null
-		url=$(sed 's|\\/|/|g' "$WORK/page.js" 2>/dev/null | grep -o '[^"'"'"' (=]*swagger[^"'"'"' ]*\.json' | head -1 || true)
+		url=$(specurl "$WORK/page.js")
 		[ -z "$url" ] || break
 	done
 fi
@@ -109,7 +113,7 @@ if [ -n "$found" ]; then
 	if printf '%s' "$routes" | grep -q '/dps/{[^}]*}'; then echo "OK: NFS-e API specification ($found) lists the DPS route; routes: $routes"
 	else echo "FAIL: NFS-e API specification ($found) has no /dps/{id} route; routes: $routes"; fails=$((fails + 1)); fi
 else
-	echo "FAIL: NFS-e API specification not found (docs page HTTP $dhttp; tried$tried; scripts: $(grep -o '[^"'"'"' ]*\.js' "$WORK/docs.html" 2>/dev/null | tr '\n' ' '); page: $(grep -io '.\{0,80\}\(spec\|redoc\).\{0,80\}' "$WORK/docs.html" 2>/dev/null | head -4 | tr '\n' ' '))"
+	echo "FAIL: NFS-e API specification not found (docs page HTTP $dhttp; tried$tried; scripts: $(grep -o '[^"'"'"' ]*\.js' "$WORK/docs.html" 2>/dev/null | tr '\n' ' '); page: $(grep -io '.\{0,80\}\(spec\|redoc\).\{0,80\}' "$WORK/docs.html" 2>/dev/null | head -4 | tr '\n' ' '); script: $(grep -io '.\{0,80\}\(init\|url\|spec\).\{0,80\}' "$WORK/page.js" 2>/dev/null | head -4 | tr '\n' ' '))"
 	fails=$((fails + 1))
 fi
 
