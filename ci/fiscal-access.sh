@@ -32,42 +32,48 @@ call() { # url content-type [body-file]: prints the HTTP status, writes the resp
 }
 
 fails=0
-soap() { # name url header-xml body-xml
-	envelope="<?xml version=\"1.0\" encoding=\"utf-8\"?><soap12:Envelope xmlns:soap12=\"http://www.w3.org/2003/05/soap-envelope\">"
-	[ -z "$3" ] || envelope="$envelope<soap12:Header>$3</soap12:Header>"
-	printf '%s<soap12:Body>%s</soap12:Body></soap12:Envelope>' "$envelope" "$4" >"$WORK/req.xml"
+# Every service below is SOAP 1.2 with no SOAP header: the authorities offer no REST or GraphQL API for
+# them (MOC NF-e/NFC-e, CT-e 4.00 and MDF-e 3.00 at moc.sped.fazenda.pr.gov.br). The body wrapper's
+# namespace (@NS@ below) is read from the service's own WSDL instead of being guessed.
+soap() { # name url body-with-@NS@
+	http=$(call "$2?wsdl" 'text/xml')
+	ns=$(grep -o 'targetNamespace="[^"]*"' "$WORK/resp" 2>/dev/null | head -1 | cut -d'"' -f2 || true)
+	if [ -z "$ns" ]; then echo "FAIL: $1: WSDL not readable (HTTP $http)"; fails=$((fails + 1)); return; fi
+	printf '<?xml version="1.0" encoding="utf-8"?><soap12:Envelope xmlns:soap12="http://www.w3.org/2003/05/soap-envelope"><soap12:Body>%s</soap12:Body></soap12:Envelope>' \
+		"$(printf '%s' "$3" | sed "s|@NS@|$ns|")" >"$WORK/req.xml"
 	http=$(call "$2" 'application/soap+xml; charset=utf-8' "$WORK/req.xml")
 	cstat=$(grep -o '<cStat>[0-9]*</cStat>' "$WORK/resp" 2>/dev/null | head -1 | tr -dc '0-9' || true)
 	motivo=$(grep -o '<xMotivo>[^<]*</xMotivo>' "$WORK/resp" 2>/dev/null | head -1 | sed 's/<[^>]*>//g' || true)
 	if [ -n "$cstat" ]; then
-		echo "OK: $1: HTTP $http, cStat $cstat, xMotivo: $motivo"
+		echo "OK: $1: HTTP $http, wsdl ns $ns, cStat $cstat, xMotivo: $motivo"
 	else
 		fault=$(grep -o '<[a-z:]*Text[^>]*>[^<]*<' "$WORK/resp" 2>/dev/null | head -1 | sed 's/<[^>]*>//;s/<$//' || true)
-		echo "FAIL: $1: HTTP $http, no cStat; ${fault:-$(head -c 300 "$WORK/resp" 2>/dev/null | tr -d '\r\n')}"
+		echo "FAIL: $1: HTTP $http, wsdl ns $ns, no cStat; ${fault:-$(head -c 300 "$WORK/resp" 2>/dev/null | tr -d '\r\n')}"
 		fails=$((fails + 1))
 	fi
 }
 
 NFE='http://www.portalfiscal.inf.br/nfe'
-soap "NF-e status (SVRS)" https://nfe-homologacao.svrs.rs.gov.br/ws/NfeStatusServico/NfeStatusServico4.asmx "" \
-	"<nfeDadosMsg xmlns=\"$NFE/wsdl/NFeStatusServico4\"><consStatServ xmlns=\"$NFE\" versao=\"4.00\"><tpAmb>2</tpAmb><cUF>42</cUF><xServ>STATUS</xServ></consStatServ></nfeDadosMsg>"
-soap "NFC-e status (SEFAZ-AM)" https://homnfce.sefaz.am.gov.br/nfce-services/services/NfeStatusServico4 "" \
-	"<nfeDadosMsg xmlns=\"$NFE/wsdl/NFeStatusServico4\"><consStatServ xmlns=\"$NFE\" versao=\"4.00\"><tpAmb>2</tpAmb><cUF>13</cUF><xServ>STATUS</xServ></consStatServ></nfeDadosMsg>"
-CTE='http://www.portalfiscal.inf.br/cte'
-soap "CT-e status (SVRS)" https://cte-homologacao.svrs.rs.gov.br/ws/CTeStatusServicoV4/CTeStatusServicoV4.asmx "" \
-	"<cteDadosMsg xmlns=\"$CTE/wsdl/CTeStatusServicoV4\"><consStatServCTe xmlns=\"$CTE\" versao=\"4.00\"><tpAmb>2</tpAmb><cUF>42</cUF><xServ>STATUS</xServ></consStatServCTe></cteDadosMsg>"
-MDFE='http://www.portalfiscal.inf.br/mdfe'
+# URLs: dfe-portal.svrs.rs.gov.br/{Nfe,Cte,Mdfe}/Servicos and portalnfce.sefaz.am.gov.br/desenvolvedor/enderecos-webservices.
+soap "NF-e status (SVRS)" https://nfe-homologacao.svrs.rs.gov.br/ws/NfeStatusServico/NfeStatusServico4.asmx \
+	"<nfeDadosMsg xmlns=\"@NS@\"><consStatServ xmlns=\"$NFE\" versao=\"4.00\"><tpAmb>2</tpAmb><cUF>42</cUF><xServ>STATUS</xServ></consStatServ></nfeDadosMsg>"
+soap "NFC-e status (SEFAZ-AM)" https://homnfce.sefaz.am.gov.br/nfce-services/services/NfeStatusServico4 \
+	"<nfeDadosMsg xmlns=\"@NS@\"><consStatServ xmlns=\"$NFE\" versao=\"4.00\"><tpAmb>2</tpAmb><cUF>13</cUF><xServ>STATUS</xServ></consStatServ></nfeDadosMsg>"
+soap "CT-e status (SVRS)" https://cte-homologacao.svrs.rs.gov.br/ws/CTeStatusServicoV4/CTeStatusServicoV4.asmx \
+	"<cteDadosMsg xmlns=\"@NS@\"><consStatServCTe xmlns=\"http://www.portalfiscal.inf.br/cte\" versao=\"4.00\"><tpAmb>2</tpAmb><cUF>42</cUF><xServ>STATUS</xServ></consStatServCTe></cteDadosMsg>"
+# MDF-e 3.00's status request has no cUF; the SOAP header was discontinued in MOC 3.00b.
 soap "MDF-e status (SVRS)" https://mdfe-homologacao.svrs.rs.gov.br/ws/MDFeStatusServico/MDFeStatusServico.asmx \
-	"<mdfeCabecMsg xmlns=\"$MDFE/wsdl/MDFeStatusServico\"><cUF>42</cUF><versaoDados>3.00</versaoDados></mdfeCabecMsg>" \
-	"<mdfeDadosMsg xmlns=\"$MDFE/wsdl/MDFeStatusServico\"><consStatServMDFe xmlns=\"$MDFE\" versao=\"3.00\"><tpAmb>2</tpAmb><xServ>STATUS</xServ></consStatServMDFe></mdfeDadosMsg>"
-soap "Recipient documents (Ambiente Nacional)" https://hom1.nfe.fazenda.gov.br/NFeDistribuicaoDFe/NFeDistribuicaoDFe.asmx "" \
-	"<nfeDistDFeInteresse xmlns=\"$NFE/wsdl/NFeDistribuicaoDFe\"><nfeDadosMsg><distDFeInt xmlns=\"$NFE\" versao=\"1.01\"><tpAmb>2</tpAmb><cUFAutor>42</cUFAutor><CNPJ>$CNPJ</CNPJ><distNSU><ultNSU>000000000000000</ultNSU></distNSU></distDFeInt></nfeDadosMsg></nfeDistDFeInteresse>"
+	"<mdfeDadosMsg xmlns=\"@NS@\"><consStatServMDFe xmlns=\"http://www.portalfiscal.inf.br/mdfe\" versao=\"3.00\"><tpAmb>2</tpAmb><xServ>STATUS</xServ></consStatServMDFe></mdfeDadosMsg>"
+soap "Recipient documents (Ambiente Nacional)" https://hom1.nfe.fazenda.gov.br/NFeDistribuicaoDFe/NFeDistribuicaoDFe.asmx \
+	"<nfeDistDFeInteresse xmlns=\"@NS@\"><nfeDadosMsg><distDFeInt xmlns=\"$NFE\" versao=\"1.01\"><tpAmb>2</tpAmb><cUFAutor>42</cUFAutor><CNPJ>$CNPJ</CNPJ><distNSU><ultNSU>000000000000000</ultNSU></distNSU></distDFeInt></nfeDadosMsg></nfeDistDFeInteresse>"
 
-# NFS-e: a query for an access key that cannot exist; any HTTP answer from Sefin Nacional proves access.
-KEY=00000000000000000000000000000000000000000000000000
-http=$(call "https://sefin.producaorestrita.nfse.gov.br/API/SefinNacional/nfse/$KEY" 'application/json')
-body=$(head -c 300 "$WORK/resp" 2>/dev/null | tr -d '\r\n')
-if [ "$http" != 000 ]; then echo "OK: NFS-e (Sefin Nacional, Produção Restrita): HTTP $http, $body"
+# NFS-e is REST. HEAD /dps/{id} answers any caller with a valid certificate (Manual Contribuintes Emissor
+# Público API v1.2); the id (municipality 7, registration type 1, CNPJ 14, series 5, number 15) is of a DPS
+# that does not exist, so any HTTP status from Sefin Nacional proves access.
+DPS="42054072${CNPJ}00001000000000000001"
+http=$(curl -sS -m 60 -I --cert "$WORK/cert.pem" --key "$WORK/key.pem" --cacert "$WORK/ca.pem" -o /dev/null -w '%{http_code}' \
+	"https://sefin.producaorestrita.nfse.gov.br/API/SefinNacional/dps/$DPS" || true)
+if [ "$http" != 000 ]; then echo "OK: NFS-e (Sefin Nacional, Produção Restrita): HTTP $http"
 else echo "FAIL: NFS-e (Sefin Nacional, Produção Restrita): no HTTP answer"; fails=$((fails + 1)); fi
 
 [ "$fails" -eq 0 ] || { echo "$fails authorizer(s) gave no answer"; exit 1; }
