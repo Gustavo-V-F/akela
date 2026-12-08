@@ -1,0 +1,57 @@
+#:schema ../schema/work.schema.json
+
+[govctl]
+id = "WI-2026-12-07-001"
+title = "Get test-environment access for NF-e, NFC-e, NFS-e, MDF-e, CT-e and the recipient acknowledgement"
+status = "active"
+created = "2026-12-07"
+started = "2026-12-07"
+refs = [
+    "RFC-0002",
+    "RFC-0002:C-SUPPORTED-AUTHORIZER",
+    "RFC-0002:C-SOFTWARE-CREDENTIAL",
+    "ADR-0007",
+]
+
+[content]
+description = "Prove that the test issuer, with its e-CNPJ A1 certificate and its state registration (IE) in SC, can reach the test environment of every authorizer that roadmap 1.3 needs, so that [[RFC-0002:C-SUPPORTED-AUTHORIZER]] reference cases can later be produced in 2.2. For each document and for the recipient acknowledgement, a CI job sends one test request, authenticated with the test certificate in the mutual TLS connection, and gets an answer from the authorizer itself: NF-e, CT-e and MDF-e at SVRS, NFC-e at SEFAZ-AM's open developer environment (SEFAZ-RS through GS1 Brasil only if AM fails), NFS-e in the national Produção Restrita, and the recipient acknowledgement at the Ambiente Nacional. The certificate and the IE are read only from OpenBao, on `main`, as in [[ADR-0007]]. MDF-e has no published test-access rule in SC, so the SVRS answer decides whether it needs prior credentialing. Issuing documents and registering events, and storing them as reference cases, belong to 2.2, not to this item."
+
+[[content.acceptance_criteria]]
+text = "NF-e: a request to SVRS's NF-e test environment, authenticated with the test certificate, gets an answer from the authorizer with its status code and reason."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "CT-e: a request to SVRS's CT-e test environment, authenticated with the test certificate, gets an answer from the authorizer with its status code and reason."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "MDF-e: a request to SVRS's MDF-e test environment, authenticated with the test certificate, gets an answer from the authorizer, and that answer records whether an SC issuer can test MDF-e without prior credentialing."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "NFC-e: a request to SEFAZ-AM's open developer environment, authenticated with the test certificate, gets an answer from the authorizer; if AM refuses the issuer or is unstable, the same holds at SEFAZ-RS after registration through GS1 Brasil."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "NFS-e: a request to the national Produção Restrita, authenticated with the test certificate, gets an answer from Sefin Nacional/ADN."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "Recipient acknowledgement: a request to the Ambiente Nacional's test environment, authenticated with the test certificate, gets an answer with its status code and reason."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "The jobs read the certificate and the IE only from OpenBao, run only on main, and print neither the certificate, its password nor the IE."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "Each authorizer's answer (status code and reason) is recorded per document in the repository's test-access table."
+status = "pending"
+category = "chore"
