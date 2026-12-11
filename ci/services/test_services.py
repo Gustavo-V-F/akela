@@ -199,7 +199,7 @@ class Events(unittest.TestCase):
         wait("lock released", lambda: not logind.ListInhibitors(dbus_interface=manager))
 
     def test_a_network_change_is_seen(self):
-        address = "10.99.0.1"
+        address = "fd00:a1e1::1" if SYSTEM == "Windows" else "10.99.0.1"
         if SYSTEM == "Linux":
             run("ip", "link", "add", "akela0", "type", "dummy")
             self.addCleanup(run, "ip", "link", "del", "akela0")
@@ -209,11 +209,10 @@ class Events(unittest.TestCase):
             run("ifconfig", "lo0", "alias", address, "255.255.255.255")
             self.addCleanup(run, "ifconfig", "lo0", "-alias", address)
         else:
-            nic = "(Get-NetRoute -DestinationPrefix 0.0.0.0/0 | Select-Object -First 1).InterfaceIndex"
-            add = f"New-NetIPAddress -InterfaceIndex {nic} -IPAddress {address} -PrefixLength 32 -SkipAsSource $true"
-            run("powershell", "-NoProfile", "-Command", add)
-            remove = f"Remove-NetIPAddress -IPAddress {address} -Confirm:$false"
-            self.addCleanup(run, "powershell", "-NoProfile", "-Command", remove)
+            # Not the runner's own network card: changing it cut the runner off from GitHub.
+            loopback = "interface=Loopback Pseudo-Interface 1"
+            run("netsh", "interface", "ipv6", "add", "address", loopback, f"address={address}")
+            self.addCleanup(run, "netsh", "interface", "ipv6", "delete", "address", loopback, f"address={address}")
         self.expect(f"network: up {address}")
 
 

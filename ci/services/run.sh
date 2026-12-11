@@ -40,6 +40,7 @@ macOS)
     ;;
 Windows)
     programs='C:\akela' data='C:\akela-data' python=python
+    powershell -NoProfile -Command 'Start-Service docker' # not always running on the runner
     mkdir -p "$programs"
     download "rqlite-$version-win64.zip" 1e013384be22887bd97ada13f2d8263b5ab941db2db48043eb1e0639b3ffbe94
     7z e -y -o"$programs" rqlite.pkg >/dev/null
