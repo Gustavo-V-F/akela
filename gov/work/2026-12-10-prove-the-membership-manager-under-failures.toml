@@ -3,8 +3,9 @@
 [govctl]
 id = "WI-2026-12-10-002"
 title = "Prove the Membership Manager under failures"
-status = "queue"
+status = "active"
 created = "2026-12-10"
+started = "2026-12-11"
 refs = [
     "RFC-0001",
     "RFC-0001:C-LEADER-AUTHORITY",
