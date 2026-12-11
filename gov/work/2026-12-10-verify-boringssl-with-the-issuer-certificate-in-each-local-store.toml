@@ -3,9 +3,10 @@
 [govctl]
 id = "WI-2026-12-10-001"
 title = "Verify BoringSSL with the issuer certificate in each local store"
-status = "active"
+status = "done"
 created = "2026-12-10"
 started = "2026-12-10"
+completed = "2026-12-10"
 refs = [
     "RFC-0002:C-CERTIFICATE-CUSTODY",
     "ADR-0005",

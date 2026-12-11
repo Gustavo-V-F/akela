@@ -63,7 +63,7 @@ First, certificate custody (ADR-0005). On Windows, macOS and Linux, an issuer ce
 - a PKCS#11 token;
 - on Windows, a smart card seen through the certificate store.
 
-Second, TLS to the authorizers. Sefin Nacional and the Ambiente Nacional ask for the client certificate by TLS 1.2 renegotiation, which Rustls does not support; the Ambiente Nacional's test environment also accepts no cipher suite that Rustls offers. BoringSSL reaches both (ADR-0008, proposed). Test it with the certificate in each store above: a test server asks for the certificate only by renegotiation, and the private key stays in the store.
+Second, TLS to the authorizers. Sefin Nacional and the Ambiente Nacional ask for the client certificate by TLS 1.2 renegotiation, which Rustls does not support; the Ambiente Nacional's test environment also accepts no cipher suite that Rustls offers. BoringSSL reaches both (ADR-0008). Test it with the certificate in each store above: a test server asks for the certificate only by renegotiation, and the private key stays in the store.
 
 Done when the certificate does both jobs from every store on every operating system, including TLS by renegotiation; it gets an answer from both services with the test certificate (1.3); and ADR-0008 (TLS library) is accepted. Issuing the documents themselves is part of 3.5.
 

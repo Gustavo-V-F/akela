@@ -3,7 +3,7 @@
 [govctl]
 id = "ADR-0008"
 title = "Use BoringSSL for TLS in the Location app"
-status = "proposed"
+status = "accepted"
 date = "2026-12-10"
 refs = [
     "RFC-0002:C-CERTIFICATE-CUSTODY",

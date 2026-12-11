@@ -221,7 +221,7 @@ Typical uses, not exhaustive: every document is implemented for every operation 
 
 ## Stack
 
-All in-house code is **Rust**. Rule: when there is no official or mature Rust client, integrate directly via the component's HTTP API with a plain HTTP client. TLS: the Location app uses only BoringSSL (`boring` crate), because Rustls cannot reach some fiscal authorizers; every other in-house program uses Rustls. ADR-0008 (TLS library), proposed until roadmap 2.2 proves it.
+All in-house code is **Rust**. Rule: when there is no official or mature Rust client, integrate directly via the component's HTTP API with a plain HTTP client. TLS: the Location app uses only BoringSSL (`boring` crate), because Rustls cannot reach some fiscal authorizers; every other in-house program uses Rustls. ADR-0008 (TLS library).
 
 | Concern | Choice |
 | --- | --- |
