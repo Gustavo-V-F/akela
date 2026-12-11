@@ -1,24 +1,18 @@
 #!/bin/sh
 # Checks that this container can simulate network failures (roadmap 2.3): isolated machines on one
-# network, a partition between two of them, latency and packet loss. Everything runs in a new network
-# namespace, so nothing outside it changes.
-# Needs iproute2 (ip, tc), ping and unshare.
+# network, a partition between two of them, latency and packet loss. Everything runs in new user
+# and network namespaces, so it needs no privilege and changes nothing outside them.
+# Needs iproute2 (ip, tc), ping, unshare and nsenter.
 set -eu
 
 if [ "${1:-}" != inside ]; then
-    for flags in "-n -m" "-U -r -n -m"; do
-        echo "--- unshare $flags"
-        # shellcheck disable=SC2086
-        if unshare $flags "$0" inside; then
-            echo "PASS: network failures can be simulated with unshare $flags"
-            exit 0
-        fi
-    done
-    echo "FAIL: this container cannot simulate network failures"
-    exit 1
+    exec unshare -U -r -n -m "$0" inside
 fi
 
-reaches() { ip netns exec a ping -c 3 -W 2 10.9.0.2 >/dev/null; }
+# nsenter instead of ip netns exec, which mounts /sys and the container forbids that.
+in_a() { nsenter --net=/run/netns/a "$@"; }
+
+reaches() { in_a ping -c 3 -W 2 10.9.0.2 >/dev/null; }
 
 refuses() {
     if reaches; then
@@ -50,8 +44,9 @@ reaches
 
 echo "latency"
 tc -n a qdisc add dev eth0 root netem delay 200ms
-ip netns exec a ping -c 3 -W 2 10.9.0.2 | awk -F'[= ]' '/time=/ { n++; for (f = 1; f < NF; f++) if ($f == "time" && $(f + 1) < 200) bad = 1 } END { exit bad || !n }'
+in_a ping -c 3 -W 2 10.9.0.2 | awk -F'[= ]' '/time=/ { n++; for (f = 1; f < NF; f++) if ($f == "time" && $(f + 1) < 200) bad = 1 } END { exit bad || !n }'
 
 echo "packet loss"
 tc -n a qdisc change dev eth0 root netem loss 100%
 refuses
+echo "PASS: network failures can be simulated"
