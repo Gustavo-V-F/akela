@@ -2,8 +2,8 @@
 
 import time
 
-from location import CLOUD, LocationTest, call, wait
-from manager import PROMOTION, REMOVAL
+from location import CLOUD, LocationTest, wait
+from manager import PROMOTION, REMOVAL, Manager
 
 
 class Machines(LocationTest):
@@ -87,7 +87,11 @@ class Machines(LocationTest):
 
     def test_cloud_node_becomes_leader(self):
         place = self.settled("f1", "f2")
-        call(place.url(place.leader()), "/leader?wait", "POST", {"id": CLOUD})
-        wait(20, lambda: any(leader == CLOUD for _, leader in place.history), "the Cloud Node to lead")
+        # Its manager starts later, or it would give leadership back before the test sees it.
+        place.managers[-1].stopped.set()
+        place.managers[-1].join()
+        self.make_leader(CLOUD)
+        place.managers.append(Manager(CLOUD, place.url(CLOUD), place.machines, place.leaving))
+        place.managers[-1].start()
         wait(20, lambda: place.leader() in place.machines, "a local Leader")
         place.writes_continue()
