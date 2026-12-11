@@ -1,0 +1,76 @@
+#:schema ../schema/work.schema.json
+
+[govctl]
+id = "WI-2026-12-10-001"
+title = "Verify BoringSSL with the issuer certificate in each local store"
+status = "queue"
+created = "2026-12-10"
+refs = [
+    "RFC-0002:C-CERTIFICATE-CUSTODY",
+    "ADR-0005",
+    "ADR-0007",
+    "ADR-0008",
+]
+
+[content]
+description = "Prove with automated tests that BoringSSL, proposed in [[ADR-0008]], authenticates the issuer with the certificate in each local store of [[ADR-0005]], on every supported operating system, when the server asks for the certificate only by TLS 1.2 renegotiation, as Sefin Nacional and the Ambiente Nacional do. The private key stays inside its store: BoringSSL receives only signatures. The store tests use test certificates and a local test server; the authorizer tests use the test issuer's certificate ([[ADR-0007]]). A store that cannot do it reopens [[ADR-0008]]. Issuing documents and the product's HTTP client are not part of this item."
+
+[[content.acceptance_criteria]]
+text = "Windows: a non-exportable key in the current user's certificate store authenticates a Rust client through BoringSSL on a test server that asks for the certificate only by TLS 1.2 renegotiation."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "Windows: a non-extractable key on a software PKCS#11 token authenticates a Rust client through BoringSSL on a test server that asks for the certificate only by TLS 1.2 renegotiation."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "Windows: a key on an emulated PIV smart card, reached through the certificate store, authenticates a Rust client through BoringSSL on a test server that asks for the certificate only by TLS 1.2 renegotiation."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "macOS: a non-extractable key in a keychain authenticates a Rust client through BoringSSL on a test server that asks for the certificate only by TLS 1.2 renegotiation."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "macOS: a non-extractable key on a software PKCS#11 token authenticates a Rust client through BoringSSL on a test server that asks for the certificate only by TLS 1.2 renegotiation."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "Linux: a key in the agent's file store authenticates a Rust client through BoringSSL on a test server that asks for the certificate only by TLS 1.2 renegotiation."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "Linux: a non-extractable key on a software PKCS#11 token authenticates a Rust client through BoringSSL on a test server that asks for the certificate only by TLS 1.2 renegotiation."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "Negative control: the test server rejects a BoringSSL client whose key does not match the certificate it presents."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "Negative control: a BoringSSL client that does not trust the server's certificate chain refuses the connection before it presents the issuer certificate."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "Sefin Nacional's Produção Restrita answers a request from a Rust client using BoringSSL with the test issuer's certificate, with the server's certificate verified."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "The Ambiente Nacional's test environment answers a request from a Rust client using BoringSSL with the test issuer's certificate, with the server's certificate verified."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "The store table records, for every store and operating system above, whether it works with BoringSSL, how, and its limits."
+status = "pending"
+category = "chore"
