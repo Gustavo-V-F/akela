@@ -28,7 +28,8 @@ printf 'directories.tokendir = %s\nobjectstore.backend = file\n' "$(cygpath -m "
 export SOFTHSM2_CONF=$(cygpath -w "$work/softhsm2.conf")
 # SoftHSM2 portable build for Windows (the Chocolatey "softhsm" package installs nothing).
 curl -sSL -o "$work/softhsm.zip" https://github.com/disig/SoftHSM2-for-Windows/releases/download/v2.5.0/SoftHSM2-2.5.0-portable.zip
-unzip -q "$work/softhsm.zip" -d "$work"
+# Windows' own tar reads zip files; not every runner image has unzip.
+"$(cygpath "$SYSTEMROOT")/System32/tar.exe" -xf "$(cygpath -w "$work/softhsm.zip")" -C "$(cygpath -w "$work")"
 export PATH="$work/SoftHSM2/bin:$PATH"
 module=$(cygpath -w "$work/SoftHSM2/lib/softhsm2-x64.dll")
 # softhsm2-util.exe is 32-bit and loads the 32-bit module; both use the same token directory.
