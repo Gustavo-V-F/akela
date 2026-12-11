@@ -28,12 +28,14 @@ WantedBy=multi-user.target
 """
 
 PLIST = pathlib.Path("/Library/LaunchDaemons/akela-agent.plist")
+# ExitTimeOut: without it, launchd killed the agent about 5 s after asking it to stop.
 PLIST_TEXT = f"""<?xml version="1.0" encoding="UTF-8"?>
 <plist version="1.0"><dict>
 <key>Label</key><string>akela-agent</string>
 <key>ProgramArguments</key><array>{"".join(f"<string>{a}</string>" for a in AGENT)}</array>
 <key>RunAtLoad</key><true/>
 <key>KeepAlive</key><true/>
+<key>ExitTimeOut</key><integer>20</integer>
 </dict></plist>
 """
 
