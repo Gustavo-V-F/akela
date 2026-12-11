@@ -48,7 +48,8 @@ class Machines(LocationTest):
     def test_removed_machine_returns_as_replica(self):
         place = self.settled("f1", "f2")
         place.power_off("f2")
-        wait(60, lambda: "f1" in place.nodes() and "f2" not in place.nodes(), "f2 to be removed")
+        place.settles("f1")
+        self.assertNotIn("f2", place.nodes())
         place.power_on("f2")
         wait(30, lambda: "f2" in place.nodes(), "f2 to rejoin")
         self.assertFalse(place.nodes()["f2"])
