@@ -135,9 +135,9 @@ class Location:
     def internet(self, up):
         self.split() if up else self.split(self.machines, [CLOUD])
 
-    def slow_internet(self):
-        """300 ms round trip and 10% of the packets lost each way between the cloud and the rest."""
-        tc = ["root", "netem", "delay", "150ms", "loss", "10%"]
+    def slow_internet(self, delay, loss):
+        """Delays and loses packets, each way, between the cloud and the rest."""
+        tc = ["root", "netem", "delay", delay, "loss", loss]
         to_cloud = ["tc", "qdisc", "add", "dev", f"eth0-{CLOUD}", *tc]
         from_cloud = ["nsenter", f"--net=/run/netns/{CLOUD}", "tc", "qdisc", "add", "dev", "eth0", *tc]
         subprocess.run(to_cloud, check=True)

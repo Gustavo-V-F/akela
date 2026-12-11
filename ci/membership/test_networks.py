@@ -63,7 +63,7 @@ class Networks(LocationTest):
 
     def test_slow_internet(self):
         place = self.settled("f1", "f2")
-        place.slow_internet()
+        place.slow_internet("150ms", "10%")
         changes = len(place.history)
         time.sleep(30)
         self.assertTrue(all(leader in place.machines for _, leader in place.history[changes:]))

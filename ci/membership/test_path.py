@@ -81,7 +81,7 @@ class SeparateCloud(Location):
 
     def power_on(self, name):
         super().power_on(name)
-        if name in self.tunnels:
+        if name != CLOUD and name in self.tunnels:
             self.open_tunnel(name)
 
     def connects(self, machine, *pair):
