@@ -9,7 +9,7 @@ since = "0.1.0"
 
 [content]
 text = """
-When the Cloud Node has been unreachable from the Leader for longer than the configured cloud-loss timeout (identical on all voters), voters MUST be demoted one at a time until only primary votes remain, keeping the largest odd number of them in stability-rank order.
+When the Cloud Node has been unreachable from the Leader for longer than the configured cloud-loss timeout (identical on all voters), voters MUST be demoted one at a time until only primary votes remain, keeping the largest odd number of them, within the limit of [[RFC-0001:C-ODD-VOTERS]], in stability-rank order.
 
 A majority of reachable voters MUST exist after every demotion step.
 

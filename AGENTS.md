@@ -71,7 +71,7 @@ Use exactly these terms, consistently, in code and docs.
 The authority of each Location is always a machine at that Location. The cloud only lends a vote to complete the majority and is never Leader.
 
 1. **Who votes:** fixed wired machines first. Eligible laptops vote only to reach 2 local voters. Mobile devices never vote.
-2. **Odd total:** local voters + Cloud Node always sum to an odd number. Non-voters are replicas with full copies.
+2. **Odd total:** local voters + Cloud Node always sum to an odd number. Non-voters are replicas with full copies. At most 5 voters, counting the Cloud Node.
 3. **1 local voter:** it votes alone; the Cloud Node is a replica.
 4. **≥2 local voters:** local voters are kept at an even number and the Cloud Node votes, so surviving machines keep a majority when others die.
 5. **Leadership stays local:** if the Cloud Node becomes Leader, the watcher calls stepdown naming a local voter, verifies, and repeats.
@@ -80,7 +80,7 @@ The authority of each Location is always a machine at that Location. The cloud o
 
 | Location type | Voters normally | Voters offline |
 | --- | --- | --- |
-| 2+ fixed machines | Even number of fixed + Cloud Node | Largest odd number of fixed |
+| 2+ fixed machines | 2 or 4 fixed + Cloud Node | Largest odd number of fixed (at most 5) |
 | 1 fixed + laptop | Fixed + laptop + Cloud Node | Fixed only |
 | 1 fixed | Fixed only | Fixed only |
 | Laptops only | Primary laptop + 1 laptop + Cloud Node | Primary laptop only |
