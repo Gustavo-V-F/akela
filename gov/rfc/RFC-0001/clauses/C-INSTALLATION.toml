@@ -1,0 +1,16 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-INSTALLATION"
+title = "Installation and services"
+kind = "normative"
+status = "active"
+since = "0.1.0"
+
+[content]
+text = """
+The Location app, rqlite and the Location Agent MUST be installable on Windows, macOS and Linux without an internet connection.
+
+On each fixed machine and laptop, rqlite and the Location Agent MUST start with the machine, without a user logging in, and MUST restart after stopping unexpectedly.
+
+When a machine's clock keeps it from joining the Location Cluster, the Location Agent MUST report the clock as the cause."""

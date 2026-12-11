@@ -39,6 +39,7 @@ clauses = [
     "clauses/C-LOCAL-REGISTRY.toml",
     "clauses/C-CLOUD-BOUNDARY.toml",
     "clauses/C-LOCAL-CA-TRUST.toml",
+    "clauses/C-INSTALLATION.toml",
 ]
 
 [[changelog]]

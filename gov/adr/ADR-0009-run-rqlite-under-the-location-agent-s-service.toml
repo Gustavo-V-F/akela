@@ -1,0 +1,42 @@
+#:schema ../schema/adr.schema.json
+
+[govctl]
+id = "ADR-0009"
+title = "Run rqlite under the Location Agent's service"
+status = "proposed"
+date = "2026-12-11"
+refs = [
+    "RFC-0001:C-INSTALLATION",
+    "RFC-0001:C-DEPARTURE",
+    "ADR-0002",
+]
+
+[content]
+context = """
+rqlite and the Location Agent must start with the machine and restart after stopping unexpectedly ([[RFC-0001:C-INSTALLATION]]). No support for running as a Windows service was found in the `rqlited` program, so something must start it there.
+
+The order also matters. A machine that shuts down should stop being a voter before `rqlited` stops ([[RFC-0001:C-DEPARTURE]]), and a machine that was off may need the current approved list before `rqlited` starts ([[ADR-0002]])."""
+decision = """
+On Windows, macOS and Linux, the operating system runs one service, the Location Agent. The agent starts `rqlited`, restarts it when it dies, and stops it only after the machine's vote has been handled.
+
+How the agent detects a dead or orphaned `rqlited` is left to implementation."""
+consequences = """
+Benefits: a single component controls the order of starting and stopping, the same way on every system, with no service wrapper on Windows.
+
+Costs: restarting or upgrading the agent also restarts `rqlited`. With a single voter, writes pause for a few seconds; with more voters, upgrades go one machine at a time. After an agent crash, the agent must not leave two copies of `rqlited` running."""
+
+[[content.alternatives]]
+text = "One service: the agent runs `rqlited`"
+status = "accepted"
+pros = [
+    "The agent controls the order",
+    "Same design on every system",
+]
+cons = ["An agent restart also restarts `rqlited`"]
+
+[[content.alternatives]]
+text = "Two services"
+status = "rejected"
+pros = ["The agent can restart without stopping `rqlited`"]
+cons = ["Windows needs a wrapper for `rqlited`"]
+rejection_reason = "The system can stop both at shutdown without waiting for the demotion, and each system would need its own ordering rules."
