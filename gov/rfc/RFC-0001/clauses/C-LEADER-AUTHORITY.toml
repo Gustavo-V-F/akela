@@ -11,6 +11,10 @@ since = "0.1.0"
 text = """
 The Leader of a Location Cluster MUST be the only component that accepts or rejects writes to that Location Cluster's data.
 
-A write submitted while the Location Cluster has no majority MUST be rejected with an error and MUST NOT take effect later, whichever node, Cloud Node or cloud service submits it.
+A write submitted while the Location Cluster has no majority MUST NOT be confirmed, whichever node, Cloud Node or cloud service submits it.
+
+A write reported as refused MUST NOT take effect later, and no write MAY take effect twice.
+
+When a write ends without the Location Cluster's answer (e.g. a timeout, or the loss of the Leader), the component that submitted it MUST report it as pending until the Location Cluster either shows that it took effect or records its technical key as cancelled. A write whose technical key is recorded as cancelled MUST have no effect. The component MUST resume this after a restart.
 
 The Consolidated Postgres and the website MUST NOT accept or reject such writes. The Cloud Node MUST NOT accept or reject them except while it is Leader during the periods allowed by [[RFC-0001:C-LOCAL-LEADERSHIP]]."""

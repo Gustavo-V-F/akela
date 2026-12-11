@@ -198,3 +198,8 @@ category = "chore"
 text = "With six fixed machines and the cloud reachable, four of them and the Cloud Node vote, and the others are replicas."
 status = "pending"
 category = "chore"
+
+[[content.acceptance_criteria]]
+text = "In every test, a write reported as refused never takes effect later."
+status = "pending"
+category = "chore"

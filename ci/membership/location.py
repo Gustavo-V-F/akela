@@ -43,7 +43,9 @@ class Location:
         self.address, self.processes, self.managers, self.clients = {}, {}, [], []
         self.closing = threading.Event()
         self.confirmed = []  # (row, Raft index) of every write a node confirmed
-        self.refused = []  # rows a node answered with an error
+        self.pending = []  # (node, row) of every write without an answer
+        self.refused = []  # rows cancelled after that
+        self.late = 0  # pending writes that turned out to have taken effect
         self.written_by = {}
         self.leaving = set()
         self.cuts = set()
@@ -77,6 +79,7 @@ class Location:
         if number == 1:
             wait(60, lambda: self.leader(), "the first machine to become Leader")
             self.write(name, "CREATE TABLE t (id TEXT PRIMARY KEY)")
+            self.write(name, "CREATE TABLE cancelled (id TEXT PRIMARY KEY)")
         wait(60, lambda: name in self.nodes(), f"{name} to join")
         manager = Manager(name, self.url(name), self.machines, self.leaving)
         client = threading.Thread(target=self.client, args=(name,), daemon=True)
@@ -192,31 +195,64 @@ class Location:
         while not self.closing.wait(0.05):
             row = str(uuid.uuid4())
             try:
-                index = self.write(name, "INSERT INTO t VALUES (?)", row)
+                unless_cancelled = "WHERE NOT EXISTS (SELECT 1 FROM cancelled WHERE id = ?)"
+                index = self.write(name, f"INSERT INTO t SELECT ? {unless_cancelled}", row, row)
             except (OSError, ValueError, KeyError):
-                self.refused.append(row)
+                self.pending.append((name, row))
                 continue
             self.confirmed.append((row, index))
             self.written_by[name] = self.written_by.get(name, 0) + 1
+            mine = [p for p in self.pending if p[0] == name]
+            if mine:
+                try:
+                    self.resolve(name, mine[0])
+                except (OSError, ValueError, KeyError):
+                    pass  # still pending
+
+    def resolve(self, name, pending):
+        """Cancels a pending write, unless it took effect."""
+        row = pending[1]
+        unless_there = "WHERE NOT EXISTS (SELECT 1 FROM t WHERE id = ?)"
+        self.write(name, f"INSERT OR IGNORE INTO cancelled SELECT ? {unless_there}", row, row)
+        if self.rows(name, "SELECT id FROM cancelled WHERE id = ?", row):
+            self.refused.append(row)
+        else:
+            self.late += 1
+        self.pending.remove(pending)
+
+    def resolve_all(self):
+        try:
+            for pending in list(self.pending):
+                self.resolve(self.leader(), pending)
+            return self.leader()
+        except (OSError, ValueError, KeyError):
+            return False
+
+    def rows(self, name, *statement):
+        path = "/db/query?level=strong"
+        answer = json.loads(call(self.url(name), path, "POST", [list(statement)]))
+        if answer.get("error") or "error" in answer["results"][0]:
+            raise ValueError(answer)
+        return {value[0] for value in answer["results"][0].get("values", [])}
 
     def check(self):
-        """Voters changed one at a time, every confirmed write is in the cluster, and no two share a Raft index: two nodes that
-        accepted writes at the same time would have used the same indexes."""
+        """Voters changed one at a time, every confirmed write is in the cluster and no
+        refused one is, and no two share a Raft index: two nodes that accepted writes at the same
+        time would have used the same indexes."""
         self.closing.set()
         for client in self.clients:
             client.join()
-        wait(60, lambda: self.leader(), "a Leader")
-        query = "/db/query?level=strong&q=SELECT+id+FROM+t"
-        answer = json.loads(call(self.url(self.leader()), query))["results"][0]
-        rows = {value[0] for value in answer.get("values", [])}
+        wait(120, self.resolve_all, "every pending write to be confirmed or cancelled")
+        rows = self.rows(self.leader(), "SELECT id FROM t")
+        assert not rows.intersection(self.refused), "a refused write took effect"
         lost = [row for row, _ in self.confirmed if row not in rows]
         assert self.confirmed, "no write was confirmed"
         assert not lost, f"{len(lost)} of {len(self.confirmed)} confirmed writes were lost"
         assert len({i for _, i in self.confirmed}) == len(self.confirmed), "two writes share a Raft index"
         for (before, _), (after, _) in itertools.pairwise(self.history):
             assert len(before ^ after) <= 1, f"voters changed from {before} to {after} at once"
-        print(f"[{len(self.confirmed)} confirmed; {len(self.refused)} refused, ", end="")
-        print(f"of which {len(rows.intersection(self.refused))} took effect] ", end="", flush=True)
+        print(f"[{len(self.confirmed)} confirmed, {len(self.refused)} refused, ", end="")
+        print(f"{self.late} confirmed late] ", end="", flush=True)
 
     def dump(self):
         print(f"\nvoters and Leader: {self.history}; now {self.leader()}: {self.nodes()}")
