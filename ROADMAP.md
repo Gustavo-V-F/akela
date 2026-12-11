@@ -80,7 +80,7 @@ Done when concurrent-write tests show no double reservation or duplicate number.
 **2.5 ⚠ Installation and agent on real machines.** On Windows, macOS and Linux, automated in CI on GitHub Actions, because the OneDev containers cannot run services. AC power, suspend and network-change detection sit behind an interface tested with simulated events; physical laptops only run a final smoke test, since no CI runner has a battery.
 - offline installer:
   - Windows: offline WebView2;
-  - macOS: Apple signing and notarization;
+  - macOS: a Terminal command, without an Apple account;
   - Linux: WebKitGTK;
 - `rqlited` and the agent as services;
 - detection of AC power and of the Location network;
@@ -138,6 +138,8 @@ Done when the RFC is normative.
 **3.8 Location app UI.** Dioxus desktop and web, consuming the Location app backend API (stock, sales, finance and orders) built in 3.6.
 
 **3.9 Mobile app on the Location network.** Dioxus mobile. The phone talks to a local node.
+
+**3.10 Public download.** Installers for Windows, macOS and Linux, downloaded from Akela's own site. The macOS installer is signed and notarized by Apple, which takes a paid developer account; the Windows installer is signed too. Done when an installer downloaded with a browser opens on each system without a security block.
 
 ## 4. Cloud feasibility
 
