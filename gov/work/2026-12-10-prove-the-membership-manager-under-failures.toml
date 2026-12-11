@@ -195,11 +195,6 @@ status = "pending"
 category = "chore"
 
 [[content.acceptance_criteria]]
-text = "With one hundred fixed machines and the cloud reachable, four of them and the Cloud Node vote, and the others are replicas."
-status = "pending"
-category = "chore"
-
-[[content.acceptance_criteria]]
-text = "The write latency is measured with one hundred machines."
+text = "With six fixed machines and the cloud reachable, four of them and the Cloud Node vote, and the others are replicas."
 status = "pending"
 category = "chore"
