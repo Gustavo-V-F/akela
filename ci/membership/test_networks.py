@@ -52,14 +52,20 @@ class Networks(LocationTest):
         place.writes_continue()
 
     def test_smaller_group_cannot_change_voters(self):
-        place = self.settled("f1", "f2", "f3", "f4")
+        place = self.location("f1", "f2", "f3", "f4", "f5")
+        place.settles("f1", "f2", "f3", "f4", CLOUD)
         self.make_leader("f3")
-        place.split(["f1", "f2", CLOUD], ["f3", "f4"])
-        for path, method in ("/demote", "POST"), ("/remove", "DELETE"):
+        place.split(["f1", "f2", CLOUD], ["f3", "f4", "f5"])
+        for path, method, name in (
+            ("/promote", "POST", "f5"),
+            ("/demote", "POST", "f1"),
+            ("/remove", "DELETE", "f1"),
+        ):
             with self.assertRaises(OSError):
-                call(place.url("f3"), path, method, {"id": "f1"})
+                call(place.url("f3"), path, method, {"id": name})
         wait(30, lambda: place.leader() in ("f1", "f2"), "a Leader in the larger group")
         self.assertLessEqual({"f1", "f2", CLOUD}, place.voters())
+        self.assertNotIn("f5", place.voters())
 
     def test_slow_internet(self):
         place = self.settled("f1", "f2")
