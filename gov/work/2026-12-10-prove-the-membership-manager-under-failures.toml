@@ -3,9 +3,10 @@
 [govctl]
 id = "WI-2026-12-10-002"
 title = "Prove the Membership Manager under failures"
-status = "active"
+status = "done"
 created = "2026-12-10"
 started = "2026-12-11"
+completed = "2026-12-11"
 refs = [
     "RFC-0001",
     "RFC-0001:C-LEADER-AUTHORITY",
@@ -26,180 +27,180 @@ description = """Build a prototype of the Membership Manager in containers, with
 
 [[content.acceptance_criteria]]
 text = "With three fixed machines and the cloud reachable, two of them and the Cloud Node vote, and the third is a replica."
-status = "pending"
+status = "done"
 category = "chore"
 
 [[content.acceptance_criteria]]
 text = "With one fixed machine and one eligible laptop and the cloud reachable, both and the Cloud Node vote."
-status = "pending"
+status = "done"
 category = "chore"
 
 [[content.acceptance_criteria]]
 text = "With one fixed machine alone and the cloud reachable, it votes alone and the Cloud Node is a replica."
-status = "pending"
+status = "done"
 category = "chore"
 
 [[content.acceptance_criteria]]
 text = "With two eligible laptops, no fixed machine and the cloud reachable, both laptops and the Cloud Node vote."
-status = "pending"
+status = "done"
 category = "chore"
 
 [[content.acceptance_criteria]]
 text = "With one eligible laptop alone and the cloud reachable, it votes alone and the Cloud Node is a replica."
-status = "pending"
+status = "done"
 category = "chore"
 
 [[content.acceptance_criteria]]
 text = "When a second fixed machine joins a Location whose voters include a laptop, the machine takes the laptop's vote."
-status = "pending"
+status = "done"
 category = "chore"
 
 [[content.acceptance_criteria]]
 text = "A Location without a Cloud Node always uses the offline voter set."
-status = "pending"
+status = "done"
 category = "chore"
 
 [[content.acceptance_criteria]]
 text = "When four fixed machines lose the internet, three remain voters and writes continue."
-status = "pending"
+status = "done"
 category = "chore"
 
 [[content.acceptance_criteria]]
 text = "When one fixed machine and one laptop lose the internet, only the fixed machine remains a voter and writes continue."
-status = "pending"
+status = "done"
 category = "chore"
 
 [[content.acceptance_criteria]]
 text = "When two laptops lose the internet, only the more stable one remains a voter and writes continue."
-status = "pending"
+status = "done"
 category = "chore"
 
 [[content.acceptance_criteria]]
 text = "When the internet returns, the voter set with the Cloud Node is restored."
-status = "pending"
+status = "done"
 category = "chore"
 
 [[content.acceptance_criteria]]
 text = "An internet outage shorter than the cloud-loss timeout changes no voter."
-status = "pending"
+status = "done"
 category = "chore"
 
 [[content.acceptance_criteria]]
 text = "A laptop that gives notice of its departure is demoted before it disappears, transferring leadership first if it is Leader."
-status = "pending"
+status = "done"
 category = "chore"
 
 [[content.acceptance_criteria]]
 text = "A machine that disappears without notice is removed after the removal timeout."
-status = "pending"
+status = "done"
 category = "chore"
 
 [[content.acceptance_criteria]]
 text = "A machine that returns before the removal timeout is neither demoted nor removed."
-status = "pending"
+status = "done"
 category = "chore"
 
 [[content.acceptance_criteria]]
 text = "A removed machine rejoins the same cluster as a non-voter."
-status = "pending"
+status = "done"
 category = "chore"
 
 [[content.acceptance_criteria]]
 text = "A machine is not promoted to voter before it has been eligible for the whole promotion delay."
-status = "pending"
+status = "done"
 category = "chore"
 
 [[content.acceptance_criteria]]
 text = "The Cloud Node is not removed, however long it is unreachable."
-status = "pending"
+status = "done"
 category = "chore"
 
 [[content.acceptance_criteria]]
 text = "When a local voter dies with the internet up, a surviving local voter becomes Leader and writes continue."
-status = "pending"
+status = "done"
 category = "chore"
 
 [[content.acceptance_criteria]]
 text = "When the voter that died returns, it rejoins as a follower in the same cluster."
-status = "pending"
+status = "done"
 category = "chore"
 
 [[content.acceptance_criteria]]
 text = "When the Cloud Node becomes Leader, leadership returns to a local voter without operator action."
-status = "pending"
+status = "done"
 category = "chore"
 
 [[content.acceptance_criteria]]
 text = "When the internet and the laptop of a Location with one fixed machine and one laptop fail at the same instant, every write is refused until one of them returns."
-status = "pending"
+status = "done"
 category = "chore"
 
 [[content.acceptance_criteria]]
 text = "When the sole voter disappears with the internet down, every write is refused."
-status = "pending"
+status = "done"
 category = "chore"
 
 [[content.acceptance_criteria]]
 text = "When every machine of the Location becomes unreachable from the cloud, the Cloud Node refuses every write."
-status = "pending"
+status = "done"
 category = "chore"
 
 [[content.acceptance_criteria]]
 text = "When the network splits the local voters into two groups, only a group holding more than half of all registered voters, counting the ones it cannot reach, accepts writes."
-status = "pending"
+status = "done"
 category = "chore"
 
 [[content.acceptance_criteria]]
 text = "With high latency and packet loss on the internet link, the Leader stays at the Location and writes continue."
-status = "pending"
+status = "done"
 category = "chore"
 
 [[content.acceptance_criteria]]
 text = "The Cloud Node reaches every local voter through a path opened by the Location, which survives the loss of any one machine and keeps mutual TLS between the nodes."
-status = "pending"
+status = "done"
 category = "chore"
 
 [[content.acceptance_criteria]]
 text = "In every test, no two nodes accept writes at the same time."
-status = "pending"
+status = "done"
 category = "chore"
 
 [[content.acceptance_criteria]]
 text = "In every test, every write that was confirmed is still there after the failure."
-status = "pending"
+status = "done"
 category = "chore"
 
 [[content.acceptance_criteria]]
 text = "In every test, the voter total is odd whenever no change is in progress, and voters change one at a time."
-status = "pending"
+status = "done"
 category = "chore"
 
 [[content.acceptance_criteria]]
 text = "The demotion window is measured: how long after the internet drops a second failure can still stop the Location."
-status = "pending"
+status = "done"
 category = "chore"
 
 [[content.acceptance_criteria]]
 text = "The extra write latency caused by the Cloud Node's vote is measured, with all local voters up and with one down."
-status = "pending"
+status = "done"
 category = "chore"
 
 [[content.acceptance_criteria]]
 text = "When the network splits the voters into three or more groups and none holds more than half of all registered voters, every group refuses writes until the network rejoins enough voters to form that majority."
-status = "pending"
+status = "done"
 category = "chore"
 
 [[content.acceptance_criteria]]
 text = "A group that does not hold more than half of all registered voters cannot add or remove voters."
-status = "pending"
+status = "done"
 category = "chore"
 
 [[content.acceptance_criteria]]
 text = "With six fixed machines and the cloud reachable, four of them and the Cloud Node vote, and the others are replicas."
-status = "pending"
+status = "done"
 category = "chore"
 
 [[content.acceptance_criteria]]
 text = "In every test, a write reported as refused never takes effect later."
-status = "pending"
+status = "done"
 category = "chore"
