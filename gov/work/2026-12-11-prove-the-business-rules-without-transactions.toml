@@ -1,0 +1,69 @@
+#:schema ../schema/work.schema.json
+
+[govctl]
+id = "WI-2026-12-11-001"
+title = "Prove the business rules without transactions"
+status = "active"
+created = "2026-12-11"
+started = "2026-12-11"
+refs = [
+    "RFC-0001:C-CONDITIONAL-WRITES",
+    "RFC-0001:C-LEADER-AUTHORITY",
+    "RFC-0001:C-READABLE-CODES",
+    "RFC-0001:C-TECHNICAL-KEYS",
+    "RFC-0002:C-NUMBERING",
+    "ADR-0001",
+]
+
+[content]
+description = "Prove, before any product code, that writes sent at the same time through different nodes of a Location Cluster never break a rule of [[RFC-0001:C-CONDITIONAL-WRITES]]. rqlite has no interactive transactions, so each rule must fit a single conditional statement or an atomic batch."
+
+[[content.acceptance_criteria]]
+text = "When many clients reserve the last unit of an item at the same time, exactly one succeeds."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "When a sale of several items lacks stock for one of them, no item is reserved, and no readable code or fiscal number is used."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "When many clients create orders at the same time, each gets a different readable code, with no number skipped."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "When many clients create orders and Buyers at the same time, each type keeps its own sequence."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "When many clients issue in the same fiscal series at the same time, each gets a different number, with no number skipped."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "When many clients issue in two fiscal series at the same time, each series keeps its own sequence."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "When many clients register the same CPF or CNPJ at the same time, exactly one succeeds."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "Any number of Buyers can be registered without a document."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "Submitting a write again with the same technical key reserves nothing more and uses no other readable code or fiscal number."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "When the Leader dies while many clients write, there is no double reservation, no duplicate number and no duplicate CPF or CNPJ."
+status = "pending"
+category = "chore"
