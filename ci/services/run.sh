@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# rqlite and the agent as services (WI-2026-12-11-002). Changes the machine: only for GitHub Actions runners.
+# rqlite and the agent as services, and what the agent learns from the system (WI-2026-12-11-002). Changes the machine: only for GitHub Actions runners.
 set -euo pipefail
 [ -n "${GITHUB_ACTIONS:-}" ] || { echo "only for GitHub Actions runners"; exit 1; }
 # GitHub shows annotations publicly; job logs need a token.
@@ -22,6 +22,7 @@ Linux)
     sudo install -d -o "$USER" "$programs"
     download "rqlite-$version-linux-amd64.tar.gz" e545dc12f6e161f04e80c3e382ea83e1c3bdb62ba071b875234007ff09361b14
     tar xzf rqlite.pkg --strip-components=1 -C "$programs"
+    sudo apt-get install -y -qq python3-dbusmock >/dev/null
     docker build -q -t boot-linux - <<'IMAGE'
 FROM ubuntu:24.04
 RUN apt-get update -qq && apt-get install -y -qq systemd-sysv curl
@@ -35,6 +36,7 @@ macOS)
     HOMEBREW_NO_AUTO_UPDATE=1 brew install -q go
     git -c advice.detachedHead=false clone -q --depth 1 -b "$version" https://github.com/rqlite/rqlite "$RUNNER_TEMP/rqlite"
     (cd "$RUNNER_TEMP/rqlite" && go build -o "$programs/rqlited" ./cmd/rqlited)
+    annotate swiftc -O -o "$programs/ups" ups.swift
     ;;
 Windows)
     programs='C:\akela' data='C:\akela-data' python=python

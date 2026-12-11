@@ -1,4 +1,5 @@
-"""rqlite and the agent as services of the operating system (ADR-0009, WI-2026-12-11-002).
+"""rqlite and the agent as services of the operating system, and what the agent learns from it
+(ADR-0009, WI-2026-12-11-002).
 
 Usage, as administrator: test_services.py <directory with akela-agent and rqlited> <data directory>
 """
@@ -18,7 +19,9 @@ AGENT = [str(PROGRAMS / f"akela-agent{EXE}"), str(PROGRAMS / f"rqlited{EXE}"), s
 
 UNIT = pathlib.Path("/etc/systemd/system/akela-agent.service")
 # KillMode=mixed: the stop signal goes only to the agent; what is left when it ends is killed.
+BUS = "unix:path=/run/akela-bus"  # stands in for the system bus, where UPower and logind are simulated
 UNIT_TEXT = f"""[Service]
+Environment=DBUS_SYSTEM_BUS_ADDRESS={BUS}
 ExecStart={" ".join(AGENT)}
 Restart=always
 RestartSec=1
@@ -122,6 +125,96 @@ def setUpModule():
     else:
         for cmd in WINDOWS_SERVICE:
             run(*cmd)
+
+
+class Events(unittest.TestCase):
+    """The runners have no battery and cannot sleep: Linux simulates UPower and logind on a private
+    bus, macOS adds a fake UPS, and Windows can only show that it reports the current power source."""
+
+    @classmethod
+    def setUpClass(cls):
+        if SYSTEM == "Linux":
+            cls.bus_processes = [
+                subprocess.Popen(["dbus-daemon", "--session", f"--address={BUS}", "--nofork"]),
+            ]
+            wait("the bus", lambda: pathlib.Path("/run/akela-bus").exists())
+            for template in "upower", "logind":
+                env = {"DBUS_SYSTEM_BUS_ADDRESS": BUS, "PATH": "/usr/bin:/bin"}
+                cmd = ["python3", "-m", "dbusmock", "--system", "--template", template]
+                cls.bus_processes.append(subprocess.Popen(cmd, env=env))
+            import dbus
+
+            cls.bus = dbus.bus.BusConnection(BUS)
+            for name in "org.freedesktop.UPower", "org.freedesktop.login1":
+                wait(name, lambda: cls.bus.name_has_owner(name))
+
+    @classmethod
+    def tearDownClass(cls):
+        for process in getattr(cls, "bus_processes", ()):
+            process.terminate()
+
+    def setUp(self):
+        self.seen = len(self.events())
+        start()
+        self.addCleanup(stop)
+        ready()
+
+    def events(self):
+        path = DATA / "events"
+        return path.read_text().splitlines() if path.exists() else []
+
+    def expect(self, line):
+        wait(line, lambda: any(line in e for e in self.events()[self.seen :]), seconds=30)
+
+    def test_the_power_source_is_known(self):
+        self.expect("power: ac")
+
+    def test_unplugging_is_seen(self):
+        self.expect("power: ac")
+        if SYSTEM == "Linux":
+            upower = self.bus.get_object("org.freedesktop.UPower", "/org/freedesktop/UPower")
+            upower.Set("org.freedesktop.UPower", "OnBattery", True, dbus_interface="org.freedesktop.DBus.Properties")
+        elif SYSTEM == "Darwin":
+            ups = subprocess.Popen([str(PROGRAMS / "ups")], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+            self.addCleanup(ups.kill)
+            for state in "ac", "battery":
+                ups.stdin.write(state + "\n")
+                ups.stdin.flush()
+                self.assertEqual(ups.stdout.readline().strip(), f"{state}: 0")
+        else:
+            self.skipTest("a Windows runner cannot be unplugged, nor given a fake battery without a restart")
+        self.expect("power: battery")
+
+    def test_the_agent_watches_for_suspend(self):
+        self.expect("suspend: watching")
+
+    @unittest.skipUnless(SYSTEM == "Linux", "only logind can be simulated; macOS and Windows runners cannot sleep")
+    def test_suspend_waits_for_the_agent(self):
+        self.expect("suspend: watching")
+        logind = self.bus.get_object("org.freedesktop.login1", "/org/freedesktop/login1")
+        manager = "org.freedesktop.login1.Manager"
+        self.assertEqual(len(logind.ListInhibitors(dbus_interface=manager)), 1)
+        logind.EmitSignal(manager, "PrepareForSleep", "b", [True], dbus_interface="org.freedesktop.DBus.Mock")
+        self.expect("suspend: coming")
+        wait("lock released", lambda: not logind.ListInhibitors(dbus_interface=manager))
+
+    def test_a_network_change_is_seen(self):
+        address = "10.99.0.1"
+        if SYSTEM == "Linux":
+            run("ip", "link", "add", "akela0", "type", "dummy")
+            self.addCleanup(run, "ip", "link", "del", "akela0")
+            run("ip", "addr", "add", f"{address}/24", "dev", "akela0")
+            run("ip", "link", "set", "akela0", "up")
+        elif SYSTEM == "Darwin":
+            run("ifconfig", "lo0", "alias", address, "255.255.255.255")
+            self.addCleanup(run, "ifconfig", "lo0", "-alias", address)
+        else:
+            nic = "(Get-NetRoute -DestinationPrefix 0.0.0.0/0 | Select-Object -First 1).InterfaceIndex"
+            add = f"New-NetIPAddress -InterfaceIndex {nic} -IPAddress {address} -PrefixLength 32 -SkipAsSource $true"
+            run("powershell", "-NoProfile", "-Command", add)
+            remove = f"Remove-NetIPAddress -IPAddress {address} -Confirm:$false"
+            self.addCleanup(run, "powershell", "-NoProfile", "-Command", remove)
+        self.expect(f"network: up {address}")
 
 
 class Services(unittest.TestCase):

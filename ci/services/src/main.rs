@@ -3,6 +3,7 @@
 
 use std::{
     env, fs,
+    io::Write,
     path::PathBuf,
     process::{Child, Command},
     sync::mpsc::{Receiver, RecvTimeoutError},
@@ -10,8 +11,43 @@ use std::{
     time::Duration,
 };
 
+/// Appends one line to the events file the tests read.
+fn event(line: &str) {
+    let path = PathBuf::from(env::args_os().nth(2).unwrap()).join("events");
+    let mut file = fs::OpenOptions::new()
+        .create(true)
+        .append(true)
+        .open(path)
+        .unwrap();
+    writeln!(file, "{line}").unwrap();
+}
+
+/// Reports every local address the system adds or removes.
+fn watch_network() {
+    use futures::StreamExt;
+    smol::block_on(async {
+        let mut watcher = if_watch::smol::IfWatcher::new().unwrap();
+        while let Some(change) = watcher.next().await {
+            match change {
+                Ok(if_watch::IfEvent::Up(net)) => event(&format!("network: up {net}")),
+                Ok(if_watch::IfEvent::Down(net)) => event(&format!("network: down {net}")),
+                Err(e) => event(&format!("network: error {e}")),
+            }
+        }
+    });
+}
+
 /// Keeps `rqlited` running until the system asks the agent to stop.
 fn keep_running(stop: &Receiver<()>) -> Child {
+    std::thread::spawn(watch_network);
+    #[cfg(target_os = "linux")]
+    std::thread::spawn(|| {
+        if let Err(e) = linux::watch_power() {
+            event(&format!("power: error {e}"));
+        }
+    });
+    #[cfg(target_os = "macos")]
+    std::thread::spawn(macos::watch_power);
     let args: Vec<PathBuf> = env::args_os().skip(1).map(PathBuf::from).collect();
     fs::create_dir_all(&args[1]).unwrap();
     let start = || {
@@ -59,6 +95,153 @@ fn main() {
     shut_down(keep_running(&rx));
 }
 
+/// UPower tells AC power; logind tells suspend and waits while the agent holds a delay lock.
+#[cfg(target_os = "linux")]
+mod linux {
+    use zbus::{blocking::Proxy, zvariant::OwnedFd};
+
+    pub fn watch_power() -> zbus::Result<()> {
+        let bus = zbus::blocking::Connection::system()?;
+        let upower = Proxy::new(
+            &bus,
+            "org.freedesktop.UPower",
+            "/org/freedesktop/UPower",
+            "org.freedesktop.UPower",
+        )?;
+        let report = |on_battery: bool| {
+            crate::event(if on_battery {
+                "power: battery"
+            } else {
+                "power: ac"
+            })
+        };
+        report(upower.get_property("OnBattery")?);
+        std::thread::spawn(move || {
+            for change in upower.receive_property_changed::<bool>("OnBattery") {
+                if let Ok(on_battery) = change.get() {
+                    report(on_battery);
+                }
+            }
+        });
+
+        let logind = Proxy::new(
+            &bus,
+            "org.freedesktop.login1",
+            "/org/freedesktop/login1",
+            "org.freedesktop.login1.Manager",
+        )?;
+        let inhibit = || -> zbus::Result<OwnedFd> {
+            logind.call(
+                "Inhibit",
+                &("sleep:shutdown", "akela", "hand over the vote", "delay"),
+            )
+        };
+        let mut lock = Some(inhibit()?);
+        crate::event("suspend: watching");
+        for signal in logind.receive_signal("PrepareForSleep")? {
+            if signal.body().deserialize::<bool>()? {
+                // The real agent hands over its vote here, then lets the system sleep.
+                crate::event("suspend: coming");
+                lock = None;
+            } else {
+                lock = Some(inhibit()?);
+                crate::event("suspend: over");
+            }
+        }
+        drop(lock);
+        Ok(())
+    }
+}
+
+/// IOKit tells which source powers the Mac and announces sleep.
+#[cfg(target_os = "macos")]
+mod macos {
+    use core_foundation::{
+        base::{CFRelease, CFTypeRef, TCFType},
+        runloop::{CFRunLoop, CFRunLoopSource, CFRunLoopSourceRef, kCFRunLoopDefaultMode},
+        string::{CFString, CFStringRef},
+    };
+    use std::{
+        ffi::c_void,
+        sync::atomic::{AtomicU32, Ordering},
+    };
+
+    #[link(name = "IOKit", kind = "framework")]
+    unsafe extern "C" {
+        fn IOPSNotificationCreateRunLoopSource(
+            callback: extern "C" fn(*mut c_void),
+            context: *mut c_void,
+        ) -> CFRunLoopSourceRef;
+        fn IOPSCopyPowerSourcesInfo() -> CFTypeRef;
+        fn IOPSGetProvidingPowerSourceType(snapshot: CFTypeRef) -> CFStringRef;
+        fn IORegisterForSystemPower(
+            refcon: *mut c_void,
+            port: *mut *mut c_void,
+            callback: extern "C" fn(*mut c_void, u32, u32, *mut c_void),
+            notifier: *mut u32,
+        ) -> u32;
+        fn IONotificationPortGetRunLoopSource(port: *mut c_void) -> CFRunLoopSourceRef;
+        fn IOAllowPowerChange(kernel_port: u32, notification: isize) -> i32;
+    }
+
+    const CAN_SYSTEM_SLEEP: u32 = 0xe000_0270;
+    const SYSTEM_WILL_SLEEP: u32 = 0xe000_0280;
+    static ROOT_PORT: AtomicU32 = AtomicU32::new(0);
+
+    extern "C" fn power_source_changed(_: *mut c_void) {
+        unsafe {
+            let snapshot = IOPSCopyPowerSourcesInfo();
+            let source = CFString::wrap_under_get_rule(IOPSGetProvidingPowerSourceType(snapshot));
+            let on_ac = source.to_string() == "AC Power";
+            crate::event(if on_ac { "power: ac" } else { "power: battery" });
+            CFRelease(snapshot);
+        }
+    }
+
+    extern "C" fn system_power(_: *mut c_void, _: u32, message: u32, argument: *mut c_void) {
+        if message == SYSTEM_WILL_SLEEP {
+            // The real agent hands over its vote here, then lets the Mac sleep.
+            crate::event("suspend: coming");
+        }
+        if message == CAN_SYSTEM_SLEEP || message == SYSTEM_WILL_SLEEP {
+            unsafe { IOAllowPowerChange(ROOT_PORT.load(Ordering::SeqCst), argument as isize) };
+        }
+    }
+
+    pub fn watch_power() {
+        let run_loop = CFRunLoop::get_current();
+        unsafe {
+            let power =
+                IOPSNotificationCreateRunLoopSource(power_source_changed, std::ptr::null_mut());
+            run_loop.add_source(
+                &CFRunLoopSource::wrap_under_create_rule(power),
+                kCFRunLoopDefaultMode,
+            );
+            power_source_changed(std::ptr::null_mut());
+
+            let (mut port, mut notifier) = (std::ptr::null_mut(), 0);
+            let root = IORegisterForSystemPower(
+                std::ptr::null_mut(),
+                &mut port,
+                system_power,
+                &mut notifier,
+            );
+            if root == 0 {
+                crate::event("suspend: error");
+            } else {
+                ROOT_PORT.store(root, Ordering::SeqCst);
+                let sleep = IONotificationPortGetRunLoopSource(port);
+                run_loop.add_source(
+                    &CFRunLoopSource::wrap_under_get_rule(sleep),
+                    kCFRunLoopDefaultMode,
+                );
+                crate::event("suspend: watching");
+            }
+        }
+        CFRunLoop::run_current();
+    }
+}
+
 #[cfg(windows)]
 fn main() {
     service::start();
@@ -66,12 +249,12 @@ fn main() {
 
 #[cfg(windows)]
 mod service {
-    use std::{ffi::OsString, sync::mpsc::channel, time::Duration};
+    use std::{ffi::OsString, os::windows::io::AsRawHandle, sync::mpsc::channel, time::Duration};
     use windows_service::{
         define_windows_service,
         service::{
-            ServiceControl, ServiceControlAccept, ServiceExitCode, ServiceState, ServiceStatus,
-            ServiceType,
+            PowerBroadcastSetting, PowerEventParam, PowerSource, ServiceControl,
+            ServiceControlAccept, ServiceExitCode, ServiceState, ServiceStatus, ServiceType,
         },
         service_control_handler::{ServiceControlHandlerResult, register},
     };
@@ -96,7 +279,22 @@ mod service {
                 let _ = tx.send(());
                 ServiceControlHandlerResult::NoError
             }
-            ServiceControl::Interrogate => ServiceControlHandlerResult::NoError,
+            // Windows tells AC power through the setting registered below, and announces suspend.
+            ServiceControl::PowerEvent(PowerEventParam::PowerSettingChange(
+                PowerBroadcastSetting::AcdcPowerSource(source),
+            )) => {
+                let on_ac = matches!(source, PowerSource::Ac);
+                crate::event(if on_ac { "power: ac" } else { "power: battery" });
+                ServiceControlHandlerResult::NoError
+            }
+            ServiceControl::PowerEvent(PowerEventParam::Suspend) => {
+                // The real agent hands over its vote here, then lets Windows sleep.
+                crate::event("suspend: coming");
+                ServiceControlHandlerResult::NoError
+            }
+            ServiceControl::Interrogate | ServiceControl::PowerEvent(_) => {
+                ServiceControlHandlerResult::NoError
+            }
             _ => ServiceControlHandlerResult::NotImplemented,
         })
         .unwrap();
@@ -112,8 +310,21 @@ mod service {
             };
             handle.set_service_status(status).unwrap();
         };
-        let accepted = ServiceControlAccept::STOP | ServiceControlAccept::SHUTDOWN;
+        let accepted = ServiceControlAccept::STOP
+            | ServiceControlAccept::SHUTDOWN
+            | ServiceControlAccept::POWER_EVENT;
         report(ServiceState::Running, accepted);
+        crate::event("suspend: watching");
+        let registered = unsafe {
+            windows_sys::Win32::System::Power::RegisterPowerSettingNotification(
+                handle.as_raw_handle(),
+                &windows_sys::Win32::System::SystemServices::GUID_ACDC_POWER_SOURCE,
+                windows_sys::Win32::UI::WindowsAndMessaging::DEVICE_NOTIFY_SERVICE_HANDLE,
+            )
+        };
+        if registered.is_null() {
+            crate::event("power: error");
+        }
         let rqlited = crate::keep_running(&rx);
         report(ServiceState::StopPending, ServiceControlAccept::empty());
         crate::shut_down(rqlited);
