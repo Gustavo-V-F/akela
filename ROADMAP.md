@@ -15,7 +15,7 @@ Done when every core rule is a testable criterion and every gap has a decision o
 **1.2 CI tests.** The CI server already exists: an AlmaLinux 9 host running OneDev (`onedev.raygun.dev.br`) with Podman, and Caddy with HTTPS in front of OneDev. Its network and access details are secrets and stay out of the repository. This step creates no machine; it only creates the CI jobs and tests. Tests can run locally until they are in place.
 - **Podman:** OneDev officially supports only Docker, so Podman's Docker-compatible API socket is mounted where OneDev expects `/var/run/docker.sock`.
 - **OneDev is the primary repository** and the single place where tests are planned and their results are seen. GitHub is a read-only public mirror: never push to it directly. Pull requests and issues happen on OneDev; the mirror's README points contributors there.
-- **Mirror:** a OneDev job with the "Push to Remote" step pushes each updated branch and tag to GitHub, authenticated by a GitHub token stored as a OneDev job secret, without force-push.
+- **Mirror:** a OneDev job with the "Push to Remote" step pushes each updated branch and tag to GitHub, authenticated by a GitHub token stored as a OneDev job secret, with force-push, so that GitHub always matches OneDev.
 - **Where each test runs**, chosen by the runner it needs:
 
   | Target | Runs on |
