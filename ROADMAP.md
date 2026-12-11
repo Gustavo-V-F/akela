@@ -8,7 +8,7 @@ The Location is the primary focus; the cloud is its evolution.
 
 ## 1. Preparation
 
-**1.1 Spec review.** Fix errors and gaps in the architecture before writing code. Feasibility tests in section 2 use a lab CA (except the rqlite capabilities test in 2.1 that checks scheme 1's approved list of self-signed certificates) and a lab manager password; local login comes in 3.1 and the trust schemes in 3.2 and 4.2.
+**1.1 Spec review.** Fix errors and gaps in the architecture before writing code. Feasibility tests in section 2 use a lab CA (except the rqlite capabilities test in 2.1 that checks scheme 1's approved list of self-signed certificates) and a lab manager password; local login comes in 3.3 and the trust schemes in 3.4 and 4.2.
 
 Done when every core rule is a testable criterion and every gap has a decision or an owner.
 
@@ -29,17 +29,17 @@ Done when every core rule is a testable criterion and every gap has a decision o
 Done when a 3-node rqlite test (kill one node, a new Leader is elected) runs on OneDev, a push to OneDev is mirrored to GitHub, and a hello-world build on each GitHub Actions platform reports its result back in OneDev.
 
 **1.3 Fiscal paperwork.**
-- Get the test issuer's digital certificate.
+- Get the test issuer's digital certificate. It is kept only in OpenBao (ADR-0007): jobs on OneDev and GitHub Actions read it only from `main`, with short-lived credentials, without printing it.
 - Get the test issuer's state registration (IE) in its UF, which NF-e, CT-e and MDF-e require even in test environments. In SC, an issuer then registers in the DTEC (SC's electronic tax mailbox) within 60 days of the registration's activation, unless it opts for SIMEI (RNGDT/SC-84, art. 213-H, § 2º, IV).
 - Get test-environment access for:
-  - NF-e and NFC-e, at the issuer state's SEFAZ, including the NFC-e CSC token. Where that SEFAZ accepts NFC-e only from a credentialed issuing software, even in its test environment (Santa Catarina: RICMS/SC Anexo 11, art. 94), NFC-e is tested instead in another UF's test environment: first in SEFAZ-AM's open developer environment, which needs no request, credential or state registration in Amazonas and uses a fixed CSC; if it fails or proves unstable, at SEFAZ-RS, which registers a company without an RS state registration for the test environment only, on request to GS1 Brasil's national fiscal-documents group (`nfe@gs1br.org`). If neither authorizes documents signed with the test issuer's certificate, NFC-e follows the rule in 2.2;
+  - NF-e and NFC-e, at the issuer state's SEFAZ, including the NFC-e CSC token. Where that SEFAZ accepts NFC-e only from a credentialed issuing software, even in its test environment (Santa Catarina: RICMS/SC Anexo 11, art. 94), NFC-e is tested instead in another UF's test environment: first in SEFAZ-AM's open developer environment, which needs no request, credential or state registration in Amazonas and uses a fixed CSC; if it fails or proves unstable, at SEFAZ-RS, which registers a company without an RS state registration for the test environment only, on request to GS1 Brasil's national fiscal-documents group (`nfe@gs1br.org`). If neither authorizes documents signed with the test issuer's certificate, NFC-e is left to 3.5, until Akela holds the software credential it needs;
   - NFS-e, in the national restricted environment (Produção Restrita, Sefin Nacional/ADN);
   - MDF-e, at SVRS;
   - CT-e, at the issuer state's authorizer.
 
-This covers one test issuer in one UF plus the national NFS-e restricted environment (Produção Restrita). Other authorizers are tested, when needed, as part of 3.3, with an issuer each authorizer accepts: an issuer of that UF for a UF's own SEFAZ, or an issuer of any served UF for SVRS and SVAN. In a UF where Akela's company has no establishment, its own CNPJ becomes that issuer when the UF's SEFAZ registers it in the test-environment CCC as a test taxpayer (`indContribTeste`, Boletim Técnico 2015.001 - CCC; NT 2026.007 v1.10 stopped the Receita Federal registry checks from rejecting it). SP and RS take this request through GS1 Brasil (`nfe@gs1br.org`); other UFs by request to their SEFAZ.
+This covers one test issuer in one UF plus the national NFS-e restricted environment (Produção Restrita). Other authorizers are tested, when needed, as part of 3.5, with an issuer each authorizer accepts: an issuer of that UF for a UF's own SEFAZ, or an issuer of any served UF for SVRS and SVAN. In a UF where Akela's company has no establishment, its own CNPJ becomes that issuer when the UF's SEFAZ registers it in the test-environment CCC as a test taxpayer (`indContribTeste`, Boletim Técnico 2015.001 - CCC; NT 2026.007 v1.10 stopped the Receita Federal registry checks from rejecting it). SP and RS take this request through GS1 Brasil (`nfe@gs1br.org`); other UFs by request to their SEFAZ.
 
-Done when each document and the acknowledgement can send a test request and get a response.
+Done when both CI platforms read the test certificate from OpenBao, and each document and the acknowledgement can send a test request and get a response.
 
 ## 2. Location feasibility
 
@@ -57,31 +57,19 @@ Done when a "capability → exists / how / limits" table exists, backed by one a
 
 **2.2 ⚠ Fiscal feasibility.**
 
-First, certificate custody (ADR-0005). On Windows, macOS and Linux, an issuer certificate kept in each local store must do both of its jobs from Rust: sign documents and authenticate the TLS connection to the authorizer. Its private key must never leave the store. The stores are:
+First, certificate custody (ADR-0005). On Windows, macOS and Linux, an issuer certificate kept in each local store must do both of its jobs from Rust: sign documents and authenticate a mutual TLS connection. Its private key must never leave the store. The stores are:
 - the operating system's store;
 - the agent's own store;
 - a PKCS#11 token;
 - on Windows, a smart card seen through the certificate store.
 
-Second, the test certificate (ADR-0007). The issuer certificate the tests below use lives only in OpenBao, and jobs on OneDev and GitHub Actions read it only from `main`, with short-lived credentials, without printing it.
+Second, TLS to the authorizers. Sefin Nacional and the Ambiente Nacional ask for the client certificate by TLS 1.2 renegotiation, which Rustls does not support; the Ambiente Nacional's test environment also accepts no cipher suite that Rustls offers. BoringSSL reaches both (ADR-0008, proposed). Test it with the certificate in each store above: a test server asks for the certificate only by renegotiation, and the private key stays in the store.
 
-Then, in the authorizers' test environments, from Rust:
-- issue 1 NF-e;
-- issue 1 NFC-e, including in offline contingency;
-- issue 1 NFS-e;
-- issue 1 MDF-e and close it;
-- issue 1 CT-e;
-- query received NF-e and register a recipient acknowledgement.
+Done when the certificate does both jobs from every store on every operating system, including TLS by renegotiation; it gets an answer from both services with the test certificate (1.3); and ADR-0008 (TLS library) is accepted. Issuing the documents themselves is part of 3.5.
 
-A document is left out of this step only when no test environment accepts it without a credential of the issuing software or its developer that Akela does not hold yet; it then moves to 3.3.
+**2.3 ⚠ Membership Manager + failure tests.** Build a prototype in containers, with a simulated Cloud Node. Test every scenario from the failure table, plus network partitions, latency and packet loss. Done when there are never two Leaders, no committed data is lost, and both of these are measured: the demotion window, and the extra write latency caused by the cloud vote.
 
-Done when the certificate does both jobs from every store on every operating system, both CI platforms read the test certificate from OpenBao, and every document and event above is authorized or registered, with an estimate of the in-house work remaining.
-
-**2.3 Domain spec.** Products, stock, sales, finance and hierarchical access. Each operation gets its rules, its required data and the fiscal document it produces. Also defines the readable-code details left open by RFC-0001 (Location core architecture): the Location code, the type letters, the sequence width, what happens when a sequence overflows, and the normal generation format without a Central Registry.
-
-**2.4 ⚠ Membership Manager + failure tests.** Build a prototype in containers, with a simulated Cloud Node. Test every scenario from the failure table, plus network partitions, latency and packet loss. Done when there are never two Leaders, no committed data is lost, and both of these are measured: the demotion window, and the extra write latency caused by the cloud vote.
-
-**2.5 ⚠ Business rules without transactions.** Each of these must be a single conditional statement:
+**2.4 ⚠ Business rules without transactions.** Each of these must be a single conditional statement:
 - reserve-if-free;
 - next readable code;
 - next fiscal number;
@@ -89,7 +77,7 @@ Done when the certificate does both jobs from every store on every operating sys
 
 Done when concurrent-write tests show no double reservation or duplicate number.
 
-**2.6 ⚠ Installation and agent on real machines.** On Windows, macOS and Linux, automated in CI (Linux on OneDev; Windows and macOS on GitHub Actions). AC power, suspend and network-change detection sit behind an interface tested with simulated events; physical laptops only run a final smoke test, since no CI runner has a battery.
+**2.5 ⚠ Installation and agent on real machines.** On Windows, macOS and Linux, automated in CI (Linux on OneDev; Windows and macOS on GitHub Actions). AC power, suspend and network-change detection sit behind an interface tested with simulated events; physical laptops only run a final smoke test, since no CI runner has a battery.
 - offline installer:
   - Windows: offline WebView2;
   - macOS: Apple signing and notarization;
@@ -101,15 +89,22 @@ Done when concurrent-write tests show no double reservation or duplicate number.
 
 Done when installation works offline and the laptop is always demoted before it disappears.
 
-**2.7 Manual procedures.** Take over as primary, Location disaster, and reconciliation. Done when the "last unit" example (a sale of the last unit confirmed only on the suspended laptop) is reproduced and reconciled without loss.
+**2.6 Manual procedures.** Take over as primary, Location disaster, and reconciliation. Done when the "last unit" example (a sale of the last unit confirmed only on the suspended laptop) is reproduced and reconciled without loss.
 
 ## 3. Location product
 
-**3.1 Identity and permissions at the Location.** Akela is local-first: users, password hashes and hierarchical permissions live in the Location Cluster, and the Location app validates login locally, online or offline. A user may exist only at the Location. Keycloak is optional and only for cloud access; how a local user links to a cloud identity is decided here.
+**3.1 Tax calculation spec.** An RFC that defines, for Brazil, the data each operation must provide and the taxes that result from it: ICMS, ISS, IPI, CBS, IBS and IS; every tax regime, specific regime and differentiated regime of the fiscal core; and rates and rules as effective-dated data. It comes before the domain spec, which needs to know the data each operation must collect.
 
-**3.2 Local trust schemes.** Schemes 1 (approved list of self-signed certificates) and 2 (step-ca on a fixed machine), with the registry tables in the Location Cluster, manager approval, blocking, and the move from scheme 1 to 2 (from the approved list to a step-ca on a Location machine). Done when a Location under each scheme enrolls, blocks and re-enrolls machines with no internet at all.
+Done when the RFC is normative.
 
-**3.3 Complete fiscal core.**
+**3.2 Domain spec.** Products, stock, sales, finance and hierarchical access. Each operation gets its rules, its required data and the fiscal document it produces. Also defines the readable-code details left open by RFC-0001 (Location core architecture): the Location code, the type letters, the sequence width, what happens when a sequence overflows, and the normal generation format without a Central Registry.
+
+**3.3 Identity and permissions at the Location.** Akela is local-first: users, password hashes and hierarchical permissions live in the Location Cluster, and the Location app validates login locally, online or offline. A user may exist only at the Location. Keycloak is optional and only for cloud access; how a local user links to a cloud identity is decided here.
+
+**3.4 Local trust schemes.** Schemes 1 (approved list of self-signed certificates) and 2 (step-ca on a fixed machine), with the registry tables in the Location Cluster, manager approval, blocking, and the move from scheme 1 to 2 (from the approved list to a step-ca on a Location machine). Done when a Location under each scheme enrolls, blocks and re-enrolls machines with no internet at all.
+
+**3.5 Complete fiscal core.**
+- **First issuance, in the test environments, from Rust:** 1 NF-e; 1 NFC-e, also in offline contingency; 1 NFS-e; 1 MDF-e, then closed; 1 CT-e; and the query of received NF-e with a recipient acknowledgement.
 - **Documents:** NF-e, NFC-e, NFS-e, MDF-e, CT-e first, for every UF authorizer and NFS-e through the national model (see Coverage in [AGENTS.md](AGENTS.md#fiscal-core-brazil)); then every other document the law defines, per the fiscal-core scope. The second group, from the Receita Federal schedule of IBS/CBS documents (Ato Conjunto RFB/CGIBS 4/2026, amended by 7/2026):
   - CT-e OS (model 67): transport of people by travel agencies or carriers, of valuables and of excess baggage;
   - BP-e (model 63): passenger tickets, including semi-urban, metropolitan and air transport;
@@ -136,13 +131,13 @@ Done when installation works offline and the laptop is always demoted before it 
 - **Regression:** reference cases resent in the test environment on each new Technical Note or schema package.
 - **No cloud monitor yet:** the Location decides from the authorizer's own response.
 
-**3.4 Location app backend.** Stock, sales, finance and orders on top of the fiscal core, all exposed through an API. Done when every domain operation works through the API alone.
+**3.6 Location app backend.** Stock, sales, finance and orders on top of the fiscal core, all exposed through an API. Done when every domain operation works through the API alone.
 
-**3.5 Location operations.** Local backup and restore, rqlite and agent upgrades without downtime, and local alerts (disk, node down, no majority).
+**3.7 Location operations.** Local backup and restore, rqlite and agent upgrades without downtime, and local alerts (disk, node down, no majority).
 
-**3.6 Location app UI.** Dioxus desktop and web, consuming the Location app backend API (stock, sales, finance and orders) built in 3.4.
+**3.8 Location app UI.** Dioxus desktop and web, consuming the Location app backend API (stock, sales, finance and orders) built in 3.6.
 
-**3.7 Mobile app on the Location network.** Dioxus mobile. The phone talks to a local node.
+**3.9 Mobile app on the Location network.** Dioxus mobile. The phone talks to a local node.
 
 ## 4. Cloud feasibility
 

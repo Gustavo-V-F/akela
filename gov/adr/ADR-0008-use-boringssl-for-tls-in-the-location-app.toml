@@ -1,0 +1,83 @@
+#:schema ../schema/adr.schema.json
+
+[govctl]
+id = "ADR-0008"
+title = "Use BoringSSL for TLS in the Location app"
+status = "proposed"
+date = "2026-12-10"
+refs = [
+    "RFC-0002:C-CERTIFICATE-CUSTODY",
+    "RFC-0002:C-COVERAGE",
+    "ADR-0005",
+]
+
+[content]
+context = """
+The issuer certificate authenticates the Location as the client in the mutual TLS connection to every authorizer, and its private key stays inside a local store that may refuse to export it ([[ADR-0005]]). The TLS library must therefore let the store make the signature.
+
+Sefin Nacional (NFS-e) and the Ambiente Nacional (received NF-e and recipient acknowledgement) open the connection without asking for a certificate, and ask for it by TLS 1.2 renegotiation once they read the request. They do so in test and in production. The Ambiente Nacional's test environment also accepts only cipher suites without forward secrecy or without authenticated encryption. Rustls, the project's TLS library, supports neither, by design. The services observed on 2026-12-10 drop its connections, while BoringSSL completes the renegotiation on all of them."""
+decision = """
+The Location app uses BoringSSL, through the `boring` crate, for every TLS connection, as client and as server; it does not use Rustls. In connections to fiscal authorizers, the store holding the issuer's key signs through BoringSSL's private-key callback.
+
+Cloud services never connect to authorizers and keep Rustls, because their PostgreSQL client (sqlx) does not support BoringSSL. Renegotiation is accepted only in connections to authorizers, after the authorizer's own certificate has been verified.
+
+How the callback reaches each store, and which HTTP client sits on top, are left to implementation."""
+consequences = """
+Benefits: NFS-e, received NF-e and the recipient acknowledgement become reachable; A1 and A3 certificates follow the same path, with the key still inside its store; a new kind of store needs only a signing function; the Location app builds and updates a single TLS library.
+
+Costs: every machine that builds the Location app needs a C++ compiler, CMake and libclang. All of the app's TLS, including the server that phones and browsers reach, runs C code outside Rust's memory safety. Enabling renegotiation takes an unsafe call, because the crate does not wrap it.
+
+BoringSSL may remove renegotiation or a legacy cipher suite. Pinning its version and testing each upgrade against the authorizers' test environments reveals this before release; OpenSSL is then the fallback.
+
+A store that could not sign through the callback would leave its users without NFS-e, received NF-e and the recipient acknowledgement. An A1 certificate could move to the agent's own store; an A3 certificate could not."""
+
+[[content.alternatives]]
+text = "BoringSSL for the Location app, Rustls for cloud services"
+status = "accepted"
+pros = [
+    "Accepts a server's renegotiation request and the cipher suites the authorizers accept",
+    "Delegates the client signature to a callback that receives only the data to sign, so one integration serves every local store",
+    "The same library on Windows, macOS and Linux",
+    "One TLS library per program",
+]
+cons = [
+    "C and C++ code built from source, also behind the app's own server",
+    "No API or ABI stability promise; a release may drop a legacy feature the authorizers need",
+]
+
+[[content.alternatives]]
+text = "Rustls for every connection"
+status = "rejected"
+pros = ["One TLS library, written in Rust"]
+cons = ["No renegotiation, so Sefin Nacional and the Ambiente Nacional are unreachable"]
+rejection_reason = "Sefin Nacional and the Ambiente Nacional drop its connections, in test and in production, so NFS-e, received NF-e and the recipient acknowledgement would be impossible."
+
+[[content.alternatives]]
+text = "OpenSSL for the Location app"
+status = "rejected"
+pros = [
+    "Accepts renegotiation and the authorizers' cipher suites",
+    "Stable API and long-term support releases",
+]
+cons = ["A key that cannot be exported needs a provider for each kind of store, or low-level hooks that OpenSSL has deprecated and the Rust bindings do not expose"]
+rejection_reason = "It reaches the same services, but keeping the key inside each store takes a provider per store where BoringSSL takes one callback. It is the fallback if BoringSSL drops a feature the authorizers need."
+
+[[content.alternatives]]
+text = "Each operating system's own TLS library"
+status = "rejected"
+pros = [
+    "Reaches the operating system's certificate store directly",
+    "Security updates come with the operating system",
+]
+cons = [
+    "A different integration on each operating system, none of which covers the agent's own store and a PKCS#11 token alike",
+    "Apple has deprecated the macOS library that allows renegotiation (Secure Transport)",
+]
+rejection_reason = "Three integrations to write and test for the same connection, one of them on a deprecated library."
+
+[[content.alternatives]]
+text = "BoringSSL for authorizer connections only, Rustls for the app's other connections"
+status = "rejected"
+pros = ["The app's server keeps a TLS library written in Rust"]
+cons = ["Two TLS libraries in the same program"]
+rejection_reason = "The app would build and update two TLS libraries when BoringSSL alone serves all its connections."
