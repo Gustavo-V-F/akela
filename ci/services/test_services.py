@@ -253,18 +253,20 @@ class Departure(unittest.TestCase):
         cls.dir = pathlib.Path(tempfile.mkdtemp())
         rqlited = str(PROGRAMS / f"rqlited{EXE}")
         cls.others = []
-        for name, port, join in ("f1", 4011, []), ("cloud", 4021, ["-join", "127.0.0.1:4011"]):
+        cls.addClassCleanup(cls.clean_up)  # also when setUpClass fails
+        # -join takes the Raft address of a node.
+        for name, port, join in ("f1", 4011, []), ("cloud", 4021, ["-join", "127.0.0.1:4012"]):
             addresses = ["-http-addr", f"127.0.0.1:{port}", "-raft-addr", f"127.0.0.1:{port + 1}"]
             cmd = [rqlited, "-node-id", name, *addresses, *join, str(cls.dir / name)]
             log = open(cls.dir / f"{name}.log", "w")
             cls.others.append(subprocess.Popen(cmd, stdout=log, stderr=log))
             wait(name, lambda: call("/readyz", port=port) is not None)
         DATA.mkdir(parents=True, exist_ok=True)
-        (DATA / "cluster").write_text(f"l1 127.0.0.1:4011 {ADDRESS.rsplit('.', 1)[0]}.")
+        (DATA / "cluster").write_text(f"l1 127.0.0.1:4012 {ADDRESS.rsplit('.', 1)[0]}.")
 
     @classmethod
-    def tearDownClass(cls):
-        (DATA / "cluster").unlink()
+    def clean_up(cls):
+        (DATA / "cluster").unlink(missing_ok=True)
         shutil.rmtree(DATA / "node", ignore_errors=True)  # the single-node tests start afresh
         for process in cls.others:
             process.kill()
