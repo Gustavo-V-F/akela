@@ -169,6 +169,11 @@ class Location:
         for _ in range(20):
             time.sleep(0.5)
             voters = self.voters()
+            if not voters:  # an election, which changes no voter
+                print("no Leader for a moment", flush=True)
+                time.sleep(3)
+                self.dump()
+                voters = self.voters()
             assert voters == set(expected), f"voters changed from {expected} to {voters}"
 
     def refuses(self, *names):
@@ -258,7 +263,7 @@ class Location:
         print(f"\nvoters and Leader: {self.history}; now {self.leader()}: {self.nodes()}")
         for name in self.address:
             with open(f"{self.dir}/{name}.log") as log:
-                print(f"--- {name}", *log.readlines()[-60:], sep="\n", flush=True)
+                print(f"--- {name}", *log.readlines()[-30:], sep="\n", flush=True)
 
     def close(self):
         self.closing.set()
@@ -299,7 +304,7 @@ class LocationTest(unittest.TestCase):
         wait(10, lambda: self.place.leader() == name, f"{name} to become Leader")
 
     def tearDown(self):
-        if not self._outcome.success:
+        if any(test is self for test, _ in self._outcome.result.failures + self._outcome.result.errors):
             self.place.dump()
         self.place.check()
 
