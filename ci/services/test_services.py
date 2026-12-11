@@ -130,8 +130,7 @@ class Services(unittest.TestCase):
         self.rows = write()
 
     def tearDown(self):
-        for log in DATA.glob("rqlited.*"):
-            print(log, log.read_text(errors="replace")[-3000:], sep="\n", flush=True)
+        print((DATA / "rqlited.err").read_text(errors="replace")[-300:], flush=True)
 
     def test_rqlited_comes_back_after_dying(self):
         (old,) = pids("rqlited")

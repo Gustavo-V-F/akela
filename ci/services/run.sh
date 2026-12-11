@@ -24,7 +24,7 @@ Linux)
     tar xzf rqlite.pkg --strip-components=1 -C "$programs"
     docker build -q -t boot-linux - <<'IMAGE'
 FROM ubuntu:24.04
-RUN apt-get update -qq && apt-get install -y -qq systemd curl
+RUN apt-get update -qq && apt-get install -y -qq systemd-sysv curl
 CMD ["/sbin/init"]
 IMAGE
     ;;
@@ -32,6 +32,7 @@ macOS)
     programs=/usr/local/akela data=/var/akela python="sudo python3"
     sudo install -d -o "$USER" "$programs"
     # rqlite publishes no macOS build.
+    HOMEBREW_NO_AUTO_UPDATE=1 brew install -q go
     git -c advice.detachedHead=false clone -q --depth 1 -b "$version" https://github.com/rqlite/rqlite "$RUNNER_TEMP/rqlite"
     (cd "$RUNNER_TEMP/rqlite" && go build -o "$programs/rqlited" ./cmd/rqlited)
     ;;
@@ -39,7 +40,7 @@ Windows)
     programs='C:\akela' data='C:\akela-data' python=python
     mkdir -p "$programs"
     download "rqlite-$version-win64.zip" 1e013384be22887bd97ada13f2d8263b5ab941db2db48043eb1e0639b3ffbe94
-    unzip -qj rqlite.pkg -d "$programs"
+    7z e -y -o"$programs" rqlite.pkg >/dev/null
     export RUSTFLAGS="-C target-feature=+crt-static" # a clean Windows has no Visual C++ runtime
     ;;
 esac
