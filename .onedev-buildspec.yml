@@ -135,7 +135,7 @@ jobs:
   includeUpstreamWhenRebuild: false
   includeDownstreamWhenRebuild: false
   timeout: 1800
-- name: membership-network
+- name: membership
   executeInSandbox: false
   steps:
   - type: CheckoutStep
@@ -147,16 +147,16 @@ jobs:
     condition: SUCCESSFUL
     optional: false
   - type: CommandStep
-    name: check that network failures can be simulated
+    name: run the Membership Manager tests
     runInContainer: true
-    image: alpine:3.24
+    image: rqlite/rqlite:10.7.4
     interpreter:
       type: PosixInterpreter
       shell: sh
       commands: |
         set -eu
-        apk add -q --no-cache iproute2 iputils-ping util-linux-misc
-        timeout 120 ci/membership/network-probe.sh
+        apk add -q --no-cache iproute2 python3 util-linux-misc
+        timeout 1500 unshare -U -r -n -m python3 -B ci/membership/test_voters.py
     runAs: 0:0
     useTTY: false
     condition: SUCCESSFUL
@@ -170,7 +170,7 @@ jobs:
   retryDelay: 30
   includeUpstreamWhenRebuild: false
   includeDownstreamWhenRebuild: false
-  timeout: 600
+  timeout: 1800
 - name: cert-custody-linux
   executeInSandbox: false
   steps:
