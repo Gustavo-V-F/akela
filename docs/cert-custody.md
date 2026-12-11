@@ -15,3 +15,28 @@ Every store passed both uses from Rust: an RSA PKCS#1 v1.5 SHA-1 signature that 
 ## Gate result
 
 Every store works for both uses on its operating system, so ADR-0005 stands and RFC-0002 C-CERTIFICATE-CUSTODY needs no change.
+
+## TLS by renegotiation, with BoringSSL
+
+Second part of roadmap 2.2, Work Item WI-2026-12-10-001, testing ADR-0008 (TLS library). Sefin Nacional and the Ambiente Nacional ask for the client certificate only by TLS 1.2 renegotiation, which Rustls does not support. In each test, a Rust client using BoringSSL (`boring` 5.6) sends a request to a local `openssl s_server`, which then renegotiates and asks for the certificate; BoringSSL's private-key callback hands the data to the store, which signs it (`rsa_pkcs1_sha256`). BoringSSL never receives the key.
+
+| Store | OS | Works | How | Limits |
+| --- | --- | --- | --- | --- |
+| Certificate store (A1) | Windows | Yes | Callback calls `NCryptSignHash` | Same as in the store table above |
+| Smart card via the certificate store (A3) | Windows | Yes | Callback calls `NCryptSignHash` on the card's key, after the PIN is set | Emulated card; a real token is not tested |
+| Keychain (A1) | macOS | Yes | Callback calls `SecKeyCreateSignature` | Same as in the store table above |
+| Agent's file store (A1) | Linux | Yes | Callback signs in process with the key read from the file | Same as in the store table above |
+| PKCS#11 token (A3) | Linux, macOS, Windows | Yes | Callback signs with `CKM_SHA256_RSA_PKCS` | SoftHSM2; real tokens' modules were not tested |
+
+Negative controls (`tests/harness.rs`): the server rejects a key that does not match the certificate, and the client refuses a server it does not trust before asking the store for a signature.
+
+The OneDev job `authorizer-tls` reaches both services' test environments with the test issuer's certificate, verifying each server's certificate (build #251, 2026-12-10, UTC-3):
+
+| Service | Request | Without a client certificate | With the test certificate |
+| --- | --- | --- | --- |
+| Sefin Nacional, Produção Restrita | `HEAD` of a DPS that does not exist | HTTP 403 | HTTP 404 |
+| Ambiente Nacional | `GET` of the `NFeDistribuicaoDFe` WSDL | HTTP 403 | HTTP 200 |
+
+### Result
+
+BoringSSL works with every store on its operating system and reaches both services.
