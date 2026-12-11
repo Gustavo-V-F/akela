@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# macOS certificate custody tests (WI-2026-11-22-001): a keychain with non-extractable keys and
+# macOS certificate custody tests (WI-2026-11-22-001, WI-2026-12-10-001): a keychain with non-extractable keys and
 # a PKCS#11 token. Runs on a GitHub Actions macOS runner.
 set -euo pipefail
 # GitHub shows annotations publicly; job logs need a token.

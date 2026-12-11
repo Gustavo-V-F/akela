@@ -18,12 +18,14 @@ use rustls::{
     SignatureAlgorithm, SignatureScheme, StreamOwned,
 };
 
+pub mod boringtls;
 #[cfg(windows)]
 pub mod cng;
 pub mod file;
 #[cfg(target_os = "macos")]
 pub mod keychain;
 pub mod pkcs11;
+pub mod reneg_server;
 
 /// Digest used inside an RSA PKCS#1 v1.5 signature.
 #[derive(Clone, Copy, Debug)]
@@ -75,6 +77,11 @@ pub fn verify_sha1(cert_der: &[u8], msg: &[u8], sig: &[u8]) -> Result<(), String
 pub fn sign_and_verify(key: &dyn StoreKey, cert_der: &[u8]) -> Result<(), String> {
     let sig = key.sign(Hash::Sha1, MSG)?;
     verify_sha1(cert_der, MSG, &sig)
+}
+
+/// Authenticates with BoringSSL on a server that asks for the certificate by renegotiation.
+pub fn boring_renegotiation_auth(key: Arc<dyn StoreKey>, cert_der: &[u8]) -> Result<(), String> {
+    reneg_server::client_auth(key, cert_der, &fixtures().join("ca.pem"))
 }
 
 struct ExtKey(Arc<dyn StoreKey>);

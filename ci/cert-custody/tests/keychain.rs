@@ -5,7 +5,9 @@
 use std::path::PathBuf;
 use std::sync::Arc;
 
-use akela_ci_cert_custody::{env, fixture_der, keychain, sign_and_verify, tls12_client_auth};
+use akela_ci_cert_custody::{
+    boring_renegotiation_auth, env, fixture_der, keychain, sign_and_verify, tls12_client_auth,
+};
 
 fn open(
     name: &str,
@@ -28,6 +30,12 @@ fn open(
 fn keychain_key_signs_rsa_sha1() {
     let (key, _, cert) = open("issuer");
     sign_and_verify(&key, &cert).unwrap();
+}
+
+#[test]
+fn keychain_key_authenticates_boring_client_by_renegotiation() {
+    let (key, _, cert) = open("issuer");
+    boring_renegotiation_auth(Arc::new(key), &cert).unwrap();
 }
 
 #[test]

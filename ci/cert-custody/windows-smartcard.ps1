@@ -1,4 +1,4 @@
-# Windows smart card (A3) custody tests (WI-2026-11-22-001). An emulated PIV card (PivApplet on
+# Windows smart card (A3) custody tests (WI-2026-11-22-001, WI-2026-12-10-001). An emulated PIV card (PivApplet on
 # jCardSim) sits behind the vsmartcard virtual reader; its key is generated on the card, its
 # certificate comes from the test CA, and Windows reaches it through the inbox PIV minidriver
 # and the Smart Card KSP. Runs elevated on a GitHub Actions Windows runner.
@@ -88,6 +88,7 @@ try {
     }
 
     $env:CUSTODY_FIXTURES = $Fixtures
+    $env:CUSTODY_OPENSSL = $openssl
     $env:CUSTODY_SMARTCARD_CERT = "$work\card.crt.der"
     $env:CUSTODY_SMARTCARD_PIN = $pin
     $PSNativeCommandUseErrorActionPreference = $false

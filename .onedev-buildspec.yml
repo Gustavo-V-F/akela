@@ -230,6 +230,81 @@ jobs:
   includeUpstreamWhenRebuild: false
   includeDownstreamWhenRebuild: false
   timeout: 600
+- name: authorizer-tls
+  executeInSandbox: false
+  steps:
+  - type: CheckoutStep
+    name: checkout
+    cloneCredential:
+      type: DefaultCredential
+    withLfs: false
+    withSubmodules: false
+    condition: SUCCESSFUL
+    optional: false
+  - type: CommandStep
+    name: build the BoringSSL client
+    runInContainer: true
+    image: rust:1-trixie
+    interpreter:
+      type: PosixInterpreter
+      shell: sh
+      commands: |
+        # Built in its own step, before any secret is read, so no dependency's build script sees one.
+        set -eu
+        apt-get update -qq
+        apt-get install -y -qq cmake libclang-dev >/dev/null
+        timeout 1500 cargo build --locked --manifest-path ci/cert-custody/Cargo.toml --bin authorizer-tls
+    runAs: 0:0
+    useTTY: false
+    condition: SUCCESSFUL
+    optional: false
+  - type: CommandStep
+    name: reach both renegotiating services with the test certificate
+    runInContainer: true
+    image: rust:1-trixie
+    interpreter:
+      type: PosixInterpreter
+      shell: sh
+      commands: |
+        # Never add set -x: OneDev masks only job secrets, not the token or the certificate.
+        set -eu
+        apt-get update -qq
+        apt-get install -y -qq jq unzip >/dev/null
+        umask 077
+        CERT_DIR=$(mktemp -d)
+        trap 'rm -rf "$CERT_DIR"' EXIT
+        LOGIN=$(jq -n --arg r "$OPENBAO_ROLE_ID" --arg s "$OPENBAO_SECRET_ID" '{role_id: $r, secret_id: $s}')
+        TOKEN=$(curl -fsS -X POST --data "$LOGIN" "$OPENBAO_URL/v1/auth/onedev/login" | jq -er .auth.client_token)
+        SECRET=$(curl -fsS -H "X-Vault-Token: $TOKEN" "$OPENBAO_URL/v1/certificates/data/e-cnpj")
+        printf '%s' "$SECRET" | jq -er .data.data.base64 | base64 -d >"$CERT_DIR/cert.pfx"
+        CERT_PASSWORD=$(printf '%s' "$SECRET" | jq -er .data.data.pass)
+        CERT_PFX_PATH="$CERT_DIR/cert.pfx"
+        export CERT_PFX_PATH CERT_PASSWORD
+        unset LOGIN TOKEN SECRET
+        ci/fiscal-ca.sh "$CERT_DIR/ca.pem"
+        timeout 300 ci/cert-custody/target/debug/authorizer-tls "$CERT_DIR/ca.pem"
+    envVars:
+    - name: OPENBAO_URL
+      value: https://openbao.raygun.dev.br
+    - name: OPENBAO_ROLE_ID
+      value: '@secret:openbao-role-id@'
+    - name: OPENBAO_SECRET_ID
+      value: '@secret:openbao-secret-id@'
+    runAs: 0:0
+    useTTY: false
+    condition: SUCCESSFUL
+    optional: false
+  triggers:
+  - type: BranchUpdateTrigger
+    branches: main
+    paths: ci/cert-custody/src/** ci/cert-custody/Cargo.* ci/fiscal-ca.sh .onedev-buildspec.yml
+    userMatch: anyone
+  retryCondition: never
+  maxAttempts: 3
+  retryDelay: 30
+  includeUpstreamWhenRebuild: false
+  includeDownstreamWhenRebuild: false
+  timeout: 2400
 - name: fiscal-access
   executeInSandbox: false
   steps:
@@ -279,7 +354,7 @@ jobs:
   triggers:
   - type: BranchUpdateTrigger
     branches: main
-    paths: ci/fiscal-access.sh ci/fiscal-docs.sh .onedev-buildspec.yml
+    paths: ci/fiscal-access.sh ci/fiscal-ca.sh ci/fiscal-docs.sh .onedev-buildspec.yml
     userMatch: anyone
   retryCondition: never
   maxAttempts: 3

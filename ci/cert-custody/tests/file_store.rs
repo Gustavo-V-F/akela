@@ -6,7 +6,9 @@ use std::path::PathBuf;
 use std::process::Command;
 use std::sync::Arc;
 
-use akela_ci_cert_custody::{env, file, sign_and_verify, tls12_client_auth};
+use akela_ci_cert_custody::{
+    boring_renegotiation_auth, env, file, sign_and_verify, tls12_client_auth,
+};
 
 const PASSWORD: &str = "test";
 
@@ -28,6 +30,12 @@ fn can_read_as(user: &str, path: &PathBuf) -> bool {
 fn file_store_key_signs_rsa_sha1() {
     let (key, cert) = file::open(&store("issuer.p12"), PASSWORD).unwrap();
     sign_and_verify(&key, &cert).unwrap();
+}
+
+#[test]
+fn file_store_key_authenticates_boring_client_by_renegotiation() {
+    let (key, cert) = file::open(&store("issuer.p12"), PASSWORD).unwrap();
+    boring_renegotiation_auth(Arc::new(key), &cert).unwrap();
 }
 
 #[test]

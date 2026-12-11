@@ -6,7 +6,9 @@
 
 use std::sync::Arc;
 
-use akela_ci_cert_custody::{cng, env, sign_and_verify, tls12_client_auth};
+use akela_ci_cert_custody::{
+    boring_renegotiation_auth, cng, env, sign_and_verify, tls12_client_auth,
+};
 
 fn open() -> (cng::CngKey, Vec<u8>) {
     let der = std::fs::read(env("CUSTODY_SMARTCARD_CERT")).unwrap();
@@ -19,6 +21,12 @@ fn open() -> (cng::CngKey, Vec<u8>) {
 fn smartcard_key_signs_rsa_sha1() {
     let (key, cert) = open();
     sign_and_verify(&key, &cert).unwrap();
+}
+
+#[test]
+fn smartcard_key_authenticates_boring_client_by_renegotiation() {
+    let (key, cert) = open();
+    boring_renegotiation_auth(Arc::new(key), &cert).unwrap();
 }
 
 #[test]

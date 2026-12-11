@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Linux certificate custody tests (WI-2026-11-22-001): the agent's file store and a PKCS#11
+# Linux certificate custody tests (WI-2026-11-22-001, WI-2026-12-10-001): the agent's file store and a PKCS#11
 # token. Runs as root in a Debian Rust image (OneDev job "cert-custody-linux").
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 export DEBIAN_FRONTEND=noninteractive
-apt-get update -qq && apt-get install -y -qq softhsm2 >/dev/null
+apt-get update -qq && apt-get install -y -qq softhsm2 cmake libclang-dev >/dev/null
 work=$(mktemp -d)
 # Runs the tests; on GitHub, failing assertions also become annotations.
 annotate_tests() {

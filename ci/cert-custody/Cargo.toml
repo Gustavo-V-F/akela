@@ -1,4 +1,4 @@
-# Feasibility tests for issuer certificate custody (roadmap 2.2, ADR-0005, WI-2026-11-22-001).
+# Feasibility tests for issuer certificate custody (roadmap 2.2, ADR-0005 and ADR-0008, WI-2026-11-22-001 and WI-2026-12-10-001).
 # Feasibility validation only: it proves the stores can do the job and is not product code; the product writes its own.
 [package]
 name = "akela-ci-cert-custody"
@@ -8,7 +8,10 @@ publish = false
 license = "AGPL-3.0-or-later"
 
 [dependencies]
+boring = "5.6"
+boring-sys = "5.6"
 cryptoki = "0.12"
+foreign-types-shared = "0.3"
 p12-keystore = "0.4"
 ring = "0.17"
 rsa = "0.9"

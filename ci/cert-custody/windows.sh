@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Windows certificate custody tests (WI-2026-11-22-001): the current user's certificate store
+# Windows certificate custody tests (WI-2026-11-22-001, WI-2026-12-10-001): the current user's certificate store
 # (software KSP, key not exportable) and a PKCS#11 token. Runs in Git Bash on a GitHub Actions
 # Windows runner.
 set -euo pipefail

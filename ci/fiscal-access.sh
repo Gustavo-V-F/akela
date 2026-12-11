@@ -16,12 +16,7 @@ p12 -nocerts -nodes -out "$WORK/key.pem"
 CNPJ=$(openssl x509 -in "$WORK/cert.pem" -noout -subject -nameopt multiline | sed -n 's/.*commonName *= .*:\([0-9]\{14\}\)$/\1/p')
 [ -n "$CNPJ" ] || { echo "FAIL: no CNPJ in the certificate's CN"; exit 1; }
 
-# SEFAZ servers use ICP-Brasil server certificates, which the system store lacks; hom1.nfe.fazenda.gov.br
-# sends no intermediate, so its issuer comes from the AIA URL and is trusted only through the GlobalSign root.
-curl -fsS -o "$WORK/icp.zip" https://acraiz.icpbrasil.gov.br/credenciadas/CertificadosAC-ICP-Brasil/ACcompactado.zip
-mkdir "$WORK/icp" && unzip -q "$WORK/icp.zip" -d "$WORK/icp"
-curl -fsS http://secure.globalsign.com/cacert/acserproar46ovtlsca2025.crt | openssl x509 -inform DER >"$WORK/serpro.pem"
-{ cat "${SYSTEM_CA:-/etc/ssl/certs/ca-certificates.crt}" "$WORK/serpro.pem"; for f in "$WORK"/icp/*; do tr -d '\r' <"$f"; echo; done; } >"$WORK/ca.pem"
+"$(dirname "$0")/fiscal-ca.sh" "$WORK/ca.pem"
 
 call() { # url content-type [body-file]: prints the HTTP status, writes the response to $WORK/resp
 	set -- "$1" "$2" "${3:-}"

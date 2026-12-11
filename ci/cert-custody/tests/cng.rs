@@ -4,7 +4,9 @@
 
 use std::sync::Arc;
 
-use akela_ci_cert_custody::{cng, fixture_der, sign_and_verify, tls12_client_auth};
+use akela_ci_cert_custody::{
+    boring_renegotiation_auth, cng, fixture_der, sign_and_verify, tls12_client_auth,
+};
 
 fn open(name: &str) -> (cng::CngKey, Vec<u8>) {
     let (key, cert) =
@@ -16,6 +18,12 @@ fn open(name: &str) -> (cng::CngKey, Vec<u8>) {
 fn store_key_signs_rsa_sha1() {
     let (key, cert) = open("issuer");
     sign_and_verify(&key, &cert).unwrap();
+}
+
+#[test]
+fn store_key_authenticates_boring_client_by_renegotiation() {
+    let (key, cert) = open("issuer");
+    boring_renegotiation_auth(Arc::new(key), &cert).unwrap();
 }
 
 #[test]
