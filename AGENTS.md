@@ -228,7 +228,6 @@ All in-house code is **Rust**. Rule: when there is no official or mature Rust cl
 | HTTP server, mTLS | Axum + BoringSSL in the Location app, Axum + Rustls elsewhere (client-cert verification configured in the TLS library) |
 | rqlite | Direct HTTP API, mTLS; on connection error/timeout try the next known node |
 | PostgreSQL | sqlx (pool, transactions, migrations) |
-| NATS JetStream | async-nats (cloud-internal messaging, outbox pattern; Location↔cloud stays rqlite CDC) |
 | SeaweedFS (S3) | aws-sdk-s3 with SeaweedFS endpoint and `force_path_style` |
 | step-ca | Enrollment token generated locally (no HTTP); `POST /revoke`, `GET /health` via HTTP; machines renew with `step ca renew --daemon` |
 | OpenBao | Direct HTTP under `/v1`, `X-Vault-Token` or `Authorization: Bearer`; KV v2 at `/v1/<mount>/data/<path>` |
@@ -238,7 +237,7 @@ All in-house code is **Rust**. Rule: when there is no official or mature Rust cl
 | CLI | clap |
 | IDs | `uuid` crate (`Uuid::now_v7()`) |
 
-Off-the-shelf components (used as-is): rqlite, PostgreSQL (+ full-text search + pgvector, no separate search engine), NATS JetStream, SeaweedFS (images, backups), Keycloak (federates the customer's LDAP or the base OpenLDAP, read-only bind, ppolicy overlay), OpenLDAP, VictoriaMetrics + vmagent (cluster version for per-tenant isolation in SaaS), VictoriaLogs, vmalert + Alertmanager, Grafana (unmodified, AGPL-3.0), Caddy (public HTTP endpoints only), OpenBao, step-ca, monitor-sefaz (MIT, Node.js ≥22.12, separate service, included by default, removable via config; covers NF-e, NFC-e, CT-e, MDF-e).
+Off-the-shelf components (used as-is): rqlite, PostgreSQL (+ full-text search + pgvector, no separate search engine), SeaweedFS (images, backups), Keycloak (federates the customer's LDAP or the base OpenLDAP, read-only bind, ppolicy overlay), OpenLDAP, VictoriaMetrics + vmagent (cluster version for per-tenant isolation in SaaS), VictoriaLogs, vmalert + Alertmanager, Grafana (unmodified, AGPL-3.0), Caddy (public HTTP endpoints only), OpenBao, step-ca, monitor-sefaz (MIT, Node.js ≥22.12, separate service, included by default, removable via config; covers NF-e, NFC-e, CT-e, MDF-e).
 
 ### User interfaces
 
