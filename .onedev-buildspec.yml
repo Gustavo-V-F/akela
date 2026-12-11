@@ -156,7 +156,7 @@ jobs:
       commands: |
         set -eu
         apk add -q --no-cache iproute2 python3 util-linux-misc
-        timeout 1500 unshare -U -r -n -m python3 -B ci/membership/test_voters.py
+        timeout 2400 unshare -U -r -n -m python3 -B -W ignore -m unittest discover -v -s ci/membership
     runAs: 0:0
     useTTY: false
     condition: SUCCESSFUL
@@ -170,7 +170,7 @@ jobs:
   retryDelay: 30
   includeUpstreamWhenRebuild: false
   includeDownstreamWhenRebuild: false
-  timeout: 1800
+  timeout: 2700
 - name: cert-custody-linux
   executeInSandbox: false
   steps:

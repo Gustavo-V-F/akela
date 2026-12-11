@@ -5,12 +5,15 @@ Two networks: "eth0" carries the cluster's traffic and is the one the tests brea
 tests and the managers talk to each node, and never breaks.
 """
 
+import functools
+import itertools
 import json
 import shutil
 import subprocess
 import tempfile
 import threading
 import time
+import unittest
 import uuid
 
 from manager import CLOUD, Manager, call
@@ -22,6 +25,7 @@ def ip(*args, on=None):
     subprocess.run([*enter, "ip", *args], check=True)
 
 
+@functools.cache  # once for all test files
 def set_up_network():
     subprocess.run(["mount", "-t", "tmpfs", "tmpfs", "/run"], check=True)
     for bridge in "cluster", "tests":
@@ -39,11 +43,18 @@ class Location:
         self.address, self.processes, self.managers, self.clients = {}, {}, [], []
         self.closing = threading.Event()
         self.confirmed = []  # (row, Raft index) of every write a node confirmed
+        self.refused = []  # rows a node answered with an error
         self.written_by = {}
+        self.leaving = set()
+        self.cuts = set()
+        self.history = []  # (voters, Leader), one entry per change
 
     def start(self):
         for name in self.initial:
             self.add(name)
+        watch = threading.Thread(target=self.watch, daemon=True)
+        self.clients.append(watch)
+        watch.start()
 
     def url(self, name):
         return f"http://10.8.0.{self.address[name]}:4001"
@@ -62,7 +73,23 @@ class Location:
         ip("neigh", "flush", "dev", "tests")
         if name != CLOUD and name not in self.machines:
             self.machines[:] = sorted([*self.machines, name])
-        join = ["-join", "10.9.0.1:4002", "-raft-non-voter"] if number > 1 else []
+        self.power_on(name)
+        if number == 1:
+            wait(60, lambda: self.leader(), "the first machine to become Leader")
+            self.write(name, "CREATE TABLE t (id TEXT PRIMARY KEY)")
+        wait(60, lambda: name in self.nodes(), f"{name} to join")
+        manager = Manager(name, self.url(name), self.machines, self.leaving)
+        client = threading.Thread(target=self.client, args=(name,), daemon=True)
+        self.managers.append(manager)
+        self.clients.append(client)
+        manager.start()
+        client.start()
+
+    def power_on(self, name):
+        """Starts a machine, which joins as a replica unless it is still a member."""
+        number = self.address[name]
+        others = ",".join(f"10.9.0.{n}:4002" for n in self.address.values() if n != number)
+        join = ["-join", others, "-raft-non-voter"] if others else []
         with open(f"{self.dir}/{name}.log", "a") as log:
             self.processes[name] = subprocess.Popen(
                 ["nsenter", f"--net=/run/netns/{name}", "rqlited", "-node-id", name]
@@ -71,28 +98,39 @@ class Location:
                 stdout=log,
                 stderr=log,
             )
-        if number == 1:
-            wait(60, lambda: self.leader(), "the first machine to become Leader")
-            self.write(name, "CREATE TABLE t (id TEXT PRIMARY KEY)")
-        wait(60, lambda: name in self.nodes(), f"{name} to join")
-        manager = Manager(name, self.url(name), self.machines)
-        client = threading.Thread(target=self.client, args=(name,), daemon=True)
-        self.managers.append(manager)
-        self.clients.append(client)
-        manager.start()
-        client.start()
+
+    def power_off(self, name):
+        self.processes[name].kill()
+        self.processes[name].wait()
+
+    def split(self, *groups):
+        """Cuts the network between the groups, after restoring every earlier cut."""
+        for a, b in self.cuts:
+            ip("route", "del", "blackhole", f"10.9.0.{self.address[b]}", on=a)
+        self.cuts = {
+            pair
+            for x, y in itertools.permutations(groups, 2)
+            for pair in itertools.product(x, y)
+        }
+        for a, b in self.cuts:
+            ip("route", "add", "blackhole", f"10.9.0.{self.address[b]}", on=a)
 
     def internet(self, up):
-        """Restores or cuts every path between the machines and the Cloud Node."""
-        for name in self.machines:
-            for a, b in (name, CLOUD), (CLOUD, name):
-                ip("route", "del" if up else "add", "blackhole", f"10.9.0.{self.address[b]}", on=a)
+        self.split() if up else self.split(self.machines, [CLOUD])
+
+    def slow_internet(self):
+        """300 ms round trip and 10% of the packets lost each way between the cloud and the rest."""
+        tc = ["root", "netem", "delay", "150ms", "loss", "10%"]
+        to_cloud = ["tc", "qdisc", "add", "dev", f"eth0-{CLOUD}", *tc]
+        from_cloud = ["nsenter", f"--net=/run/netns/{CLOUD}", "tc", "qdisc", "add", "dev", "eth0", *tc]
+        subprocess.run(to_cloud, check=True)
+        subprocess.run(from_cloud, check=True)
 
     # --- what the cluster says ---
 
     def leader_status(self):
         """The Leader's own status, or None."""
-        for name in self.address:
+        for name in list(self.address):
             try:
                 status = json.loads(call(self.url(name), "/status"))["store"]
                 if status["raft"]["state"] == "Leader":
@@ -113,6 +151,15 @@ class Location:
     def voters(self):
         return {name for name, votes in self.nodes().items() if votes}
 
+    def watch(self):
+        while not self.closing.wait(0.05):
+            status = self.leader_status()
+            if status:
+                voters = {n["id"] for n in status["nodes"] if n["suffrage"] == "voter"}
+                now = voters, status["leader"]["node_id"]
+                if not self.history or self.history[-1] != now:
+                    self.history.append(now)
+
     def settles(self, *expected):
         """The voters become exactly the expected ones and stay so for longer than any timeout."""
         wait(60, lambda: self.voters() == set(expected), f"voters {expected}", lambda: self.nodes())
@@ -121,8 +168,15 @@ class Location:
             voters = self.voters()
             assert voters == set(expected), f"voters changed from {expected} to {voters}"
 
-    def writes_continue(self):
-        for name in self.machines:
+    def refuses(self, *names):
+        """No client of these nodes gets a write confirmed for 10 seconds."""
+        time.sleep(3)  # answers to earlier writes may still arrive
+        before = [self.written_by.get(name, 0) for name in names]
+        time.sleep(10)
+        assert before == [self.written_by.get(name, 0) for name in names], f"{names} confirmed a write"
+
+    def writes_continue(self, *names):
+        for name in names or self.machines:
             before = self.written_by.get(name, 0)
             wait(20, lambda: self.written_by.get(name, 0) > before, f"a write through {name}")
 
@@ -140,17 +194,18 @@ class Location:
             try:
                 index = self.write(name, "INSERT INTO t VALUES (?)", row)
             except (OSError, ValueError, KeyError):
-                continue  # not confirmed
+                self.refused.append(row)
+                continue
             self.confirmed.append((row, index))
             self.written_by[name] = self.written_by.get(name, 0) + 1
 
     def check(self):
-        """Every confirmed write is in the cluster, and no two share a Raft index: two nodes that
+        """Voters changed one at a time, every confirmed write is in the cluster, and no two share a Raft index: two nodes that
         accepted writes at the same time would have used the same indexes."""
         self.closing.set()
         for client in self.clients:
             client.join()
-        wait(20, lambda: self.leader(), "a Leader")
+        wait(60, lambda: self.leader(), "a Leader")
         query = "/db/query?level=strong&q=SELECT+id+FROM+t"
         answer = json.loads(call(self.url(self.leader()), query))["results"][0]
         rows = {value[0] for value in answer.get("values", [])}
@@ -158,6 +213,10 @@ class Location:
         assert self.confirmed, "no write was confirmed"
         assert not lost, f"{len(lost)} of {len(self.confirmed)} confirmed writes were lost"
         assert len({i for _, i in self.confirmed}) == len(self.confirmed), "two writes share a Raft index"
+        for (before, _), (after, _) in itertools.pairwise(self.history):
+            assert len(before ^ after) <= 1, f"voters changed from {before} to {after} at once"
+        print(f"[{len(self.confirmed)} confirmed; {len(self.refused)} refused, ", end="")
+        print(f"of which {len(rows.intersection(self.refused))} took effect] ", end="", flush=True)
 
     def close(self):
         self.closing.set()
@@ -173,6 +232,21 @@ class Location:
             for device in "eth0", "eth1":
                 subprocess.run(["ip", "link", "del", f"{device}-{name}"], stderr=subprocess.DEVNULL)
         shutil.rmtree(self.dir)
+
+
+class LocationTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        set_up_network()
+
+    def location(self, *machines, cloud=True):
+        self.place = Location(*machines, cloud=cloud)
+        self.addCleanup(self.place.close)
+        self.place.start()
+        return self.place
+
+    def tearDown(self):
+        self.place.check()
 
 
 def wait(seconds, condition, what, detail=lambda: ""):

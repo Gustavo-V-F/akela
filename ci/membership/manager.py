@@ -4,6 +4,7 @@ One runs beside each node and talks only to that node. It acts only while the no
 one change per round.
 """
 
+import http.client
 import json
 import threading
 import time
@@ -12,6 +13,7 @@ import urllib.request
 CLOUD = "cloud"
 CLOUD_LOSS = 3  # seconds without the cloud before shrinking
 PROMOTION = 5  # seconds reachable before a node may vote
+REMOVAL = 10  # seconds unreachable before a machine is removed
 MAX_VOTERS = 5
 
 
@@ -19,8 +21,11 @@ def call(node_url, path, method="GET", body=None):
     """HTTP call to a node; raises OSError when it does not answer 200."""
     data = None if body is None else json.dumps(body).encode()
     request = urllib.request.Request(node_url + path, data, {"Content-Type": "application/json"}, method=method)
-    with urllib.request.urlopen(request, timeout=5) as response:
-        return response.read()
+    try:
+        with urllib.request.urlopen(request, timeout=5) as response:
+            return response.read()
+    except http.client.HTTPException as e:
+        raise OSError(e) from e
 
 
 def target(fixed, laptops, cloud):
@@ -33,10 +38,11 @@ def target(fixed, laptops, cloud):
 
 
 class Manager(threading.Thread):
-    def __init__(self, name, url, machines):
-        """machines: the Location's machine names in stability order, laptops starting with "l"."""
+    def __init__(self, name, url, machines, leaving):
+        """machines: the Location's machine names in stability order, laptops starting with "l".
+        leaving: the machines that gave notice of their departure."""
         super().__init__(daemon=True)
-        self.node, self.url, self.machines = name, url, machines
+        self.node, self.url, self.machines, self.leaving = name, url, machines, leaving
         self.stopped = threading.Event()
         self.up, self.down = {}, {}  # when each node became reachable / unreachable
 
@@ -62,8 +68,14 @@ class Manager(threading.Thread):
             self.hand_over(m for m in self.machines if m in voters and nodes[m]["reachable"])
             return
 
+        for name, since in self.down.items():
+            if name != CLOUD and now - since > REMOVAL:
+                call(self.url, "/remove", "DELETE", {"id": name})
+                del self.down[name]
+                return
+
         ready = lambda name: now - self.up.get(name, now) >= PROMOTION
-        usable = [m for m in self.machines if m in voters or ready(m)]
+        usable = [m for m in self.machines if m not in self.leaving and (m in voters or ready(m))]
         if CLOUD in voters:
             cloud = now - self.down.get(CLOUD, now) <= CLOUD_LOSS
         else:
@@ -72,6 +84,7 @@ class Manager(threading.Thread):
 
         promote = [m for m in wanted if m not in voters]
         demote = [m for m in [CLOUD, *reversed(self.machines)] if m in voters and m not in wanted]
+        demote.sort(key=lambda m: m not in self.leaving)
         for name in promote + demote if cloud else demote + promote:
             after = voters ^ {name}
             if 2 * sum(nodes[v]["reachable"] for v in after) <= len(after):
