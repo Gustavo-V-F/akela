@@ -35,6 +35,8 @@ module=$(cygpath -w "$work/SoftHSM2/lib/softhsm2-x64.dll")
 export SOFTHSM_UTIL_MODULE=$(cygpath -w "$work/SoftHSM2/lib/softhsm2.dll")
 "$here/provision-pkcs11.sh" "$fx" "$module"
 
+# Git's own openssl: a native Windows build of s_server stalls the handshake when its stdin is a pipe.
+export CUSTODY_OPENSSL=$(cygpath -w /usr/bin/openssl.exe)
 CUSTODY_FIXTURES=$(cygpath -w "$fx") \
 CUSTODY_PKCS11_MODULE=$module CUSTODY_PKCS11_TOKEN=akela-test CUSTODY_PKCS11_PIN=1234 \
     annotate_tests cargo test --manifest-path "$here/Cargo.toml" --test cng --test pkcs11 --test harness
