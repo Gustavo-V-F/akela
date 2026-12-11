@@ -1,0 +1,14 @@
+# Throwaway agent for the service tests (ADR-0009, WI-2026-12-11-002); not product code.
+[package]
+name = "akela-agent"
+version = "0.0.0"
+edition = "2024"
+publish = false
+license = "AGPL-3.0-or-later"
+
+[target.'cfg(unix)'.dependencies]
+signal-hook = "0.4"
+
+[target.'cfg(windows)'.dependencies]
+win32job = "2.1"
+windows-service = "0.8"
