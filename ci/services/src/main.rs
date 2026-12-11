@@ -29,7 +29,7 @@ fn demote(reason: &str) {
     let Some((id, ..)) = cluster() else { return };
     let started = Instant::now();
     let body = format!(r#"{{"id":"{id}"}}"#);
-    let answer = (|| -> std::io::Result<String> {
+    let ask = || -> std::io::Result<String> {
         let address = ([127, 0, 0, 1], 4001).into();
         let mut node = TcpStream::connect_timeout(&address, Duration::from_secs(1))?;
         node.set_read_timeout(Some(Duration::from_secs(4)))?;
@@ -45,9 +45,32 @@ fn demote(reason: &str) {
         let mut reply = String::new();
         node.read_to_string(&mut reply)?;
         Ok(reply)
-    })();
-    let demoted = matches!(&answer, Ok(reply) if reply.starts_with("HTTP/1.1 200"));
+    };
+    // Retried for up to 4 s: the node may not know the Leader yet, or be busy.
+    let mut last = String::new();
+    let demoted = loop {
+        match ask() {
+            Ok(reply) if reply.starts_with("HTTP/1.1 200") => break true,
+            Ok(reply) => {
+                last = reply
+                    .lines()
+                    .last()
+                    .unwrap_or_default()
+                    .chars()
+                    .take(120)
+                    .collect()
+            }
+            Err(e) => last = e.to_string(),
+        }
+        if started.elapsed() > Duration::from_secs(4) {
+            break false;
+        }
+        std::thread::sleep(Duration::from_millis(100));
+    };
     let ms = started.elapsed().as_millis();
+    if !demoted {
+        event(&format!("departure: {reason}, last answer: {last}"));
+    }
     event(&format!(
         "departure: {reason}, demoted {demoted} in {ms} ms"
     ));
