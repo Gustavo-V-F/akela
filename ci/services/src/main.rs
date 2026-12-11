@@ -13,7 +13,9 @@ use std::{
 
 /// Appends one line to the events file the tests read.
 fn event(line: &str) {
-    let path = PathBuf::from(env::args_os().nth(2).unwrap()).join("events");
+    let dir = PathBuf::from(env::args_os().nth(2).unwrap());
+    fs::create_dir_all(&dir).unwrap(); // the Windows service reports before rqlited starts
+    let path = dir.join("events");
     let mut file = fs::OpenOptions::new()
         .create(true)
         .append(true)
