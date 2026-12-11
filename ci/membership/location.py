@@ -218,6 +218,12 @@ class Location:
         print(f"[{len(self.confirmed)} confirmed; {len(self.refused)} refused, ", end="")
         print(f"of which {len(rows.intersection(self.refused))} took effect] ", end="", flush=True)
 
+    def dump(self):
+        print(f"\nvoters and Leader: {self.history}; now {self.leader()}: {self.nodes()}")
+        for name in self.address:
+            with open(f"{self.dir}/{name}.log") as log:
+                print(f"--- {name}", *log.readlines()[-60:], sep="\n", flush=True)
+
     def close(self):
         self.closing.set()
         for manager in self.managers:
@@ -245,7 +251,20 @@ class LocationTest(unittest.TestCase):
         self.place.start()
         return self.place
 
+    def settled(self, *machines):
+        """A Location whose machines all vote, together with the Cloud Node."""
+        place = self.location(*machines)
+        place.settles(*machines, CLOUD)
+        return place
+
+    def make_leader(self, name):
+        if self.place.leader() != name:
+            call(self.place.url(self.place.leader()), "/leader?wait", "POST", {"id": name})
+        wait(10, lambda: self.place.leader() == name, f"{name} to become Leader")
+
     def tearDown(self):
+        if not self._outcome.success:
+            self.place.dump()
         self.place.check()
 
 
