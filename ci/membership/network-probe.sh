@@ -9,10 +9,15 @@ if [ "${1:-}" != inside ]; then
     exec unshare -U -r -n -m "$0" inside
 fi
 
-# nsenter instead of ip netns exec, which mounts /sys and the container forbids that.
-in_a() { nsenter --net=/run/netns/a "$@"; }
+# on MACHINE COMMAND...: nsenter instead of ip -n, tc -n or ip netns exec, which mount /sys and the
+# container forbids that.
+on() {
+    net=/run/netns/$1
+    shift
+    nsenter --net="$net" "$@"
+}
 
-reaches() { in_a ping -c 3 -W 2 10.9.0.2 >/dev/null; }
+reaches() { on a ping -c 3 -W 2 10.9.0.2 >/dev/null; }
 
 refuses() {
     if reaches; then
@@ -31,22 +36,22 @@ for n in a b; do
     ip netns add $n
     ip link add "v$n" type veth peer name eth0 netns $n
     ip link set "v$n" master br0 up
-    ip -n $n addr add 10.9.0.$i/24 dev eth0
-    ip -n $n link set eth0 up
+    on $n ip addr add 10.9.0.$i/24 dev eth0
+    on $n ip link set eth0 up
 done
 reaches
 
 echo "partition"
-ip -n a route add blackhole 10.9.0.2
+on a ip route add blackhole 10.9.0.2
 refuses
-ip -n a route del blackhole 10.9.0.2
+on a ip route del blackhole 10.9.0.2
 reaches
 
 echo "latency"
-tc -n a qdisc add dev eth0 root netem delay 200ms
-in_a ping -c 3 -W 2 10.9.0.2 | awk -F'[= ]' '/time=/ { n++; for (f = 1; f < NF; f++) if ($f == "time" && $(f + 1) < 200) bad = 1 } END { exit bad || !n }'
+on a tc qdisc add dev eth0 root netem delay 200ms
+on a ping -c 3 -W 2 10.9.0.2 | awk -F'[= ]' '/time=/ { n++; for (f = 1; f < NF; f++) if ($f == "time" && $(f + 1) < 200) bad = 1 } END { exit bad || !n }'
 
 echo "packet loss"
-tc -n a qdisc change dev eth0 root netem loss 100%
+on a tc qdisc change dev eth0 root netem loss 100%
 refuses
 echo "PASS: network failures can be simulated"
