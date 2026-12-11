@@ -1,0 +1,107 @@
+#:schema ../schema/work.schema.json
+
+[govctl]
+id = "WI-2026-12-11-002"
+title = "Prove the installation and the agent on each operating system"
+status = "active"
+created = "2026-12-11"
+started = "2026-12-11"
+refs = [
+    "RFC-0001:C-DEPARTURE",
+    "RFC-0001:C-VOTER-SELECTION",
+    "RFC-0001:C-TECHNICAL-KEYS",
+    "RFC-0001:C-MTLS",
+    "RFC-0001:C-INSTALLATION",
+    "RFC-0001:C-LEADER-AUTHORITY",
+    "ADR-0001",
+    "ADR-0004",
+    "ADR-0009",
+]
+
+[content]
+description = "Prove, before any product code, that a machine running Windows, macOS or Linux can be installed without internet, keeps rqlite and the agent running as services, and stops being a voter before it leaves. AC power, network changes and suspend are simulated in CI and checked once on a physical laptop. Installers signed for public download are out of scope."
+
+[[content.acceptance_criteria]]
+text = "Windows: on a machine without WebView2, the installer works without internet and a window opens."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "macOS: a Terminal command installs without internet or an Apple account, and a window opens."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "Linux: on a machine without WebKitGTK, the installer works without internet and a window opens."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "Windows: rqlite and the agent run as services that start with the machine and restart when they die."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "macOS: rqlite and the agent run as services that start with the machine and restart when they die."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "Linux: rqlite and the agent run as services that start with the machine and restart when they die."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "Windows: the agent learns from the system about AC power, network changes and suspend."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "macOS: the agent learns from the system about AC power, network changes and suspend."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "Linux: the agent learns from the system about AC power, network changes and suspend."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "A laptop that votes and is unplugged stops voting before it disappears."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "A laptop that votes and leaves the Location's network is demoted or, if it left without notice, removed."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "A laptop that votes and is suspended stops voting within the time its system gives."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "A laptop that votes and is shut down stops voting within the time its system gives."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "With one machine's clock a day wrong, the cluster still elects a Leader and accepts writes."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "When a machine's clock goes back, its new technical keys still do not repeat."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "When a machine's clock is outside its certificate's validity, the agent says that the clock is the cause."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "On a physical laptop, unplugging, changing networks and suspending each take its vote away before it disappears."
+status = "pending"
+category = "chore"
