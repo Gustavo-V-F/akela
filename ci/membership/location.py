@@ -28,7 +28,7 @@ def ip(*args, on=None):
 @functools.cache  # once for all test files
 def set_up_network():
     subprocess.run(["mount", "-t", "tmpfs", "tmpfs", "/run"], check=True)
-    for bridge in "cluster", "tests":
+    for bridge in "cluster", "tests", "internet":
         ip("link", "add", bridge, "type", "bridge")
         ip("link", "set", bridge, "up")
     ip("addr", "add", "10.8.0.254/24", "dev", "tests")
@@ -64,13 +64,7 @@ class Location:
     def add(self, name):
         """Plugs a machine into the network and starts it; all but the first join as replicas."""
         number = self.address[name] = len(self.address) + 1
-        ip("netns", "add", name)
-        ip("link", "set", "lo", "up", on=name)
-        for device, bridge, network in ("eth0", "cluster", "10.9.0"), ("eth1", "tests", "10.8.0"):
-            ip("link", "add", f"{device}-{name}", "type", "veth", "peer", "name", device, "netns", name)
-            ip("link", "set", f"{device}-{name}", "master", bridge, "up")
-            ip("addr", "add", f"{network}.{number}/24", "dev", device, on=name)
-            ip("link", "set", device, "up", on=name)
+        self.plug(name)
         # The previous test's machines had the same addresses.
         ip("neigh", "flush", "dev", "tests")
         if name != CLOUD and name not in self.machines:
@@ -88,16 +82,36 @@ class Location:
         manager.start()
         client.start()
 
+    def plug(self, name):
+        ip("netns", "add", name)
+        ip("link", "set", "lo", "up", on=name)
+        self.connect(name, "eth0", "cluster", "10.9.0")
+        self.connect(name, "eth1", "tests", "10.8.0")
+
+    def connect(self, name, device, bridge, network):
+        ip("link", "add", f"{device}-{name}", "type", "veth", "peer", "name", device, "netns", name)
+        ip("link", "set", f"{device}-{name}", "master", bridge, "up")
+        ip("addr", "add", f"{network}.{self.address[name]}/24", "dev", device, on=name)
+        ip("link", "set", device, "up", on=name)
+
+    def raft(self, name):
+        """The address where the other nodes reach this one."""
+        return f"10.9.0.{self.address[name]}"
+
+    def certificate(self, name):
+        """The rqlited flags for the node's certificate, if it has one."""
+        return []
+
     def power_on(self, name):
         """Starts a machine, which joins as a replica unless it is still a member."""
-        number = self.address[name]
-        others = ",".join(f"10.9.0.{n}:4002" for n in self.address.values() if n != number)
+        others = ",".join(f"{self.raft(other)}:4002" for other in self.address if other != name)
         join = ["-join", others, "-raft-non-voter"] if others else []
         with open(f"{self.dir}/{name}.log", "a") as log:
             self.processes[name] = subprocess.Popen(
                 ["nsenter", f"--net=/run/netns/{name}", "rqlited", "-node-id", name]
-                + ["-http-addr", f"10.8.0.{number}:4001", "-raft-addr", f"10.9.0.{number}:4002"]
-                + [*join, f"{self.dir}/{name}"],
+                + ["-http-addr", f"10.8.0.{self.address[name]}:4001"]
+                + ["-raft-addr", f"{self.raft(name)}:4002"]
+                + [*self.certificate(name), *join, f"{self.dir}/{name}"],
                 stdout=log,
                 stderr=log,
             )
@@ -276,7 +290,7 @@ class Location:
             thread.join()
         for name in self.address:
             ip("netns", "del", name)
-            for device in "eth0", "eth1":
+            for device in "eth0", "eth1", "eth2":
                 subprocess.run(["ip", "link", "del", f"{device}-{name}"], stderr=subprocess.DEVNULL)
         shutil.rmtree(self.dir)
 
@@ -286,8 +300,10 @@ class LocationTest(unittest.TestCase):
     def setUpClass(cls):
         set_up_network()
 
+    Location = Location
+
     def location(self, *machines, cloud=True):
-        self.place = Location(*machines, cloud=cloud)
+        self.place = self.Location(*machines, cloud=cloud)
         self.addCleanup(self.place.close)
         self.place.start()
         return self.place
@@ -302,6 +318,17 @@ class LocationTest(unittest.TestCase):
         if self.place.leader() != name:
             call(self.place.url(self.place.leader()), "/leader?wait", "POST", {"id": name})
         wait(10, lambda: self.place.leader() == name, f"{name} to become Leader")
+
+    def make_cloud_leader(self):
+        """The Cloud Node leads and, without its manager, does not give leadership back."""
+        self.place.managers[-1].stopped.set()
+        self.place.managers[-1].join()
+        self.make_leader(CLOUD)
+
+    def restore_cloud_manager(self):
+        place = self.place
+        place.managers.append(Manager(CLOUD, place.url(CLOUD), place.machines, place.leaving))
+        place.managers[-1].start()
 
     def tearDown(self):
         if any(test is self for test, _ in self._outcome.result.failures + self._outcome.result.errors):

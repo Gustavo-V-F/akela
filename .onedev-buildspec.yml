@@ -147,6 +147,18 @@ jobs:
     condition: SUCCESSFUL
     optional: false
   - type: CommandStep
+    name: path to the cloud
+    runInContainer: true
+    image: rqlite/rqlite:10.7.4
+    interpreter:
+      type: PosixInterpreter
+      shell: sh
+      commands: ci/membership/run.sh test_path
+    runAs: 0:0
+    useTTY: false
+    condition: SUCCESSFUL
+    optional: false
+  - type: CommandStep
     name: who votes
     runInContainer: true
     image: rqlite/rqlite:10.7.4
