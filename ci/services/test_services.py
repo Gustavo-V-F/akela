@@ -1,5 +1,5 @@
-"""rqlite and the agent as services of the operating system, and what the agent learns from it
-(ADR-0009, WI-2026-12-11-002).
+"""rqlite and the agent as services of the operating system, what the agent learns from it, and how a
+voting laptop hands over its vote before it leaves (ADR-0009, WI-2026-12-11-002).
 
 Usage, as administrator: test_services.py <directory with akela-agent and rqlited> <data directory>
 """
@@ -7,8 +7,10 @@ Usage, as administrator: test_services.py <directory with akela-agent and rqlite
 import json
 import pathlib
 import platform
+import shutil
 import subprocess
 import sys
+import tempfile
 import time
 import unittest
 
@@ -74,9 +76,9 @@ def kill(pid):
     run(*(["taskkill", "/F", "/PID", pid] if SYSTEM == "Windows" else ["kill", "-9", pid]))
 
 
-def call(path, *sql, inside=()):
-    body = ["-H", "Content-Type: application/json", "-d", json.dumps(sql)] if sql else []
-    cmd = [*inside, "curl", "-s", "-f", "-m", "10", *body, f"http://127.0.0.1:4001{path}"]
+def call(path, body=None, inside=(), port=4001):
+    data = [] if body is None else ["-H", "Content-Type: application/json", "-d", json.dumps(body)]
+    cmd = [*inside, "curl", "-s", "-f", "-m", "10", *data, f"http://127.0.0.1:{port}{path}"]
     done = subprocess.run(cmd, stdout=subprocess.PIPE, text=True)
     return done.stdout if done.returncode == 0 else None
 
@@ -89,9 +91,7 @@ def write(inside=()):
     """Adds one row and returns how many there are."""
     reply = call(
         "/db/request?level=linearizable",
-        "CREATE TABLE IF NOT EXISTS t (x INTEGER)",
-        "INSERT INTO t VALUES (1)",
-        "SELECT COUNT(*) FROM t",
+        ["CREATE TABLE IF NOT EXISTS t (x INTEGER)", "INSERT INTO t VALUES (1)", "SELECT COUNT(*) FROM t"],
         inside=inside,
     )
     return json.loads(reply)["results"][-1]["values"][0][0]
@@ -113,13 +113,91 @@ def stop():
         run("launchctl", "bootout", "system/akela-agent")
     else:
         run("sc.exe", "stop", "akela-agent")
-    wait("both stopped", lambda: not pids("akela-agent") and not pids("rqlited"))
+    # By port, not by name: the departure tests run other rqlited nodes on the same machine.
+    wait("both stopped", lambda: not pids("akela-agent") and call("/readyz") is None)
+
+
+def events():
+    path = DATA / "events"
+    return path.read_text().splitlines() if path.exists() else []
+
+
+def expect(seen, line):
+    """Waits for an event containing line among those after the first seen ones, and returns it."""
+    return wait(line, lambda: next((e for e in events()[seen:] if line in e), None), seconds=30)
+
+
+MOCK = "org.freedesktop.DBus.Mock"
+LOGIND = "org.freedesktop.login1.Manager"
+bus = None  # Linux: the private bus where UPower and logind are simulated
+
+
+def logind():
+    return bus.get_object("org.freedesktop.login1", "/org/freedesktop/login1")
+
+
+def unplug(test):
+    """Makes the system report that the machine runs on battery."""
+    if SYSTEM == "Linux":
+        upower = bus.get_object("org.freedesktop.UPower", "/org/freedesktop/UPower")
+        upower.Set("org.freedesktop.UPower", "OnBattery", True, dbus_interface="org.freedesktop.DBus.Properties")
+        test.addCleanup(upower.Set, "org.freedesktop.UPower", "OnBattery", False, dbus_interface="org.freedesktop.DBus.Properties")
+    elif SYSTEM == "Darwin":
+        ups = subprocess.Popen([str(PROGRAMS / "ups")], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+        test.addCleanup(ups.kill)
+        for state in "ac", "battery":
+            ups.stdin.write(state + "\n")
+            ups.stdin.flush()
+            test.assertEqual(ups.stdout.readline().strip(), f"{state}: 0")
+    else:
+        test.skipTest("a Windows runner cannot be unplugged, nor given a fake battery without a restart")
+
+
+ADDRESS = "10.99.0.1"  # the machine's address on the Location network
+
+
+def join_network(test):
+    """Gives the machine an address on the Location network; returns how to take it away."""
+    if SYSTEM == "Linux":
+        run("ip", "link", "add", "akela0", "type", "dummy")
+        run("ip", "addr", "add", f"{ADDRESS}/24", "dev", "akela0")
+        run("ip", "link", "set", "akela0", "up")
+        leave = ["ip", "link", "del", "akela0"]
+    elif SYSTEM == "Darwin":
+        run("ifconfig", "lo0", "alias", ADDRESS, "255.255.255.255")
+        leave = ["ifconfig", "lo0", "-alias", ADDRESS]
+    else:
+        # A new virtual adapter, as a new network: changing the runner's own card cut it off from
+        # GitHub, and an address on the loopback interface raised no event.
+        run("docker", "network", "create", "-d", "nat", "--subnet", "10.99.0.0/24", "--gateway", ADDRESS, "akela")
+        leave = ["docker", "network", "rm", "akela"]
+    left = []
+
+    def leave_network():
+        if not left:
+            left.append(run(*leave))
+
+    test.addCleanup(leave_network)
+    return leave_network
 
 
 def setUpModule():
+    global bus
     if SYSTEM == "Linux":
         UNIT.write_text(UNIT_TEXT)
         run("systemctl", "daemon-reload")
+        processes = [subprocess.Popen(["dbus-daemon", "--session", f"--address={BUS}", "--nofork"])]
+        wait("the bus", lambda: pathlib.Path("/run/akela-bus").exists())
+        for template in "upower", "logind":
+            env = {"DBUS_SYSTEM_BUS_ADDRESS": BUS, "PATH": "/usr/bin:/bin"}
+            cmd = ["python3", "-m", "dbusmock", "--system", "--template", template]
+            processes.append(subprocess.Popen(cmd, env=env))
+        unittest.addModuleCleanup(lambda: [p.terminate() for p in processes])
+        import dbus
+
+        bus = dbus.bus.BusConnection(BUS)
+        for name in "org.freedesktop.UPower", "org.freedesktop.login1":
+            wait(name, lambda: bus.name_has_owner(name))
     elif SYSTEM == "Darwin":
         PLIST.write_text(PLIST_TEXT)
     else:
@@ -131,58 +209,21 @@ class Events(unittest.TestCase):
     """The runners have no battery and cannot sleep: Linux simulates UPower and logind on a private
     bus, macOS adds a fake UPS, and Windows can only show that it reports the current power source."""
 
-    @classmethod
-    def setUpClass(cls):
-        if SYSTEM == "Linux":
-            cls.bus_processes = [
-                subprocess.Popen(["dbus-daemon", "--session", f"--address={BUS}", "--nofork"]),
-            ]
-            wait("the bus", lambda: pathlib.Path("/run/akela-bus").exists())
-            for template in "upower", "logind":
-                env = {"DBUS_SYSTEM_BUS_ADDRESS": BUS, "PATH": "/usr/bin:/bin"}
-                cmd = ["python3", "-m", "dbusmock", "--system", "--template", template]
-                cls.bus_processes.append(subprocess.Popen(cmd, env=env))
-            import dbus
-
-            cls.bus = dbus.bus.BusConnection(BUS)
-            for name in "org.freedesktop.UPower", "org.freedesktop.login1":
-                wait(name, lambda: cls.bus.name_has_owner(name))
-
-    @classmethod
-    def tearDownClass(cls):
-        for process in getattr(cls, "bus_processes", ()):
-            process.terminate()
-
     def setUp(self):
-        self.seen = len(self.events())
+        self.seen = len(events())
         start()
         self.addCleanup(stop)
         ready()
 
-    def events(self):
-        path = DATA / "events"
-        return path.read_text().splitlines() if path.exists() else []
-
     def expect(self, line):
-        wait(line, lambda: any(line in e for e in self.events()[self.seen :]), seconds=30)
+        return expect(self.seen, line)
 
     def test_the_power_source_is_known(self):
         self.expect("power: ac")
 
     def test_unplugging_is_seen(self):
         self.expect("power: ac")
-        if SYSTEM == "Linux":
-            upower = self.bus.get_object("org.freedesktop.UPower", "/org/freedesktop/UPower")
-            upower.Set("org.freedesktop.UPower", "OnBattery", True, dbus_interface="org.freedesktop.DBus.Properties")
-        elif SYSTEM == "Darwin":
-            ups = subprocess.Popen([str(PROGRAMS / "ups")], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
-            self.addCleanup(ups.kill)
-            for state in "ac", "battery":
-                ups.stdin.write(state + "\n")
-                ups.stdin.flush()
-                self.assertEqual(ups.stdout.readline().strip(), f"{state}: 0")
-        else:
-            self.skipTest("a Windows runner cannot be unplugged, nor given a fake battery without a restart")
+        unplug(self)
         self.expect("power: battery")
 
     def test_the_agent_watches_for_suspend(self):
@@ -191,29 +232,97 @@ class Events(unittest.TestCase):
     @unittest.skipUnless(SYSTEM == "Linux", "only logind can be simulated; macOS and Windows runners cannot sleep")
     def test_suspend_waits_for_the_agent(self):
         self.expect("suspend: watching")
-        logind = self.bus.get_object("org.freedesktop.login1", "/org/freedesktop/login1")
-        manager = "org.freedesktop.login1.Manager"
-        self.assertEqual(len(logind.ListInhibitors(dbus_interface=manager)), 1)
-        logind.EmitSignal(manager, "PrepareForSleep", "b", [True], dbus_interface="org.freedesktop.DBus.Mock")
+        self.assertEqual(len(logind().ListInhibitors(dbus_interface=LOGIND)), 1)
+        logind().EmitSignal(LOGIND, "PrepareForSleep", "b", [True], dbus_interface=MOCK)
         self.expect("suspend: coming")
-        wait("lock released", lambda: not logind.ListInhibitors(dbus_interface=manager))
+        wait("lock released", lambda: not logind().ListInhibitors(dbus_interface=LOGIND))
+        logind().EmitSignal(LOGIND, "PrepareForSleep", "b", [False], dbus_interface=MOCK)
 
     def test_a_network_change_is_seen(self):
-        address = "10.99.0.1"
-        if SYSTEM == "Linux":
-            run("ip", "link", "add", "akela0", "type", "dummy")
-            self.addCleanup(run, "ip", "link", "del", "akela0")
-            run("ip", "addr", "add", f"{address}/24", "dev", "akela0")
-            run("ip", "link", "set", "akela0", "up")
-        elif SYSTEM == "Darwin":
-            run("ifconfig", "lo0", "alias", address, "255.255.255.255")
-            self.addCleanup(run, "ifconfig", "lo0", "-alias", address)
-        else:
-            # A new virtual adapter, as a new network: changing the runner's own card cut it off from
-            # GitHub, and an address on the loopback interface raised no event.
-            run("docker", "network", "create", "-d", "nat", "--subnet", "10.99.0.0/24", "--gateway", address, "akela")
-            self.addCleanup(run, "docker", "network", "rm", "akela")
-        self.expect(f"network: up {address}")
+        join_network(self)
+        self.expect(f"network: up {ADDRESS}")
+
+
+class Departure(unittest.TestCase):
+    """A Location with a fixed machine, a voting laptop (the agent's node) and the Cloud Node, all on
+    this runner. However the laptop leaves, it must stop voting before it disappears, and within the
+    5 s logind gives by default (InhibitDelayMaxSec), the shortest wait of the three systems."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.dir = pathlib.Path(tempfile.mkdtemp())
+        rqlited = str(PROGRAMS / f"rqlited{EXE}")
+        cls.others = []
+        for name, port, join in ("f1", 4011, []), ("cloud", 4021, ["-join", "127.0.0.1:4011"]):
+            addresses = ["-http-addr", f"127.0.0.1:{port}", "-raft-addr", f"127.0.0.1:{port + 1}"]
+            cmd = [rqlited, "-node-id", name, *addresses, *join, str(cls.dir / name)]
+            log = open(cls.dir / f"{name}.log", "w")
+            cls.others.append(subprocess.Popen(cmd, stdout=log, stderr=log))
+            wait(name, lambda: call("/readyz", port=port) is not None)
+        DATA.mkdir(parents=True, exist_ok=True)
+        (DATA / "cluster").write_text(f"l1 127.0.0.1:4011 {ADDRESS.rsplit('.', 1)[0]}.")
+
+    @classmethod
+    def tearDownClass(cls):
+        (DATA / "cluster").unlink()
+        shutil.rmtree(DATA / "node", ignore_errors=True)  # the single-node tests start afresh
+        for process in cls.others:
+            process.kill()
+            process.wait()
+
+    def setUp(self):
+        self.seen = len(events())
+        start()
+        self.addCleanup(stop)
+        wait("the laptop in the Location Cluster", lambda: self.laptop() is not None)
+        call("/promote", {"id": "l1"}, port=4011)
+        wait("the laptop voting", lambda: self.laptop() is True)
+
+    def laptop(self):
+        """Whether the laptop votes, as the fixed machine sees it; None while it is not a member."""
+        reply = call("/nodes?ver=2&nonvoters", port=4011)
+        nodes = {n["id"]: n for n in json.loads(reply)["nodes"]} if reply else {}
+        return nodes.get("l1", {}).get("voter")
+
+    def departed(self, reason):
+        line = expect(self.seen, f"departure: {reason},")
+        self.assertIn("demoted true", line)
+        self.assertLess(int(line.split(" in ")[1].split()[0]), 5000)
+        self.assertIs(self.laptop(), False)
+
+    def test_unplugging(self):
+        unplug(self)
+        self.departed("unplugged")
+
+    def test_leaving_the_network(self):
+        leave = join_network(self)
+        expect(self.seen, f"network: up {ADDRESS}")
+        leave()
+        self.departed("left the network")
+
+    @unittest.skipUnless(SYSTEM == "Linux", "only logind can be simulated; macOS and Windows runners cannot sleep")
+    def test_suspend_waits_for_the_vote(self):
+        expect(self.seen, "suspend: watching")
+        logind().EmitSignal(LOGIND, "PrepareForSleep", "b", [True], dbus_interface=MOCK)
+        wait("lock released", lambda: not logind().ListInhibitors(dbus_interface=LOGIND))
+        self.assertIs(self.laptop(), False)  # already when the system may sleep
+        self.departed("suspend")
+        logind().EmitSignal(LOGIND, "PrepareForSleep", "b", [False], dbus_interface=MOCK)
+
+    @unittest.skipUnless(SYSTEM == "Linux", "only logind can be simulated")
+    def test_shutdown_waits_for_the_vote(self):
+        expect(self.seen, "suspend: watching")
+        logind().EmitSignal(LOGIND, "PrepareForShutdown", "b", [True], dbus_interface=MOCK)
+        wait("lock released", lambda: not logind().ListInhibitors(dbus_interface=LOGIND))
+        self.assertIs(self.laptop(), False)  # already when the system may shut down
+        self.departed("shutdown")
+
+    def test_stopping_the_service(self):
+        """What every system does to its services when it shuts down."""
+        stop()
+        self.addCleanup(start)  # for the stop of setUp
+        self.departed("stopping")
+        self.assertEqual((DATA / "stopped").read_text(), "rqlited was running")
 
 
 class Services(unittest.TestCase):

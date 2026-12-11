@@ -1,19 +1,61 @@
 //! Throwaway agent: the operating system runs it as a service, and it runs `rqlited`.
 //! Usage: akela-agent <rqlited> <data directory>
+//! A file "cluster" in the data directory makes it a laptop of a Location Cluster:
+//! "<node id> <address of a node to join> <prefix of the Location network's addresses>".
 
 use std::{
     env, fs,
-    io::Write,
+    io::{Read, Write},
+    net::TcpStream,
     path::PathBuf,
     process::{Child, Command},
     sync::mpsc::{Receiver, RecvTimeoutError},
-    thread::sleep,
-    time::Duration,
+    time::{Duration, Instant},
 };
+
+fn data_dir() -> PathBuf {
+    PathBuf::from(env::args_os().nth(2).unwrap())
+}
+
+fn cluster() -> Option<(String, String, String)> {
+    let text = fs::read_to_string(data_dir().join("cluster")).ok()?;
+    let mut words = text.split_whitespace().map(String::from);
+    Some((words.next()?, words.next()?, words.next()?))
+}
+
+/// Takes this machine's vote away through its own node, which passes the request to the Leader.
+/// The product asks the Membership Manager instead; this measures the path from the system's notice.
+fn demote(reason: &str) {
+    let Some((id, ..)) = cluster() else { return };
+    let started = Instant::now();
+    let body = format!(r#"{{"id":"{id}"}}"#);
+    let answer = (|| -> std::io::Result<String> {
+        let address = ([127, 0, 0, 1], 4001).into();
+        let mut node = TcpStream::connect_timeout(&address, Duration::from_secs(1))?;
+        node.set_read_timeout(Some(Duration::from_secs(4)))?;
+        let length = body.len();
+        write!(
+            node,
+            "POST /demote HTTP/1.1\r\nHost: localhost\r\nContent-Type: application/json\r\n"
+        )?;
+        write!(
+            node,
+            "Content-Length: {length}\r\nConnection: close\r\n\r\n{body}"
+        )?;
+        let mut reply = String::new();
+        node.read_to_string(&mut reply)?;
+        Ok(reply)
+    })();
+    let demoted = matches!(&answer, Ok(reply) if reply.starts_with("HTTP/1.1 200"));
+    let ms = started.elapsed().as_millis();
+    event(&format!(
+        "departure: {reason}, demoted {demoted} in {ms} ms"
+    ));
+}
 
 /// Appends one line to the events file the tests read.
 fn event(line: &str) {
-    let dir = PathBuf::from(env::args_os().nth(2).unwrap());
+    let dir = data_dir();
     fs::create_dir_all(&dir).unwrap(); // the Windows service reports before rqlited starts
     let path = dir.join("events");
     let mut file = fs::OpenOptions::new()
@@ -32,7 +74,14 @@ fn watch_network() {
         while let Some(change) = watcher.next().await {
             match change {
                 Ok(if_watch::IfEvent::Up(net)) => event(&format!("network: up {net}")),
-                Ok(if_watch::IfEvent::Down(net)) => event(&format!("network: down {net}")),
+                Ok(if_watch::IfEvent::Down(net)) => {
+                    event(&format!("network: down {net}"));
+                    if cluster()
+                        .is_some_and(|(.., prefix)| net.addr().to_string().starts_with(&prefix))
+                    {
+                        demote("left the network");
+                    }
+                }
                 Err(e) => event(&format!("network: error {e}")),
             }
         }
@@ -53,9 +102,11 @@ fn keep_running(stop: &Receiver<()>) -> Child {
     let args: Vec<PathBuf> = env::args_os().skip(1).map(PathBuf::from).collect();
     fs::create_dir_all(&args[1]).unwrap();
     let start = || {
+        let (id, join) = cluster().map_or(("1".into(), None), |(id, join, _)| (id, Some(join)));
         Command::new(&args[0])
-            .args(["-node-id", "1", "-http-addr", "127.0.0.1:4001"])
+            .args(["-node-id", &id, "-http-addr", "127.0.0.1:4001"])
             .args(["-raft-addr", "127.0.0.1:4002"])
+            .args(join.iter().flat_map(|join| ["-join", join.as_str()]))
             .arg(args[1].join("node"))
             .stdout(fs::File::create(args[1].join("rqlited.log")).unwrap())
             .stderr(fs::File::create(args[1].join("rqlited.err")).unwrap())
@@ -71,11 +122,11 @@ fn keep_running(stop: &Receiver<()>) -> Child {
     rqlited
 }
 
-/// Records whether `rqlited` was still running after the time the vote takes to be handed over.
+/// Hands over the vote, then records whether `rqlited` was still running, and stops it.
 fn shut_down(mut rqlited: Child) {
-    sleep(Duration::from_secs(5));
+    demote("stopping");
     let alive = rqlited.try_wait().unwrap().is_none();
-    let log = PathBuf::from(env::args_os().nth(2).unwrap()).join("stopped");
+    let log = data_dir().join("stopped");
     fs::write(
         log,
         if alive {
@@ -100,7 +151,13 @@ fn main() {
 /// UPower tells AC power; logind tells suspend and waits while the agent holds a delay lock.
 #[cfg(target_os = "linux")]
 mod linux {
+    use std::sync::{Arc, Mutex};
     use zbus::{blocking::Proxy, zvariant::OwnedFd};
+
+    fn inhibit(logind: &Proxy) -> zbus::Result<OwnedFd> {
+        let why = ("sleep:shutdown", "akela", "hand over the vote", "delay");
+        logind.call("Inhibit", &why)
+    }
 
     pub fn watch_power() -> zbus::Result<()> {
         let bus = zbus::blocking::Connection::system()?;
@@ -110,18 +167,21 @@ mod linux {
             "/org/freedesktop/UPower",
             "org.freedesktop.UPower",
         )?;
-        let report = |on_battery: bool| {
-            crate::event(if on_battery {
-                "power: battery"
-            } else {
-                "power: ac"
-            })
-        };
-        report(upower.get_property("OnBattery")?);
+        let on_battery: bool = upower.get_property("OnBattery")?;
+        crate::event(if on_battery {
+            "power: battery"
+        } else {
+            "power: ac"
+        });
         std::thread::spawn(move || {
             for change in upower.receive_property_changed::<bool>("OnBattery") {
-                if let Ok(on_battery) = change.get() {
-                    report(on_battery);
+                match change.get() {
+                    Ok(true) => {
+                        crate::event("power: battery");
+                        crate::demote("unplugged");
+                    }
+                    Ok(false) => crate::event("power: ac"),
+                    Err(_) => {}
                 }
             }
         });
@@ -132,25 +192,33 @@ mod linux {
             "/org/freedesktop/login1",
             "org.freedesktop.login1.Manager",
         )?;
-        let inhibit = || -> zbus::Result<OwnedFd> {
-            logind.call(
-                "Inhibit",
-                &("sleep:shutdown", "akela", "hand over the vote", "delay"),
-            )
-        };
-        let mut lock = Some(inhibit()?);
+        // logind waits for the lock to be released before suspending or shutting down.
+        let lock = Arc::new(Mutex::new(Some(inhibit(&logind)?)));
         crate::event("suspend: watching");
+        let (shutdown, shutdown_lock) = (logind.clone(), lock.clone());
+        std::thread::spawn(move || {
+            for signal in shutdown
+                .receive_signal("PrepareForShutdown")
+                .into_iter()
+                .flatten()
+            {
+                if signal.body().deserialize::<bool>().unwrap_or(false) {
+                    crate::demote("shutdown");
+                    crate::event("shutdown: coming");
+                    shutdown_lock.lock().unwrap().take();
+                }
+            }
+        });
         for signal in logind.receive_signal("PrepareForSleep")? {
             if signal.body().deserialize::<bool>()? {
-                // The real agent hands over its vote here, then lets the system sleep.
+                crate::demote("suspend");
                 crate::event("suspend: coming");
-                lock = None;
+                lock.lock().unwrap().take();
             } else {
-                lock = Some(inhibit()?);
+                *lock.lock().unwrap() = Some(inhibit(&logind)?);
                 crate::event("suspend: over");
             }
         }
-        drop(lock);
         Ok(())
     }
 }
@@ -165,7 +233,7 @@ mod macos {
     };
     use std::{
         ffi::c_void,
-        sync::atomic::{AtomicU32, Ordering},
+        sync::atomic::{AtomicBool, AtomicU32, Ordering},
     };
 
     #[link(name = "IOKit", kind = "framework")]
@@ -189,6 +257,7 @@ mod macos {
     const CAN_SYSTEM_SLEEP: u32 = 0xe000_0270;
     const SYSTEM_WILL_SLEEP: u32 = 0xe000_0280;
     static ROOT_PORT: AtomicU32 = AtomicU32::new(0);
+    static ON_AC: AtomicBool = AtomicBool::new(true);
 
     extern "C" fn power_source_changed(_: *mut c_void) {
         unsafe {
@@ -196,13 +265,16 @@ mod macos {
             let source = CFString::wrap_under_get_rule(IOPSGetProvidingPowerSourceType(snapshot));
             let on_ac = source.to_string() == "AC Power";
             crate::event(if on_ac { "power: ac" } else { "power: battery" });
+            if ON_AC.swap(on_ac, Ordering::SeqCst) && !on_ac {
+                crate::demote("unplugged");
+            }
             CFRelease(snapshot);
         }
     }
 
     extern "C" fn system_power(_: *mut c_void, _: u32, message: u32, argument: *mut c_void) {
         if message == SYSTEM_WILL_SLEEP {
-            // The real agent hands over its vote here, then lets the Mac sleep.
+            crate::demote("suspend");
             crate::event("suspend: coming");
         }
         if message == CAN_SYSTEM_SLEEP || message == SYSTEM_WILL_SLEEP {
@@ -287,10 +359,13 @@ mod service {
             )) => {
                 let on_ac = matches!(source, PowerSource::Ac);
                 crate::event(if on_ac { "power: ac" } else { "power: battery" });
+                if !on_ac {
+                    crate::demote("unplugged");
+                }
                 ServiceControlHandlerResult::NoError
             }
             ServiceControl::PowerEvent(PowerEventParam::Suspend) => {
-                // The real agent hands over its vote here, then lets Windows sleep.
+                crate::demote("suspend");
                 crate::event("suspend: coming");
                 ServiceControlHandlerResult::NoError
             }
