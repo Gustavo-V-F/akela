@@ -322,7 +322,7 @@ mod service {
                 windows_sys::Win32::UI::WindowsAndMessaging::DEVICE_NOTIFY_SERVICE_HANDLE,
             )
         };
-        if registered.is_null() {
+        if registered == 0 {
             crate::event("power: error");
         }
         let rqlited = crate::keep_running(&rx);

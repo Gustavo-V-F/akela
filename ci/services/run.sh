@@ -22,7 +22,7 @@ Linux)
     sudo install -d -o "$USER" "$programs"
     download "rqlite-$version-linux-amd64.tar.gz" e545dc12f6e161f04e80c3e382ea83e1c3bdb62ba071b875234007ff09361b14
     tar xzf rqlite.pkg --strip-components=1 -C "$programs"
-    sudo apt-get install -y -qq python3-dbusmock >/dev/null
+    sudo apt-get update -qq && sudo apt-get install -y -qq python3-dbusmock >/dev/null
     docker build -q -t boot-linux - <<'IMAGE'
 FROM ubuntu:24.04
 RUN apt-get update -qq && apt-get install -y -qq systemd-sysv curl

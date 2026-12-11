@@ -1,11 +1,23 @@
 // A fake UPS for the macOS power test: each line on stdin ("ac" or "battery") sets its state.
 import Foundation
-import IOKit.ps
 
-var source: IOPSPowerSourceID? = nil
-let created = IOPSCreatePowerSource(&source)
-guard created == kIOReturnSuccess, let source else {
-    print("IOPSCreatePowerSource failed: \(created)")
+// The SDK has no header for these IOKit functions, so they are looked up at run time.
+typealias Create = @convention(c) (UnsafeMutablePointer<OpaquePointer?>) -> Int32
+typealias SetDetails = @convention(c) (OpaquePointer, CFDictionary) -> Int32
+let iokit = dlopen("/System/Library/Frameworks/IOKit.framework/IOKit", RTLD_NOW)
+guard let createSymbol = dlsym(iokit, "IOPSCreatePowerSource"),
+    let setSymbol = dlsym(iokit, "IOPSSetPowerSourceDetails")
+else {
+    print("IOKit has no IOPSCreatePowerSource")
+    exit(1)
+}
+let create = unsafeBitCast(createSymbol, to: Create.self)
+let setDetails = unsafeBitCast(setSymbol, to: SetDetails.self)
+
+var created: OpaquePointer? = nil
+let result = create(&created)
+guard result == 0, let source = created else {
+    print("IOPSCreatePowerSource failed: \(result)")
     exit(1)
 }
 while let state = readLine() {
@@ -14,6 +26,6 @@ while let state = readLine() {
         "Power Source State": state == "battery" ? "Battery Power" : "AC Power",
         "Current Capacity": 50, "Max Capacity": 100,
     ]
-    print("\(state): \(IOPSSetPowerSourceDetails(source, details as CFDictionary))")
+    print("\(state): \(setDetails(source, details as CFDictionary))")
     fflush(stdout)
 }
