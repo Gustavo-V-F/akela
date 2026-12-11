@@ -77,7 +77,7 @@ Done when the certificate does both jobs from every store on every operating sys
 
 Done when concurrent-write tests show no double reservation or duplicate number.
 
-**2.5 ⚠ Installation and agent on real machines.** On Windows, macOS and Linux, automated in CI (Linux on OneDev; Windows and macOS on GitHub Actions). AC power, suspend and network-change detection sit behind an interface tested with simulated events; physical laptops only run a final smoke test, since no CI runner has a battery.
+**2.5 ⚠ Installation and agent on real machines.** On Windows, macOS and Linux, automated in CI on GitHub Actions, because the OneDev containers cannot run services. AC power, suspend and network-change detection sit behind an interface tested with simulated events; physical laptops only run a final smoke test, since no CI runner has a battery.
 - offline installer:
   - Windows: offline WebView2;
   - macOS: Apple signing and notarization;
