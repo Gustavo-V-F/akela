@@ -20,6 +20,7 @@ refs = [
 
 [content]
 description = "Prove, before any product code, that a machine running Windows, macOS or Linux can be installed without internet, keeps rqlite and the agent running as services, and stops being a voter before it leaves. AC power, network changes and suspend are simulated in CI and checked once on a physical laptop. Installers signed for public download are out of scope."
+notes = ["Criteria 4 to 6 pass on GitHub Actions in ci/services. Linux and Windows prove the start with the machine by restarting a container; macOS cannot, so its test only unloads and loads the service again. launchd killed the agent about 5 s after asking it to stop until ExitTimeOut was set to 20 s. rqlite publishes no macOS build, so it is built from source."]
 
 [[content.acceptance_criteria]]
 text = "Windows: on a machine without WebView2, the installer works without internet and a window opens."
@@ -38,17 +39,17 @@ category = "chore"
 
 [[content.acceptance_criteria]]
 text = "Windows: rqlite and the agent run as services that start with the machine and restart when they die."
-status = "pending"
+status = "done"
 category = "chore"
 
 [[content.acceptance_criteria]]
 text = "macOS: rqlite and the agent run as services that start with the machine and restart when they die."
-status = "pending"
+status = "done"
 category = "chore"
 
 [[content.acceptance_criteria]]
 text = "Linux: rqlite and the agent run as services that start with the machine and restart when they die."
-status = "pending"
+status = "done"
 category = "chore"
 
 [[content.acceptance_criteria]]
