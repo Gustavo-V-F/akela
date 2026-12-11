@@ -3,7 +3,7 @@
 [govctl]
 id = "ADR-0009"
 title = "Run rqlite under the Location Agent's service"
-status = "proposed"
+status = "accepted"
 date = "2026-12-11"
 refs = [
     "RFC-0001:C-INSTALLATION",
