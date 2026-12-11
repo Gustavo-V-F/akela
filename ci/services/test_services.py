@@ -199,7 +199,7 @@ class Events(unittest.TestCase):
         wait("lock released", lambda: not logind.ListInhibitors(dbus_interface=manager))
 
     def test_a_network_change_is_seen(self):
-        address = "fd00:a1e1::1" if SYSTEM == "Windows" else "10.99.0.1"
+        address = "10.99.0.1"
         if SYSTEM == "Linux":
             run("ip", "link", "add", "akela0", "type", "dummy")
             self.addCleanup(run, "ip", "link", "del", "akela0")
@@ -209,10 +209,10 @@ class Events(unittest.TestCase):
             run("ifconfig", "lo0", "alias", address, "255.255.255.255")
             self.addCleanup(run, "ifconfig", "lo0", "-alias", address)
         else:
-            # Not the runner's own network card: changing it cut the runner off from GitHub.
-            loopback = "interface=Loopback Pseudo-Interface 1"
-            run("netsh", "interface", "ipv6", "add", "address", loopback, f"address={address}")
-            self.addCleanup(run, "netsh", "interface", "ipv6", "delete", "address", loopback, f"address={address}")
+            # A new virtual adapter, as a new network: changing the runner's own card cut it off from
+            # GitHub, and an address on the loopback interface raised no event.
+            run("docker", "network", "create", "-d", "nat", "--subnet", "10.99.0.0/24", "--gateway", address, "akela")
+            self.addCleanup(run, "docker", "network", "rm", "akela")
         self.expect(f"network: up {address}")
 
 
