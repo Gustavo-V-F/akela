@@ -8,7 +8,7 @@ jobs:
     remoteUrl: https://github.com/Gustavo-V-F/akela
     userName: Gustavo-V-F
     passwordSecret: github-mirror-token
-    force: false
+    force: true
     condition: SUCCESSFUL
     optional: false
   triggers:
