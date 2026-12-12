@@ -1,0 +1,10 @@
+# Throwaway key generator for the clock tests (WI-2026-12-11-002); not product code.
+[package]
+name = "keys"
+version = "0.0.0"
+edition = "2024"
+publish = false
+license = "AGPL-3.0-or-later"
+
+[dependencies]
+uuid = { version = "1", features = ["v7"] }

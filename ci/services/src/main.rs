@@ -10,8 +10,33 @@ use std::{
     path::PathBuf,
     process::{Child, Command},
     sync::mpsc::{Receiver, RecvTimeoutError},
-    time::{Duration, Instant},
+    time::{Duration, Instant, SystemTime, UNIX_EPOCH},
 };
+
+/// Reports when this machine's clock is outside its certificate's validity: with a validity of
+/// months or years, a wrong clock is the likely cause.
+fn check_clock() {
+    let Ok(file) = fs::read(data_dir().join("cert.pem")) else {
+        return;
+    };
+    let Ok((_, pem)) = x509_parser::pem::parse_x509_pem(&file) else {
+        return event("clock: the certificate cannot be read");
+    };
+    let Ok(certificate) = pem.parse_x509() else {
+        return event("clock: the certificate cannot be read");
+    };
+    let validity = certificate.validity();
+    let (from, until) = (validity.not_before, validity.not_after);
+    let now = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .unwrap()
+        .as_secs() as i64;
+    if now < from.timestamp() || now > until.timestamp() {
+        event(&format!(
+            "clock: this machine's clock ({now}) is outside its certificate's validity ({from} to {until}); check the clock"
+        ));
+    }
+}
 
 fn data_dir() -> PathBuf {
     PathBuf::from(env::args_os().nth(2).unwrap())
@@ -113,6 +138,7 @@ fn watch_network() {
 
 /// Keeps `rqlited` running until the system asks the agent to stop.
 fn keep_running(stop: &Receiver<()>) -> Child {
+    check_clock();
     std::thread::spawn(watch_network);
     #[cfg(target_os = "linux")]
     std::thread::spawn(|| {

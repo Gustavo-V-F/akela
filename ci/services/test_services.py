@@ -333,6 +333,18 @@ class Departure(unittest.TestCase):
         self.assertEqual((DATA / "stopped").read_text(), "rqlited was running")
 
 
+class ClockReport(unittest.TestCase):
+    def test_a_clock_outside_the_certificate_is_reported(self):
+        # Valid only in 2099: to this machine's clock, as to one 73 years behind.
+        DATA.mkdir(parents=True, exist_ok=True)
+        shutil.copy(pathlib.Path(__file__).with_name("future-cert.pem"), DATA / "cert.pem")
+        self.addCleanup((DATA / "cert.pem").unlink)
+        seen = len(events())
+        start()
+        self.addCleanup(stop)
+        expect(seen, "clock: this machine's clock")
+
+
 class Services(unittest.TestCase):
     def setUp(self):
         start()

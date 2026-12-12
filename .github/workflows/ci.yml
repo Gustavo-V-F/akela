@@ -42,6 +42,7 @@ jobs:
       custody: ${{ steps.diff.outputs.custody }}
       openbao: ${{ steps.diff.outputs.openbao }}
       services: ${{ steps.diff.outputs.services }}
+      clock: ${{ steps.diff.outputs.clock }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -60,6 +61,7 @@ jobs:
           changed '^(ci/cert-custody/|\.github/workflows/)' && echo "custody=true" >>"$GITHUB_OUTPUT" || echo "custody=false" >>"$GITHUB_OUTPUT"
           changed '^(ci/openbao-cert\.sh|\.github/workflows/)' && echo "openbao=true" >>"$GITHUB_OUTPUT" || echo "openbao=false" >>"$GITHUB_OUTPUT"
           changed '^(ci/services/|\.github/workflows/)' && echo "services=true" >>"$GITHUB_OUTPUT" || echo "services=false" >>"$GITHUB_OUTPUT"
+          changed '^(ci/clock/|\.github/workflows/)' && echo "clock=true" >>"$GITHUB_OUTPUT" || echo "clock=false" >>"$GITHUB_OUTPUT"
 
   # Reads the e-CNPJ test certificate from OpenBao with GitHub's OIDC token; OpenBao accepts only main.
   # vault-action masks the values it reads; never print the decoded file.
@@ -163,3 +165,13 @@ jobs:
       - uses: actions/checkout@v7
       - shell: bash
         run: ci/services/run.sh
+
+  # A machine whose clock is a day wrong, and technical keys under a clock that goes back (WI-2026-12-11-002).
+  clock:
+    needs: changes
+    if: needs.changes.outputs.clock == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - run: ci/clock/run.sh
