@@ -102,7 +102,7 @@ The primary laptop must be the most stable one (plugged in, suspend disabled, e.
 
 ### Manual procedures
 
-Both procedures **create a new cluster from a copy and a new generation; never rewrite membership with `peers.json`.** Old nodes therefore cannot rejoin the new cluster without being reinstalled.
+Both procedures **create a new cluster from a copy and a new generation; never rewrite membership with `peers.json`.** Each generation has its own Raft port, so old nodes, which know only the old addresses, cannot reach the new cluster; a machine moves its old state aside before it joins (ADR-0010, Raft port per generation).
 
 **Take over as primary** (sole voter gone, offline): manager picks the laptop with the highest applied index → agent takes a backup (`/db/backup`, node running) → stops rqlite, moves old data aside (never deletes) → starts rqlite as a new single-node cluster → loads the copy with `/boot` → generates a **new generation** (mandatory: a new cluster restarts Raft indexes — confirmed with rqlite v9.4.5 — and the CDC Receiver would drop new events as duplicates) → when online: register the generation in the Central Registry, wipe the Cloud Node and add it to the new cluster → other laptops (replicas) wipe and rejoin without reconciliation → the old primary's data is compared with the new cluster, records only it has are inserted, then it is wiped and rejoins.
 

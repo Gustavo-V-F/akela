@@ -1,0 +1,54 @@
+#:schema ../schema/adr.schema.json
+
+[govctl]
+id = "ADR-0010"
+title = "Give each generation its own Raft port"
+status = "proposed"
+date = "2026-12-11"
+refs = [
+    "RFC-0001:C-MANUAL-RECOVERY",
+    "RFC-0001:C-MTLS",
+    "ADR-0001",
+]
+
+[content]
+context = """
+"Take over as primary" and Location disaster create a new cluster with a new generation, and a node still holding Raft state of the old cluster must not change it ([[RFC-0001:C-MANUAL-RECOVERY]]). Such a node is not rare: an old primary that was only suspended resumes still leading the old cluster, before its agent can act, and machines of a Location declared destroyed may come back.
+
+rqlite does not tell clusters apart. Raft follows the highest term and its messages carry no cluster identity, so a node that reaches the new cluster's Raft address can take its leadership or join it. Mutual TLS does not help as it stands ([[RFC-0001:C-MTLS]]): the old nodes' certificates stay trusted until they expire."""
+decision = """
+Each generation has its own Raft port, recorded with the generation. A new cluster listens only on its generation's port, so nodes of earlier generations, which know only the old addresses, cannot reach it.
+
+The agent keeps, next to its data, the generation it belongs to. Before joining a cluster of another generation, it moves its Raft state aside.
+
+How a port is chosen for a generation is left to implementation; it must not be one an earlier generation of the same Location used."""
+consequences = """
+Benefits: an old primary that resumes, and machines of a destroyed Location that come back, are cut off by the network itself, in every trust scheme and without internet. No person has to approve or sign anything again.
+
+Costs: a node of an old generation that tries to join on the new port is still accepted by rqlite, so the agent is what keeps it out. Every new generation needs a free port, and where the Cloud Node's port is opened in the cloud, it changes when its cluster is recreated."""
+
+[[content.alternatives]]
+text = "A Raft port per generation"
+status = "accepted"
+pros = [
+    "Old nodes cannot reach the new cluster",
+    "Works offline and in every trust scheme",
+]
+cons = ["The agent, not rqlite, keeps out an old node that tries to join"]
+
+[[content.alternatives]]
+text = "New certificates for each generation"
+status = "rejected"
+pros = ["The new cluster itself refuses old nodes at the TLS handshake"]
+cons = [
+    "Every machine must be approved again, or a new intermediate signed with the offline root",
+    "A takeover without internet cannot reach the cloud's CA",
+]
+rejection_reason = "It puts a manual signing or approval round on every recovery, and fails in the case it exists for: takeover without internet in the scheme with a CA in the cloud."
+
+[[content.alternatives]]
+text = "A cluster identity checked by rqlite on every Raft message"
+status = "rejected"
+pros = ["Old nodes are refused by rqlite itself"]
+cons = ["rqlite has no such feature; the step would wait on an upstream release"]
+rejection_reason = "Not available. It may be proposed to rqlite later as an improvement, without depending on it."
