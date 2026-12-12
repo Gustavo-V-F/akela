@@ -1,0 +1,75 @@
+#:schema ../schema/adr.schema.json
+
+[govctl]
+id = "ADR-0011"
+title = "Keep fiscal rules in per-country modules attached to the domain's actions"
+status = "proposed"
+date = "2026-12-12"
+refs = [
+    "RFC-0001:C-CONDITIONAL-WRITES",
+    "RFC-0002:C-REQUIRED-DATA",
+    "RFC-0002:C-SCOPE",
+]
+
+[content]
+context = """
+Each country has its own documents, taxes and required data, and Brazil is only the first. The domain (products, stock, sales, finance) must serve any country without knowing any, so that a country's rules can be added or replaced without touching it.
+
+Business rules run as single conditional statements or atomic batches, with no interactive transactions ([[RFC-0001:C-CONDITIONAL-WRITES]]), so a fiscal record written apart from the action that caused it could be missing after that action commits.
+
+Fiscal documents must also keep the facts of their issuance date: a document shows the address the buyer had that day, and a return uses the values of the original document."""
+decision = """
+Each domain action offers three points: before the action, inside its atomic batch, and after it commits. The fiscal module of the Location's country attaches to these points to check and require data, add its statements to the same batch, and act after the commit, such as transmitting to an authorizer.
+
+At each point the domain hands the module the facts of the action that the domain already holds, already resolved. The domain never collects personal data only because a module might use it. A module requires, as a pending item, any data its country's law demands that the domain does not hold, and stores it in its own tables ([[RFC-0002:C-REQUIRED-DATA]]).
+
+A module never reads the domain's tables. It stores its data, including the facts it used, in tables of its own, apart from the domain's. The domain knows no module, modules do not depend on each other, and each Location has one module active.
+
+The form of the points and of the facts they hand over is left to implementation."""
+consequences = """
+Benefits: a country's rules can be added or replaced without changing the domain, the domain can change how it stores data without affecting any module, and the tax calculation and domain specs can be written in either order. Fiscal data kept apart can be retained under its legal obligation while the domain deletes or anonymizes personal data on request.
+
+Costs: each domain action must offer the three points and assemble the facts it holds for them, even when no current country uses some of them."""
+
+[[content.alternatives]]
+text = "Per-country modules attached to the domain's actions, receiving the action's facts"
+status = "accepted"
+pros = [
+    "The domain stays free of any country's rules",
+    "The module keeps the facts of the issuance date, as the law requires",
+]
+cons = ["Every domain action must offer the points and assemble its facts"]
+
+[[content.alternatives]]
+text = "Modules read stable views of the domain's tables"
+status = "rejected"
+pros = ["A module can read any domain data at any time"]
+cons = [
+    "Each view must be maintained and versioned",
+    "A view shows today's data, not the facts of the issuance date",
+]
+rejection_reason = "The module would still need its own copy of the issuance-date facts, so the views add upkeep without removing that copy."
+
+[[content.alternatives]]
+text = "Modules call read functions of the domain"
+status = "rejected"
+pros = ["The contract is checked by the compiler"]
+cons = [
+    "Each new question from a module becomes a new domain function",
+    "Functions return today's data, not the facts of the issuance date",
+]
+rejection_reason = "It couples the domain's interface to every module's needs and still leaves the issuance-date copy to the module."
+
+[[content.alternatives]]
+text = "Modules consume domain events after the action commits"
+status = "rejected"
+pros = ["The domain does not wait for the module"]
+cons = ["The fiscal record is written outside the action's atomic batch"]
+rejection_reason = "An action could commit without its fiscal record, which atomic batches without interactive transactions cannot repair."
+
+[[content.alternatives]]
+text = "Fiscal rules inside the domain's operations"
+status = "rejected"
+pros = ["Simplest for a single country"]
+cons = ["Ties the domain to one country's law"]
+rejection_reason = "Every new country would change stock, sales and finance."

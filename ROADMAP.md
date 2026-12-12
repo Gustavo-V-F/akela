@@ -93,11 +93,11 @@ Done when installation works offline and the laptop is always demoted before it 
 
 ## 3. Location product
 
-**3.1 Tax calculation spec.** An RFC that defines, for Brazil, the data each operation must provide and the taxes that result from it: ICMS, ISS, IPI, CBS, IBS and IS; every tax regime, specific regime and differentiated regime of the fiscal core; and rates and rules as effective-dated data. It comes before the domain spec, which needs to know the data each operation must collect.
+**3.1 Tax calculation spec.** An RFC that defines for Brazil the facts each fiscal operation needs and the taxes that result from them, correct for every date from 2027-01-01: ICMS, ISS, IPI, CBS, IBS and IS; every tax regime, specific regime and differentiated regime of the fiscal core. Rates, shares and rules are effective-dated data, so each operation is calculated with the rules in force on its date. Rules no longer in force on 2027-01-01 are left out. Brazil's fiscal rules form a module attached to the domain's actions, with its data stored apart from the domain's, so another country's module can replace it without touching the domain (ADR-0011, fiscal modules).
 
-Done when the RFC is normative.
+Done when the RFC covers every scenario: every operation type, tax regime, specific regime and differentiated regime has a worked case whose result matches the law and, for CBS, IBS and IS, the Receita Federal reference calculators. Only then is the RFC finalized as normative; until then it stays a draft.
 
-**3.2 Domain spec.** Products, stock, sales, finance and hierarchical access. Each operation gets its rules, its required data and the fiscal document it produces. Also defines the readable-code details left open by RFC-0001 (Location core architecture): the Location code, the type letters, the sequence width, what happens when a sequence overflows, and the normal generation format without a Central Registry.
+**3.2 Domain spec.** Products, stock, sales, finance and hierarchical access, with no fiscal rule of any country. Each action offers points where a country's fiscal module can check and require data before it, add its statements to the action's atomic batch, and act after it commits, and hands the module the facts of the action that the domain already holds. Also defines the readable-code details left open by RFC-0001 (Location core architecture): the Location code, the type letters, the sequence width, what happens when a sequence overflows, and the normal generation format without a Central Registry.
 
 **3.3 Identity and permissions at the Location.** Akela is local-first: users, password hashes and hierarchical permissions live in the Location Cluster, and the Location app validates login locally, online or offline. A user may exist only at the Location. Keycloak is optional and only for cloud access; how a local user links to a cloud identity is decided here.
 
