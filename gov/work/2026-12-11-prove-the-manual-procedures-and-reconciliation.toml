@@ -1,0 +1,93 @@
+#:schema ../schema/work.schema.json
+
+[govctl]
+id = "WI-2026-12-11-003"
+title = "Prove the manual procedures and reconciliation"
+status = "active"
+created = "2026-12-11"
+started = "2026-12-11"
+refs = [
+    "RFC-0001:C-MANUAL-RECOVERY",
+    "RFC-0001:C-READABLE-CODES",
+    "RFC-0001:C-LEADER-AUTHORITY",
+    "RFC-0001:C-CONDITIONAL-WRITES",
+    "ADR-0001",
+]
+
+[content]
+description = """Prove, before any product code, that a Location whose sole voter is gone can be recovered by "Take over as primary", that a destroyed Location can be recovered from its Cloud Node, and that the old primary's records are reconciled into the new cluster without loss. The "Take over as primary" button and the cloud's disaster declaration are out of scope; the steps are driven by test code."""
+
+[[content.acceptance_criteria]]
+text = '"Take over as primary" is refused while the Location Cluster has a majority.'
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = """"Take over as primary" is refused without a manager's credentials."""
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = 'Before confirmation, "Take over as primary" shows the applied index of each reachable laptop.'
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = '"Take over as primary" creates a new single-node cluster from a copy of the chosen laptop, and that cluster accepts writes.'
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "The new cluster's generation is the previous generation followed by the taking machine's code (e.g. `G1M07`)."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "The taking laptop's previous data is moved aside, not deleted."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "A node still holding Raft state of the old cluster is refused by the new cluster."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "That node joins the new cluster after its Raft state is reset."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "Readable codes issued after takeover carry the new generation and never repeat a code of the old generation."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = 'The "last unit" example: a sale of the last unit confirmed only on the suspended old primary is in the new cluster after reconciliation.'
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "A record changed on the old primary after the copy was taken carries that change in the new cluster after reconciliation."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "A record whose reconciliation would break a business rule (the same last unit sold on both sides) is not applied and is shown to a manager."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "After reconciliation, no record of the old primary is lost."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "A new cluster is created from the Cloud Node's copy with a new generation, and it accepts writes."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "Nodes of the destroyed Location's cluster are refused by the new cluster."
+status = "pending"
+category = "chore"
