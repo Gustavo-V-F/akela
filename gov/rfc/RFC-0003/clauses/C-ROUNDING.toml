@@ -1,0 +1,15 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-ROUNDING"
+title = "Rounding"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+Every published number MUST be rounded once, when calculated: amounts and bases to 2 decimal places, rates to 4. The rounded number MUST be the one used in the calculations that follow: each tax amount MUST be the base times the published rate, rounded to 2 decimal places.
+
+The IBS amount of an item MUST equal the sum of its UF and municipal amounts, and each total of an operation MUST equal the sum of the corresponding amounts of its items.
+
+Ties MUST be rounded to the even digit (ABNT NBR 5891), as the Receita Federal reference calculators do."""

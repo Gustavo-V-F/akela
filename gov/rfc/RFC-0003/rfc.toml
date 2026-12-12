@@ -18,7 +18,16 @@ clauses = [
 
 [[sections]]
 title = "Specification"
-clauses = ["clauses/C-EFFECTIVE-DATING.toml"]
+clauses = [
+    "clauses/C-EFFECTIVE-DATING.toml",
+    "clauses/C-CLASSIFICATION.toml",
+    "clauses/C-CBS-IBS-TAXABLE-EVENT.toml",
+    "clauses/C-CBS-IBS-PLACE.toml",
+    "clauses/C-CBS-IBS-BASE.toml",
+    "clauses/C-CBS-IBS-RATES.toml",
+    "clauses/C-ROUNDING.toml",
+    "clauses/C-WORKED-CASES.toml",
+]
 
 [[changelog]]
 version = "0.1.0"

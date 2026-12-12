@@ -1,0 +1,13 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-CBS-IBS-TAXABLE-EVENT"
+title = "CBS and IBS taxable event"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+The taxable event date of CBS and IBS MUST be the moment of supply of the goods or services, even when the supply is continuous or fractional, except where LC 214/2025 art. 10 sets another moment, such as the start of a passenger transport or the end of a service. For continuous or fractional supply, it MUST be the first of the date the payment falls due and the date it is paid.
+
+An advance paid before the supply MUST be taxed on each parcel, with the fiscal data valid on the earlier of its document's date and its payment date. At the supply, the taxes MUST be calculated on the full value, less the taxes already due on the advances."""

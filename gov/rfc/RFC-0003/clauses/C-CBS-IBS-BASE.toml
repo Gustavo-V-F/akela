@@ -1,0 +1,15 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-CBS-IBS-BASE"
+title = "CBS and IBS calculation base"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+The CBS and IBS base MUST be the value of the operation: the whole amount the supplier charges on any account, including adjustment surcharges, interest, fines and charges, conditional discounts, freight charged as part of the value when the supplier carries the goods or has them carried on its behalf, taxes, public prices and tariffs levied on the operation or borne by the supplier (IS included), and any other amount charged or received as part of the value, such as insurance and fees.
+
+The base MUST exclude the CBS and IBS of the operation, IPI, unconditional discounts (shown on the document and not depending on a later event), reimbursements of amounts paid in operations on behalf of another (conta e ordem) or in another's name when their documents are issued in that other party's name, the ICMS and ISS of the operation, and the public-lighting contribution (COSIP).
+
+When the operation has no value or no set value, its value is not in money, or the parties are related, the base MUST be the market value. A value in foreign currency MUST be converted at the Banco Central do Brasil exchange rate the regulation sets. The base of a return or cancellation MUST be the base of the original operation."""

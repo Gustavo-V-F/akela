@@ -1,0 +1,17 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-CBS-IBS-RATES"
+title = "CBS and IBS rates"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+The CBS rate MUST be the rate of the União, and the IBS rate the sum of the rate of the UF and the rate of the municipality of the place of the operation. In the Distrito Federal both IBS rates MUST be those of the Distrito Federal, and in Fernando de Noronha the municipal rate MUST be that of the State of Pernambuco. Each rate MUST be the one set by that entity's own law, either as the reference rate plus or minus a number of percentage points or as a rate of its own, and the reference rate when the entity has set none.
+
+For taxable events from 2027-01-01 to 2028-12-31, the UF and municipal IBS rates MUST be the transition rates the law sets, whatever the entities' own laws set, and the CBS rate MUST be the rate of the União minus the transition reduction the law sets. For fuels under their specific regime, the CBS rate MUST NOT be reduced, and the transition IBS rates MUST apply to the value of the operation when the CBS is levied.
+
+A rate reduction from a regime MUST apply to each entity's rate as defined above, transition rates and reduction included, except where the law sets a single national rate for the classification.
+
+Issuers under Simples Nacional that pay CBS and IBS within it, and MEI issuers, MUST follow the rules of their regime instead of this clause."""

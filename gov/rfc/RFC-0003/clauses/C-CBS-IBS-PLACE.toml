@@ -1,0 +1,13 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-CBS-IBS-PLACE"
+title = "CBS and IBS place of the operation"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+The place of the operation MUST be determined as LC 214/2025 art. 11 provides, and the IBS rates MUST be those of the UF and the municipality of that place, or of the Distrito Federal when the place is there.
+
+For goods, the place MUST be where they are delivered or made available to the buyer; in a non-presential sale, the final destination the buyer indicates. For a supply with no specific place in that article, it MUST be the buyer's main domicile in Brazil, or the recipient's when the buyer does not reside in Brazil."""

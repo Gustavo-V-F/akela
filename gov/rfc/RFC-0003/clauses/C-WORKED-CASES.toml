@@ -1,0 +1,15 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-WORKED-CASES"
+title = "Worked cases"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+Every rule of this RFC MUST have at least one worked case, and the fiscal module's result for it MUST equal the case's result.
+
+Every cClassTrib of the national table valid on or after 2027-01-01 MUST have at least one worked case for CBS and IBS, and, when it applies to IS, for IS. The result of each such case MUST equal the one the Receita Federal reference calculators give for the same facts and dates.
+
+When a rule or a classification changes, its worked cases MUST be updated before the change takes effect."""
