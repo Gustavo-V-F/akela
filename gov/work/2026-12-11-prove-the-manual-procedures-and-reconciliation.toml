@@ -12,6 +12,7 @@ refs = [
     "RFC-0001:C-LEADER-AUTHORITY",
     "RFC-0001:C-CONDITIONAL-WRITES",
     "ADR-0001",
+    "ADR-0010",
 ]
 
 [content]
@@ -48,12 +49,12 @@ status = "pending"
 category = "chore"
 
 [[content.acceptance_criteria]]
-text = "A node still holding Raft state of the old cluster is refused by the new cluster."
+text = "An old primary that resumes with Raft state of the old cluster does not change the new cluster's Leader, membership or data."
 status = "pending"
 category = "chore"
 
 [[content.acceptance_criteria]]
-text = "That node joins the new cluster after its Raft state is reset."
+text = "A machine holding Raft state of the old cluster moves it aside before it joins the new cluster, and then joins."
 status = "pending"
 category = "chore"
 
@@ -88,6 +89,6 @@ status = "pending"
 category = "chore"
 
 [[content.acceptance_criteria]]
-text = "Nodes of the destroyed Location's cluster are refused by the new cluster."
+text = "Machines of the destroyed Location that come back do not change the new cluster's Leader, membership or data."
 status = "pending"
 category = "chore"
