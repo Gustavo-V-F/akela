@@ -36,6 +36,7 @@ from recover import (
     nodes_of,
     query,
     reconcile,
+    rejoin,
     sale,
     take_over,
     wait,
@@ -50,7 +51,7 @@ class Cable(threading.Thread):
 
     def __init__(self, node):
         super().__init__(daemon=True)
-        self.node, self.plugged, self.open = node, True, []
+        self.node, self.target, self.plugged, self.open = node, node.raft, True, []
         self.server = socket.create_server(("127.0.0.1", node.adv))
         self.server.settimeout(0.2)
         self.closed = threading.Event()
@@ -65,7 +66,7 @@ class Cable(threading.Thread):
                 inbound.close()
                 continue
             try:
-                outbound = socket.create_connection(("127.0.0.1", self.node.raft), timeout=2)
+                outbound = socket.create_connection(("127.0.0.1", self.target), timeout=2)
             except OSError:
                 inbound.close()
                 continue
@@ -175,21 +176,21 @@ class Takeover(Recovery):
 
     def take_over(self):
         self.suspend_primary()
-        return take_over(self.l1, [self.l1, self.l2], "manager", PASSWORD)
+        return take_over(self.l1, [self.l1, self.l2], "manager", PASSWORD, 4114)
 
     def reconcile(self, copy):
-        self.p.resume()  # l1 stays unplugged, so the old primary cannot reach it
+        self.p.resume()
         return reconcile(self.p, copy, self.l1, self.reader)
 
     def test_takeover_refused_with_majority(self):
         with self.assertRaises(Refused):
-            take_over(self.l1, [self.p, self.l1, self.l2], "manager", PASSWORD)
+            take_over(self.l1, [self.p, self.l1, self.l2], "manager", PASSWORD, 4114)
         self.assertFalse(os.path.exists(f"{self.l1.dir}.before-G1M07"))
 
     def test_takeover_refused_without_manager_credentials(self):
         self.suspend_primary()
         with self.assertRaises(Refused):
-            take_over(self.l1, [self.l1, self.l2], "manager", "wrong password")
+            take_over(self.l1, [self.l1, self.l2], "manager", "wrong password", 4114)
         self.assertFalse(os.path.exists(f"{self.l1.dir}.before-G1M07"))
         self.assertIsNone(self.l1.process.poll())
 
@@ -214,13 +215,13 @@ class Takeover(Recovery):
     def test_takeover_moves_previous_data_aside(self):
         self.suspend_primary()
         before = set(os.listdir(self.l1.dir))
-        take_over(self.l1, [self.l1, self.l2], "manager", PASSWORD)
+        take_over(self.l1, [self.l1, self.l2], "manager", PASSWORD, 4114)
         self.assertTrue(before)
         self.assertLessEqual(before, set(os.listdir(f"{self.l1.dir}.before-G1M07")))
 
-    def test_old_primary_with_old_raft_state_refused(self):
+    def test_old_primary_that_resumes_changes_nothing(self):
         self.take_over()
-        self.l1.cable.plug()
+        self.l1.cable.plug()  # the old Raft address of l1 answers again, but nothing listens behind it
         self.p.resume()  # wakes up still leading the old cluster
         time.sleep(15)
         self.assertEqual(leader_of(self.l1), "l1")
@@ -229,26 +230,17 @@ class Takeover(Recovery):
         self.assertEqual(query(self.l1, "SELECT id FROM sale WHERE id = 'S1'"), [])
         self.assertEqual(query(self.l1, GENERATION), [["G1M07"]])
 
-    def test_old_replica_with_old_raft_state_refused(self):
+    def test_machine_with_old_state_moves_it_aside_then_joins(self):
         self.take_over()
-        self.l1.cable.plug()
         self.l2.cable.plug()
-        self.l2.stop()
-        self.l2.start(join=self.l1, voter=False)
-        time.sleep(15)
-        self.assertEqual(leader_of(self.l1), "l1")
-        self.assertEqual(nodes_of(self.l1), {"l1"})
-
-    def test_node_joins_after_raft_state_reset(self):
-        self.take_over()
-        self.l1.cable.plug()
-        self.l2.cable.plug()
-        self.l2.stop()
-        os.rename(self.l2.dir, f"{self.l2.dir}.before-G1M07")
-        self.l2.start(join=self.l1, voter=False)
+        before = set(os.listdir(self.l2.dir))
+        rejoin(self.l2, self.l1, 4124)
+        self.assertTrue(before)
+        self.assertLessEqual(before, set(os.listdir(f"{self.l2.dir}.before-G1M07")))
         wait(30, lambda: "l2" in nodes_of(self.l1), "l2 to join")
         wait(30, lambda: caught_up(self.l2, self.l1), "l2 to catch up")
         self.assertEqual(query(self.l2, GENERATION, level="none"), [["G1M07"]])
+        self.assertEqual(leader_of(self.l1), "l1")
 
     def test_codes_after_takeover_carry_new_generation(self):
         self.take_over()
@@ -311,15 +303,15 @@ class Disaster(Recovery):
         wait(30, lambda: not has_majority([self.cloud]), "the majority to be gone")
 
     def test_new_cluster_from_cloud_node_copy(self):
-        disaster(self.cloud, "G2")
+        disaster(self.cloud, "G2", 4134)
         self.assertEqual(leader_of(self.cloud), "cloud")
         self.assertEqual(nodes_of(self.cloud), {"cloud"})
         self.assertEqual(query(self.cloud, GENERATION), [["G2"]])
         must(execute(self.cloud, sale("S2", "Y", "cloud")))
         self.assertEqual(query(self.cloud, "SELECT stock FROM item WHERE id = 'Y'"), [[3]])
 
-    def test_nodes_of_destroyed_location_refused(self):
-        disaster(self.cloud, "G2")
+    def test_machines_of_destroyed_location_change_nothing(self):
+        disaster(self.cloud, "G2", 4134)
         self.p.start()  # both come back with the old cluster's state, a majority of its voters
         self.l1.start()
         try:

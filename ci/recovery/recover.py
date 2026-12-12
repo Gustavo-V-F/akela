@@ -178,8 +178,9 @@ def candidates(nodes):
     return shown
 
 
-def rebuild(node, generation):
-    """Turns the node into a new single-node cluster from a copy of its own data. Returns the copy."""
+def rebuild(node, generation, port):
+    """Turns the node into a new single-node cluster from a copy of its own data, on the new
+    generation's Raft port. Returns the copy."""
     copy = call(node, "/db/backup?noleader", timeout=30)
     if not copy.startswith(b"SQLite format 3"):
         raise ValueError("the backup is not a SQLite file")
@@ -188,6 +189,7 @@ def rebuild(node, generation):
         f.write(copy)
     node.stop()
     os.rename(node.dir, f"{node.dir}.before-{generation}")  # moved aside, never deleted
+    node.raft = node.adv = port
     node.start()
     wait(30, lambda: leader_of(node) == node.name, f"{node.name} to lead its new cluster")
     call(node, "/boot", raw=copy, timeout=60)
@@ -195,7 +197,7 @@ def rebuild(node, generation):
     return path
 
 
-def take_over(laptop, reachable, manager, password):
+def take_over(laptop, reachable, manager, password, port):
     if has_majority(reachable):
         raise Refused("the Location Cluster has a majority")
     rows = query(laptop, "SELECT salt, hash FROM manager WHERE name = ?", manager, level="none")
@@ -203,13 +205,25 @@ def take_over(laptop, reachable, manager, password):
         raise Refused("wrong manager credentials")
     [[previous]] = query(laptop, "SELECT value FROM setting WHERE name = 'generation'", level="none")
     [[code]] = query(laptop, "SELECT code FROM machine WHERE name = ?", laptop.name, level="none")
-    return rebuild(laptop, previous + code)
+    return rebuild(laptop, previous + code, port)
 
 
-def disaster(cloud, generation):
+def disaster(cloud, generation, port):
     """The Cloud Node's copy becomes a new cluster in the cloud, with the generation the Central
     Registry issued."""
-    return rebuild(cloud, generation)
+    return rebuild(cloud, generation, port)
+
+
+def rejoin(node, leader, port):
+    """What the agent does before joining a cluster: if its data belongs to another generation, it
+    moves that data aside first. Then it joins as a replica on the generation's Raft port."""
+    [[current]] = query(leader, "SELECT value FROM setting WHERE name = 'generation'")
+    mine = query(node, "SELECT value FROM setting WHERE name = 'generation'", level="none")
+    node.stop()
+    if mine != [[current]]:
+        os.rename(node.dir, f"{node.dir}.before-{current}")
+    node.raft = node.adv = port
+    node.start(join=leader, voter=False)
 
 
 SALES = (
