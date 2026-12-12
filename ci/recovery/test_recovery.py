@@ -2,8 +2,10 @@
 product code: real rqlite nodes on loopback, one per machine.
 
 Takeover: a Location of laptops whose primary laptop "p" is the sole voter, with two replicas.
-Before "p" is suspended, "l2" falls behind, then "l1" too, so the primary alone holds the sale of
-the last unit of item X ("the last unit" example), a changed buyer and twenty new buyers.
+Before "p" is suspended, "l2" is cut off, then "l1" too, so the primary alone holds the sale of
+the last unit of item X ("the last unit" example), a changed buyer and twenty new buyers. A cut is a
+cable unplugged: each node's Raft traffic passes through a proxy that can stop forwarding. A
+stopped process would not do, because the kernel keeps what was sent to it and delivers it later.
 
 Disaster: "p" and "l1" vote together with the Cloud Node, and both machines are destroyed.
 """
@@ -11,7 +13,9 @@ Disaster: "p" and "l1" vote together with the Cloud Node, and both machines are 
 import json
 import os
 import shutil
+import socket
 import tempfile
+import threading
 import time
 import unittest
 import uuid
@@ -41,6 +45,67 @@ PASSWORD = "manager password"
 GENERATION = "SELECT value FROM setting WHERE name = 'generation'"
 
 
+class Cable(threading.Thread):
+    """Forwards the node's advertised Raft port to its real one while plugged."""
+
+    def __init__(self, node):
+        super().__init__(daemon=True)
+        self.node, self.plugged, self.open = node, True, []
+        self.server = socket.create_server(("127.0.0.1", node.adv))
+        self.server.settimeout(0.2)
+        self.closed = threading.Event()
+
+    def run(self):
+        while not self.closed.is_set():
+            try:
+                inbound, _ = self.server.accept()
+            except OSError:
+                continue
+            if not self.plugged:
+                inbound.close()
+                continue
+            try:
+                outbound = socket.create_connection(("127.0.0.1", self.node.raft), timeout=2)
+            except OSError:
+                inbound.close()
+                continue
+            outbound.settimeout(None)
+            self.open += [inbound, outbound]
+            for a, b in (inbound, outbound), (outbound, inbound):
+                threading.Thread(target=self.pump, args=(a, b), daemon=True).start()
+
+    def pump(self, source, target):
+        try:
+            while data := source.recv(65536):
+                target.sendall(data)
+        except OSError:
+            pass
+        for s in source, target:
+            try:
+                s.shutdown(socket.SHUT_RDWR)
+            except OSError:
+                pass
+
+    def unplug(self):
+        self.plugged = False
+        for s in self.open:
+            try:
+                s.shutdown(socket.SHUT_RDWR)
+            except OSError:
+                pass
+            s.close()
+        self.open = []
+
+    def plug(self):
+        self.plugged = True
+
+    def close(self):
+        self.closed.set()
+        self.unplug()
+        self.server.close()
+        self.join()
+
+
 class Recovery(unittest.TestCase):
     def setUp(self):
         self.home = tempfile.mkdtemp()
@@ -49,6 +114,9 @@ class Recovery(unittest.TestCase):
 
     def node(self, name, port):
         node = Node(name, port, self.home)
+        node.cable = Cable(node)
+        node.cable.start()
+        self.addCleanup(node.cable.close)
         self.addCleanup(node.kill)
         self.started.append(node)
         return node
@@ -92,10 +160,10 @@ class Takeover(Recovery):
         for replica in self.l1, self.l2:
             replica.start(join=self.p, voter=False)
         wait(30, lambda: caught_up(self.l1, self.p) and caught_up(self.l2, self.p), "the replicas")
-        self.l2.suspend()
+        self.l2.cable.unplug()
         must(execute(self.p, [["INSERT INTO buyer VALUES ('B0', '0')"]]))
         wait(30, lambda: caught_up(self.l1, self.p), "l1")
-        self.l1.suspend()
+        self.l1.cable.unplug()
         # Only the primary has what follows.
         must(execute(self.p, sale("S1", "X", "p")))
         must(execute(self.p, [["UPDATE buyer SET phone = '2' WHERE id = 'B'"]]))
@@ -103,8 +171,6 @@ class Takeover(Recovery):
 
     def suspend_primary(self):
         self.p.suspend()
-        self.l1.resume()
-        self.l2.resume()
         wait(30, lambda: not has_majority([self.l1, self.l2]), "the majority to be gone")
 
     def take_over(self):
@@ -112,12 +178,10 @@ class Takeover(Recovery):
         return take_over(self.l1, [self.l1, self.l2], "manager", PASSWORD)
 
     def reconcile(self, copy):
-        self.p.resume()
+        self.p.resume()  # l1 stays unplugged, so the old primary cannot reach it
         return reconcile(self.p, copy, self.l1, self.reader)
 
     def test_takeover_refused_with_majority(self):
-        self.l1.resume()
-        self.l2.resume()
         with self.assertRaises(Refused):
             take_over(self.l1, [self.p, self.l1, self.l2], "manager", PASSWORD)
         self.assertFalse(os.path.exists(f"{self.l1.dir}.before-G1M07"))
@@ -156,6 +220,7 @@ class Takeover(Recovery):
 
     def test_old_primary_with_old_raft_state_refused(self):
         self.take_over()
+        self.l1.cable.plug()
         self.p.resume()  # wakes up still leading the old cluster
         time.sleep(15)
         self.assertEqual(leader_of(self.l1), "l1")
@@ -166,6 +231,8 @@ class Takeover(Recovery):
 
     def test_old_replica_with_old_raft_state_refused(self):
         self.take_over()
+        self.l1.cable.plug()
+        self.l2.cable.plug()
         self.l2.stop()
         self.l2.start(join=self.l1, voter=False)
         time.sleep(15)
@@ -174,6 +241,8 @@ class Takeover(Recovery):
 
     def test_node_joins_after_raft_state_reset(self):
         self.take_over()
+        self.l1.cable.plug()
+        self.l2.cable.plug()
         self.l2.stop()
         os.rename(self.l2.dir, f"{self.l2.dir}.before-G1M07")
         self.l2.start(join=self.l1, voter=False)

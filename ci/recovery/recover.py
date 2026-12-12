@@ -44,20 +44,22 @@ class Refused(Exception):
 
 
 class Node:
-    """One rqlited on loopback: HTTP on `port`, Raft on `port + 1`."""
+    """One rqlited on loopback: HTTP on `port`, Raft on `port + 1`. The other nodes reach its Raft port
+    through `port + 2`, where the tests may put a cable they can unplug."""
 
     def __init__(self, name, port, home):
-        self.name, self.http, self.raft, self.home = name, port, port + 1, home
+        self.name, self.http, self.raft, self.adv, self.home = name, port, port + 1, port + 2, home
         self.dir = f"{home}/{name}"
         self.url = f"http://127.0.0.1:{port}"
         self.process = None
 
     def start(self, join=None, voter=True):
-        flags = ["-join", f"127.0.0.1:{join.raft}"] + ([] if voter else ["-raft-non-voter"]) if join else []
+        flags = ["-join", f"127.0.0.1:{join.adv}"] + ([] if voter else ["-raft-non-voter"]) if join else []
         with open(f"{self.home}/{self.name}.log", "a") as log:
             self.process = subprocess.Popen(
                 ["rqlited", "-node-id", self.name, "-http-addr", f"127.0.0.1:{self.http}"]
-                + ["-raft-addr", f"127.0.0.1:{self.raft}", *flags, self.dir],
+                + ["-raft-addr", f"127.0.0.1:{self.raft}", "-raft-adv-addr", f"127.0.0.1:{self.adv}"]
+                + [*flags, self.dir],
                 stdout=log,
                 stderr=log,
             )
@@ -118,6 +120,8 @@ def nodes_of(node):
 
 def query(node, sql, *args, level="strong", timeout=5):
     answer = json.loads(call(node, f"/db/query?level={level}", [[sql, *args]], timeout=timeout))
+    if answer.get("error") or not answer.get("results"):
+        raise ValueError(answer)
     result = answer["results"][0]
     if "error" in result:
         raise ValueError(result["error"])
