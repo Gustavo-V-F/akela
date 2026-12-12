@@ -1,0 +1,15 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-SCOPE"
+title = "Scope"
+kind = "informative"
+status = "active"
+
+[content]
+text = """
+This RFC specifies how Akela's Brazil fiscal module calculates the taxes of an operation from the facts the operation provides: which taxes apply, and the base, rate and amount of each, for every operation whose taxable event date falls on or after 2027-01-01.
+
+It covers ICMS, including tax substitution, the rate difference between UFs and the state poverty funds; ISS; IPI; CBS; IBS, with its state and municipal shares; and IS. It covers every tax regime (regular, Simples Nacional, including the option to pay CBS and IBS outside it, and MEI), every specific regime and every differentiated regime the law defines for these taxes, and split payment.
+
+Out of scope, specified elsewhere: issuing and transmitting documents ([[RFC-0002]]); the domain's actions and how the module attaches to them; other countries. Out of scope entirely: rules in force only before 2027-01-01, including the 2026 test phase of CBS and IBS; the calculation of PIS and Cofins; import declarations filed in government systems (Duimp, DIR). An operation that refers to a document issued before 2027-01-01, by others or by the issuer itself, such as a return, the return of goods sent for repair or demonstration, or the resale of goods bought with tax substitution, cites that document's access key and copies the values it needs from its XML; no rule in force only before 2027-01-01 is applied. Terms are defined in [[RFC-0003:C-TERMS]]."""

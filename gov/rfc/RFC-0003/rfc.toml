@@ -1,0 +1,26 @@
+#:schema ../../schema/rfc.schema.json
+
+[govctl]
+id = "RFC-0003"
+title = "Brazil tax calculation"
+version = "0.1.0"
+status = "draft"
+phase = "spec"
+owners = ["@Gustavo-V-F"]
+created = "2026-12-12"
+
+[[sections]]
+title = "Summary"
+clauses = [
+    "clauses/C-SCOPE.toml",
+    "clauses/C-TERMS.toml",
+]
+
+[[sections]]
+title = "Specification"
+clauses = ["clauses/C-EFFECTIVE-DATING.toml"]
+
+[[changelog]]
+version = "0.1.0"
+date = "2026-12-12"
+notes = "Initial draft"

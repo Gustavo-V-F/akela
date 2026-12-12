@@ -9,6 +9,7 @@ refs = [
     "RFC-0001:C-CONDITIONAL-WRITES",
     "RFC-0002:C-REQUIRED-DATA",
     "RFC-0002:C-SCOPE",
+    "RFC-0003",
 ]
 
 [content]

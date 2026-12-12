@@ -1,0 +1,17 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-TERMS"
+title = "Terms"
+kind = "informative"
+status = "active"
+
+[content]
+text = """
+- **Fiscal module**: the part of the Location app that applies one country's fiscal rules to the domain's actions, with its data kept apart from the domain's; this RFC concerns Brazil's.
+- **Facts**: what an operation provides for a calculation: its parties, its goods and services with their quantities and values, its places and dates, and the data the module required for it.
+- **Taxable event date**: the date on which the law deems a tax's taxable event to occur for an operation (momento da ocorrência do fato gerador); it may differ between taxes of the same operation.
+- **Fiscal data**: the rates, shares, base reductions, exemptions, thresholds, tables and transition rules a calculation uses.
+- **Validity period**: the first day on which an item of fiscal data applies and, when known, the last.
+- **Result**: the taxes that apply to an operation, with the base, rate and amount of each.
+- **Worked case**: a set of facts and dates stored with the result the law gives for them, checked against the law and, for CBS, IBS and IS, against the Receita Federal reference calculators."""

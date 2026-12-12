@@ -1,0 +1,23 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-EFFECTIVE-DATING"
+title = "Effective-dated fiscal data"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+Every item of fiscal data MUST have a validity period. No rate, share, base reduction, exemption, threshold or transition rule MAY be fixed in the fiscal module's code.
+
+Each tax of an operation MUST be calculated with the fiscal data valid on that tax's taxable event date.
+
+A calculation whose taxable event date falls before 2027-01-01 MUST be refused, with a message saying that the date is not supported.
+
+When fiscal data a calculation needs is not available for its date, the calculation MUST be refused and MUST name the missing data. It MUST NOT use fiscal data valid on another date instead.
+
+The same facts with the same fiscal data MUST give the same result.
+
+A change to fiscal data MUST NOT change the result stored for an operation already calculated.
+
+Fiscal data MUST be available at the Location, so that a calculation needs no internet."""
