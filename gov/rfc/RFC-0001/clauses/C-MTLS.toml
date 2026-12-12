@@ -13,4 +13,6 @@ Every rqlite connection, node-to-node and client-to-node, MUST use TLS with clie
 
 A connection without a certificate trusted by the Location's trust scheme, or with a blocked machine's certificate, MUST be refused.
 
-Each Akela component MUST use its own rqlite user, and that user MUST be refused every rqlite permission the component does not use."""
+Each Akela component MUST use its own rqlite user, and that user MUST be refused every rqlite permission the component does not use.
+
+A node whose clock is up to one day behind the clock of the machine that issued a certificate MUST still accept that certificate. A machine whose clock is up to one day wrong MUST still be able to join the Location Cluster and vote."""
