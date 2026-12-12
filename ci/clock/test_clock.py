@@ -54,8 +54,10 @@ class Keys(unittest.TestCase):
         before = [keys.stdout.readline().strip() for _ in range(n)]
         clock.write_text("2026-12-10 12:00:00")  # a day back, and stopped there
         after, _ = keys.communicate("go\n")
-        self.check(before + after.split(), 2 * n)
-        self.assertLess(after.split()[0], before[0])  # the new keys did take the earlier time
+        keys = before + after.split()
+        self.check(keys, 2 * n)
+        # The uuid crate holds the last time instead of going back, so the keys also stay in order.
+        self.assertEqual(keys, sorted(keys))
 
     def test_two_machines_on_a_stopped_clock_repeat_no_key(self):
         clock = pathlib.Path(tempfile.mkdtemp(dir=WORK)) / "clock"
