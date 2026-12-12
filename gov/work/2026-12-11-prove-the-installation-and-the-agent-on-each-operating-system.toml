@@ -3,9 +3,10 @@
 [govctl]
 id = "WI-2026-12-11-002"
 title = "Prove the installation and the agent on each operating system"
-status = "active"
+status = "done"
 created = "2026-12-11"
 started = "2026-12-11"
+completed = "2026-12-11"
 refs = [
     "RFC-0001:C-DEPARTURE",
     "RFC-0001:C-VOTER-SELECTION",
