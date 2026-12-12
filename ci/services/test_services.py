@@ -393,7 +393,9 @@ class Boot(unittest.TestCase):
     @unittest.skipUnless(SYSTEM == "Windows", "Windows")
     def test_windows(self):
         # Nano Server: the smallest Windows image; its cmd.exe stays open while it has a terminal.
-        inside = self.container("-it", "mcr.microsoft.com/windows/nanoserver:ltsc2025")
+        # Its default user may not manage services.
+        image = "mcr.microsoft.com/windows/nanoserver:ltsc2025"
+        inside = self.container("-it", "--user", "ContainerAdministrator", image)
         for cmd in *WINDOWS_SERVICE, ["sc.exe", "start", "akela-agent"]:
             run(*inside, *cmd)
         self.check(inside, lambda: run("docker", "restart", "boot"))
