@@ -145,10 +145,16 @@ def unplug(test):
     elif SYSTEM == "Darwin":
         ups = subprocess.Popen([str(PROGRAMS / "ups")], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
         test.addCleanup(ups.kill)
-        for state in "ac", "battery":
+
+        def set_state(state):
             ups.stdin.write(state + "\n")
             ups.stdin.flush()
             test.assertEqual(ups.stdout.readline().strip(), f"{state}: 0")
+
+        # The fake UPS outlived its helper and kept the Mac on battery for the next tests.
+        test.addCleanup(set_state, "ac")
+        for state in "ac", "battery":
+            set_state(state)
     else:
         test.skipTest("a Windows runner cannot be unplugged, nor given a fake battery without a restart")
 
