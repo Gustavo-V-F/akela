@@ -1,0 +1,20 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-URBAN-REHABILITATION"
+title = "Urban rehabilitation"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+For projects of urban rehabilitation of historic zones and of critical areas of urban recovery and reconversion, delimited by municipal or district law and approved by the tripartite committee, the CBS and IBS rates MUST be reduced by the percentage the law sets on:
+
+1. architectural, urban, landscape, environmental, ecological, engineering, infrastructure and risk mitigation design services and their detailed designs;
+2. execution of civil construction works and services of buildings, urbanization, infrastructure and similar works, by administration, management, coordination, contract or subcontract, including auxiliary or complementary services typical of civil construction;
+3. repair, restoration, conservation and renovation of real estate;
+4. engineering, surveying, digital mapping, scanning and modelling, models, soil probing, foundations, geology, urban planning, maintenance, environmental performance, climate efficiency, cleaning, environment and sanitation services, and complementary designs of electrical, hydraulic, fire prevention and structural installations;
+5. the first sale by the owner of real estate in the rehabilitated zones within the period the law sets from the occupancy permit (habite-se);
+6. the lease of real estate in the rehabilitated zones during the period the law sets from the occupancy permit, with the larger reduction the law sets for leases.
+
+The services of items 1 to 4 MUST have the reduction only up to the completion date of the approved project."""

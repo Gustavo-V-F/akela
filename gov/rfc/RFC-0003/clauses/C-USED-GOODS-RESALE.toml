@@ -1,0 +1,18 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-USED-GOODS-RESALE"
+title = "Used goods bought from individuals for resale"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+A regular-regime taxpayer that acquires for resale a used movable good, one that was supplied for an individual's final consumption and returned to trade, from an individual who is not a CBS and IBS taxpayer, or who is a MEI, MUST be able to take presumed CBS and IBS credits on it, calculated on the acquisition value recorded in a document the tax administration admits:
+
+1. the presumed IBS credit at the sum of the IBS rates of the State and the municipality of the acquiring establishment for operations with that good, valid on the date of the resale for acquisitions up to 2032-12-31, and on the date of the acquisition for acquisitions from 2033-01-01;
+2. the presumed CBS credit at the CBS rate for operations with that good, valid on the date of the resale for acquisitions up to 2026-12-31, and on the date of the acquisition for acquisitions from 2027-01-01.
+
+These presumed credits MUST be usable only to deduct the CBS and IBS due on the resale of the good on which they were calculated, or as the regulation sets when the credit cannot be linked to the good resold.
+
+Each acquisition MUST be linked to its resale: for motor vehicles, by the RENAVAM number stated on both fiscal documents; for other goods, by the individual number or tracking system of the manufacturer, a public body or a recognized entity, when one exists, stated on both documents. Where no such individual control exists, the share of the resale revenue the regulation sets MUST be deemed acquisitions of used goods entitled to the credit, unless the taxpayer proves otherwise. The presumed credits MUST NOT apply when the used goods are dismantled or their parts reused, only when they are resold whole, even reconditioned or repaired, while they remain individually identified."""

@@ -1,0 +1,13 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-CONTESTED-RULES"
+title = "Disputed readings"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+Where the tax authorities and taxpayers or the courts read a rule differently, the calculation MUST follow, by default, the reading the competent tax authority has published in a regulation, a normative act or a binding ruling, and, where it has published none, the reading that results in the larger amount of tax.
+
+A Location MAY record a court decision, an administrative decision or a binding ruling that grants it a different reading, with its reference, the taxes, operations and Locations it covers, and the period in which it applies. The calculation MUST follow the recorded reading for the taxable events within that scope and period, and MUST return to the default once the decision is reversed or its period ends. Every result calculated under a recorded decision MUST identify that decision."""

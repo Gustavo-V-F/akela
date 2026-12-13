@@ -1,0 +1,15 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-IS-BASE-RATES"
+title = "IS base and rates"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+The IS base MUST be: the sale value, in trading; the auction price, in a purchase at auction; the reference value the União's act sets, in a transfer free of charge, in the consumption of the good, in the extraction of a mineral good, and in the trading and import of smoking products, for which it takes the retail price into account; the book value at which the manufacturer incorporates the good into its fixed assets; for prognostic contests, the entity's own revenue as [[RFC-0003:C-PROGNOSTIC-CONTESTS]] defines it; and the market value in any other case. Where a specific rate applies, the base MUST be the quantity in its unit of measure.
+
+For goods at an ad valorem rate, the sale value MUST be the whole amount charged on any account, with the same items as the CBS and IBS base, and MUST exclude the CBS, IBS and IS of the operation and the unconditional discounts and bonuses shown on the document and not depending on a later event, and, until 2032-12-31, the ICMS and ISS. Under a specific rate, goods given as a bonus MUST be counted in the quantity. In a sale between related parties at an ad valorem rate, when there is no reference value, the base MUST NOT be below the market value. A value in foreign currency MUST be converted at the Banco Central do Brasil rate the regulation sets. The return of goods sold MUST allow the IS charged on the sale to be deducted in the period of the return or later.
+
+The IS rates MUST be those the ordinary law sets: for vehicles, graded by the criteria the law lists; for vessels and aircraft, possibly graded by environmental sustainability and possibly zero for zero-emission or highly efficient ones; for smoking products of NCM heading 24.02 and for alcoholic beverages, an ad valorem rate plus a specific rate, the specific rate for beverages applying to the alcohol content times the volume, and possibly for other smoking products; and for extracted mineral goods, never above the maximum the law sets. Specific rates MUST be updated once a year by the IPCA as the ordinary law provides. The IS rate MUST be zero on vehicles for buyers whose right to the zero CBS and IBS rate of [[RFC-0003:C-PASSENGER-CARS-ZERO]] the Receita Federal has recognized, under the same rules, including the price limit for people with disabilities, the interval between uses and the early sale; and on natural gas the buyer or importer declares for use as an input in an industrial process or as transport fuel, which MUST pay the IS at the normal rate, with late-payment additions, when given another use."""

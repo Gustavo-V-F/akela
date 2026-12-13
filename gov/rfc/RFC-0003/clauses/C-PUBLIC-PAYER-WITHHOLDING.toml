@@ -1,0 +1,11 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-PUBLIC-PAYER-WITHHOLDING"
+title = "Withholding by public payers"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+When the payer is a body, autarchy or foundation of the federal public administration, a federal state-owned company or another entity the law lists, it MUST withhold income tax and CSLL on its payments for goods and services at the combined percentages the law sets for each kind of supply, with the exemptions the law provides; states, the Federal District and municipalities MUST withhold income tax on their payments for goods and services at the same percentages, as the courts have settled. The Location MUST calculate the taxes withheld from it and the net amount it receives accordingly, and the CBS and IBS of those supplies MUST follow [[RFC-0003:C-GOVERNMENT-PURCHASES]]."""

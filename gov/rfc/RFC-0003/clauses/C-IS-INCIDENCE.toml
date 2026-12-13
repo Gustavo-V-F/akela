@@ -1,0 +1,15 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-IS-INCIDENCE"
+title = "IS incidence"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+IS MUST be calculated on the production, extraction, trading or import of the goods classified in the NCM codes, mineral coal and the services listed in LC 214/2025 Annex XVII, being vehicles; vessels and aircraft; smoking products; alcoholic beverages; sugary drinks; mineral goods; and prognostic contests and fantasy sports. Smoking products and alcoholic beverages MUST be subject to IS only when in primary packaging, the one in direct contact with the product and intended for the final consumer.
+
+IS MUST be levied only once on each good or service, and MUST NOT give or take any credit. Its taxable event date MUST be: the first supply of the good on any account, including through the onerous operations of [[RFC-0003:C-CBS-IBS-INCIDENCE]]; the purchase at a public auction; the transfer free of charge of a good the taxpayer produced; the manufacturer's incorporation of the good into its fixed assets; the extraction of a mineral good; the manufacturer's consumption of the good; the supply or the payment of the service, whichever comes first; or the import of the good or service.
+
+IS MUST NOT be levied on operations with electricity and telecommunications, on the goods and services whose CBS and IBS rates are reduced under the differentiated regimes the Constitution allows, or on exports; but IS on the extraction of mineral goods MUST be levied whatever their destination. Exports MUST include the supply of goods for use or consumption on board vessels or aircraft in international traffic paid in convertible currency, for sale by duty-free shops under their regime, to a qualified trading company with the specific purpose of export when shipped directly from the manufacturer to boarding or to a customs area on its behalf, and to customs areas or other places where export clearance takes place."""

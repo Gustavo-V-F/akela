@@ -1,0 +1,13 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-ICMS-TAXPAYERS"
+title = "ICMS taxpayers"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+The ICMS taxpayer MUST be the person who, habitually or in a volume showing commercial intent, carries out operations with goods or interstate or intermunicipal transport or communication services, even when begun abroad; and, even without habitualness or commercial intent, the person who imports goods or assets whatever their purpose, receives a service provided or begun abroad, buys at auction seized or abandoned goods, or acquires from another UF petroleum lubricants and fuels or electricity not intended for trading or industrialization. For the rate difference of [[RFC-0003:C-ICMS-DIFAL]], the taxpayer MUST be the recipient when it is an ICMS taxpayer and the supplier when it is not.
+
+Each establishment of the same owner MUST be treated as autonomous, a vehicle used in street trading or in fishing counting as an establishment, and all of them MUST answer for the owner's ICMS. Where the UF law makes a taxpayer or a depositary liable for the ICMS as a substitute, [[RFC-0003:C-ICMS-SUBSTITUTION]] MUST apply; where it makes liable third parties whose acts or omissions contributed to non-payment, the calculation MUST attribute the ICMS and its additions to them as that law provides."""

@@ -1,0 +1,13 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-TOURISM-AGENCIES"
+title = "Tourism agencies"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+In the intermediation of tourist services by a tourism agency, the base MUST be the total amount charged to the user, including all the goods and services provided through the agency, its margin and other charges, plus the other amounts, commissions and incentives third parties pay for the agency's work, minus the amounts passed on to the suppliers intermediated, as shown by the document supporting the agency operation; the documents of the suppliers intermediated MUST reference the agency's document, and the value of intermediating services to be supplied abroad, expressed in foreign currency, MUST be converted at the closing exchange rate the Banco Central do Brasil publishes for the day before the document's issue. The rate MUST be that of hotel services.
+
+The buyer MUST be able to take credit on the agency's intermediation service. The agency MUST take credit on its acquisitions, except on the amounts deducted from its base."""

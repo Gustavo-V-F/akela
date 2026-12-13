@@ -17,16 +17,213 @@ clauses = [
 ]
 
 [[sections]]
-title = "Specification"
+title = "Common rules"
 clauses = [
     "clauses/C-EFFECTIVE-DATING.toml",
+    "clauses/C-ROUNDING.toml",
+    "clauses/C-WORKED-CASES.toml",
+    "clauses/C-CONTESTED-RULES.toml",
+]
+
+[[sections]]
+title = "CBS and IBS"
+clauses = [
     "clauses/C-CLASSIFICATION.toml",
+    "clauses/C-CBS-IBS-INCIDENCE.toml",
+    "clauses/C-CBS-IBS-IMMUNITIES.toml",
+    "clauses/C-CBS-IBS-TAXPAYERS.toml",
     "clauses/C-CBS-IBS-TAXABLE-EVENT.toml",
     "clauses/C-CBS-IBS-PLACE.toml",
     "clauses/C-CBS-IBS-BASE.toml",
     "clauses/C-CBS-IBS-RATES.toml",
-    "clauses/C-ROUNDING.toml",
-    "clauses/C-WORKED-CASES.toml",
+    "clauses/C-GOVERNMENT-PURCHASES.toml",
+    "clauses/C-CBS-IBS-CREDITS.toml",
+    "clauses/C-CBS-IBS-PERSONAL-USE.toml",
+    "clauses/C-CBS-IBS-SETTLEMENT.toml",
+    "clauses/C-CBS-IBS-PAYMENT.toml",
+    "clauses/C-CBS-IBS-ELECTRICITY.toml",
+    "clauses/C-CBS-IBS-IMPORTS.toml",
+    "clauses/C-CBS-IBS-EXPORTS.toml",
+]
+
+[[sections]]
+title = "CBS and IBS specific regimes"
+clauses = [
+    "clauses/C-REAL-ESTATE-SCOPE.toml",
+    "clauses/C-REAL-ESTATE-BASE.toml",
+    "clauses/C-REAL-ESTATE-REDUCERS.toml",
+    "clauses/C-REAL-ESTATE-SETTLEMENT.toml",
+    "clauses/C-REAL-ESTATE-TRANSITION.toml",
+    "clauses/C-FOOTBALL-TEF.toml",
+    "clauses/C-FUELS.toml",
+    "clauses/C-FINANCIAL-SCOPE.toml",
+    "clauses/C-FINANCIAL-CREDIT.toml",
+    "clauses/C-FINANCIAL-LEASING-CONSORTIUM.toml",
+    "clauses/C-FINANCIAL-FUNDS-PAYMENTS.toml",
+    "clauses/C-FINANCIAL-INSURANCE.toml",
+    "clauses/C-FINANCIAL-IMPORT-EXPORT.toml",
+    "clauses/C-HEALTH-PLANS.toml",
+    "clauses/C-PROGNOSTIC-CONTESTS.toml",
+    "clauses/C-COOPERATIVES.toml",
+    "clauses/C-BARS-RESTAURANTS.toml",
+    "clauses/C-HOTELS-PARKS.toml",
+    "clauses/C-PASSENGER-TRANSPORT.toml",
+    "clauses/C-TOURISM-AGENCIES.toml",
+    "clauses/C-DIPLOMATIC.toml",
+    "clauses/C-SPECIFIC-COMMON.toml",
+]
+
+[[sections]]
+title = "CBS and IBS in the Zona Franca de Manaus and free-trade areas"
+clauses = [
+    "clauses/C-ZFM.toml",
+    "clauses/C-FREE-TRADE-AREAS.toml",
+]
+
+[[sections]]
+title = "CBS and IBS customs regimes, export processing zones and capital goods"
+clauses = [
+    "clauses/C-CUSTOMS-REGIMES.toml",
+    "clauses/C-REPETRO.toml",
+    "clauses/C-EXPORT-PROCESSING-ZONES.toml",
+    "clauses/C-CAPITAL-GOODS.toml",
+]
+
+[[sections]]
+title = "CBS and IBS differentiated regimes"
+clauses = [
+    "clauses/C-DIFFERENTIATED-GENERAL.toml",
+    "clauses/C-CASHBACK.toml",
+    "clauses/C-BASIC-FOOD-BASKET.toml",
+    "clauses/C-REDUCTION-30.toml",
+    "clauses/C-REDUCTION-60.toml",
+    "clauses/C-AGRICULTURAL-INPUTS-DEFERRAL.toml",
+    "clauses/C-ZERO-RATE.toml",
+    "clauses/C-PASSENGER-CARS-ZERO.toml",
+    "clauses/C-PUBLIC-TRANSPORT.toml",
+    "clauses/C-URBAN-REHABILITATION.toml",
+    "clauses/C-RURAL-PRODUCER.toml",
+    "clauses/C-AUTONOMOUS-CARRIER.toml",
+    "clauses/C-RECYCLING.toml",
+    "clauses/C-USED-GOODS-RESALE.toml",
+    "clauses/C-TOURIST-REFUND.toml",
+]
+
+[[sections]]
+title = "CBS-only regimes"
+clauses = [
+    "clauses/C-PROUNI.toml",
+    "clauses/C-AUTOMOTIVE.toml",
+]
+
+[[sections]]
+title = "CBS and IBS transition"
+clauses = [
+    "clauses/C-PIS-COFINS-CREDIT-BALANCE.toml",
+    "clauses/C-USED-CAPITAL-GOODS.toml",
+    "clauses/C-PIS-COFINS-RECEIPTS.toml",
+]
+
+[[sections]]
+title = "IS (Imposto Seletivo)"
+clauses = [
+    "clauses/C-IS-INCIDENCE.toml",
+    "clauses/C-IS-BASE-RATES.toml",
+    "clauses/C-IS-TAXPAYERS-PAYMENT.toml",
+    "clauses/C-IS-IMPORTS.toml",
+]
+
+[[sections]]
+title = "ICMS"
+clauses = [
+    "clauses/C-ICMS-INCIDENCE.toml",
+    "clauses/C-ICMS-TAXPAYERS.toml",
+    "clauses/C-ICMS-PLACE-TIMING.toml",
+    "clauses/C-ICMS-BASE.toml",
+    "clauses/C-ICMS-RATES.toml",
+    "clauses/C-ICMS-CREDITS.toml",
+    "clauses/C-ICMS-SUBSTITUTION.toml",
+    "clauses/C-ICMS-DIFAL.toml",
+    "clauses/C-ICMS-FUELS.toml",
+    "clauses/C-ICMS-ENERGY-COMMUNICATION.toml",
+    "clauses/C-ICMS-IMPORTS-EXPORTS.toml",
+    "clauses/C-ICMS-BENEFITS.toml",
+    "clauses/C-ICMS-BENEFIT-COMPENSATION.toml",
+    "clauses/C-ICMS-SETTLEMENT.toml",
+    "clauses/C-ICMS-TRANSITION.toml",
+]
+
+[[sections]]
+title = "ISS"
+clauses = [
+    "clauses/C-ISS-INCIDENCE.toml",
+    "clauses/C-ISS-PLACE.toml",
+    "clauses/C-ISS-BASE-RATES.toml",
+    "clauses/C-ISS-TAXPAYERS-WITHHOLDING.toml",
+    "clauses/C-ISS-SETTLEMENT.toml",
+]
+
+[[sections]]
+title = "IPI"
+clauses = [
+    "clauses/C-IPI-SCOPE.toml",
+    "clauses/C-IPI-CALCULATION.toml",
+]
+
+[[sections]]
+title = "Import duty and customs charges"
+clauses = [
+    "clauses/C-IMPORT-DUTY.toml",
+    "clauses/C-CUSTOMS-CHARGES.toml",
+]
+
+[[sections]]
+title = "Withholdings"
+clauses = [
+    "clauses/C-IRRF-DOMESTIC.toml",
+    "clauses/C-CSLL-WITHHOLDING.toml",
+    "clauses/C-PUBLIC-PAYER-WITHHOLDING.toml",
+    "clauses/C-SOCIAL-SECURITY-WITHHOLDING.toml",
+    "clauses/C-RURAL-WITHHOLDING.toml",
+    "clauses/C-REMITTANCES-ABROAD.toml",
+]
+
+[[sections]]
+title = "IRPJ and CSLL"
+clauses = [
+    "clauses/C-IRPJ-CSLL-REGIMES.toml",
+    "clauses/C-LUCRO-REAL.toml",
+    "clauses/C-LUCRO-PRESUMIDO.toml",
+    "clauses/C-LUCRO-ARBITRADO.toml",
+]
+
+[[sections]]
+title = "Payroll and revenue contributions"
+clauses = [
+    "clauses/C-PAYROLL-CONTRIBUTIONS.toml",
+    "clauses/C-CPRB.toml",
+    "clauses/C-PASEP-PUBLIC.toml",
+]
+
+[[sections]]
+title = "Immune and exempt entities"
+clauses = ["clauses/C-IMMUNE-EXEMPT-ENTITIES.toml"]
+
+[[sections]]
+title = "Simples Nacional and MEI"
+clauses = [
+    "clauses/C-SIMPLES-ELIGIBILITY.toml",
+    "clauses/C-SIMPLES-CALCULATION.toml",
+    "clauses/C-SIMPLES-OUTSIDE.toml",
+    "clauses/C-MEI.toml",
+]
+
+[[sections]]
+title = "Other contributions on operations and revenue"
+clauses = [
+    "clauses/C-CIDE-FUELS.toml",
+    "clauses/C-TELECOM-AUDIOVISUAL.toml",
+    "clauses/C-CFEM.toml",
 ]
 
 [[changelog]]

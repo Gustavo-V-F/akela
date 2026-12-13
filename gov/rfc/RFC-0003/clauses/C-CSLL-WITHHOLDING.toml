@@ -1,0 +1,11 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-CSLL-WITHHOLDING"
+title = "CSLL withheld on services"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+A legal entity that pays another private legal entity for cleaning, conservation, maintenance, security, surveillance, transport of valuables and labour supply services, for credit, marketing, credit management, selection and risk advisory and accounts payable and receivable administration, or for professional services MUST withhold the CSLL at the rate the law sets on the amount paid, except on payments to Simples Nacional companies and in the other cases the law exempts, and except when the amount to withhold does not exceed the minimum the law sets. The CSLL withheld from the Location MUST be offset against its own CSLL."""

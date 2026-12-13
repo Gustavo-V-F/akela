@@ -1,0 +1,21 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-USED-CAPITAL-GOODS"
+title = "Sale of used capital goods"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+This clause covers the sale of used machinery, vehicles and equipment acquired up to 2032-12-31 with a proper fiscal document and held in the seller's fixed assets for more than the period the law sets.
+
+When the goods were acquired up to 2026-12-31 and the acquisition was subject to PIS and Cofins at a positive nominal rate, the CBS rate MUST be zero on the part of the base up to the net acquisition value, and the rate of the operation on the rest.
+
+From 2029-01-01, when the acquisition was subject to ICMS at a positive nominal rate, the IBS rate MUST be zero on the part of the base up to the net acquisition value multiplied by the factor the law sets for the year of acquisition, and the rate of the operation on the rest.
+
+The net acquisition value MUST be, for goods acquired up to 2026-12-31, the total value on the acquisition document minus the ICMS, PIS and Cofins on it that allowed credit, with PIS and Cofins taken at the rates the law sets for this case when the document does not show them; and, for goods acquired from 2027-01-01 to 2032-12-31, the CBS and IBS base on the acquisition document plus the ICMS on the acquisition that did not allow credit.
+
+In the resale by a regular-regime taxpayer of machinery, vehicles and equipment it acquired used, with a proper fiscal document on both the acquisition and the resale: when they were acquired up to 2026-12-31 from a seller other than an individual and gave no PIS and Cofins credit, the CBS rate MUST be zero on the part of the base up to the net acquisition value, and the rate of the operation on the rest; when they were acquired from 2027-01-01 in a sale that had the zero rates of this clause, the CBS rate and the IBS rate MUST each be zero on the part of the base that had the zero rate of that tax in that acquisition, and the rate of the operation on the rest.
+
+The sale of goods whose PIS and Cofins credits were still being taken in instalments MUST end those instalments as [[RFC-0003:C-PIS-COFINS-CREDIT-BALANCE]] specifies."""

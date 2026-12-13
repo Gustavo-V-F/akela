@@ -1,0 +1,13 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-IRPJ-CSLL-REGIMES"
+title = "IRPJ and CSLL regimes"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+A legal entity outside Simples Nacional MUST calculate IRPJ and CSLL under Lucro Real, Lucro Presumido or Lucro Arbitrado. Lucro Real MUST apply to the entities the law obliges, such as those whose revenue exceeds the limit the law sets, financial institutions, those with profits, income or capital gains from abroad and those enjoying benefits the law conditions on it; the others MAY opt for Lucro Presumido by paying the first quota of the tax due for the first quarter, the option holding for the whole calendar year. Lucro Arbitrado MUST apply when the authority arbitrates the profit, and the taxpayer MAY opt for it, knowing its gross revenue, in the cases the law allows.
+
+Gross revenue, for every regime, MUST be the income tax law's: the proceeds of sales and services and the other revenues from the entity's main activity, excluding returns, cancellations and unconditional discounts and the non-cumulative taxes charged separately to the buyer, of which the seller is a mere depositary, such as CBS, IBS, IPI and the ICMS by tax substitution."""

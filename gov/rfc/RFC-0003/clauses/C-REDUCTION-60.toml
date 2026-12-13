@@ -1,0 +1,25 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-REDUCTION-60"
+title = "Reduced rate for listed goods and services"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+The CBS and IBS rates MUST be reduced by the percentage the law sets for the supply of the following, under the conditions stated:
+
+1. education services listed in LC 214/2025 Annex II, only on the consideration for those services and not on other operations at the supplier's schools or establishments;
+2. health services listed in Annex III, whose base MUST exclude the amounts a health plan's medical audit disallowed and did not pay;
+3. medical devices listed in Annex IV, regularized with Anvisa;
+4. accessibility devices for people with disabilities listed in Annex V that meet the competent public body's norms;
+5. medicines registered with Anvisa or made by compounding pharmacies, other than the zero-rated ones, and the enteral and parenteral nutrition compositions, special compositions and nutritional formulas for people with inborn errors of metabolism listed in Annex VI, in both cases only when industrialized or imported by companies that signed a conduct adjustment commitment with the União and the IBS managing committee or follow the system of the medicines market regulation chamber (CMED);
+6. foods for human consumption listed in Annex VII;
+7. personal hygiene and cleaning products listed in Annex VIII;
+8. agricultural, aquaculture, fishing, forestry and plant extractive products in natura, that is, as found in nature, not industrialized and not packed in presentation packaging, even when dried, cleaned, threshed or ginned, or frozen, chilled or simply packed only for transport, storage or display for sale, and the products the regulation keeps as in natura in preservation packaging; forestry products include environmental services of conservation or recovery of native vegetation, including through sustainable management of agricultural, agroforestry and agrosilvopastoral systems;
+9. agricultural and aquaculture inputs listed in Annex IX, registered as such with the Ministry of Agriculture when required;
+10. goods and services listed in Annex X in national artistic, cultural, event, journalistic and audiovisual productions: theatre, circus and dance shows; music shows; carnival and folk parades; academic and scientific events; business fairs; cultural, artistic and literary exhibitions, fairs, galleries and shows; auditorium and news programmes, films, documentaries, series, soap operas, interviews and music videos; and works of art. Shows, parades and programmes MUST be produced in Brazil with mostly works by Brazilian authors or performed mostly by Brazilian artists; films and videos MUST meet the requirements for national audiovisual works; works of art MUST be by Brazilian artists;
+11. institutional communication services to the direct public administration, autarchies and public foundations: planning, creating, programming and maintaining their websites, managing their social networks, optimizing their digital channels for search engines and producing messages, infographics, interactive panels and institutional content; press relations; and public relations. The same services to other buyers MUST have the standard rates;
+12. sports education services (NBS 1.2205.12.00), and the management and exploitation of sport by associations and clubs affiliated to the state or federal body that coordinates sport, including ticket sales for sports events, supplies, paid or not, under fan membership programmes, the assignment of athletes' sports rights and the transfer of athletes to another sports entity or their return to activity in another entity;
+13. goods and services relating to sovereignty and national security, information security and cybersecurity listed in Annex XI, supplied to the direct public administration, autarchies and public foundations; and the information security and cybersecurity services listed in Annex XI developed by a company with a Brazilian partner holding at least the share of its capital the law sets."""

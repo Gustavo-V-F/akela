@@ -1,0 +1,13 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-ICMS-SETTLEMENT"
+title = "ICMS settlement and payment"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+ICMS MUST be settled per establishment for the period the UF law sets: the debits of the period MUST be offset by its credits plus the credit balance of earlier periods, a debit balance MUST be paid by the deadline the UF sets, a credit balance MUST be carried to the next period, and the debit and credit balances of the taxpayer's establishments in the same UF MUST be offset against each other. Where the UF law provides, settlement MUST instead compare credits and debits per good or service within a period or in each operation, or the ICMS MUST be paid in periodic instalments estimated by the establishment's size or activity, the difference found at the end of the period against its regular bookkeeping being paid when positive or offset against the next instalments when negative.
+
+The ICMS due to another UF, including the rate difference of [[RFC-0003:C-ICMS-DIFAL]] and the substitution by a supplier not registered there, MUST be paid by the means and at the time that UF and the UFs' agreements set, for each operation where they require it. Advance payments the UF law requires on interstate acquisitions, with or without ending the taxation of the goods, MUST be calculated as that law sets and taken as a credit or as the final payment as it provides."""

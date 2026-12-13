@@ -1,0 +1,17 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-IPI-CALCULATION"
+title = "IPI calculation"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+IPI MUST be levied on industrialized products, national or foreign, at the customs clearance of imported products and at the exit from an industrial establishment or from an establishment treated as industrial, industrialization being any operation that changes the nature, working, finish, presentation or purpose of a product or improves it for consumption, such as transformation, processing, assembly, packaging and renovation, except the operations the IPI regulation (RIPI) excludes. The taxpayer MUST be the importer, the industrial establishment, the establishments RIPI treats as industrial, and the buyer at auction of seized or abandoned products.
+
+The IPI base MUST be: in imports, the customs value plus import duty and the exchange charges the importer pays; in the exit from the establishment, the value of the operation, including the freight and other charges billed to the buyer that RIPI includes, under [[RFC-0003:C-CONTESTED-RULES]], and excluding unconditional discounts, as the courts have settled; never below the minimum base RIPI sets, by reference to the wholesale or retail price, in exits to related or interdependent parties and in its other cases; and, for products under a specific rate, the quantity in the unit of measure. The rate MUST be the TIPI rate of the product's classification, ad valorem or specific, as effective-dated data. IPI MUST NOT be part of its own base.
+
+IPI MUST be non-cumulative: the taxpayer MUST take credit for the IPI charged on the raw materials, intermediate products and packaging it acquires for industrialization and on products returned to it, and MUST NOT take credit on fixed assets or on inputs for products that are untaxed, the credits on inputs for exempt or zero-rated products being kept, used or refunded only as the law allows. IPI MUST be settled monthly per establishment, a debit balance paid by the deadline the law sets and a credit balance carried forward or refunded as the law allows.
+
+IPI MUST NOT be charged on exports, which the Constitution makes immune, nor on products under the Zona Franca de Manaus and free-trade-area regimes ([[RFC-0003:C-ZFM]], [[RFC-0003:C-FREE-TRADE-AREAS]]), and MUST be suspended, exempt or zero-rated as RIPI and the special regimes it covers, such as drawback, the customs regimes and the export processing zones, set, as effective-dated data, each with its conditions as required facts."""

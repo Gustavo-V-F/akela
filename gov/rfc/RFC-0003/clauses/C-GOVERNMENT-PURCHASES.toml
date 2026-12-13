@@ -1,0 +1,15 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-GOVERNMENT-PURCHASES"
+title = "Government purchases"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+In an acquisition by a legal entity of internal public law, the CBS and IBS rates MUST be reduced uniformly by the government-purchase reducer valid on the taxable event date. The reducer MUST NOT apply when the acquisition is both made in person and exempt from public bidding, when the operation is subject to a nationally uniform rate, or when the supplier pays CBS and IBS within Simples Nacional or as MEI.
+
+In an acquisition by the direct administration, an autarchy or a public foundation, all of the CBS and IBS MUST go to the contracting entity: the rates of the other entities MUST be zero, and the rate of the contracting entity MUST equal the sum of the CBS and IBS rates of the operation after the reducer. That rate is the CBS rate when the União contracts, and the IBS rate of the contracting State, municipality or Distrito Federal otherwise. An acquisition by a public consortium governed by public law MUST be treated as an acquisition by the municipality of the consortium's seat, with the document issued in the consortium's name. The IBS managing committee MUST be treated as a public consortium for this paragraph. In these acquisitions the taxable event MUST be the payment. This paragraph applies to imports too, and MUST NOT apply to an acquisition that is both made in person and exempt from public bidding.
+
+For CBS, the previous paragraph MUST NOT apply to taxable events in 2027 and 2028, in which the CBS of the acquisition stays with the União; from 2029 to 2032 it MUST apply only to the share of the CBS of the acquisition the law sets for each year, the rest staying with the União; and it MUST apply in full from 2033. For IBS, it MUST apply in full from 2027."""

@@ -1,0 +1,13 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-MEI"
+title = "MEI"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+An individual entrepreneur whose gross revenue in the calendar year does not exceed the MEI limit the law sets, proportional to the months of activity in the year it starts, who carries on only the activities the CGSN allows, has at most the number of employees the law allows and has opted for MEI, MUST pay a fixed monthly amount made of the social security contribution, at the percentage of the minimum wage the law sets or the higher percentage it sets for the MEI transport driver, and of the ICMS, ISS, IBS and CBS amounts the law sets for its activities, as effective-dated data. It MUST NOT calculate those taxes per operation, but MUST pay outside the fixed amount the taxes [[RFC-0003:C-SIMPLES-OUTSIDE]] places there, such as on imports. For an employee, it MUST pay the employer contribution at the percentage the law sets on the wage and withhold the employee's contribution.
+
+When its revenue exceeds the MEI limit by no more than the percentage the law sets, it MUST pay the single payment of [[RFC-0003:C-SIMPLES-CALCULATION]] on the excess and leave MEI from the next calendar year; when the excess is larger, it MUST pay that single payment on its whole revenue, retroactively to the start of the year or of its activities."""

@@ -1,0 +1,13 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-ICMS-BENEFITS"
+title = "ICMS benefits"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+Exemptions, base reductions, presumed credits, deferrals, suspensions, reduced rates and the other ICMS benefits MUST apply only as granted by the UFs under agreements among them, including those reinstated under the law that validated earlier benefits, for the period that law sets, as effective-dated data per UF, each with its conditions as required facts of the operation. Each benefit MUST state whether it keeps or annuls the credits of the inputs and, when it is silent, exemptions and base reductions MUST annul them under [[RFC-0003:C-ICMS-CREDITS]]. An optional benefit that replaces actual credits, such as a presumed credit, MUST apply only to a Location that has opted for it, and then MUST exclude the credits it replaces.
+
+For taxable events from 2029-01-01 to 2032-12-31, the percentages and other parameters used to calculate each benefit or incentive MUST be reduced in the same proportion as the rates under [[RFC-0003:C-ICMS-RATES]], under the rules the CONFAZ sets, unless the rate reduction already reduces the benefit proportionally."""

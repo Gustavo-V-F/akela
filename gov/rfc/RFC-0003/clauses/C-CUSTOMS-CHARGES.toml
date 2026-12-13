@@ -1,0 +1,13 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-CUSTOMS-CHARGES"
+title = "Charges levied with imports"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+An import MUST also carry: the merchant marine renewal charge (AFRMM), at the percentage of the freight the law sets for each kind of navigation, on cargo unloaded in Brazilian ports, with the exemptions and suspensions the law sets; the Siscomex use fee, per import declaration and per addition, in the amounts the act in force sets; the IOF on the exchange operation, as the financial institution charged it; and the other customs fees and charges the import incurs.
+
+The import duty, IPI, IS, CBS, IBS, AFRMM and Siscomex fee the calculation produces MUST equal those assessed in the import declaration, and any difference MUST be shown as an error. Those amounts and the ICMS of [[RFC-0003:C-ICMS-IMPORTS-EXPORTS]] MUST be provided in the result for the import NF-e that the importer issues under [[RFC-0002]]."""

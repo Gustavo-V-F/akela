@@ -4,3 +4,6 @@
 
 # Cargo build output
 target/
+
+# Local scratch files (downloads, notes)
+.tmp/

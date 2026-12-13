@@ -1,0 +1,15 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-DIFFERENTIATED-GENERAL"
+title = "Common rules of the differentiated regimes"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+The rate reductions and presumed credits of the differentiated regimes MUST be uniform across Brazil and MUST apply to each entity's standard rate, as [[RFC-0003:C-CBS-IBS-RATES]] specifies. They MUST apply to imports of the same goods and services when their own requirements are met, except international parcels under the simplified taxation regime, which keep them only for finished medicines imported by an individual for own use.
+
+A presumed credit of a differentiated regime MUST be taken only when the buyer has issued the electronic document of the acquisition identifying the supplier, and has actually paid the supplier.
+
+The goods and services of a differentiated regime that the law lists by NCM or NBS MUST be identified by those codes, through the classification of [[RFC-0003:C-CLASSIFICATION]]; a condition the law adds to the code, such as a registration with a public body or the kind of buyer, MUST be a fact required for the reduction, and the reduction MUST NOT apply when that fact is missing."""

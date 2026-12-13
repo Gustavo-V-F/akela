@@ -1,0 +1,11 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-CIDE-FUELS"
+title = "CIDE on fuels"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+The CIDE on fuels MUST be calculated on the import and on the sale in the domestic market, by the producer, the formulator or the importer, of gasoline and its streams, diesel and its streams, aviation and other kerosene, fuel oils, liquefied petroleum gas, including that derived from natural gas and naphtha, and fuel ethyl alcohol, on the quantity in the unit of measure the law sets, at the specific rate per unit the law and the executive act in force set for each product, as effective-dated data. It MUST NOT be charged on exports, nor on the other cases the law excludes, such as propellant gases for aerosols within the quantity the ANP authorizes. On imports it MUST be paid at the registration of the import declaration; on domestic sales it MUST be settled monthly, the CIDE paid on the import of the products and the CIDE charged when they were bought from another taxpayer being deducted, and paid by the deadline the law sets. The CIDE charged on a sale MUST be part of the seller's gross revenue."""

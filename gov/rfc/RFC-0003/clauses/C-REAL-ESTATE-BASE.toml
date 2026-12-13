@@ -1,0 +1,15 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-REAL-ESTATE-BASE"
+title = "Real estate: taxable event and base"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+The taxable event MUST occur, on a sale, at the act of sale, which includes adjudication, the contract or any later adjustment of it, a promise or reservation with a down payment, or the fulfilment of a suspensive condition; on an assignment or onerous act over real rights, at the act, including later adjustments other than those of guarantee; on a lease, administration or brokerage, at each payment; and on construction services, at the supply, or at the payment when supplied to the direct administration, an autarchy or a public foundation. A payment before the supply, including earnest money (arras or sinal), MUST be taxed as an advance even while a suspensive condition is pending. A security deposit (caução) MUST NOT be taxed when received, only when and in the proportion it is applied in favour of its holder.
+
+The base MUST be the value of the operation, including interest and monetary variations, the monetary correction of the price balance that is actually received, adjustment surcharges, interest, fines and charges, conditional discounts, and any other amount charged as part of the value. The base of a lease MUST exclude, when borne by the tenant and their payment is unequivocally proven, the taxes and fees levied on the property, the condominium charges, and the annual foro and occupation fee; improvements or any other consideration paid for by the tenant MUST NOT be deducted. When more than one broker takes part in a deal, each broker's base MUST be the part of the fee agreed with that broker, excluding the amounts the parties pay directly and those passed between brokers, and each broker MUST be liable for the taxes on its own part. When the value of an operation is arbitrated, the reference value the tax administrations publish for the property MAY be used as evidence. Where the market value applies, it MUST be, in this order: for a sale, the supplier's most recent sale to unrelated parties of a property with similar characteristics and location, or the property's reference value in the national land information system (Sinter); for a lease, the supplier's most recent lease to unrelated parties of a similar property, or the percentage the tax authority sets, within the limits of the joint act, of that reference value.
+
+A provider of construction services with materials to someone outside the regular regime MUST limit its credit on those materials to the debit of the service, and MUST take it only when it keeps cost accounting per works or the document refers to the works' CIB registration, reversing the excess, except when the buyer is the direct administration, an autarchy or a public foundation."""

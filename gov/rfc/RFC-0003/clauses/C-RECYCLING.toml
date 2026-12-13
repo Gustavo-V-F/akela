@@ -1,0 +1,13 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-RECYCLING"
+title = "Waste for recycling bought from incentivized collectors"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+A regular-regime taxpayer that acquires solid waste from incentivized collectors for environmentally adequate final destination (reuse, recycling, composting, recovery and the other destinations the regulation admits, final disposal included) MUST be able to take presumed CBS and IBS credits on it. Incentivized collectors MUST be: individuals who collect or sort solid waste and sell it to a taxpayer that gives it that destination; associations or cooperatives of such individuals that carry out only that activity; and associations or cooperatives made up only of the latter.
+
+The presumed credits MUST be the percentages the law sets for each tax and each year applied to the acquisition value recorded in a document the tax administration admits, and MUST be usable only to deduct the CBS and IBS the taxpayer owes. They MUST NOT apply to acquisitions of pesticides and their residues and packaging; household medicines for human use, industrialized or compounded, and their packaging under the criteria the regulation sets; batteries; tyres; household electrical and electronic products and their components; lubricating oils and their residues and packaging, except used or contaminated lubricating oil acquired by a re-refiner or collector authorized by the ANP; fluorescent, sodium vapour, mercury vapour and mixed light lamps; and copper scrap."""

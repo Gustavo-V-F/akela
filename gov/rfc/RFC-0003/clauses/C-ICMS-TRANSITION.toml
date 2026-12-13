@@ -1,0 +1,15 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-ICMS-TRANSITION"
+title = "ICMS transition and extinction"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+The ICMS credit balances existing on 2032-12-31 that the UF law then in force admits, that come from operations up to that date, that are regularly recorded in the establishment's bookkeeping, even when recorded later, and that have not been used MUST be calculated per establishment and kept apart, the credits on fixed assets in their remaining monthly fractions and the other credits as one balance, updated by the IPCA from December 2032 as of 2033-02-01. The request for their recognition MUST be filed within the period the law sets from 2033-01-01, and, for credits on fixed assets entered from 2029-01-01, in the same settlement period in which the credit starts to be taken. Once the UF recognizes a balance, expressly, tacitly at the end of the period the law sets for its decision, or through a final administrative or court decision, the balance MUST be used against ICMS debts by agreement with the UF, or against the IBS due, the fixed-asset credits over their remaining fractions and the other credits in the number of equal monthly instalments the law sets, starting in the month after the CGIBS receives it. A recognized balance MAY be transferred to companies of the same group or to third parties through an electronic credit-transfer document, keeping the remaining instalments, and, when it cannot be offset, MUST be refunded by the CGIBS over the same instalments, updated by Selic when paid late.
+
+A taxpayer holding, at the end of 2032-12-31, goods subject to ICMS tax substitution, including goods shipped by that date and received after it, MUST inventory them per establishment and calculate the ICMS retained by substitution when it bought them from the substitute, the ICMS it paid by substitution at their entry, or the ICMS stated in the documents of a supplier that was substituted or paid at entry, or, where the stock cannot be matched to its receipts, the average ICMS retained on the entries of the period the law sets before that date, up to the inventoried quantity; that amount MUST be offset against its IBS in the number of equal monthly instalments the law sets. A Simples Nacional taxpayer MUST instead inventory those goods and request their refund from the UF under its law.
+
+From 2029 to 2032, when the same operation is a taxable event of ICMS or ISS and of IBS in different calendar years, the legislation in force in the calendar year of the first of them MUST govern those taxes. When the temporal element of the ICMS or ISS taxable event has not been completed by 2032-12-31, ICMS and ISS MUST NOT be levied on the operation and only IBS MUST be due, the remaining IBS being calculated under the legislation in force on 2033-01-01."""

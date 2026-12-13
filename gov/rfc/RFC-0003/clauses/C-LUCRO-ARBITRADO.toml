@@ -1,0 +1,11 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-LUCRO-ARBITRADO"
+title = "Lucro Arbitrado"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+Under Lucro Arbitrado, IRPJ and CSLL MUST be calculated per quarter: when the gross revenue is known, the IRPJ on the presumption percentages of [[RFC-0003:C-LUCRO-PRESUMIDO]] increased by the percentage the law sets for arbitration, and the CSLL on the Lucro Presumido percentages, plus, for both, the other revenues and results in full; when the gross revenue is not known, on the alternative bases the law sets, such as multiples of the last profit declared, of assets or of payroll. The rates MUST be those of [[RFC-0003:C-LUCRO-REAL]]."""

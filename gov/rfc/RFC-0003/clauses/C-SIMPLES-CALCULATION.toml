@@ -1,0 +1,17 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-SIMPLES-CALCULATION"
+title = "Simples Nacional single payment"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+The single monthly payment (DAS) MUST be, for each activity, the month's gross revenue from that activity multiplied by its effective rate: the nominal rate of the bracket of the gross revenue of the last twelve months (RBT12) in that activity's annex applied to RBT12, minus that bracket's deduction, divided by RBT12. In the first month of activity, RBT12 MUST be the month's revenue times twelve and, until twelve months of activity, the average monthly revenue of the months of activity times twelve. The annex MUST be Annex I for trading, Annex II for industry, and Annex III, IV or V for services as the law classifies them, the services the law lists going to Annex III when the payroll of the last twelve months, with its charges, reaches the share of RBT12 the law sets (factor R), and to Annex V otherwise.
+
+The revenue MUST be segregated as the law requires: resale; industrialization; each kind of service; exports, which MUST exclude the shares of ICMS, ISS, IPI, IBS and CBS; revenues under single-phase taxation or whose ICMS, IBS or CBS a substitute or an advance payment ending the taxation already paid, which MUST exclude the shares of those taxes; ISS withheld or due to another municipality; and revenues with the benefits a UF or a municipality grants within Simples Nacional, whose shares MUST be reduced as they set. The effective rate MUST be apportioned among the taxes by the shares the law sets for each bracket and annex, the ISS effective share being capped at the maximum the law sets, with the excess transferred proportionally to the federal taxes and the IBS of the same bracket. Above the sublimit of [[RFC-0003:C-SIMPLES-ELIGIBILITY]], the ICMS, ISS and IBS shares MUST NOT be charged in the single payment.
+
+From 2027-01-01, the single payment MUST include CBS and IBS in place of PIS and Cofins, at the shares the law sets. The company MAY opt, for each semester as the law sets, to pay CBS and IBS under the regular regime, their shares then not being charged in the single payment and [[RFC-0003:C-CBS-IBS-CREDITS]] applying to them. The documents it issues while paying them within the single payment MUST state, for the buyer's credit, the ICMS, IBS and CBS percentages of its bracket in the month, or the lowest percentages of the annexes in the month it starts. The CBS and IBS of the single payment MAY be paid through split payment or by the buyer as [[RFC-0003:C-CBS-IBS-PAYMENT]] specifies, and CBS or IBS paid in error MUST be refunded only when the operation gave no credit to the buyer or in the other cases the law sets.
+
+The ISS withheld by its customers MUST be calculated at the effective ISS share of the provider's bracket, within the minimum and maximum ISS rates the law sets, and accounting offices and the other activities the law lists MUST pay ISS in the fixed amount the municipality sets instead of the ISS share."""

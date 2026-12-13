@@ -1,0 +1,15 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-PIS-COFINS-RECEIPTS"
+title = "PIS and Cofins on receipts after 2026"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+For an operation up to 2026-12-31, including one whose taxable event was pending on 2025-01-16, on which PIS/Pasep and Cofins were due as the revenue was received (cash basis), each receipt from 2027-01-01 MUST be charged PIS/Pasep and Cofins, even though those contributions are extinct, and MUST NOT be charged CBS. Their base, rates and regime (cumulative, non-cumulative, single-phase or the unified payment of a real-estate development under the special tax regime) MUST be those in force on the date the revenue was earned on the accrual basis, which is the taxable event of those contributions. The operation MUST record that accrual date and the revenue still to be received on 2026-12-31.
+
+This MUST NOT apply when the taxpayer opted for a real-estate transition regime of [[RFC-0003:C-REAL-ESTATE-TRANSITION]]; then those receipts MUST be charged CBS and MUST NOT be charged PIS/Pasep and Cofins.
+
+PIS/Pasep and Cofins MUST NOT be calculated on any other taxable event from 2027-01-01, except the Pasep of public-law entities of [[RFC-0003:C-PASEP-PUBLIC]]; their withholding at source MUST NOT apply to payments from that date."""

@@ -1,0 +1,13 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-LUCRO-REAL"
+title = "Lucro Real"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+Under Lucro Real, IRPJ and CSLL MUST be calculated per quarter, or yearly with monthly estimated payments when the taxpayer opts for that for the calendar year, on the accounting profit adjusted by the additions, exclusions and offsets the law sets and recorded in the taxable-income records (Lalur and Lacs), the tax losses of earlier periods being offset up to the share of the adjusted profit the law sets. The monthly estimate MUST be the presumption percentages of [[RFC-0003:C-LUCRO-PRESUMIDO]] applied to the month's gross revenue, plus the other revenues in full, or, where the taxpayer shows through suspension or reduction balance sheets that the tax due up to that month is lower, that lower amount.
+
+IRPJ MUST be the rate the law sets plus the additional rate on the part of the profit above the monthly threshold the law sets multiplied by the months of the period, and CSLL the rate the law sets for the taxpayer's activity. The IRPJ due MUST be reduced by the incentives the law allows within its limits, and both taxes by the amounts withheld from the taxpayer and the estimates paid. Interest on equity MUST be deductible within the limits the law sets. ICMS benefits received as investment subsidies MUST be taxed and MUST give the tax credit the law sets when they meet its conditions, and the amounts received under [[RFC-0003:C-ICMS-BENEFIT-COMPENSATION]] MUST have the treatment of the benefit they replace."""

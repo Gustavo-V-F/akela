@@ -1,0 +1,17 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-HEALTH-PLANS"
+title = "Health plans"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+Health plans supplied by health insurers, benefit administrators, health plan operating cooperatives, health insurance cooperatives and other health plan operators, and funeral assistance plans, MUST be taxed under this specific regime.
+
+The base MUST be, on a cash basis, the premiums and considerations received, including for co-responsibility assumed, and the financial revenue of the assets backing the technical reserves, taxed in full in the period in which, cumulatively, the asset is settled or redeemed (periodic income counting as a redemption) and the technical provisions it backs decrease from the previous period, and only on revenue earned from 2027-01-01; financial revenue not linked to investing the premiums and considerations MUST NOT be part of it. The base MUST be reduced by: the claims for events that occurred, actually paid, being all the care costs of the beneficiaries' use of the coverage, whether goods and services the entity buys directly or reimbursements to beneficiaries, and the co-responsibility ceded to another operator that serves the beneficiaries and assumes the risk; the cancellations and refunds of premiums and considerations counted as revenue; the intermediation paid; and the administration fee paid to benefit administrators and the other amounts paid to the other entities of this regime. Care costs MUST be deductible only when backed by valid fiscal documents, and claims for supplies zero-rated under the cooperatives' regime MUST NOT be deducted. Reimbursements to beneficiaries MUST NOT be taxed and MUST NOT give credit. The monthly base MUST be [(gross amount charged − deductions) − ISS] / (1 + IBS rate + CBS rate). In collective plans without per-holder amounts, the amount of the contract MUST be allocated among the holders in proportion to the holders and their dependants weighted by the age-band coefficients the regulation sets.
+
+The CBS and IBS rates MUST be nationally uniform and equal to the reference rates of each sphere reduced by the percentage the law sets; for health plans for domestic animals, by the smaller percentage the law sets for them. The buyer of a health plan MUST NOT take credit, except a regular-regime employer for plans for its employees and their dependents under a collective labour agreement, whose credit MUST be the CBS and IBS the operator paid in the period times the proportion of the premiums and considerations for those employees and dependents to all the operator's premiums and considerations of the period, excluding the part whose cost is passed on to the employees, so that, when amounts are discounted from employees, the credit is proportional to the part the employer bears, and MUST be taken on the information the operators report to the tax authorities. Domestic animal health plans MUST NOT give credit.
+
+Health plan intermediation MUST be taxed on the value of the operation at the rate of health plans, or under Simples Nacional when the intermediary is in it and has not opted for the regular regime. If imports of health plan services become allowed, they MUST be taxed at the rate of the same services in Brazil on the value of the operation, reduced by any presumed-margin factor the regulation sets; and if their supply to residents abroad for use abroad becomes allowed, it MUST be an immune export."""

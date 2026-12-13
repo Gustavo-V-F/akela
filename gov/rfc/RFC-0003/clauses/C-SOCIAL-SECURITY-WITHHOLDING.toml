@@ -1,0 +1,11 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-SOCIAL-SECURITY-WITHHOLDING"
+title = "Social security contributions withheld"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+A company that contracts services by labour assignment or contract work (cessão de mão de obra or empreitada) MUST withhold the percentage the law sets of the gross amount of the invoice, or the lower percentage the law sets when the provider pays the contribution on gross revenue ([[RFC-0003:C-CPRB]]), plus the additional percentages the law sets for activities that give right to special retirement, after the deductions for materials and equipment the law allows when they are stated in the contract and on the invoice. A Simples Nacional provider MUST suffer that withholding only for the activities whose employer contribution the Simples Nacional rules place outside the single payment. A company that pays an individual contributor MUST withhold that individual's contribution at the percentage the law sets, up to the contribution ceiling, and an employer MUST withhold its employees' contribution as [[RFC-0003:C-PAYROLL-CONTRIBUTIONS]] specifies. The contribution withheld from the Location MUST be offset against the contributions on its own payroll, and any excess MUST be refunded as the law allows."""

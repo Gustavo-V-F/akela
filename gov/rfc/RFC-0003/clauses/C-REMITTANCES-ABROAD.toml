@@ -1,0 +1,13 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-REMITTANCES-ABROAD"
+title = "Taxes on payments to residents abroad"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+On income paid, credited, delivered, used or remitted to a resident abroad, the Location MUST withhold income tax at the rate the law sets for each kind of income, at the higher rate the law sets for beneficiaries in a tax haven or under a privileged regime, and at the lower rate or exemption a double taxation treaty grants when its conditions are met; when the payer bears the tax, the base MUST be grossed up so that the beneficiary receives the agreed net amount. Profits and dividends remitted abroad MUST bear the withholding the law sets, except where the law exempts them.
+
+Remittances for royalties, technology, technical services and administrative assistance MUST also bear the CIDE at the rate the law sets, except the cases the law excludes, such as software licences without transfer of technology. The import of those services MUST bear CBS and IBS under [[RFC-0003:C-CBS-IBS-IMPORTS]], and the IOF on the exchange MUST be recorded as the financial institution charged it."""

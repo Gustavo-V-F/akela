@@ -1,0 +1,17 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-AGRICULTURAL-INPUTS-DEFERRAL"
+title = "Deferral on agricultural and aquaculture inputs"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+The payment of the CBS and IBS on the agricultural and aquaculture inputs of item 9 of [[RFC-0003:C-REDUCTION-60]] MUST be deferred on: their supply by a regular-regime taxpayer to a regular-regime taxpayer; their import by a regular-regime taxpayer; and their supply by a regular-regime taxpayer to, or their import by, a rural producer that is not a taxpayer, only on the share of the inputs the producer uses to produce goods sold to buyers entitled to the presumed credit of [[RFC-0003:C-RURAL-PRODUCER]].
+
+Between regular-regime taxpayers, the deferral MUST end when the supply of the input, or of the product made from it, is not covered by the deferral, is exempt, untaxed, suspended or zero-rated, or is made without a fiscal document. The taxpayer that carries out the operation ending the deferral MUST pay the deferred CBS and IBS, even when that operation is not taxed, under the rules of a taxed operation, except that they MUST NOT be charged when that operation is exempt, untaxed, suspended or zero-rated and the law allows credit on it.
+
+The deferred CBS and IBS MUST be stated in their own fields of the fiscal document of the operation. When the deferral ends between regular-regime taxpayers through a later operation not covered by it, the taxpayer that ends it MUST pay the deferred amount as an adjustment in the assessment of the period in which it ends, at the rate in force on the taxable event of the deferred operation, unless the law allows the supplier credit on it. The deferral to a rural producer that is not a taxpayer MUST depend on the producer's declaration that the inputs will be used to produce goods for buyers entitled to the presumed credit, and the producer MUST pay the deferred tax with legal charges from the taxable event when it uses them otherwise.
+
+For a rural producer that is not a taxpayer, the deferral MUST end through the reduction of the presumed credit its buyers take, as [[RFC-0003:C-RURAL-PRODUCER]] specifies."""

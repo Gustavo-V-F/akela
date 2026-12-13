@@ -1,0 +1,13 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-CASHBACK"
+title = "Personal refund of CBS and IBS (cashback)"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+The personal refund of CBS and IBS to individuals of low-income families (cashback) is calculated and paid by the tax authorities; for the household supply of electricity, water, sewage and piped gas and for telecommunications services, it MUST instead be granted on the bill, as the regulation sets, on only one bill per measurement period for the supply at the family's residence, except for mobile telephony, and so MUST it for other supplies billed at fixed intervals when the regulation provides.
+
+The refund granted on a bill MUST be, for each tax, the refund percentage the law sets for those supplies applied to that tax on the supply, or the higher percentage an entity sets by its own law for its share, except where the law fixes the CBS percentage. The refund MUST be granted only to a family the tax authorities identify as entitled, through the CPF of the person responsible for it, and MUST NOT exceed the tax on the supply. The refund of CBS MUST apply to consumption from 2027-01-01, and that of IBS to consumption from 2029-01-01."""

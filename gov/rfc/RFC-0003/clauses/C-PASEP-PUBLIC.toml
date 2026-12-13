@@ -1,0 +1,11 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-PASEP-PUBLIC"
+title = "Pasep of public-law entities"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+A public-law entity MUST calculate the Pasep monthly at the rate the law sets on its current revenues collected and the current and capital transfers it receives, with the deductions the law allows."""

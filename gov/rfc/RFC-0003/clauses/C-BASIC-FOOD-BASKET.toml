@@ -1,0 +1,13 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-BASIC-FOOD-BASKET"
+title = "National basic food basket"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+The sale of the foods for human consumption that make up the national basic food basket, listed in LC 214/2025 Annex I with their NCM codes, MUST have zero CBS and IBS rates.
+
+The zero rates MUST also apply to the import of those foods. A listed food sold together with other products, keeping its nature, MUST keep its zero rates when the value of each item is specified."""

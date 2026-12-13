@@ -1,0 +1,17 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-ICMS-CREDITS"
+title = "ICMS credits"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+ICMS MUST be non-cumulative: the ICMS due in each operation or service MUST be offset by the ICMS charged in previous operations by the same or another UF, the taxpayer taking a credit for the ICMS charged on the operations from which goods entered its establishment, really or symbolically, including those for its fixed assets, and on the interstate and intermunicipal transport and communication services it received. The credit MUST require a proper document and, where the UF law requires, bookkeeping within the deadline and conditions it sets, and the right to use it MUST end the period the law sets after the document's issue date. Where the supplier pays the rate difference of [[RFC-0003:C-ICMS-DIFAL]], its credits MUST be deducted only from the ICMS due to the origin UF.
+
+Credits MUST NOT be taken on: entries and services from exempt or untaxed operations; goods and services alien to the establishment's activity, vehicles for personal transport being presumed alien unless proven otherwise; goods and services for industrialization, rural production, trading or services whose resulting exit or service is exempt or untaxed, except exits abroad and exits of paper for printing books, newspapers and periodicals, unless the UFs' agreement provides otherwise; goods for the establishment's use or consumption entered before 2033-01-01; electricity, except when it is resold, consumed in industrialization or consumed in proportion to exports, until 2033-01-01; and communication services, except when used in providing services of the same nature or in proportion to exports, until 2033-01-01. A base reduction MUST be treated as a partial exemption, with credits annulled in proportion, unless the benefit keeps them, as the courts have settled.
+
+The credit on goods for fixed assets MUST be taken in equal monthly fractions over the period the law sets, starting in the month of entry, each month's fraction multiplied by the ratio of taxed exits and services to all exits and services of the period, exits and services abroad and exits of paper for printing books, newspapers and periodicals counting as taxed, and adjusted day by day for settlement periods longer or shorter than a month. After the asset is sold before the end of that period, the remaining fractions MUST NOT be taken, and at its end any remaining balance MUST be cancelled.
+
+The taxpayer MUST reverse the credit it took whenever the goods or service: are the object of an exempt or untaxed exit or service that was unforeseeable at entry; are integrated or consumed in an industrialization whose resulting exit is exempt or untaxed; come to be used for purposes alien to the activity; or perish, deteriorate or are lost. Credits on goods and services later sent abroad or used in operations with paper for printing books, newspapers and periodicals MUST NOT be reversed, and credits not taken or reversed MAY be used in later taxed operations with the same goods. Taxed operations after an exempt or untaxed exit of agricultural products, or of other goods where the UF law allows, MUST give credit for the ICMS charged in the operations before the exempt or untaxed one."""

@@ -1,0 +1,13 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-SIMPLES-OUTSIDE"
+title = "Taxes outside the Simples Nacional single payment"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+A Simples Nacional company MUST pay, outside the single payment and under their own rules: IOF; import and export duty; ITR; income tax on financial investments and capital gains, and the income tax it must withhold; the contributions withheld from its employees and individual contributors and, for the activities the law lists, such as construction, surveillance, cleaning and law services, the employer contribution on payroll; IPI, CBS and IBS on imports; CBS and IBS on operations with goods without a fiscal document; the IBS of the Zona Franca de Manaus rule ([[RFC-0003:C-ZFM]]); IS; and the ICMS and ISS cases the law lists.
+
+The ICMS cases MUST include: the ICMS it owes as a substitute ([[RFC-0003:C-ICMS-SUBSTITUTION]]); the ICMS on imports and on electricity and fuels from another UF; the ICMS on goods without proper documents; the advance payment a UF requires on interstate acquisitions; and the rate difference on its acquisitions from another UF for use, consumption or fixed assets, calculated with the rates of companies outside Simples Nacional ([[RFC-0003:C-ICMS-DIFAL]]). The ISS cases MUST include services from abroad and the ISS it owes as a substitute or liable party."""

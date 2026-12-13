@@ -1,0 +1,13 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-FINANCIAL-IMPORT-EXPORT"
+title = "Financial services: imports and exports"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+Imported financial services MUST be taxed at the rates of the same services supplied in Brazil, on the supplier's revenue from the operation reduced by the presumed-margin factor the regulation sets, within the deduction limits of the same services supplied in Brazil. When the importer is a regular-regime taxpayer that could take credit on the same service bought in Brazil, the import MUST have zero rate and give no credit. When the importer carries out credit, exchange, securities, securitization or factoring operations, the import MUST have zero rate and the importer MUST keep the right to deduct the expense from its base, except on the part of an import from a related party above the prices and rates usual in market conditions.
+
+Financial services supplied to residents abroad MUST be exports and immune, except those supplied to branches, controlled or invested entities abroad held mainly by residents in Brazil that are not regular-regime taxpayers, alone or with related parties; in financial and capital market operations, this exception MUST apply only when the legal representative of the entity abroad has stated that control in the register. An entity that supplies financial services both in Brazil and by export MUST reverse the effect of the base deductions of each kind of service in the proportion of its export revenue to its total revenue from that kind of service; where a reversed deduction is an acquisition of goods or services, the entity MUST take credit on it in the following period, in the proportion reversed. Gains on securities issued by residents abroad, cargo insurance and operating leases of containers linked to exports MUST be exports. An operating lease MUST be an export when the operation with the leased asset is an export; in a financial lease, the instalments MUST be exports when the lessee resides abroad, and the residual value when the operation with the asset is an export. For insurance, the revenue from insured parties that are regular-regime taxpayers entitled to credit MUST NOT count in the total revenue."""

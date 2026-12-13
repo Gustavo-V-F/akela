@@ -1,0 +1,13 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-CBS-IBS-ELECTRICITY"
+title = "CBS and IBS on electricity"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+In operations with electricity or rights related to it, the CBS and IBS on import, generation, trading, distribution and transmission MUST be collected only on the supply for consumption or to a taxpayer not under the regular regime, and only by: the distributor, on the supply to buyers in the regulated contracting environment and on the charges for the use of the distribution system by consumers in the free contracting environment; the seller, on purchases in the free contracting environment for the buyer's consumption or when the buyer is not under the regular regime; in multilateral purchases for consumption, the retail trader, for the consumer units it represents, or otherwise the consuming establishment; and the transmitter, on transmission and connection services to consumers connected directly to the basic transmission grid. The other operations of the chain MUST have no CBS and IBS collected.
+
+The base of the electricity a distributor supplies to a consumer unit MUST exclude the quantity the same unit injected into the distribution grid, plus the electricity credits from that unit in the same or earlier months or from another unit of the same holder. This exclusion MUST apply only to participants in the electricity compensation system (Lei 14.300/2022) and only to electricity produced by micro- or mini-generation within the installed power the law sets, and MUST NOT apply to the availability cost, reactive energy, power demand, connection and distribution-use charges, tariff components unrelated to the cost of energy, or any other amount the distributor charges."""

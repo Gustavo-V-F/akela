@@ -1,0 +1,11 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-PUBLIC-TRANSPORT"
+title = "Exemption of urban public passenger transport"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+The supply of public collective passenger transport by road or by rail (urban trains, metro, light rail and monorail), of urban, semi-urban or metropolitan character, under a public authorization, permission or concession, MUST be exempt from CBS and IBS. Public collective transport MUST be transport open to the whole population with individual fares and with routes and prices set by the public authority; urban, within one municipality; semi-urban, between nearby localities of urban or metropolitan character, even in different municipalities, States or countries; and metropolitan, between municipalities of the same metropolitan region."""

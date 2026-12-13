@@ -1,0 +1,13 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-ICMS-FUELS"
+title = "ICMS on fuels"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+ICMS MUST be levied only once, whatever their purpose, on gasoline and its streams and anhydrous fuel ethanol, on diesel and its streams and biodiesel, and on liquefied petroleum gas, including that derived from natural gas, the streams being the liquid hydrocarbons derived from petroleum or natural gas mechanically blended to produce gasoline or diesel under the ANP's rules. Its rates MUST be specific per unit of measure, uniform nationwide and possibly differentiated per product, as the UFs' agreement sets; its taxpayers MUST be the producer and those treated as producers, including residual producers, mechanical blenders, petrochemical plants and refinery bases, and the importer; and its taxable event MUST be the exit from the taxpayer's establishment or the customs clearance. The UFs' agreement MAY make another taxpayer or a depositary liable for retaining and paying it, including on the biofuel blended later, and later operations MUST NOT be charged again, their documents carrying the ICMS charged earlier where the agreement requires. The non-incidence of interstate operations with fuels for trading or industrialization MUST NOT apply to these fuels. The ICMS on these fuels derived from petroleum MUST go to the UF where they are consumed; on the other fuels of this paragraph, an interstate operation between taxpayers MUST split the ICMS between origin and destination as for other goods, and an interstate operation to a non-taxpayer MUST give it to the origin UF.
+
+Fuels outside the single-phase regime, such as hydrated ethanol and natural gas, MUST follow the general ICMS rules, with the substitution of [[RFC-0003:C-ICMS-SUBSTITUTION]] where the UFs provide it, and the UF law MAY make the sender of an interstate operation with petroleum, its lubricants and fuels liable for the later operations; when that operation is for a final consumer, the ICMS MUST go to the UF where the acquirer is and be paid by the sender. The suspension of ICMS on non-fuel liquid hydrocarbons derived from petroleum or natural gas, including naphtha, used as input by petrochemical plants MUST apply as the UFs' agreement provides."""

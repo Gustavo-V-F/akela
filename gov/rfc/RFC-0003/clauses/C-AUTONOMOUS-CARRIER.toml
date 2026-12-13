@@ -1,0 +1,11 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-AUTONOMOUS-CARRIER"
+title = "Autonomous cargo carrier that is not a taxpayer"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+A regular-regime taxpayer that acquires a cargo transport service from an individual autonomous carrier who is not a CBS and IBS taxpayer, or who is a MEI, MUST be able to take presumed CBS and IBS credits on it, only when the taxpayer bears the charge for the transport service itself and not when the transport is charged as part of the value of an acquisition, even if shown separately on its documents. The acquisition document MUST state the value of the operation, which is the amount paid to the carrier; the presumed credit; and the net value for tax purposes, which is the value of the operation minus the presumed credit. The presumed credit MUST be the percentage set for the year applied to the net value, with the percentages the União and the IBS managing committee publish each year for the next. The presumed credits MUST be usable only to deduct the CBS and IBS the taxpayer owes. A cooperative MUST take the same presumed credits on cargo transport services received from members who are individual autonomous carriers and not taxpayers, even under the cooperatives' specific regime."""

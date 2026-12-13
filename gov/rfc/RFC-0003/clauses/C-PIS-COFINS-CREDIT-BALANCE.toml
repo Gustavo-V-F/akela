@@ -1,0 +1,19 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-PIS-COFINS-CREDIT-BALANCE"
+title = "PIS and Cofins credits carried into CBS"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+PIS/Pasep and Cofins credits, presumed ones included, not taken or not used by the extinction of those contributions MUST remain valid, within the period they had for use, when they are recorded in the bookkeeping of those contributions. They MUST be usable to offset CBS, and MAY be refunded or offset against other federal taxes when they meet the requirements those contributions' law set for it on the extinction date, under the conditions and limits for federal taxes in force on the date of the request.
+
+Goods received as a return from 2027-01-01 of sales made before that date MUST give CBS credit equal to the PIS/Pasep and Cofins levied on those sales, usable only to offset CBS.
+
+PIS/Pasep and Cofins credits that were being taken on depreciation, amortization or monthly quotas on the extinction date, or that were waiting for their conditions to start being so taken, MUST continue to be taken as presumed CBS credits, under the rules and rates of the law in force on that date. When the asset is sold before all the instalments are taken, the remaining instalments MUST NOT be taken from the date of the sale.
+
+A regular-regime CBS taxpayer MUST be able to take a presumed CBS credit on its stock of tangible goods on 2027-01-01: when it was under the cumulative PIS and Cofins regime on 2026-12-31, on the goods that gave no PIS and Cofins credit because of that regime; on goods whose acquisition was under the PIS and Cofins tax substitution or single-phase levy the law lists; and on the part of the stock value under the partial credit bans of Lei 10.637/2002 and Lei 10.833/2003, art. 3, §§7 to 9. The credit MUST apply only to new goods acquired from a company in Brazil, or imported, for resale, for producing goods for sale or for services to third parties, and MUST NOT apply to goods acquired at zero rate, exempt, suspended or untaxed, to goods for personal use, to fixed assets or to real estate. It MUST be the percentage the law sets applied to the stock value for goods acquired in Brazil, and the PIS/Pasep-Importação and Cofins-Importação actually paid, without their additional rate, for imported goods. The stock MUST be taken by inventory only once, on 2026-12-31, and MUST cover only the taxpayer's own merchandise, finished and in-process goods, raw materials and packaging, each item backed by a valid fiscal document, with domestic and imported goods kept apart. It MUST be valued at acquisition cost under the IRPJ rules, finished and in-process goods only by the acquisition cost of their raw materials and packaging, and recorded in the inventory book with quantity, unit value, fiscal classification and description of each item; the per-item calculation and its supporting documents MUST be kept for the years the regulation sets from the first period of use. A return from 2027-01-01 of goods in that stock MUST reverse the presumed credit taken on them. It MUST be computed and taken by 2027-06-30 and used in the number of equal successive monthly instalments the law sets from the next period, only to offset CBS.
+
+The credits of this clause MUST be used to offset before CBS credits, and those on returns, on depreciation and on stock MUST expire at the end of the period the law sets, counted from the last day of the period in which they were taken."""

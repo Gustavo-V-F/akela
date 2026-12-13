@@ -1,0 +1,15 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-ISS-INCIDENCE"
+title = "ISS incidence"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+Until 2032-12-31, ISS MUST be calculated on the provision of the services in the list annexed to the ISS law, even when they are not the provider's main activity and whatever name is given to them, including services provided with public goods and services exploited under authorization, permission or concession and paid by the end user through a tariff, price or toll, and services coming from abroad or begun abroad. The services in that list MUST NOT be subject to ICMS, even when they involve the supply of goods, except where the list provides otherwise ([[RFC-0003:C-ICMS-INCIDENCE]]); the licensing and assignment of use of software MUST be subject to ISS, as the courts have settled.
+
+ISS MUST NOT be charged on: the export of services abroad, which MUST NOT include services developed in Brazil whose result occurs here, even when a resident abroad pays for them; services under an employment relationship, by casual workers, by directors and members of advisory or fiscal boards of companies and foundations, and by managing partners and managing delegates; and the value intermediated in the securities market, bank deposits, and the principal, interest and late charges of credit operations by financial institutions.
+
+A Simples Nacional or MEI taxpayer MUST pay ISS under [[RFC-0003:C-SIMPLES-CALCULATION]] and [[RFC-0003:C-MEI]], the rules of this section applying to it only where [[RFC-0003:C-SIMPLES-OUTSIDE]] places the ISS outside the single payment."""

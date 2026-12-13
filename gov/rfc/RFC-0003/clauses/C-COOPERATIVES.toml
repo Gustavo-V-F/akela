@@ -1,0 +1,15 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-COOPERATIVES"
+title = "Cooperatives"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+A cooperative MAY opt, between September 1 and the last day of November of the year before the one in which the option takes effect, or when it registers at the start of its activity with effect from the registration, irrevocably for the whole calendar year and for all its qualifying operations, for a specific regime in which the CBS and IBS rates MUST be zero on: the supply of goods or services by a member to its cooperative; the supply of goods or services by the cooperative to a member under the regular regime, financial services included even when charged by fees and commissions; operations between single cooperatives, central cooperatives, federations and confederations, and those originating from the cooperative banks they participate in; and the supply of tangible goods by an agricultural production cooperative to a member not under the regular regime, provided the cooperative annuls the credits it took on the goods supplied, except agricultural inputs under the deferral for rural producers that are not taxpayers ([[RFC-0003:C-AGRICULTURAL-INPUTS-DEFERRAL]]), and without annulling credits when the supply is zero-rated on another ground. The regime MUST NOT apply to operations with non-members, with members not under the regular regime (except that supply of tangible goods), unrelated to the cooperative's purposes, or for personal use.
+
+A regular-regime member, single cooperatives included, that supplies goods or services to its cooperative at that zero rate MAY transfer to the cooperative the credits of the earlier operations on the goods and services used to produce what it supplies, and its presumed credits, despite the general ban on transferring credits.
+
+The transfer MUST take place only after the member's assessment is closed and MUST NOT exceed its credit balance. To each cooperative, it MUST NOT exceed the member's credits of the period, presumed ones included, with credits on fixed assets counted only as the period's depreciation share under the regulation's useful lives, times the ratio of its supplies to that cooperative to all its supplies of the period, those without the zero rate included; a member of more than one opting cooperative MUST split the transfer in proportion to its supplies to each. The transfer MUST be made by a fiscal document with a debit of the tax under its own tax code."""

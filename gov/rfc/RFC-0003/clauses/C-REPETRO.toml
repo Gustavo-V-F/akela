@@ -1,0 +1,20 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-REPETRO"
+title = "CBS and IBS under Repetro"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+For taxable events up to the date the law sets, the CBS and IBS MUST be suspended, as the customs law governs Repetro, on:
+
+1. the import of goods listed in the regulation for oil, natural gas and other fluid hydrocarbons exploration, development and production, staying temporarily in Brazil (Repetro-Temporário);
+2. the import of goods listed in the regulation for liquefied natural gas transport, handling, transfer, storage or regasification (GNL-Temporário);
+3. the import of goods listed in the regulation staying permanently in Brazil and used in the activities of item 1 (Repetro-Permanente), except vessels for cabotage, inland, port support or maritime support navigation;
+4. the import or domestic acquisition of raw materials, intermediate products and packaging fully used to make a final product supplied to a company that uses it in the activities of item 1 (Repetro-Industrialização), including those of an intermediate manufacturer that makes an intermediate product for that process;
+5. the acquisition of that final product (Repetro-Nacional);
+6. the import or domestic acquisition of goods listed in the regulation for the conversion or construction in Brazil, contracted by a company based abroad, of goods whose final product is used in the activities of item 1 (Repetro-Entreposto).
+
+The suspension of item 3 MUST convert into zero rate after the period the law sets from the registration of the import declaration; when the goods are not used as item 3 requires within the period the law sets, the beneficiary MUST pay the suspended CBS and IBS with late-payment additions from the taxable events. The suspensions of item 4 MUST convert into zero rate when the final product is supplied. The suspension of item 5 MUST convert into zero rate when the final product is used in the activities of item 1; when it is not used in them within the period the law sets from the acquisition, the beneficiary MUST pay the suspended CBS and IBS with a late-payment fine and correction by the Selic rate from the taxable events."""

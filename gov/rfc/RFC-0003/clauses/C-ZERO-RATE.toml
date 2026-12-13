@@ -1,0 +1,19 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-ZERO-RATE"
+title = "Zero rate"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+The CBS and IBS rates MUST be zero on the supply of the following, under the conditions stated:
+
+1. medical devices listed in LC 214/2025 Annex XII; and those listed in Annex IV when acquired by the direct public administration, autarchies or public foundations, or by health entities immune from CBS and IBS that hold the CEBAS certification for serving the public health system (SUS); in both cases only devices that meet Anvisa's norms, plus the devices an act adds during a recognized public health emergency, for its period and place;
+2. accessibility devices for people with disabilities listed in Annex XIII; and those listed in Annex V when acquired by the same public bodies and entities; in both cases only devices that meet the competent public body's norms;
+3. medicines registered with Anvisa intended, under their registration, for rare diseases, neglected diseases, oncology, diabetes, HIV/AIDS and other sexually transmitted infections, cardiovascular diseases, or the Farmácia Popular programme or its equivalent, as listed in the act the tax authorities publish periodically; medicines registered with Anvisa acquired by the same public bodies and entities; sera and vaccines; the nutrition compositions and formulas listed in Annex VI when acquired by the same public bodies and entities; and the medicines and lines of care an act adds during a recognized public health emergency, for its period;
+4. tampons, disposable or reusable internal or external sanitary pads, absorbent underwear and menstrual cups classified in NCM 9619.00.00 that meet Anvisa's norms;
+5. horticultural products, fruits and eggs listed in Annex XV, whether whole, sliced, cut, grated, turned, peeled, stripped, washed, sanitized, packed, fresh, chilled or frozen, even mixed;
+6. research and development services provided by a nonprofit scientific, technological and innovation institution (ICT), or by an accredited support foundation, to the direct public administration, autarchies or public foundations or to a regular-regime taxpayer, when the institution's purpose includes basic or applied scientific or technological research or the development of new products, services or processes, and it meets the conditions of the immunity of nonprofit education and social welfare institutions;
+7. the passenger cars of [[RFC-0003:C-PASSENGER-CARS-ZERO]]."""

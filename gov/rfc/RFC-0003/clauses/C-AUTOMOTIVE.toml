@@ -1,0 +1,16 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-AUTOMOTIVE"
+title = "Presumed CBS credit of the automotive regime"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+Until 2032-12-31, a project qualified under Lei 9.440/1997 art. 11-C or Lei 9.826/1999 arts. 1 to 4 that meets the conditions of LC 214/2025 art. 309 MUST take a presumed CBS credit on each month's domestic sales of the project's products made or assembled at the incentivized establishment, not cumulative with any other federal CBS benefit of the beneficiary:
+
+1. for projects under Lei 9.440/1997 art. 11-C, the percentage the law sets for the month of use of the benefit applied to those sales, the percentages being reduced each year from 2029 to 2032 by the share of the initial percentage the law sets, and extinct from 2033;
+2. for projects under Lei 9.826/1999, those sales times the IPI rate in force on 2025-12-31 for the product's TIPI heading (8702 to 8704), times one minus that rate, times the multiplier the law sets for the year.
+
+The sales MUST exclude the taxes on the sale and the unconditional discounts, and MUST include only domestic sales with the full CBS, excluding exempt, immune, untaxed, zero-rated, reduced and suspended sales and sales cancelled or returned. These credits MUST be usable only from the month after they arise, only to offset the CBS and the other federal taxes of the qualified establishment located in the incentivized region, MUST NOT be transferred to another establishment and MUST NOT be refunded. The establishment's own federal debts MUST be the company's federal tax debts of the month, with their additions, times the ratio of the sales of incentivized products made at the qualified establishment to the sales of products made at all of the company's establishments over the number of months before the taxable event the law sets, sales being the electronic invoices for vehicles and their parts, components, sets, subsets and tyres, excluding cancelled and returned sales, taxes on the sale and unconditional discounts. While the qualification is suspended for lack of federal tax compliance, the credit MUST NOT be used; once the cause is cured, the credits whose use was suspended MAY be used. When the qualification is cancelled, the company MUST repay, with late-payment interest from the period of the cause, the total presumed credit of the period times one minus F1 × F2 × F3, where F1, F2 and F3 are the investment, production volume and production-maintenance term achieved over the minimums of the concession act, each capped at 100%."""

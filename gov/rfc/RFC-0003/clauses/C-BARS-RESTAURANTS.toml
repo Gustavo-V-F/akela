@@ -1,0 +1,15 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-BARS-RESTAURANTS"
+title = "Bars and restaurants"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+The supply of food and non-alcoholic beverages prepared at the establishment by bars and restaurants, snack bars, pastry shops, bakeries, tea houses, juice bars, sweet and savoury shops, cafés, ice-cream parlours and similar establishments MUST be taxed under this specific regime, except industrialized non-alcoholic beverages, even when prepared together with others at the establishment. The regime MUST NOT apply to: food supplied to a company under contract, classified in NBS 1.0301.31.00, 1.0301.32.00 or 1.0301.39.00, or supplied by a company classified in CNAE 5620-1/01; food products and non-alcoholic beverages bought from third parties and not prepared at the establishment; and alcoholic beverages, even when prepared there.
+
+The base MUST be the value of the supply of the food and of those beverages, excluding the tip, when it is passed on in full to the employees, apart from the amounts the employer retains by law, and does not exceed the share of the total value of the food and beverages the law sets; and excluding the amounts not passed on to the bar or restaurant for delivery and for intermediation of the order by a digital platform. The CBS and IBS rates MUST be reduced by the percentage the law sets, and the buyer MUST NOT take credit.
+
+The fiscal document MUST separate the amounts under this regime from those under the general rules, otherwise the whole operation MUST follow the general rules; the tip and the platform amounts MUST be separated on it to be excluded, otherwise the base MUST be the whole value of the food and beverages under the regime, and the tip's share MUST be measured against the value of the food and beverages under the regime."""

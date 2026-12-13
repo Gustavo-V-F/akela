@@ -1,0 +1,13 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-FOOTBALL-TEF"
+title = "Football companies under the TEF"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+A football corporation (Sociedade Anônima do Futebol, SAF), a company whose main activity is professional women's and men's football, MUST be under the specific football regime (Tributação Específica do Futebol, TEF). Under the TEF, CBS and IBS MUST be paid monthly in a unified payment, on a cash basis, on all receipts of the month, including prizes, fan-membership programs, the assignment of athletes' sports rights and image rights, and athlete transfers, at the TEF rates valid in that month, the IBS rate being split between the state and municipal shares as the law sets. From 2027-01-01 to 2032-12-31, the TEF CBS and IBS rates MUST be the transition rates the law sets for the TEF. The unified payment also covers federal income taxes and payroll contributions, which are outside this RFC; every other tax MUST apply to the SAF as to any other company.
+
+The SAF MUST take CBS and IBS credit only on its acquisitions of athletes' sports rights, and its buyers MUST NOT take credit except on the acquisition of athletes' sports rights, in both cases at the rate due on that operation. The import of athletes' sports rights MUST be taxed at the rates of domestic operations, under the import rules for intangible goods and services. The assignment of athletes' sports rights to a resident abroad for sporting activities mainly abroad MUST be treated as an export, with the CBS and IBS percentages excluded from the TEF rate on it."""

@@ -1,0 +1,15 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-ICMS-BENEFIT-COMPENSATION"
+title = "Compensation for the reduction of onerous ICMS benefits"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+A taxpayer holding an onerous ICMS benefit, one a UF granted for a fixed term and under conditions that burden or restrict its activity, granted by 2023-05-31 or migrated in the cases the law allows, with its conditions met, and qualified by the Receita Federal for compensation on a request filed from 2026-01-01 to 2028-12-31, MUST have calculated, for each month from 2029-01-01 to 2032-12-31, per grant act and type of benefit, the credit owed to it for the reduction of the benefit's level under [[RFC-0003:C-ICMS-BENEFITS]], from the benefit's economic effect and that reduction, using as parameter the law in force on 2023-05-31 or at the start of a migrated benefit, recorded in its fiscal bookkeeping as the Receita Federal's rules require. Benefits that the law excludes, including those compensated in another way under the Constitution, MUST NOT be included.
+
+The economic effect MUST be: the share of the ICMS on the operation that the taxpayer keeps through the benefit, such as a presumed or granted credit; the discount on the ICMS payable for paying early ICMS whose deadline had been extended; for an extended payment deadline, the financial gain lost through the rate reduction, measured with the accumulated Selic rate from the month after the normal due date to the month to which payment was deferred, up to December 2032; or another effect the Receita Federal lists as equivalent. It MUST be net of every tax amount the benefit made the taxpayer give up or assume, such as ICMS credits not taken and fund contributions made to enjoy it, and MUST NOT be reduced by the costs, expenses and investments made as its conditions.
+
+The right to claim each month's credit MUST end the period the law sets after the deadline for filing the bookkeeping that contains it, and amounts received in excess MUST be returned with Selic interest plus the additional interest the law sets. The amounts received MUST have, for IRPJ and CSLL, the treatment of the state benefit itself."""

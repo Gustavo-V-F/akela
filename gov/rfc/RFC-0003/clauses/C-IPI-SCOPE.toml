@@ -1,0 +1,13 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-IPI-SCOPE"
+title = "IPI scope from 2027"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+From 2027-01-01, IPI MUST be calculated only on products whose rate the law keeps above zero: products made outside the Zona Franca de Manaus of the kinds whose industrialization is incentivized there, except those the União lists with a zero rate under [[RFC-0003:C-ZFM]], and the goods without a national similar for which [[RFC-0003:C-ZFM]] sets a minimum rate. Every other product MUST have a zero IPI rate, which MUST still be stated with the product's classification in the IPI table (TIPI).
+
+Operations that refer to documents issued before 2027-01-01, such as returns, MUST use the IPI values copied from the original document, as [[RFC-0003:C-SCOPE]] specifies."""

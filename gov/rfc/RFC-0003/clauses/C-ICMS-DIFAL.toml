@@ -1,0 +1,15 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-ICMS-DIFAL"
+title = "ICMS rate difference for final consumers in another UF"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+In an operation or service that sends goods or services to a final consumer in another UF, the ICMS MUST be split: the origin UF MUST receive the ICMS at the interstate rate, and the destination UF the difference between its internal rate, including the additional for its poverty fund, and the interstate rate.
+
+When the final consumer is an ICMS taxpayer, the recipient MUST pay that difference on the entry of goods from another UF for its use, consumption or fixed assets and on the use of a service begun in another UF not linked to a later operation, on two bases: the value of the operation or service in the origin UF, set with the interstate rate, for the ICMS due to the origin UF, and the value in the destination UF, set with the destination internal rate, for the ICMS due to the destination UF. When the final consumer is not a taxpayer, the supplier MUST pay the difference to the destination UF on the exit of the goods and on the start of an interstate transport service not linked to a later operation whose customer is not a taxpayer of the destination UF, on the value of the operation or the price of the service, set with the destination internal rate in the way that UF's law provides.
+
+The difference MUST be due to the UF where the goods physically enter or the service ends when that differs from the UF of the non-taxpayer acquirer. In interstate passenger transport for a customer who is not a taxpayer, the passenger MUST be treated as the final consumer in the UF where the service begins, at that UF's internal rate, with no difference due. The supplier MUST NOT pay the difference on the freight when it carries the goods or has them carried on its behalf (CIF). The base reductions and exemptions authorized by the UFs' agreements and applied by the origin or the destination UF MUST be taken into account in the difference as the UFs' agreement specifies. A Simples Nacional supplier MUST NOT pay the difference on its sales to non-taxpayers, which the law does not extend to it; a Simples Nacional recipient MUST pay it on its acquisitions as [[RFC-0003:C-SIMPLES-OUTSIDE]] specifies."""

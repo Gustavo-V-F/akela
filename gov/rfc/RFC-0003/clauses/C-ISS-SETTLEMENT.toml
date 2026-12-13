@@ -1,0 +1,11 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-ISS-SETTLEMENT"
+title = "ISS settlement"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+ISS MUST be settled for each municipality entitled to it, for the period and by the deadline that municipality's law sets, through the national NFS-e environment where the municipality uses it. The ISS withheld by customers MUST be shown on the documents and MUST be deducted from the ISS the provider owes to the same municipality. ISS paid under a municipal law void for breaching the minimum rate MAY be claimed back by the provider from the municipality that granted the lower burden."""

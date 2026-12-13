@@ -1,0 +1,13 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-TELECOM-AUDIOVISUAL"
+title = "Telecommunications and audiovisual contributions"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+A provider of telecommunications services, under the public or the private regime, MUST calculate the contribution to the universal service fund (FUST) at the rate the law sets on its gross operating revenue from those services, and the contribution to the technological development fund (FUNTTEL) at the rate the law sets on its gross revenue, each excluding cancelled sales, discounts granted, the ICMS and the other amounts the law excludes, under [[RFC-0003:C-CONTESTED-RULES]] where the reading of an exclusion is disputed; an institution authorized to hold participatory events through telephone calls MUST pay to FUNTTEL the rate the law sets on their gross collection.
+
+The Condecine MUST be calculated in the amounts the law sets, per market segment: for each title or episode of a cinematographic or videophonographic work with commercial purposes, on its broadcasting, production, licensing and distribution, once per the period the law sets; for each title of an advertising work, per segment in which it is shown, once per the period the law sets, including an advertising work in international programming with direct participation of a Brazilian advertising agency, at the amounts for national programming; and for each provider of the services able to distribute audiovisual content the law lists, once a year, a service not listed paying the amount of the first listed service until the law sets its own. On the amounts paid, credited, used, remitted or delivered to producers, distributors or intermediaries abroad as income from the exploitation of audiovisual works or for their acquisition or import at a fixed price, it MUST be the rate the law sets on those amounts, due on the date of payment, credit, use or remittance, except when the international programmer opts to invest the percentage of those amounts the law sets in approved Brazilian independent productions. The exemptions and the reduced amounts the law sets MUST apply, such as for works shown only at festivals, journalistic works and sports events, exports of Brazilian works, Brazilian non-advertising works, and Brazilian advertising works by micro and small companies below the cost the law sets."""

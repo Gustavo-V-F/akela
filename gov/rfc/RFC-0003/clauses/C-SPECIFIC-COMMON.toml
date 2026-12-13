@@ -1,0 +1,15 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-SPECIFIC-COMMON"
+title = "Common rules of the specific regimes"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+The settlement of the financial services, health plan and prognostic contest regimes MUST be monthly. When the base of one of these regimes is negative in a period, the taxpayer MAY deduct the negative amount, without correction, from the positive bases of later periods within the period the law sets, counted from the last business day of the period.
+
+Taxpayers under the financial services, health plan, prognostic contest and real estate regimes MUST take credit on their acquisitions as [[RFC-0003:C-CBS-IBS-CREDITS]] specifies, except where a specific regime of the goods or services acquired provides otherwise, and their settlement under these regimes MUST NOT reverse credits, in whole or in part. Credit MUST NOT be taken on amounts deducted from the base of a specific regime, and an amount MUST NOT be deducted twice.
+
+Operations, imports and exports of suppliers under a specific regime that the regime does not cover MUST follow the general rules, and so MUST every matter a specific regime does not expressly govern. Financial services and health plans acquired by the União, the States, the Distrito Federal and the municipalities MUST follow the rules of [[RFC-0003:C-GOVERNMENT-PURCHASES]] for acquisitions by the direct administration, autarchies and public foundations."""

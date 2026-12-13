@@ -1,0 +1,13 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-ICMS-IMPORTS-EXPORTS"
+title = "ICMS on imports and exports"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+On imports, the ICMS MUST be calculated on the base of [[RFC-0003:C-ICMS-BASE]], with the ICMS itself in the base, at the internal rate of the UF entitled to it under [[RFC-0003:C-ICMS-PLACE-TIMING]], for any importer, taxpayer or not, and MUST be paid at customs clearance, the release of the goods depending on proof of its payment or exemption, unless the UF law defers it or provides otherwise. Imports under special customs regimes, international parcels under the simplified taxation regime and travellers' baggage MUST be taxed, suspended or exempt as the UFs' agreements provide, international parcels at the uniform rate those agreements set.
+
+Exits and services abroad MUST NOT be charged ICMS, including exits with the specific purpose of export to a trading company, including trading companies and other establishments of the same company, or to a bonded or customs warehouse; the credits on their inputs MUST be kept and MUST NOT be reversed. When goods shipped with the specific purpose of export are not exported within the period and conditions the UF law sets, or are lost, traded in Brazil or used otherwise, whoever that law makes liable MUST pay the ICMS with late-payment additions. Credit balances accumulated by an exporting establishment MAY, in the proportion its exports bear to its total exits, be used at any establishment of the taxpayer in the UF and, for any remaining balance, be transferred to other taxpayers of the UF with the authority's recognition; other accumulated balances MAY be used or transferred as the UF law allows."""

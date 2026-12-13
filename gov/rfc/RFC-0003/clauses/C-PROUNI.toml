@@ -1,0 +1,11 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-PROUNI"
+title = "Zero CBS rate for higher education under Prouni"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+The CBS rate MUST be zero on higher education services supplied by a private institution, nonprofit or not, while it adheres to and is bound by the Prouni programme, only on the revenue from undergraduate courses and sequential courses of specific training, and in the proportion of the scholarships due under the programme that are actually occupied, as the União's act defines. When the institution leaves the programme, the CBS MUST be charged from the date the other federal taxes covered by the programme become due."""

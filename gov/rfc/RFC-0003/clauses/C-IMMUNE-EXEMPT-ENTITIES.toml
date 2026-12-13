@@ -1,0 +1,13 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-IMMUNE-EXEMPT-ENTITIES"
+title = "Immune and exempt entities"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+An entity immune or exempt from IRPJ and CSLL, such as political parties, unions, education and social assistance institutions without profit, religious institutions and the philanthropic, recreational, cultural, scientific and civic associations the law exempts, MUST NOT calculate those taxes while it meets the conditions the law sets, such as not distributing any surplus, applying its resources in Brazil in its purposes and keeping proper books; it MUST still withhold the taxes on the payments it makes under the clauses of the withholdings section. An entity certified as social assistance under the law (CEBAS) MUST NOT pay the employer contribution, the occupational-risk contribution and the third-party contributions of [[RFC-0003:C-PAYROLL-CONTRIBUTIONS]] while it meets the certificate's conditions.
+
+The CBS and IBS of these entities MUST follow [[RFC-0003:C-CBS-IBS-IMMUNITIES]], and the immunity of their assets, income and services from ICMS and ISS MUST apply as the courts have read it, under [[RFC-0003:C-CONTESTED-RULES]]."""

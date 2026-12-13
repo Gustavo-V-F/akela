@@ -1,0 +1,19 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-DOCUMENT-INTEGRITY"
+title = "Document values and operations without documents"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+Akela MUST NOT provide any function, setting, permission or extension point that lets a fiscal document be issued with tax or operation values different from those of the operation recorded at the Location, or that marks an operation as not requiring the document the legislation requires the issuer to issue for it. This MUST hold in every emission mode, offline contingency included, and for every document type Akela supports. The Location app MUST list each recorded operation whose required document has not been issued in any emission mode, and MUST warn before the deadline the legislation sets for issuing it passes.
+
+The values on each document MUST be those computed for the operation under the tax calculation of [[RFC-0003]]. After issuance, the document's values and the recorded operation's values MUST NOT change except through cancellation, a complementary document, a credit or debit note, a substitute document or a return; a correction letter MUST NOT change values. Each such change MUST be recorded with the user, the machine and the time.
+
+A cancellation that undoes the operation MUST NOT be sent after the deadline the legislation sets, after the recipient has registered confirmation of the operation, or once the supply date recorded for the operation under [[RFC-0003:C-CBS-IBS-TAXABLE-EVENT]] has been reached; the Location app MUST then offer the document the legislation provides for that case, such as a return or an entry document. A cancellation by substitution, which leaves the operation covered by another document, MUST NOT be blocked by this rule. The Location app MUST warn before a pending cancellation's deadline passes and, once it has passed, MUST withdraw the cancellation and offer those alternatives.
+
+A document announced by an EPEC MUST be transmitted with the values that EPEC registered, and the Location app MUST NOT let those values change between the EPEC and the transmission.
+
+For each document type whose authorizer provides a voiding service, a number assigned in a series that has no authorized document, no document queued in contingency and no voiding request MUST be listed as unused; the Location app MUST send its voiding request automatically when the authorizer is reachable and MUST warn before the deadline the legislation sets passes."""

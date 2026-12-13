@@ -1,0 +1,11 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-CPRB"
+title = "Contribution on gross revenue (CPRB)"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+A company of the sectors the law lists that has opted, for the calendar year, for the contribution on gross revenue MUST pay the rate the law sets for its activity on its gross revenue, excluding exports, returns, unconditional discounts, the non-cumulative taxes charged separately to the buyer and the other exclusions the law sets, in place of the employer contribution on payroll, the rate being reduced in each year of the phase-out the law sets and combined with the share of the employer contribution on payroll the law sets for that year. A company with activities inside and outside those sectors MUST apportion the payroll contribution by the share of their revenues as the law sets. The contribution on gross revenue MUST end on the date the law sets, after which only the payroll contribution of [[RFC-0003:C-PAYROLL-CONTRIBUTIONS]] applies."""

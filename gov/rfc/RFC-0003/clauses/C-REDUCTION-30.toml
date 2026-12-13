@@ -1,0 +1,13 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-REDUCTION-30"
+title = "Reduced rate for regulated professions"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+The CBS and IBS rates MUST be reduced by the percentage the law sets for the services of the following professionals, who carry out intellectual activities of a scientific, literary or artistic nature supervised by a professional council: administrators; lawyers; architects and urban planners; social workers; librarians; biologists; accountants; economists; home economists; physical education professionals; engineers and agronomists; statisticians; veterinarians and animal scientists; museologists; chemists; public relations professionals; industrial technicians; and agricultural technicians.
+
+The reduction MUST apply to an individual only for services within the individual's professional qualification. It MUST apply to a company only when all of the following hold: its partners hold qualifications directly related to its purpose and are supervised by a professional council; it has no company as partner; it is not a partner of another company; it carries out no activity outside its partners' qualifications; and the services of its core activity are provided directly by the partners, with or without assistants. The company's legal form, the joining of professionals of different professions listed above, each acting within their own qualification, and the way profits are shared MUST NOT prevent the reduction. For a company providing physical education services, the reduction MUST apply when the company itself is supervised by a professional council, whether or not it meets those requirements."""

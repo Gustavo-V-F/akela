@@ -1,0 +1,11 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-DIPLOMATIC"
+title = "Diplomatic missions and international organizations"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+Operations with goods and services covered by an international treaty or convention ratified by Brazil, including those with diplomatic missions, consular posts, representations of international organizations and their accredited staff, MUST follow the treatment that the act of the Ministry of Finance and the IBS managing committee sets for each treaty or convention, and the general rules where it sets none. The reimbursement of the CBS and IBS paid on goods and services for permanent diplomatic missions and consular posts and their accredited staff, approved by the Ministry of Foreign Affairs according to the treatment of Brazilian missions in the other country, is made by the tax authorities and MUST NOT change the supplier's result."""

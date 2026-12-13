@@ -1,0 +1,23 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-CBS-IBS-PAYMENT"
+title = "CBS and IBS payment and split payment"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+The CBS and IBS debts of an operation MUST be extinguished only by: offset with credits; payment by the taxpayer; collection in the financial settlement of the payment transaction (split payment); payment by the buyer; or payment by a party the law makes liable. Offsets and payments by the taxpayer MUST be imputed to the debits of the period not yet extinguished, in the chronological order of the documents. Split payment and payment by the buyer MUST be linked to their operation. Payment by a liable party MUST be linked to its operation, or imputed in chronological order when it refers to none. The fiscal module MUST keep, for each operation, the amounts extinguished by each modality and the amounts transferred back to the supplier.
+
+Whether split payment is in operation, for which payment instruments and with which procedure, MUST be fiscal data with validity periods.
+
+In the standard split payment procedure, the amount collected MUST be the positive difference between the CBS and IBS shown on the operation's document and the parts already extinguished. The party that starts the payment transaction MUST send the payment provider the data that link the operation to the transaction and identify its CBS and IBS; when the issuer starts it, the fiscal module MUST provide those data. When the payment recipient starts the transaction and chooses not to send the link, the document MUST carry the data that link the operation to the transaction.
+
+A payment transaction started without the CBS and IBS amounts MUST be treated as opting for the simplified procedure, in which the amount collected is the percentage of the operation's value the tax authorities set for the sector or the taxpayer, for both taxes together. Amounts collected under the simplified procedure MUST extinguish, in the chronological order of the documents, first the debits of the period's operations whose buyer is not a regular-regime taxpayer, and then, at the end of the period, other debits not yet extinguished; the rest MUST be transferred back to the supplier. They MUST NOT give credit to the buyer.
+
+When the supplier lets the buyer pay in instalments, the split payment MUST be proportional on each instalment, and early settlement of the receivables MUST NOT change it. Split payment MUST NOT relieve the taxpayer of paying the balance of the period.
+
+A regular-regime buyer that pays the supplier with an instrument that allows neither split payment procedure MAY pay the CBS and IBS of the operation itself. That amount MUST extinguish only the debits of that operation not yet extinguished, and the rest MUST be transferred back to the buyer.
+
+A payment after the due date, by the taxpayer or by a liable party, MUST add a late-payment fine at the daily rate the law sets, from the day after the due date to the day of payment and up to the cap the law sets, and late-payment interest at the Selic rate from the first day of the month after the due date to the month before payment, plus the rate the law sets for the month of payment. Late-payment interest MUST also apply to unpaid punitive fines."""

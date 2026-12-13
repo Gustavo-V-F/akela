@@ -1,0 +1,16 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-PASSENGER-CARS-ZERO"
+title = "Zero rate on passenger cars for taxi drivers and people with disabilities"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+The CBS and IBS rates MUST be zero on the sale of passenger cars made in Brazil with at least four doors, the boot door included, when acquired by:
+
+1. a professional driver who drives passengers autonomously in a car of the driver's own, holding a public authorization, permission or concession, and uses the car as a taxi, only for an electric car or one with an engine of up to the displacement the law sets running on renewable fuel, a flexible-fuel system or a hybrid system;
+2. a person with a physical, visual or auditory disability, with a severe or profound mental disability, or with autism spectrum disorder of moderate or severe level, as the law defines and proves them, acquiring directly or through a legal representative, only for a car whose consumer price, with the taxes that would apply without the reduction and without the cost of adapting it, does not exceed the limit the law sets, and only on the part of the value of the operation up to the amount the law sets.
+
+The right MUST be recognized beforehand by the state or district tax administration of the buyer's domicile and by the Receita Federal, and MAY be used again only after the interval the law sets for each case, or at any time after the total loss, theft or robbery of the car. Optional accessories that are not original equipment MUST be taxed normally. When the car is sold before that interval to a person without the recognized right, the seller MUST pay the CBS and IBS that were not charged, updated, with late-payment fine and interest, except when it passes to the insurer after total loss, theft or robbery, passes on the beneficiary's death, or is given as fiduciary guarantee."""
