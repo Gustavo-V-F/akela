@@ -12,7 +12,7 @@ Every item of fiscal data MUST have a validity period. The fiscal module's code 
 
 Each tax of an operation MUST be calculated with the fiscal data valid on the date this RFC designates for it, which is that tax's taxable event date unless a clause names another date, such as the original operation's date for a return.
 
-A calculation whose taxable event date falls before 2027-01-01 MUST be refused, with a message saying that the date is not supported.
+A calculation whose taxable event date falls before 2027-01-01 MUST be refused, with a message saying that the date is not supported, except the PIS/Pasep and Cofins of [[RFC-0003:C-PIS-COFINS-RECEIPTS]], whose fiscal data valid on that taxable event date MUST be available.
 
 When fiscal data a calculation needs is not available for its date, the calculation MUST be refused and MUST name the missing data. It MUST NOT use fiscal data valid on any other date instead.
 
