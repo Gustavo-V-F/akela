@@ -1,0 +1,276 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · Fluxo financeiro exterior",
+  "locale": "pt-BR",
+  "quality_profile": "showcase",
+  "output": ".archify/rfc-0003-flows/pt-br/financeiro-exterior.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "fe",
+   "label": "Serviço financeiro importado ou exportado"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "q1",
+  "q2",
+  "q3",
+  "b1",
+  "cf"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "fe",
+   "col": 0,
+   "type": "frontend",
+   "label": "Início",
+   "explanation": "[C-FINANCIAL-IMPORT-EXPORT ¶1-2] Imported financial services MUST be taxed at the rates of the same services supplied in Brazil, on the supplier's revenue from the operation reduced by the presumed-margin factor the regulation sets, within the deduction limits of the same services supplied in Brazil. When the importer is a regular-regime taxpayer that could take credit on the same service bought in Brazil, the import MUST have zero rate and give no credit. When the importer carries out credit, exchange, securities, securitization or factoring operations, the import MUST have zero rate and the importer MUST keep the right to deduct the expense from its base, except on the part of an import from a related party above the prices and rates usual in market conditions. Financial services supplied to residents abroad MUST be exports and immune, except those supplied to branches, controlled or invested entities abroad held mainly by residents in Brazil that are not regular-regime taxpayers, alone or with related parties; in financial and capital market operations, this exception MUST apply only when the legal representative of … (continua na RFC; cláusulas: C-FINANCIAL-IMPORT-EXPORT ¶1-2)",
+   "sublabel": "serviço financeiro com o exterior",
+   "drilldowns": [
+    {
+     "href": "financeiro.html",
+     "label": "Fluxo financeiro"
+    }
+   ]
+  },
+  {
+   "id": "q1",
+   "lane": "fe",
+   "col": 1,
+   "type": "security",
+   "label": "Importação?",
+   "explanation": "[C-FINANCIAL-IMPORT-EXPORT ¶1] Imported financial services MUST be taxed at the rates of the same services supplied in Brazil, on the supplier's revenue from the operation reduced by the presumed-margin factor the regulation sets, within the deduction limits of the same services supplied in Brazil. When the importer is a regular-regime taxpayer that could take credit on the same service bought in Brazil, the import MUST have zero rate and give no credit. When the importer carries out credit, exchange, securities, securitization or factoring operations, the import MUST have zero rate and the importer MUST keep the right to deduct the expense from its base, except on the part of an import from a related party above the prices and rates usual in market conditions.",
+   "sublabel": "prestador no exterior"
+  },
+  {
+   "id": "q2",
+   "lane": "fe",
+   "col": 2,
+   "type": "security",
+   "label": "Importador tomaria crédito?",
+   "explanation": "[C-FINANCIAL-IMPORT-EXPORT ¶1] Imported financial services MUST be taxed at the rates of the same services supplied in Brazil, on the supplier's revenue from the operation reduced by the presumed-margin factor the regulation sets, within the deduction limits of the same services supplied in Brazil. When the importer is a regular-regime taxpayer that could take credit on the same service bought in Brazil, the import MUST have zero rate and give no credit. When the importer carries out credit, exchange, securities, securitization or factoring operations, the import MUST have zero rate and the importer MUST keep the right to deduct the expense from its base, except on the part of an import from a related party above the prices and rates usual in market conditions.",
+   "sublabel": "se comprasse no Brasil"
+  },
+  {
+   "id": "q3",
+   "lane": "fe",
+   "col": 3,
+   "type": "security",
+   "label": "Importador financeiro?",
+   "explanation": "[C-FINANCIAL-IMPORT-EXPORT ¶1] Imported financial services MUST be taxed at the rates of the same services supplied in Brazil, on the supplier's revenue from the operation reduced by the presumed-margin factor the regulation sets, within the deduction limits of the same services supplied in Brazil. When the importer is a regular-regime taxpayer that could take credit on the same service bought in Brazil, the import MUST have zero rate and give no credit. When the importer carries out credit, exchange, securities, securitization or factoring operations, the import MUST have zero rate and the importer MUST keep the right to deduct the expense from its base, except on the part of an import from a related party above the prices and rates usual in market conditions.",
+   "sublabel": "crédito, câmbio, títulos…"
+  },
+  {
+   "id": "b1",
+   "lane": "fe",
+   "col": 4,
+   "type": "backend",
+   "label": "Receita × fator de margem",
+   "explanation": "[C-FINANCIAL-IMPORT-EXPORT ¶1] Imported financial services MUST be taxed at the rates of the same services supplied in Brazil, on the supplier's revenue from the operation reduced by the presumed-margin factor the regulation sets, within the deduction limits of the same services supplied in Brazil. When the importer is a regular-regime taxpayer that could take credit on the same service bought in Brazil, the import MUST have zero rate and give no credit. When the importer carries out credit, exchange, securities, securitization or factoring operations, the import MUST have zero rate and the importer MUST keep the right to deduct the expense from its base, except on the part of an import from a related party above the prices and rates usual in market conditions.",
+   "sublabel": "limites de dedução do Brasil"
+  },
+  {
+   "id": "cf",
+   "lane": "fe",
+   "col": 5,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-FINANCIAL-SCOPE ¶5] Unless this regime provides otherwise, the CBS and IBS rates MUST be nationally uniform, their sum MUST be the one the law sets for each year from 2027 to 2033 and the 2033 one from 2034, and it MUST be split between CBS and the State, district and municipal IBS in proportion to their reference rates, as the authorities publish. The rates MUST apply to the value of the services excluding CBS, IBS and ISS; for financial services on which ISS is levied, their sum MUST be reduced, from 2027 to 2032, by the percentage points the law sets for each year. The buyer's credits on financial services, where this regime allows them, MUST be taken on the information the suppliers report to the tax authorities.",
+   "sublabel": "Fluxo financeiro",
+   "drilldowns": [
+    {
+     "href": "financeiro.html",
+     "label": "Fluxo financeiro"
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "lane": "fe",
+   "col": 1,
+   "type": "security",
+   "label": "Cliente ligado ao Brasil?",
+   "explanation": "[C-FINANCIAL-IMPORT-EXPORT ¶2] Financial services supplied to residents abroad MUST be exports and immune, except those supplied to branches, controlled or invested entities abroad held mainly by residents in Brazil that are not regular-regime taxpayers, alone or with related parties; in financial and capital market operations, this exception MUST apply only when the legal representative of the entity abroad has stated that control in the register. An entity that supplies financial services both in Brazil and by export MUST reverse the effect of the base deductions of each kind of service in the proportion of its export revenue to its total revenue from that kind of service; where a reversed deduction is an acquisition of goods or services, the entity MUST take credit on it in the following period, in the proportion reversed. Gains on securities issued by residents abroad, cargo insurance and operating leases of containers linked to exports MUST be exports. An operating lease MUST be an export when the operation with the leased asset is an export; in a financial lease, the instalments MUST be exports when the lessee … (continua na RFC; cláusulas: C-FINANCIAL-IMPORT-EXPORT ¶2)",
+   "sublabel": "controlado por residente aqui",
+   "yOffset": 110
+  },
+  {
+   "id": "x4",
+   "lane": "fe",
+   "col": 0,
+   "type": "external",
+   "label": "Fluxo da base financeira",
+   "explanation": "[C-FINANCIAL-IMPORT-EXPORT ¶2] Financial services supplied to residents abroad MUST be exports and immune, except those supplied to branches, controlled or invested entities abroad held mainly by residents in Brazil that are not regular-regime taxpayers, alone or with related parties; in financial and capital market operations, this exception MUST apply only when the legal representative of the entity abroad has stated that control in the register. An entity that supplies financial services both in Brazil and by export MUST reverse the effect of the base deductions of each kind of service in the proportion of its export revenue to its total revenue from that kind of service; where a reversed deduction is an acquisition of goods or services, the entity MUST take credit on it in the following period, in the proportion reversed. Gains on securities issued by residents abroad, cargo insurance and operating leases of containers linked to exports MUST be exports. An operating lease MUST be an export when the operation with the leased asset is an export; in a financial lease, the instalments MUST be exports when the lessee … (continua na RFC; cláusulas: C-FINANCIAL-IMPORT-EXPORT ¶2)",
+   "sublabel": "tributado como no Brasil",
+   "yOffset": 220,
+   "drilldowns": [
+    {
+     "href": "base-financeira.html",
+     "label": "Fluxo da base financeira"
+    }
+   ]
+  },
+  {
+   "id": "e4",
+   "lane": "fe",
+   "col": 1,
+   "type": "backend",
+   "label": "Exportação imune",
+   "explanation": "[C-FINANCIAL-IMPORT-EXPORT ¶2] Financial services supplied to residents abroad MUST be exports and immune, except those supplied to branches, controlled or invested entities abroad held mainly by residents in Brazil that are not regular-regime taxpayers, alone or with related parties; in financial and capital market operations, this exception MUST apply only when the legal representative of the entity abroad has stated that control in the register. An entity that supplies financial services both in Brazil and by export MUST reverse the effect of the base deductions of each kind of service in the proportion of its export revenue to its total revenue from that kind of service; where a reversed deduction is an acquisition of goods or services, the entity MUST take credit on it in the following period, in the proportion reversed. Gains on securities issued by residents abroad, cargo insurance and operating leases of containers linked to exports MUST be exports. An operating lease MUST be an export when the operation with the leased asset is an export; in a financial lease, the instalments MUST be exports when the lessee … (continua na RFC; cláusulas: C-FINANCIAL-IMPORT-EXPORT ¶2)",
+   "sublabel": "estorna deduções na proporção",
+   "yOffset": 220
+  },
+  {
+   "id": "c4",
+   "lane": "fe",
+   "col": 1,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-FINANCIAL-IMPORT-EXPORT ¶2] Financial services supplied to residents abroad MUST be exports and immune, except those supplied to branches, controlled or invested entities abroad held mainly by residents in Brazil that are not regular-regime taxpayers, alone or with related parties; in financial and capital market operations, this exception MUST apply only when the legal representative of the entity abroad has stated that control in the register. An entity that supplies financial services both in Brazil and by export MUST reverse the effect of the base deductions of each kind of service in the proportion of its export revenue to its total revenue from that kind of service; where a reversed deduction is an acquisition of goods or services, the entity MUST take credit on it in the following period, in the proportion reversed. Gains on securities issued by residents abroad, cargo insurance and operating leases of containers linked to exports MUST be exports. An operating lease MUST be an export when the operation with the leased asset is an export; in a financial lease, the instalments MUST be exports when the lessee … (continua na RFC; cláusulas: C-FINANCIAL-IMPORT-EXPORT ¶2)",
+   "sublabel": "Fluxo do regime regular",
+   "yOffset": 330,
+   "drilldowns": [
+    {
+     "href": "regular.html",
+     "label": "Fluxo do regime regular"
+    }
+   ]
+  },
+  {
+   "id": "z2",
+   "lane": "fe",
+   "col": 2,
+   "type": "backend",
+   "label": "Alíquota zero",
+   "explanation": "[C-FINANCIAL-IMPORT-EXPORT ¶1] Imported financial services MUST be taxed at the rates of the same services supplied in Brazil, on the supplier's revenue from the operation reduced by the presumed-margin factor the regulation sets, within the deduction limits of the same services supplied in Brazil. When the importer is a regular-regime taxpayer that could take credit on the same service bought in Brazil, the import MUST have zero rate and give no credit. When the importer carries out credit, exchange, securities, securitization or factoring operations, the import MUST have zero rate and the importer MUST keep the right to deduct the expense from its base, except on the part of an import from a related party above the prices and rates usual in market conditions.",
+   "sublabel": "sem crédito",
+   "yOffset": 110
+  },
+  {
+   "id": "z3",
+   "lane": "fe",
+   "col": 3,
+   "type": "backend",
+   "label": "Alíquota zero",
+   "explanation": "[C-FINANCIAL-IMPORT-EXPORT ¶1] Imported financial services MUST be taxed at the rates of the same services supplied in Brazil, on the supplier's revenue from the operation reduced by the presumed-margin factor the regulation sets, within the deduction limits of the same services supplied in Brazil. When the importer is a regular-regime taxpayer that could take credit on the same service bought in Brazil, the import MUST have zero rate and give no credit. When the importer carries out credit, exchange, securities, securitization or factoring operations, the import MUST have zero rate and the importer MUST keep the right to deduct the expense from its base, except on the part of an import from a related party above the prices and rates usual in market conditions.",
+   "sublabel": "mantém a dedução da despesa",
+   "yOffset": 110
+  },
+  {
+   "id": "c2",
+   "lane": "fe",
+   "col": 2,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-FINANCIAL-IMPORT-EXPORT ¶1] Imported financial services MUST be taxed at the rates of the same services supplied in Brazil, on the supplier's revenue from the operation reduced by the presumed-margin factor the regulation sets, within the deduction limits of the same services supplied in Brazil. When the importer is a regular-regime taxpayer that could take credit on the same service bought in Brazil, the import MUST have zero rate and give no credit. When the importer carries out credit, exchange, securities, securitization or factoring operations, the import MUST have zero rate and the importer MUST keep the right to deduct the expense from its base, except on the part of an import from a related party above the prices and rates usual in market conditions.",
+   "sublabel": "Fluxo do regime regular",
+   "yOffset": 220,
+   "drilldowns": [
+    {
+     "href": "regular.html",
+     "label": "Fluxo do regime regular"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "q1",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "q1",
+   "to": "q2",
+   "label": "sim",
+   "role": "main"
+  },
+  {
+   "id": "e2",
+   "from": "q2",
+   "to": "q3",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e3",
+   "from": "q3",
+   "to": "b1",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "b1",
+   "to": "cf",
+   "role": "main"
+  },
+  {
+   "id": "e5",
+   "from": "q1",
+   "to": "q4",
+   "label": "não",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e6",
+   "from": "q4",
+   "to": "x4",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e7",
+   "from": "q4",
+   "to": "e4",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e8",
+   "from": "e4",
+   "to": "c4",
+   "role": "main"
+  },
+  {
+   "id": "e9",
+   "from": "q2",
+   "to": "z2",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e10",
+   "from": "z2",
+   "to": "c2",
+   "role": "main"
+  },
+  {
+   "id": "e11",
+   "from": "q3",
+   "to": "z3",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e12",
+   "from": "z3",
+   "to": "c2",
+   "role": "main"
+  }
+ ]
+}

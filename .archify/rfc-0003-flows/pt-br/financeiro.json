@@ -115,7 +115,13 @@
    "type": "external",
    "label": "Fluxo financeiro exterior",
    "explanation": "[C-FINANCIAL-IMPORT-EXPORT ¶1-2] Imported financial services MUST be taxed at the rates of the same services supplied in Brazil, on the supplier's revenue from the operation reduced by the presumed-margin factor the regulation sets, within the deduction limits of the same services supplied in Brazil. When the importer is a regular-regime taxpayer that could take credit on the same service bought in Brazil, the import MUST have zero rate and give no credit. When the importer carries out credit, exchange, securities, securitization or factoring operations, the import MUST have zero rate and the importer MUST keep the right to deduct the expense from its base, except on the part of an import from a related party above the prices and rates usual in market conditions. Financial services supplied to residents abroad MUST be exports and immune, except those supplied to branches, controlled or invested entities abroad held mainly by residents in Brazil that are not regular-regime taxpayers, alone or with related parties; in financial and capital market operations, this exception MUST apply only when the legal representative of … (continua na RFC; cláusulas: C-FINANCIAL-IMPORT-EXPORT ¶1-2)",
-   "yOffset": 110
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "financeiro-exterior.html",
+     "label": "Fluxo financeiro exterior"
+    }
+   ]
   },
   {
    "id": "cont",
