@@ -1,0 +1,194 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · Fluxo da base financeira",
+  "locale": "pt-BR",
+  "quality_profile": "showcase",
+  "output": ".archify/rfc-0003-flows/pt-br/base-financeira.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "bf",
+   "label": "Base por tipo de serviço financeiro"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "q1",
+  "q2",
+  "q3",
+  "q4",
+  "x5"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "bf",
+   "col": 0,
+   "type": "frontend",
+   "label": "Início",
+   "explanation": "[C-FINANCIAL-SCOPE ¶4] The base MUST be the revenue of the operations minus only the deductions this regime allows. For supplies with deductions, the monthly base MUST be [(gross revenue − deductions) − ISS] / (1 + IBS rate + CBS rate), gross revenue being the taxable revenue of the period with CBS and IBS included. Negative bases, double deductions and credits follow [[RFC-0003:C-SPECIFIC-COMMON]]. Deductions MUST be limited to operations authorized by the competent body and carried out within their legal operating limits, and MUST NOT include any administrative expense. The reversal of provisions and the recovery of credits written off as losses MUST be added to the base when the provision or the write-off was deducted from it. A cooperative supplying financial services that opts for the cooperatives' regime MUST reverse the effect of the deductions in the proportion of its zero-rated operations to all of its operations.",
+   "sublabel": "serviço financeiro no Brasil",
+   "drilldowns": [
+    {
+     "href": "financeiro.html",
+     "label": "Fluxo financeiro"
+    }
+   ]
+  },
+  {
+   "id": "q1",
+   "lane": "bf",
+   "col": 1,
+   "type": "security",
+   "label": "Crédito ou títulos?",
+   "explanation": "[C-FINANCIAL-CREDIT ¶1-2] In credit, exchange and securities operations, the base MUST be their revenue, which excludes the principal of credit operations and, for sales of securities, is the difference between the sale value and the acquisition cost, including exchange variations when the result follows a foreign currency and the revenues and expenses of derivatives the entity contracts. The base MUST be reduced by: financial expenses of raising funds, principal excluded; exchange expenses of exchange operations; losses on securities operations; financial charges recognized as expenses on the entity's own debt instruments, even when booked in equity, but not on equity instruments, and added back when reversed; losses on receiving credits from these operations and on assigning them or granting discounts, when at market value and under the income tax deductibility rules for periods from 2027-01-01; and expenses with investment advisers, securities consultants and correspondents registered with the Banco Central do Brasil, when they are not the entity's employees or directors. Fair value revenues and expenses above the yield of the … (continua na RFC)",
+   "sublabel": "câmbio, securitização, factoring"
+  },
+  {
+   "id": "q2",
+   "lane": "bf",
+   "col": 2,
+   "type": "security",
+   "label": "Leasing ou consórcio?",
+   "explanation": "[C-FINANCIAL-LEASING-CONSORTIUM ¶1-3] In leasing, the revenue MUST be taxed on a cash basis, as received: operating lease instalments at the rate for renting the asset, under the real estate regime for real estate; the sale of an asset under operating lease at the rate for selling it, under the real estate regime for real estate; financial lease instalments, measured at present value at the rate of the contract's financial charges, at the rate of this regime; and the guaranteed residual value paid on exercising the purchase option, even in instalments, at the rate for selling the asset, under the real estate regime for real estate and under the general rules otherwise. The residual value taxed MUST be at least the acquisition cost of the leased asset, whatever the contract says, also when the asset is sold to a third party; when the contractual residual value is below that cost, the rate of financial charges MUST be recalculated so that the residual value taxed equals the cost; and the financial lease instalments and the residual value taxed MUST add up to all the lessor received for the lease and the sale over the contract. … (continua na RFC)",
+   "sublabel": "e intermediação"
+  },
+  {
+   "id": "q3",
+   "lane": "bf",
+   "col": 3,
+   "type": "security",
+   "label": "Fundo ou pagamento?",
+   "explanation": "[C-FINANCIAL-FUNDS-PAYMENTS ¶1-5] Services to investment funds that are not financial services MUST follow the general rules and, where applicable, the differentiated regimes. An investment fund and its quota holders MUST NOT take credit on the CBS and IBS of the fund's suppliers, unless the fund is a regular-regime taxpayer. Management and administration of resources supplied to the investor rather than to a fund, such as managed portfolios, MUST be taxed at the rates of this regime, without credit for the buyer. Operations related to the FGTS MUST have zero rate when carried out by its operating agent, and, when carried out by its financial agents and other banks, the rates whose sum the law sets for each year, split in proportion to the reference rates and applied to the value of the services excluding CBS, IBS and ISS. The FGTS MUST NOT be a taxpayer. Operations related to the other guarantee funds and funds executing public policies provided by law, as the tax authorities list them, including the administration services supplied to them, MUST NOT be taxed, and those funds MUST NOT be taxpayers. Payment arrangement services, … (continua na RFC)",
+   "sublabel": "FGTS, arranjo, fidelidade…"
+  },
+  {
+   "id": "q4",
+   "lane": "bf",
+   "col": 4,
+   "type": "security",
+   "label": "Seguro ou previdência?",
+   "explanation": "[C-FINANCIAL-INSURANCE ¶2-5] In insurance and reinsurance, the base MUST be, on a cash basis: the premiums of insurance, coinsurance accepted, reinsurance and retrocession; the financial revenue of the assets backing technical provisions, in the proportion of the premiums of operations that give the buyer no credit to all premiums; and the part of the reversal of technical provisions the entity retains as its own revenue. It MUST be reduced by: the claims actually paid in property and casualty insurance and in personal insurance without survival coverage, only for insured parties that are not regular-regime taxpayers, net of salvage and other reimbursements; refunds of premiums counted as revenue, cancellations included; the intermediation paid; the premiums of coinsurance ceded; and the parts of premiums for the technical provisions of redeemable insurance. The financial revenue of assets registered as backing technical provisions MUST be taxed in full in the period in which the asset is settled or redeemed, periodic income counting as a partial redemption, and only on revenue earned from 2027-01-01. Only claims actually paid in … (continua na RFC)",
+   "sublabel": "capitalização e intermediação"
+  },
+  {
+   "id": "x5",
+   "lane": "bf",
+   "col": 5,
+   "type": "external",
+   "label": "Fluxo de mercado e ativos",
+   "explanation": "[C-FINANCIAL-INSURANCE ¶1] Organized market administrators, market infrastructures and central depositories MUST be taxed on the value of their services at the rates of this regime, and a regular-regime buyer MUST be able to take credit at the amounts the supplier paid. [C-FINANCIAL-INSURANCE ¶6-7] Virtual asset services MUST be taxed on the value of the service. Digital representations of value that are securities MUST follow the rules for securities, and acquisitions of goods and services paid with virtual assets MUST follow the rules of the goods or services acquired. A regular-regime buyer of virtual asset services MUST be able to take credit at the amounts the supplier paid. Mutual asset protection MUST be taxed at the rate the law sets for it, with the administrator as taxpayer, on all the revenue from its operations and on any other amount that, whatever its name, form of charge, formal recipient or regulatory standing, is in substance consideration for the protection, the company that receives such an amount in its own name, a mutual protection association included, being the taxpayer for it. The contributions to cover the … (continua na RFC)",
+   "sublabel": "virtuais, mutualista…"
+  },
+  {
+   "id": "x1",
+   "lane": "bf",
+   "col": 1,
+   "type": "external",
+   "label": "Fluxo de crédito",
+   "explanation": "[C-FINANCIAL-CREDIT ¶1-2] In credit, exchange and securities operations, the base MUST be their revenue, which excludes the principal of credit operations and, for sales of securities, is the difference between the sale value and the acquisition cost, including exchange variations when the result follows a foreign currency and the revenues and expenses of derivatives the entity contracts. The base MUST be reduced by: financial expenses of raising funds, principal excluded; exchange expenses of exchange operations; losses on securities operations; financial charges recognized as expenses on the entity's own debt instruments, even when booked in equity, but not on equity instruments, and added back when reversed; losses on receiving credits from these operations and on assigning them or granting discounts, when at market value and under the income tax deductibility rules for periods from 2027-01-01; and expenses with investment advisers, securities consultants and correspondents registered with the Banco Central do Brasil, when they are not the entity's employees or directors. Fair value revenues and expenses above the yield of the … (continua na RFC)",
+   "yOffset": 110
+  },
+  {
+   "id": "x2",
+   "lane": "bf",
+   "col": 2,
+   "type": "external",
+   "label": "Fluxo de leasing",
+   "explanation": "[C-FINANCIAL-LEASING-CONSORTIUM ¶1-3] In leasing, the revenue MUST be taxed on a cash basis, as received: operating lease instalments at the rate for renting the asset, under the real estate regime for real estate; the sale of an asset under operating lease at the rate for selling it, under the real estate regime for real estate; financial lease instalments, measured at present value at the rate of the contract's financial charges, at the rate of this regime; and the guaranteed residual value paid on exercising the purchase option, even in instalments, at the rate for selling the asset, under the real estate regime for real estate and under the general rules otherwise. The residual value taxed MUST be at least the acquisition cost of the leased asset, whatever the contract says, also when the asset is sold to a third party; when the contractual residual value is below that cost, the rate of financial charges MUST be recalculated so that the residual value taxed equals the cost; and the financial lease instalments and the residual value taxed MUST add up to all the lessor received for the lease and the sale over the contract. … (continua na RFC)",
+   "yOffset": 110
+  },
+  {
+   "id": "x3",
+   "lane": "bf",
+   "col": 3,
+   "type": "external",
+   "label": "Fluxo de pagamentos",
+   "explanation": "[C-FINANCIAL-FUNDS-PAYMENTS ¶1-5] Services to investment funds that are not financial services MUST follow the general rules and, where applicable, the differentiated regimes. An investment fund and its quota holders MUST NOT take credit on the CBS and IBS of the fund's suppliers, unless the fund is a regular-regime taxpayer. Management and administration of resources supplied to the investor rather than to a fund, such as managed portfolios, MUST be taxed at the rates of this regime, without credit for the buyer. Operations related to the FGTS MUST have zero rate when carried out by its operating agent, and, when carried out by its financial agents and other banks, the rates whose sum the law sets for each year, split in proportion to the reference rates and applied to the value of the services excluding CBS, IBS and ISS. The FGTS MUST NOT be a taxpayer. Operations related to the other guarantee funds and funds executing public policies provided by law, as the tax authorities list them, including the administration services supplied to them, MUST NOT be taxed, and those funds MUST NOT be taxpayers. Payment arrangement services, … (continua na RFC)",
+   "yOffset": 110
+  },
+  {
+   "id": "x4",
+   "lane": "bf",
+   "col": 4,
+   "type": "external",
+   "label": "Fluxo de seguros",
+   "explanation": "[C-FINANCIAL-INSURANCE ¶2-5] In insurance and reinsurance, the base MUST be, on a cash basis: the premiums of insurance, coinsurance accepted, reinsurance and retrocession; the financial revenue of the assets backing technical provisions, in the proportion of the premiums of operations that give the buyer no credit to all premiums; and the part of the reversal of technical provisions the entity retains as its own revenue. It MUST be reduced by: the claims actually paid in property and casualty insurance and in personal insurance without survival coverage, only for insured parties that are not regular-regime taxpayers, net of salvage and other reimbursements; refunds of premiums counted as revenue, cancellations included; the intermediation paid; the premiums of coinsurance ceded; and the parts of premiums for the technical provisions of redeemable insurance. The financial revenue of assets registered as backing technical provisions MUST be taxed in full in the period in which the asset is settled or redeemed, periodic income counting as a partial redemption, and only on revenue earned from 2027-01-01. Only claims actually paid in … (continua na RFC)",
+   "yOffset": 110
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "q1",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "q1",
+   "to": "q2",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e2",
+   "from": "q2",
+   "to": "q3",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e3",
+   "from": "q3",
+   "to": "q4",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "q4",
+   "to": "x5",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e5",
+   "from": "q1",
+   "to": "x1",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e6",
+   "from": "q2",
+   "to": "x2",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e7",
+   "from": "q3",
+   "to": "x3",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e8",
+   "from": "q4",
+   "to": "x4",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  }
+ ]
+}

@@ -66,7 +66,13 @@
    "type": "backend",
    "label": "Base por tipo",
    "explanation": "[C-FINANCIAL-SCOPE ¶4] The base MUST be the revenue of the operations minus only the deductions this regime allows. For supplies with deductions, the monthly base MUST be [(gross revenue − deductions) − ISS] / (1 + IBS rate + CBS rate), gross revenue being the taxable revenue of the period with CBS and IBS included. Negative bases, double deductions and credits follow [[RFC-0003:C-SPECIFIC-COMMON]]. Deductions MUST be limited to operations authorized by the competent body and carried out within their legal operating limits, and MUST NOT include any administrative expense. The reversal of provisions and the recovery of credits written off as losses MUST be added to the base when the provision or the write-off was deducted from it. A cooperative supplying financial services that opts for the cooperatives' regime MUST reverse the effect of the deductions in the proportion of its zero-rated operations to all of its operations.",
-   "sublabel": "receita − deduções permitidas"
+   "sublabel": "receita − deduções permitidas",
+   "drilldowns": [
+    {
+     "href": "base-financeira.html",
+     "label": "Fluxo da base financeira"
+    }
+   ]
   },
   {
    "id": "a1",
