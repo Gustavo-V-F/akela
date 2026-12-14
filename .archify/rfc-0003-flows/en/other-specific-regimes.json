@@ -1,0 +1,799 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · Other specific regimes",
+  "locale": "en",
+  "quality_profile": "showcase",
+  "output": ".archify/rfc-0003-flows/en/other-specific-regimes.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "reg",
+   "label": "1. Which regime?"
+  },
+  {
+   "id": "comb",
+   "label": "2. Fuels"
+  },
+  {
+   "id": "coop",
+   "label": "3. Cooperatives"
+  },
+  {
+   "id": "saf",
+   "label": "4. Football (SAF)"
+  },
+  {
+   "id": "hosp",
+   "label": "5. Tourism, bars, transport"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "reg",
+   "col": 0,
+   "type": "frontend",
+   "label": "Start",
+   "explanation": "[C-SPECIFIC-COMMON ¶3] Operations, imports and exports of suppliers under a specific regime that the regime does not cover MUST follow the general rules, and so MUST every matter a specific regime does not expressly govern. Financial services and health plans acquired by the União, the States, the Distrito Federal and the municipalities MUST follow the rules of [[RFC-0003:C-GOVERNMENT-PURCHASES]] for acquisitions by the direct administration, autarchies and public foundations.",
+   "sublabel": "supplier's item"
+  },
+  {
+   "id": "r1",
+   "lane": "reg",
+   "col": 1,
+   "type": "security",
+   "label": "Fuel?",
+   "explanation": "[C-FUELS ¶1] CBS and IBS MUST be levied only once on operations with the following fuels, even when started abroad and whatever their purpose: gasoline and its streams; anhydrous fuel ethanol (EAC); diesel oil and its streams; biodiesel (B100); liquefied petroleum gas, including that derived from natural gas; hydrated fuel ethanol (EHC); aviation kerosene; fuel oil; processed natural gas; biomethane; vehicular natural gas; and the other fuels the ANP specifies and authorizes that an act of the IBS managing committee and the União lists. B100 produced from raw material acquired from family farming MUST take the CBS rate the União's act sets for it, when one is set. Streams MUST be the liquid hydrocarbons derived from petroleum or natural gas used in mechanical blending to produce gasoline or diesel under the ANP's norms. The start of this regime for processed natural gas, biomethane and vehicular natural gas MUST be fiscal data, since an act may postpone it. The non-fuel liquid hydrocarbons derived from petroleum or natural gas, naphtha included, acquired as inputs by petrochemical plants authorized by the ANP MUST have CBS and IBS … (continued in the RFC)",
+   "sublabel": "single-stage list"
+  },
+  {
+   "id": "r2",
+   "lane": "reg",
+   "col": 2,
+   "type": "security",
+   "label": "Opting cooperative?",
+   "explanation": "[C-COOPERATIVES ¶1] A cooperative MAY opt, between September 1 and the last day of November of the year before the one in which the option takes effect, or when it registers at the start of its activity with effect from the registration, irrevocably for the whole calendar year and for all its qualifying operations, for a specific regime in which the CBS and IBS rates MUST be zero on: the supply of goods or services by a member to its cooperative; the supply of goods or services by the cooperative to a member under the regular regime, financial services included even when charged by fees and commissions; operations between single cooperatives, central cooperatives, federations and confederations, and those originating from the cooperative banks they participate in; and the supply of tangible goods by an agricultural production cooperative to a member not under the regular regime, provided the cooperative annuls the credits it took on the goods supplied, and without annulling credits when the supply is zero-rated on another ground. The supply of agricultural and aquaculture inputs covered by … (continued in the RFC)",
+   "sublabel": "annual option"
+  },
+  {
+   "id": "r3",
+   "lane": "reg",
+   "col": 3,
+   "type": "security",
+   "label": "SAF?",
+   "explanation": "[C-FOOTBALL-TEF ¶1] A football corporation (Sociedade Anônima do Futebol, SAF), a company whose main activity is professional women's and men's football, MUST be under the specific football regime (Tributação Específica do Futebol, TEF). Under the TEF, CBS and IBS MUST be paid monthly in a unified payment, on a cash basis, on all receipts of the month, including prizes, fan-membership programs, the assignment of athletes' sports rights and image rights, and athlete transfers, at the TEF rates valid in that month, the IBS rate being split between the state and municipal shares as the law sets. From 2027-01-01 to 2032-12-31, the TEF CBS and IBS rates MUST be the transition rates the law sets for the TEF. The unified payment MUST also cover IRPJ, CSLL and the employer social security contributions the law lists, at the federal TEF rate the law sets on the same base, apportioned among those taxes in the shares the law sets; the SAF MUST NOT calculate them under [[RFC-0003:C-LUCRO-REAL]], [[RFC-0003:C-LUCRO-PRESUMIDO]], [[RFC-0003:C-LUCRO-ARBITRADO]] or [[RFC-0003:C-PAYROLL-CONTRIBUTIONS]]. Every other tax MUST apply to the SAF as to any other company.",
+   "sublabel": "professional football"
+  },
+  {
+   "id": "r4",
+   "lane": "reg",
+   "col": 4,
+   "type": "security",
+   "label": "Tourism, bar, transport?",
+   "explanation": "[C-BARS-RESTAURANTS ¶1] The supply of food and non-alcoholic beverages prepared at the establishment by bars and restaurants, snack bars, pastry shops, bakeries, tea houses, juice bars, sweet and savoury shops, cafés, ice-cream parlours and similar establishments MUST be taxed under this specific regime, except industrialized non-alcoholic beverages, even when prepared together with others at the establishment. The regime MUST NOT apply to: food supplied to a company under contract, classified in NBS 1.0301.31.00, 1.0301.32.00 or 1.0301.39.00, or supplied by a company classified in CNAE 5620-1/01; food products and non-alcoholic beverages bought from third parties and not prepared at the establishment; and alcoholic beverages, even when prepared there. [C-HOTELS-PARKS ¶1] Hotel services, amusement parks and theme parks MUST be taxed under this specific regime. Hotel services MUST be the supply of temporary lodging, with the other services included in the price of the stay, in units for the exclusive use of guests in an establishment intended for it, or in a furnished residential property even if not for the guests' exclusive use; … (continued in the RFC)",
+   "sublabel": "hotel, park, agency…"
+  },
+  {
+   "id": "r5",
+   "lane": "reg",
+   "col": 5,
+   "type": "security",
+   "label": "Treaty or mission?",
+   "explanation": "[C-DIPLOMATIC] Operations with goods and services covered by an international treaty or convention ratified by Brazil, including those with diplomatic missions, consular posts, representations of international organizations and their accredited staff, MUST follow the treatment that the act of the Ministry of Finance and the IBS managing committee sets for each treaty or convention, and the general rules where it sets none. The reimbursement of the CBS and IBS paid on goods and services for permanent diplomatic missions and consular posts and their accredited staff, approved by the Ministry of Foreign Affairs according to the treatment of Brazilian missions in the other country, is made by the tax authorities and MUST NOT change the supplier's result.",
+   "sublabel": "diplomatic, consular"
+  },
+  {
+   "id": "r5x",
+   "lane": "reg",
+   "col": 5,
+   "type": "database",
+   "label": "Treatment of the act",
+   "explanation": "[C-DIPLOMATIC] Operations with goods and services covered by an international treaty or convention ratified by Brazil, including those with diplomatic missions, consular posts, representations of international organizations and their accredited staff, MUST follow the treatment that the act of the Ministry of Finance and the IBS managing committee sets for each treaty or convention, and the general rules where it sets none. The reimbursement of the CBS and IBS paid on goods and services for permanent diplomatic missions and consular posts and their accredited staff, approved by the Ministry of Foreign Affairs according to the treatment of Brazilian missions in the other country, is made by the tax authorities and MUST NOT change the supplier's result.",
+   "sublabel": "refund does not change it",
+   "yOffset": 110
+  },
+  {
+   "id": "r5n",
+   "lane": "reg",
+   "col": 5,
+   "type": "external",
+   "label": "General rule",
+   "explanation": "[C-SPECIFIC-COMMON ¶3] Operations, imports and exports of suppliers under a specific regime that the regime does not cover MUST follow the general rules, and so MUST every matter a specific regime does not expressly govern. Financial services and health plans acquired by the União, the States, the Distrito Federal and the municipalities MUST follow the rules of [[RFC-0003:C-GOVERNMENT-PURCHASES]] for acquisitions by the direct administration, autarchies and public foundations.",
+   "sublabel": "no regime",
+   "yOffset": 220,
+   "drilldowns": [
+    {
+     "href": "cbs-ibs-general.html",
+     "label": "CBS and IBS"
+    }
+   ]
+  },
+  {
+   "id": "k1",
+   "lane": "comb",
+   "col": 0,
+   "type": "backend",
+   "label": "Single-stage levy",
+   "explanation": "[C-FUELS ¶1] CBS and IBS MUST be levied only once on operations with the following fuels, even when started abroad and whatever their purpose: gasoline and its streams; anhydrous fuel ethanol (EAC); diesel oil and its streams; biodiesel (B100); liquefied petroleum gas, including that derived from natural gas; hydrated fuel ethanol (EHC); aviation kerosene; fuel oil; processed natural gas; biomethane; vehicular natural gas; and the other fuels the ANP specifies and authorizes that an act of the IBS managing committee and the União lists. B100 produced from raw material acquired from family farming MUST take the CBS rate the União's act sets for it, when one is set. Streams MUST be the liquid hydrocarbons derived from petroleum or natural gas used in mechanical blending to produce gasoline or diesel under the ANP's norms. The start of this regime for processed natural gas, biomethane and vehicular natural gas MUST be fiscal data, since an act may postpone it. The non-fuel liquid hydrocarbons derived from petroleum or natural gas, naphtha included, acquired as inputs by petrochemical plants authorized by the ANP MUST have CBS and IBS … (continued in the RFC)",
+   "sublabel": "refinery, importer…"
+  },
+  {
+   "id": "k2",
+   "lane": "comb",
+   "col": 1,
+   "type": "backend",
+   "label": "Base = quantity",
+   "explanation": "[C-FUELS ¶2] The base MUST be the quantity of fuel in the operation, in the unit of measure of each fuel, liquids sold by volume being measured at 20 °C, and the amount of each tax MUST be that quantity times the specific rate per unit the competent authority publishes for the product, uniform across Brazil: the União for CBS and the IBS managing committee for IBS. The IBS rate MUST be split between the State and the municipal shares in proportion to their reference rates. A fuel listed only by act MUST take the rate of the listed fuel with the closest purpose, weighted by energy equivalence, observing the lower taxation of biofuels.",
+   "sublabel": "at 20 °C × ad rem rate"
+  },
+  {
+   "id": "k3",
+   "lane": "comb",
+   "col": 2,
+   "type": "security",
+   "label": "Gasoline A + ethanol?",
+   "explanation": "[C-FUELS ¶4] In operations with gasoline A, the refinery or its bases, the petrochemical raw material plant, the formulator and the importer MUST withhold and pay the CBS and IBS due on the import of EAC or on its exit from the EAC producer, for the percentage of biofuel in the blend, together with and by the same deadlines as the CBS and IBS on gasoline A; for each tax, the amount withheld MUST be [Q / (1 − M)] × M × R, where Q is the quantity of gasoline A at 20 °C invoiced in the operation, M the mandatory EAC blend index in gasoline C, and R the specific rate on EAC. A buyer of EAC for blending with gasoline A that sends it to another purpose MUST pay the CBS and IBS on it. A distributor that blends EAC with gasoline A above the mandatory percentage MUST pay the CBS and IBS of this regime on the biofuel volume above it, and one that blends below it MUST be refunded those on the volume missing.",
+   "sublabel": "mandatory blend"
+  },
+  {
+   "id": "k3x",
+   "lane": "comb",
+   "col": 2,
+   "type": "backend",
+   "label": "Withholds EAC CBS/IBS",
+   "explanation": "[C-FUELS ¶4] In operations with gasoline A, the refinery or its bases, the petrochemical raw material plant, the formulator and the importer MUST withhold and pay the CBS and IBS due on the import of EAC or on its exit from the EAC producer, for the percentage of biofuel in the blend, together with and by the same deadlines as the CBS and IBS on gasoline A; for each tax, the amount withheld MUST be [Q / (1 − M)] × M × R, where Q is the quantity of gasoline A at 20 °C invoiced in the operation, M the mandatory EAC blend index in gasoline C, and R the specific rate on EAC. A buyer of EAC for blending with gasoline A that sends it to another purpose MUST pay the CBS and IBS on it. A distributor that blends EAC with gasoline A above the mandatory percentage MUST pay the CBS and IBS of this regime on the biofuel volume above it, and one that blends below it MUST be refunded those on the volume missing.",
+   "sublabel": "[Q/(1−M)]×M×R",
+   "yOffset": 110
+  },
+  {
+   "id": "k4",
+   "lane": "comb",
+   "col": 3,
+   "type": "security",
+   "label": "2027 or 2028?",
+   "explanation": "[C-FUELS ¶6] For taxable events from 2027-01-01 to 2028-12-31, the taxpayers of this regime MAY deduct from the CBS they owe the transition IBS they paid on the value of the operation at the single levy, and the buyer's credit for that IBS MUST be taken only together with the CBS credit, on the quantity of fuel and the specific rate of each fuel.",
+   "sublabel": "Transition IBS"
+  },
+  {
+   "id": "k4x",
+   "lane": "comb",
+   "col": 3,
+   "type": "backend",
+   "label": "Deduct IBS from CBS",
+   "explanation": "[C-FUELS ¶6] For taxable events from 2027-01-01 to 2028-12-31, the taxpayers of this regime MAY deduct from the CBS they owe the transition IBS they paid on the value of the operation at the single levy, and the buyer's credit for that IBS MUST be taken only together with the CBS credit, on the quantity of fuel and the specific rate of each fuel.",
+   "sublabel": "credit with CBS",
+   "yOffset": -110
+  },
+  {
+   "id": "k5",
+   "lane": "comb",
+   "col": 4,
+   "type": "security",
+   "label": "Bought for resale?",
+   "explanation": "[C-FUELS ¶5] Acquisitions of fuels under the single levy for distribution, trading or resale MUST NOT give credit. Other acquisitions of such fuels by a regular-regime taxpayer, and those of a fuel exporter, MUST give credit as [[RFC-0003:C-CBS-IBS-CREDITS]] specifies, on the CBS and IBS stated per unit on valid documents, limited to the quantity of each fuel times its specific rate in force at the single levy. For every participant in the fuel chain, the result MUST provide, for the document field the layout defines, the CBS and IBS paid at the single levy per unit of measure.",
+   "sublabel": "distribution, resale"
+  },
+  {
+   "id": "k5x",
+   "lane": "comb",
+   "col": 4,
+   "type": "external",
+   "label": "No credit",
+   "explanation": "[C-FUELS ¶5] Acquisitions of fuels under the single levy for distribution, trading or resale MUST NOT give credit. Other acquisitions of such fuels by a regular-regime taxpayer, and those of a fuel exporter, MUST give credit as [[RFC-0003:C-CBS-IBS-CREDITS]] specifies, on the CBS and IBS stated per unit on valid documents, limited to the quantity of each fuel times its specific rate in force at the single levy. For every participant in the fuel chain, the result MUST provide, for the document field the layout defines, the CBS and IBS paid at the single levy per unit of measure.",
+   "sublabel": "single-stage chain",
+   "yOffset": 110
+  },
+  {
+   "id": "k6",
+   "lane": "comb",
+   "col": 5,
+   "type": "database",
+   "label": "Credit per unit",
+   "explanation": "[C-FUELS ¶5] Acquisitions of fuels under the single levy for distribution, trading or resale MUST NOT give credit. Other acquisitions of such fuels by a regular-regime taxpayer, and those of a fuel exporter, MUST give credit as [[RFC-0003:C-CBS-IBS-CREDITS]] specifies, on the CBS and IBS stated per unit on valid documents, limited to the quantity of each fuel times its specific rate in force at the single levy. For every participant in the fuel chain, the result MUST provide, for the document field the layout defines, the CBS and IBS paid at the single levy per unit of measure.",
+   "sublabel": "rate cap"
+  },
+  {
+   "id": "o1",
+   "lane": "coop",
+   "col": 0,
+   "type": "security",
+   "label": "Qualified operation?",
+   "explanation": "[C-COOPERATIVES ¶1] A cooperative MAY opt, between September 1 and the last day of November of the year before the one in which the option takes effect, or when it registers at the start of its activity with effect from the registration, irrevocably for the whole calendar year and for all its qualifying operations, for a specific regime in which the CBS and IBS rates MUST be zero on: the supply of goods or services by a member to its cooperative; the supply of goods or services by the cooperative to a member under the regular regime, financial services included even when charged by fees and commissions; operations between single cooperatives, central cooperatives, federations and confederations, and those originating from the cooperative banks they participate in; and the supply of tangible goods by an agricultural production cooperative to a member not under the regular regime, provided the cooperative annuls the credits it took on the goods supplied, and without annulling credits when the supply is zero-rated on another ground. The supply of agricultural and aquaculture inputs covered by … (continued in the RFC)",
+   "sublabel": "member, inter-coop"
+  },
+  {
+   "id": "o1x",
+   "lane": "coop",
+   "col": 0,
+   "type": "external",
+   "label": "General rule",
+   "explanation": "[C-COOPERATIVES ¶1] A cooperative MAY opt, between September 1 and the last day of November of the year before the one in which the option takes effect, or when it registers at the start of its activity with effect from the registration, irrevocably for the whole calendar year and for all its qualifying operations, for a specific regime in which the CBS and IBS rates MUST be zero on: the supply of goods or services by a member to its cooperative; the supply of goods or services by the cooperative to a member under the regular regime, financial services included even when charged by fees and commissions; operations between single cooperatives, central cooperatives, federations and confederations, and those originating from the cooperative banks they participate in; and the supply of tangible goods by an agricultural production cooperative to a member not under the regular regime, provided the cooperative annuls the credits it took on the goods supplied, and without annulling credits when the supply is zero-rated on another ground. The supply of agricultural and aquaculture inputs covered by … (continued in the RFC)",
+   "sublabel": "non-member, personal",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "cbs-ibs-general.html",
+     "label": "CBS and IBS"
+    }
+   ]
+  },
+  {
+   "id": "o2",
+   "lane": "coop",
+   "col": 1,
+   "type": "security",
+   "label": "Farm input?",
+   "explanation": "[C-COOPERATIVES ¶1] A cooperative MAY opt, between September 1 and the last day of November of the year before the one in which the option takes effect, or when it registers at the start of its activity with effect from the registration, irrevocably for the whole calendar year and for all its qualifying operations, for a specific regime in which the CBS and IBS rates MUST be zero on: the supply of goods or services by a member to its cooperative; the supply of goods or services by the cooperative to a member under the regular regime, financial services included even when charged by fees and commissions; operations between single cooperatives, central cooperatives, federations and confederations, and those originating from the cooperative banks they participate in; and the supply of tangible goods by an agricultural production cooperative to a member not under the regular regime, provided the cooperative annuls the credits it took on the goods supplied, and without annulling credits when the supply is zero-rated on another ground. The supply of agricultural and aquaculture inputs covered by … (continued in the RFC)",
+   "sublabel": "own deferral"
+  },
+  {
+   "id": "o2x",
+   "lane": "coop",
+   "col": 1,
+   "type": "external",
+   "label": "Deferral",
+   "explanation": "[C-COOPERATIVES ¶1] A cooperative MAY opt, between September 1 and the last day of November of the year before the one in which the option takes effect, or when it registers at the start of its activity with effect from the registration, irrevocably for the whole calendar year and for all its qualifying operations, for a specific regime in which the CBS and IBS rates MUST be zero on: the supply of goods or services by a member to its cooperative; the supply of goods or services by the cooperative to a member under the regular regime, financial services included even when charged by fees and commissions; operations between single cooperatives, central cooperatives, federations and confederations, and those originating from the cooperative banks they participate in; and the supply of tangible goods by an agricultural production cooperative to a member not under the regular regime, provided the cooperative annuls the credits it took on the goods supplied, and without annulling credits when the supply is zero-rated on another ground. The supply of agricultural and aquaculture inputs covered by … (continued in the RFC)",
+   "sublabel": "differentiated flow",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "differentiated-regimes.html",
+     "label": "Farm inputs"
+    }
+   ]
+  },
+  {
+   "id": "o3",
+   "lane": "coop",
+   "col": 2,
+   "type": "backend",
+   "label": "Zero rate",
+   "explanation": "[C-COOPERATIVES ¶1] A cooperative MAY opt, between September 1 and the last day of November of the year before the one in which the option takes effect, or when it registers at the start of its activity with effect from the registration, irrevocably for the whole calendar year and for all its qualifying operations, for a specific regime in which the CBS and IBS rates MUST be zero on: the supply of goods or services by a member to its cooperative; the supply of goods or services by the cooperative to a member under the regular regime, financial services included even when charged by fees and commissions; operations between single cooperatives, central cooperatives, federations and confederations, and those originating from the cooperative banks they participate in; and the supply of tangible goods by an agricultural production cooperative to a member not under the regular regime, provided the cooperative annuls the credits it took on the goods supplied, and without annulling credits when the supply is zero-rated on another ground. The supply of agricultural and aquaculture inputs covered by … (continued in the RFC)",
+   "sublabel": "qualified operations"
+  },
+  {
+   "id": "o4",
+   "lane": "coop",
+   "col": 3,
+   "type": "security",
+   "label": "Regular member?",
+   "explanation": "[C-COOPERATIVES ¶2] A regular-regime member, single cooperatives included, that supplies goods or services to its cooperative at that zero rate MAY transfer to the cooperative the credits of the earlier operations on the goods and services used to produce what it supplies, and its presumed credits, despite the general ban on transferring credits.",
+   "sublabel": "supplies the cooperative"
+  },
+  {
+   "id": "o4x",
+   "lane": "coop",
+   "col": 3,
+   "type": "database",
+   "label": "Transfers credits",
+   "explanation": "[C-COOPERATIVES ¶2-3] A regular-regime member, single cooperatives included, that supplies goods or services to its cooperative at that zero rate MAY transfer to the cooperative the credits of the earlier operations on the goods and services used to produce what it supplies, and its presumed credits, despite the general ban on transferring credits. The transfer MUST take place only after the member's assessment is closed and MUST NOT exceed its credit balance. To each cooperative, it MUST NOT exceed the member's credits of the period, presumed ones included, with credits on fixed assets counted only as the period's depreciation share under the regulation's useful lives, times the ratio of its supplies to that cooperative to all its supplies of the period, those without the zero rate included; a member of more than one opting cooperative MUST split the transfer in proportion to its supplies to each. The transfer MUST be made by a fiscal document with a debit of the tax under its own tax code.",
+   "sublabel": "proportional; with debit",
+   "yOffset": 110
+  },
+  {
+   "id": "o5",
+   "lane": "coop",
+   "col": 4,
+   "type": "database",
+   "label": "No transfer",
+   "explanation": "[C-COOPERATIVES ¶1] A cooperative MAY opt, between September 1 and the last day of November of the year before the one in which the option takes effect, or when it registers at the start of its activity with effect from the registration, irrevocably for the whole calendar year and for all its qualifying operations, for a specific regime in which the CBS and IBS rates MUST be zero on: the supply of goods or services by a member to its cooperative; the supply of goods or services by the cooperative to a member under the regular regime, financial services included even when charged by fees and commissions; operations between single cooperatives, central cooperatives, federations and confederations, and those originating from the cooperative banks they participate in; and the supply of tangible goods by an agricultural production cooperative to a member not under the regular regime, provided the cooperative annuls the credits it took on the goods supplied, and without annulling credits when the supply is zero-rated on another ground. The supply of agricultural and aquaculture inputs covered by … (continued in the RFC)",
+   "sublabel": "zero rate only"
+  },
+  {
+   "id": "a1",
+   "lane": "saf",
+   "col": 0,
+   "type": "backend",
+   "label": "Unified TEF",
+   "explanation": "[C-FOOTBALL-TEF ¶1] A football corporation (Sociedade Anônima do Futebol, SAF), a company whose main activity is professional women's and men's football, MUST be under the specific football regime (Tributação Específica do Futebol, TEF). Under the TEF, CBS and IBS MUST be paid monthly in a unified payment, on a cash basis, on all receipts of the month, including prizes, fan-membership programs, the assignment of athletes' sports rights and image rights, and athlete transfers, at the TEF rates valid in that month, the IBS rate being split between the state and municipal shares as the law sets. From 2027-01-01 to 2032-12-31, the TEF CBS and IBS rates MUST be the transition rates the law sets for the TEF. The unified payment MUST also cover IRPJ, CSLL and the employer social security contributions the law lists, at the federal TEF rate the law sets on the same base, apportioned among those taxes in the shares the law sets; the SAF MUST NOT calculate them under [[RFC-0003:C-LUCRO-REAL]], [[RFC-0003:C-LUCRO-PRESUMIDO]], [[RFC-0003:C-LUCRO-ARBITRADO]] or [[RFC-0003:C-PAYROLL-CONTRIBUTIONS]]. Every other tax MUST apply to the SAF as to any other company.",
+   "sublabel": "cash; all revenue"
+  },
+  {
+   "id": "a2",
+   "lane": "saf",
+   "col": 1,
+   "type": "backend",
+   "label": "Includes IRPJ and INSS",
+   "explanation": "[C-FOOTBALL-TEF ¶1] A football corporation (Sociedade Anônima do Futebol, SAF), a company whose main activity is professional women's and men's football, MUST be under the specific football regime (Tributação Específica do Futebol, TEF). Under the TEF, CBS and IBS MUST be paid monthly in a unified payment, on a cash basis, on all receipts of the month, including prizes, fan-membership programs, the assignment of athletes' sports rights and image rights, and athlete transfers, at the TEF rates valid in that month, the IBS rate being split between the state and municipal shares as the law sets. From 2027-01-01 to 2032-12-31, the TEF CBS and IBS rates MUST be the transition rates the law sets for the TEF. The unified payment MUST also cover IRPJ, CSLL and the employer social security contributions the law lists, at the federal TEF rate the law sets on the same base, apportioned among those taxes in the shares the law sets; the SAF MUST NOT calculate them under [[RFC-0003:C-LUCRO-REAL]], [[RFC-0003:C-LUCRO-PRESUMIDO]], [[RFC-0003:C-LUCRO-ARBITRADO]] or [[RFC-0003:C-PAYROLL-CONTRIBUTIONS]]. Every other tax MUST apply to the SAF as to any other company.",
+   "sublabel": "federal share",
+   "drilldowns": [
+    {
+     "href": "income-payroll.html",
+     "label": "Income and payroll"
+    }
+   ]
+  },
+  {
+   "id": "a3",
+   "lane": "saf",
+   "col": 2,
+   "type": "security",
+   "label": "Athlete rights?",
+   "explanation": "[C-FOOTBALL-TEF ¶2] The SAF MUST take CBS and IBS credit only on its acquisitions of athletes' sports rights, and its buyers MUST NOT take credit except on the acquisition of athletes' sports rights, in both cases at the rate due on that operation. The import of athletes' sports rights MUST be taxed at the rates of domestic operations, under the import rules for intangible goods and services. The assignment of athletes' sports rights to a resident abroad for sporting activities mainly abroad MUST be treated as an export, with the CBS and IBS percentages excluded from the TEF rate on it.",
+   "sublabel": "purchase or sale"
+  },
+  {
+   "id": "a3x",
+   "lane": "saf",
+   "col": 2,
+   "type": "database",
+   "label": "Single credit",
+   "explanation": "[C-FOOTBALL-TEF ¶2] The SAF MUST take CBS and IBS credit only on its acquisitions of athletes' sports rights, and its buyers MUST NOT take credit except on the acquisition of athletes' sports rights, in both cases at the rate due on that operation. The import of athletes' sports rights MUST be taxed at the rates of domestic operations, under the import rules for intangible goods and services. The assignment of athletes' sports rights to a resident abroad for sporting activities mainly abroad MUST be treated as an export, with the CBS and IBS percentages excluded from the TEF rate on it.",
+   "sublabel": "at the operation rate",
+   "yOffset": 110
+  },
+  {
+   "id": "a4",
+   "lane": "saf",
+   "col": 3,
+   "type": "security",
+   "label": "Assignment abroad?",
+   "explanation": "[C-FOOTBALL-TEF ¶2] The SAF MUST take CBS and IBS credit only on its acquisitions of athletes' sports rights, and its buyers MUST NOT take credit except on the acquisition of athletes' sports rights, in both cases at the rate due on that operation. The import of athletes' sports rights MUST be taxed at the rates of domestic operations, under the import rules for intangible goods and services. The assignment of athletes' sports rights to a resident abroad for sporting activities mainly abroad MUST be treated as an export, with the CBS and IBS percentages excluded from the TEF rate on it.",
+   "sublabel": "activity abroad"
+  },
+  {
+   "id": "a4x",
+   "lane": "saf",
+   "col": 3,
+   "type": "database",
+   "label": "Export",
+   "explanation": "[C-FOOTBALL-TEF ¶2] The SAF MUST take CBS and IBS credit only on its acquisitions of athletes' sports rights, and its buyers MUST NOT take credit except on the acquisition of athletes' sports rights, in both cases at the rate due on that operation. The import of athletes' sports rights MUST be taxed at the rates of domestic operations, under the import rules for intangible goods and services. The assignment of athletes' sports rights to a resident abroad for sporting activities mainly abroad MUST be treated as an export, with the CBS and IBS percentages excluded from the TEF rate on it.",
+   "sublabel": "takes CBS/IBS out of TEF",
+   "yOffset": 110
+  },
+  {
+   "id": "a5",
+   "lane": "saf",
+   "col": 4,
+   "type": "database",
+   "label": "No credit",
+   "explanation": "[C-FOOTBALL-TEF ¶2] The SAF MUST take CBS and IBS credit only on its acquisitions of athletes' sports rights, and its buyers MUST NOT take credit except on the acquisition of athletes' sports rights, in both cases at the rate due on that operation. The import of athletes' sports rights MUST be taxed at the rates of domestic operations, under the import rules for intangible goods and services. The assignment of athletes' sports rights to a resident abroad for sporting activities mainly abroad MUST be treated as an export, with the CBS and IBS percentages excluded from the TEF rate on it.",
+   "sublabel": "SAF buyer"
+  },
+  {
+   "id": "h1",
+   "lane": "hosp",
+   "col": 0,
+   "type": "security",
+   "label": "Bar or restaurant?",
+   "explanation": "[C-BARS-RESTAURANTS ¶1] The supply of food and non-alcoholic beverages prepared at the establishment by bars and restaurants, snack bars, pastry shops, bakeries, tea houses, juice bars, sweet and savoury shops, cafés, ice-cream parlours and similar establishments MUST be taxed under this specific regime, except industrialized non-alcoholic beverages, even when prepared together with others at the establishment. The regime MUST NOT apply to: food supplied to a company under contract, classified in NBS 1.0301.31.00, 1.0301.32.00 or 1.0301.39.00, or supplied by a company classified in CNAE 5620-1/01; food products and non-alcoholic beverages bought from third parties and not prepared at the establishment; and alcoholic beverages, even when prepared there.",
+   "sublabel": "food made on site"
+  },
+  {
+   "id": "h1x",
+   "lane": "hosp",
+   "col": 0,
+   "type": "database",
+   "label": "Reduction; no credit",
+   "explanation": "[C-BARS-RESTAURANTS ¶2-3] The base MUST be the value of the supply of the food and of those beverages, excluding the tip, when it is passed on in full to the employees, apart from the amounts the employer retains by law, and does not exceed the share of the total value of the food and beverages the law sets; and excluding the amounts not passed on to the bar or restaurant for delivery and for intermediation of the order by a digital platform. The CBS and IBS rates MUST be reduced by the percentage the law sets, and the buyer MUST NOT take credit. The fiscal document MUST separate the amounts under this regime from those under the general rules, otherwise the whole operation MUST follow the general rules; the tip and the platform amounts MUST be separated on it to be excluded, otherwise the base MUST be the whole value of the food and beverages under the regime, and the tip's share MUST be measured against the value of the food and beverages under the regime.",
+   "sublabel": "without tip and app",
+   "yOffset": 110
+  },
+  {
+   "id": "h2",
+   "lane": "hosp",
+   "col": 1,
+   "type": "security",
+   "label": "Hotel or park?",
+   "explanation": "[C-HOTELS-PARKS] Hotel services, amusement parks and theme parks MUST be taxed under this specific regime. Hotel services MUST be the supply of temporary lodging, with the other services included in the price of the stay, in units for the exclusive use of guests in an establishment intended for it, or in a furnished residential property even if not for the guests' exclusive use; the division of the building into units with different owners MUST NOT change this when their only use is lodging. An amusement park MUST be a permanent or travelling establishment whose essential activity is offering attractions to entertain people enjoyed in person where offered, and a theme park an amusement park inspired by a historical, cultural, ethnographic, recreational or environmental theme. The base MUST be the value of the operation. Food and beverages supplied by these establishments MUST follow the bars and restaurants regime. The CBS and IBS rates MUST be reduced by the percentage the law sets. The suppliers MUST take credit on their acquisitions, and the buyers of these services MUST NOT take credit.",
+   "sublabel": "lodging, leisure"
+  },
+  {
+   "id": "h2x",
+   "lane": "hosp",
+   "col": 1,
+   "type": "database",
+   "label": "Reduction; no credit",
+   "explanation": "[C-HOTELS-PARKS ¶2] The base MUST be the value of the operation. Food and beverages supplied by these establishments MUST follow the bars and restaurants regime. The CBS and IBS rates MUST be reduced by the percentage the law sets. The suppliers MUST take credit on their acquisitions, and the buyers of these services MUST NOT take credit.",
+   "sublabel": "food: bar rule",
+   "yOffset": 110
+  },
+  {
+   "id": "h3",
+   "lane": "hosp",
+   "col": 2,
+   "type": "security",
+   "label": "Travel agency?",
+   "explanation": "[C-TOURISM-AGENCIES] In the intermediation of tourist services by a tourism agency, the base MUST be the total amount charged to the user, including all the goods and services provided through the agency, its margin and other charges, plus the other amounts, commissions and incentives third parties pay for the agency's work, minus the amounts passed on to the suppliers intermediated, as shown by the document supporting the agency operation; the documents of the suppliers intermediated MUST reference the agency's document, and the value of intermediating services to be supplied abroad, expressed in foreign currency, MUST be converted at the closing exchange rate the Banco Central do Brasil publishes for the day before the document's issue. The rate MUST be that of hotel services. The buyer MUST be able to take credit on the agency's intermediation service. The agency MUST take credit on its acquisitions, except on the amounts deducted from its base.",
+   "sublabel": "intermediation"
+  },
+  {
+   "id": "h3x",
+   "lane": "hosp",
+   "col": 2,
+   "type": "database",
+   "label": "Net base",
+   "explanation": "[C-TOURISM-AGENCIES] In the intermediation of tourist services by a tourism agency, the base MUST be the total amount charged to the user, including all the goods and services provided through the agency, its margin and other charges, plus the other amounts, commissions and incentives third parties pay for the agency's work, minus the amounts passed on to the suppliers intermediated, as shown by the document supporting the agency operation; the documents of the suppliers intermediated MUST reference the agency's document, and the value of intermediating services to be supplied abroad, expressed in foreign currency, MUST be converted at the closing exchange rate the Banco Central do Brasil publishes for the day before the document's issue. The rate MUST be that of hotel services. The buyer MUST be able to take credit on the agency's intermediation service. The agency MUST take credit on its acquisitions, except on the amounts deducted from its base.",
+   "sublabel": "hotel rate",
+   "yOffset": 110
+  },
+  {
+   "id": "h4",
+   "lane": "hosp",
+   "col": 3,
+   "type": "security",
+   "label": "Public transport?",
+   "explanation": "[C-PASSENGER-TRANSPORT ¶1] The following collective passenger transport MUST be taxed under this specific regime: by road between municipalities or between States; by rail or waterway between municipalities or between States; by rail or waterway of urban, semi-urban or metropolitan character, with routes and prices set by the public authority; and regional air transport of passengers or cargo. Road, rail and waterway transport MUST be under the regime only when public, under a public authorization, permission or concession. Collective transport MUST be transport open to the whole population with individual fares, and regional air transport MUST be domestic flights with origin or destination in the Legal Amazon or in regional capitals, sub-regional centres, zone centres or local centres as the IBGE defines them, on the routes an act lists.",
+   "sublabel": "public or regional air"
+  },
+  {
+   "id": "h4q",
+   "lane": "hosp",
+   "col": 3,
+   "type": "security",
+   "label": "Urban rail/water?",
+   "explanation": "[C-PASSENGER-TRANSPORT ¶2] Public rail and waterway transport of urban, semi-urban or metropolitan character MUST have its CBS and IBS rates reduced by the percentage the law sets for it, the supplier MUST NOT take credit on its acquisitions, and the buyer MUST NOT take credit. Public road, rail and waterway transport between municipalities or States, and regional air transport of passengers or cargo, MUST have their rates reduced by the percentage the law sets for them; their regular-regime suppliers MUST take credit on their acquisitions, and the buyers of these services MUST be able to take credit.",
+   "sublabel": "metropolitan",
+   "yOffset": 110
+  },
+  {
+   "id": "h4a",
+   "lane": "hosp",
+   "col": 3,
+   "type": "database",
+   "label": "Reduction; no credits",
+   "explanation": "[C-PASSENGER-TRANSPORT ¶2] Public rail and waterway transport of urban, semi-urban or metropolitan character MUST have its CBS and IBS rates reduced by the percentage the law sets for it, the supplier MUST NOT take credit on its acquisitions, and the buyer MUST NOT take credit. Public road, rail and waterway transport between municipalities or States, and regional air transport of passengers or cargo, MUST have their rates reduced by the percentage the law sets for them; their regular-regime suppliers MUST take credit on their acquisitions, and the buyers of these services MUST be able to take credit.",
+   "sublabel": "neither supplier nor buyer",
+   "yOffset": 220
+  },
+  {
+   "id": "h4b",
+   "lane": "hosp",
+   "col": 4,
+   "type": "database",
+   "label": "Reduction; with credits",
+   "explanation": "[C-PASSENGER-TRANSPORT ¶2] Public rail and waterway transport of urban, semi-urban or metropolitan character MUST have its CBS and IBS rates reduced by the percentage the law sets for it, the supplier MUST NOT take credit on its acquisitions, and the buyer MUST NOT take credit. Public road, rail and waterway transport between municipalities or States, and regional air transport of passengers or cargo, MUST have their rates reduced by the percentage the law sets for them; their regular-regime suppliers MUST take credit on their acquisitions, and the buyers of these services MUST be able to take credit.",
+   "sublabel": "intercity, air",
+   "yOffset": 220
+  },
+  {
+   "id": "h5",
+   "lane": "hosp",
+   "col": 4,
+   "type": "external",
+   "label": "General rule",
+   "explanation": "[C-SPECIFIC-COMMON ¶3] Operations, imports and exports of suppliers under a specific regime that the regime does not cover MUST follow the general rules, and so MUST every matter a specific regime does not expressly govern. Financial services and health plans acquired by the União, the States, the Distrito Federal and the municipalities MUST follow the rules of [[RFC-0003:C-GOVERNMENT-PURCHASES]] for acquisitions by the direct administration, autarchies and public foundations.",
+   "sublabel": "outside these regimes",
+   "drilldowns": [
+    {
+     "href": "cbs-ibs-general.html",
+     "label": "CBS and IBS"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "r1",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "r1",
+   "to": "k1",
+   "label": "yes",
+   "role": "main"
+  },
+  {
+   "id": "e2",
+   "from": "r1",
+   "to": "r2",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e3",
+   "from": "r2",
+   "to": "o1",
+   "label": "yes",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "r2",
+   "to": "r3",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e5",
+   "from": "r3",
+   "to": "a1",
+   "label": "yes",
+   "role": "main"
+  },
+  {
+   "id": "e6",
+   "from": "r3",
+   "to": "r4",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e7",
+   "from": "r4",
+   "to": "h1",
+   "label": "yes",
+   "role": "main"
+  },
+  {
+   "id": "e8",
+   "from": "r4",
+   "to": "r5",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e9",
+   "from": "r5",
+   "to": "r5x",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e10",
+   "from": "r5",
+   "to": "r5n",
+   "label": "no",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e11",
+   "from": "k1",
+   "to": "k2",
+   "role": "main"
+  },
+  {
+   "id": "e12",
+   "from": "k2",
+   "to": "k3",
+   "role": "main"
+  },
+  {
+   "id": "e13",
+   "from": "k3",
+   "to": "k3x",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e14",
+   "from": "k3x",
+   "to": "k4",
+   "role": "main",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e15",
+   "from": "k3",
+   "to": "k4",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e16",
+   "from": "k4",
+   "to": "k4x",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e17",
+   "from": "k4x",
+   "to": "k5",
+   "role": "main",
+   "toSide": "top"
+  },
+  {
+   "id": "e18",
+   "from": "k4",
+   "to": "k5",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e19",
+   "from": "k5",
+   "to": "k5x",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e20",
+   "from": "k5",
+   "to": "k6",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e21",
+   "from": "o1",
+   "to": "o1x",
+   "label": "no",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e22",
+   "from": "o1",
+   "to": "o2",
+   "label": "yes",
+   "role": "main"
+  },
+  {
+   "id": "e23",
+   "from": "o2",
+   "to": "o2x",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e24",
+   "from": "o2",
+   "to": "o3",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e25",
+   "from": "o3",
+   "to": "o4",
+   "role": "main"
+  },
+  {
+   "id": "e26",
+   "from": "o4",
+   "to": "o4x",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e27",
+   "from": "o4",
+   "to": "o5",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e28",
+   "from": "a1",
+   "to": "a2",
+   "role": "main"
+  },
+  {
+   "id": "e29",
+   "from": "a2",
+   "to": "a3",
+   "role": "main"
+  },
+  {
+   "id": "e30",
+   "from": "a3",
+   "to": "a3x",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e31",
+   "from": "a3",
+   "to": "a4",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e32",
+   "from": "a4",
+   "to": "a4x",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e33",
+   "from": "a4",
+   "to": "a5",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e34",
+   "from": "h1",
+   "to": "h1x",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e35",
+   "from": "h1",
+   "to": "h2",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e36",
+   "from": "h2",
+   "to": "h2x",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e37",
+   "from": "h2",
+   "to": "h3",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e38",
+   "from": "h3",
+   "to": "h3x",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e39",
+   "from": "h3",
+   "to": "h4",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e40",
+   "from": "h4",
+   "to": "h4q",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e41",
+   "from": "h4q",
+   "to": "h4a",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e42",
+   "from": "h4q",
+   "to": "h4b",
+   "label": "no",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e43",
+   "from": "h4",
+   "to": "h5",
+   "label": "no",
+   "role": "main"
+  }
+ ]
+}

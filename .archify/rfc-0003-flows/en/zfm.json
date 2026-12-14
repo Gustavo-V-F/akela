@@ -1,0 +1,813 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · Manaus Free Trade Zone and free-trade areas",
+  "locale": "en",
+  "quality_profile": "showcase",
+  "output": ".archify/rfc-0003-flows/en/zfm.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "ap",
+   "label": "1. Applies?"
+  },
+  {
+   "id": "imp",
+   "label": "2. Imports into ZFM"
+  },
+  {
+   "id": "rem",
+   "label": "3. Shipment into ZFM"
+  },
+  {
+   "id": "int",
+   "label": "4. Within ZFM"
+  },
+  {
+   "id": "ind",
+   "label": "5. Incentivized industry sale"
+  },
+  {
+   "id": "alc",
+   "label": "6. Free-trade areas"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "a1",
+  "a2",
+  "a3",
+  "a4",
+  "a5"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "ap",
+   "col": 0,
+   "type": "frontend",
+   "label": "Start",
+   "explanation": "[C-ZFM ¶1] The rules of this clause MUST apply only until the end date the Constitution sets for the Zona Franca de Manaus (ZFM), and only to taxpayers authorized by Suframa: by specific registration, or, for an incentivized industry, by specific registration and an approved technical-economic project. They MUST NOT apply to arms and ammunition, tobacco and its products, alcoholic beverages, passenger cars, oil, lubricants and fuels derived from oil (except the internal sales to the ZFM of the refinery located there that meets its basic production process), or perfumery and cosmetics of NCM positions 3303 to 3307 (except those intended only for consumption in the ZFM or made from regional fauna and flora under a basic production process). Operations between related parties MUST use the market value. The incentives MUST NOT apply while the taxpayer's Suframa registration is blocked or its incentive suspended, nor after it is cancelled. The internal sales of the refinery located in the ZFM MUST be a separate item of the result, and excluded oil products entering that refinery, imports included, MUST NOT get the treatment of this clause.",
+   "sublabel": "operation with ZFM or ALC"
+  },
+  {
+   "id": "a1",
+   "lane": "ap",
+   "col": 1,
+   "type": "security",
+   "label": "Still in force?",
+   "explanation": "[C-ZFM ¶1] The rules of this clause MUST apply only until the end date the Constitution sets for the Zona Franca de Manaus (ZFM), and only to taxpayers authorized by Suframa: by specific registration, or, for an incentivized industry, by specific registration and an approved technical-economic project. They MUST NOT apply to arms and ammunition, tobacco and its products, alcoholic beverages, passenger cars, oil, lubricants and fuels derived from oil (except the internal sales to the ZFM of the refinery located there that meets its basic production process), or perfumery and cosmetics of NCM positions 3303 to 3307 (except those intended only for consumption in the ZFM or made from regional fauna and flora under a basic production process). Operations between related parties MUST use the market value. The incentives MUST NOT apply while the taxpayer's Suframa registration is blocked or its incentive suspended, nor after it is cancelled. The internal sales of the refinery located in the ZFM MUST be a separate item of the result, and excluded oil products entering that refinery, imports included, MUST NOT get the treatment of this … (continued in the RFC)",
+   "sublabel": "constitutional term"
+  },
+  {
+   "id": "a1x",
+   "lane": "ap",
+   "col": 1,
+   "type": "external",
+   "label": "General rule",
+   "explanation": "[C-ZFM ¶1] The rules of this clause MUST apply only until the end date the Constitution sets for the Zona Franca de Manaus (ZFM), and only to taxpayers authorized by Suframa: by specific registration, or, for an incentivized industry, by specific registration and an approved technical-economic project. They MUST NOT apply to arms and ammunition, tobacco and its products, alcoholic beverages, passenger cars, oil, lubricants and fuels derived from oil (except the internal sales to the ZFM of the refinery located there that meets its basic production process), or perfumery and cosmetics of NCM positions 3303 to 3307 (except those intended only for consumption in the ZFM or made from regional fauna and flora under a basic production process). Operations between related parties MUST use the market value. The incentives MUST NOT apply while the taxpayer's Suframa registration is blocked or its incentive suspended, nor after it is cancelled. The internal sales of the refinery located in the ZFM MUST be a separate item of the result, and excluded oil products entering that refinery, imports included, MUST NOT get the treatment of this clause.",
+   "sublabel": "incentive ended",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "cbs-ibs-general.html",
+     "label": "CBS and IBS"
+    }
+   ]
+  },
+  {
+   "id": "a2",
+   "lane": "ap",
+   "col": 2,
+   "type": "security",
+   "label": "Suframa-enabled?",
+   "explanation": "[C-ZFM ¶1] The rules of this clause MUST apply only until the end date the Constitution sets for the Zona Franca de Manaus (ZFM), and only to taxpayers authorized by Suframa: by specific registration, or, for an incentivized industry, by specific registration and an approved technical-economic project. They MUST NOT apply to arms and ammunition, tobacco and its products, alcoholic beverages, passenger cars, oil, lubricants and fuels derived from oil (except the internal sales to the ZFM of the refinery located there that meets its basic production process), or perfumery and cosmetics of NCM positions 3303 to 3307 (except those intended only for consumption in the ZFM or made from regional fauna and flora under a basic production process). Operations between related parties MUST use the market value. The incentives MUST NOT apply while the taxpayer's Suframa registration is blocked or its incentive suspended, nor after it is cancelled. The internal sales of the refinery located in the ZFM MUST be a separate item of the result, and excluded oil products entering that refinery, imports included, MUST NOT get the treatment of this clause.",
+   "sublabel": "active registration"
+  },
+  {
+   "id": "a2x",
+   "lane": "ap",
+   "col": 2,
+   "type": "external",
+   "label": "No incentive",
+   "explanation": "[C-ZFM ¶1] The rules of this clause MUST apply only until the end date the Constitution sets for the Zona Franca de Manaus (ZFM), and only to taxpayers authorized by Suframa: by specific registration, or, for an incentivized industry, by specific registration and an approved technical-economic project. They MUST NOT apply to arms and ammunition, tobacco and its products, alcoholic beverages, passenger cars, oil, lubricants and fuels derived from oil (except the internal sales to the ZFM of the refinery located there that meets its basic production process), or perfumery and cosmetics of NCM positions 3303 to 3307 (except those intended only for consumption in the ZFM or made from regional fauna and flora under a basic production process). Operations between related parties MUST use the market value. The incentives MUST NOT apply while the taxpayer's Suframa registration is blocked or its incentive suspended, nor after it is cancelled. The internal sales of the refinery located in the ZFM MUST be a separate item of the result, and excluded oil products entering that refinery, imports included, MUST NOT get the treatment of this clause.",
+   "sublabel": "blocked or cancelled",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "cbs-ibs-general.html",
+     "label": "CBS and IBS"
+    }
+   ]
+  },
+  {
+   "id": "a3",
+   "lane": "ap",
+   "col": 3,
+   "type": "security",
+   "label": "Excluded good?",
+   "explanation": "[C-ZFM ¶1] The rules of this clause MUST apply only until the end date the Constitution sets for the Zona Franca de Manaus (ZFM), and only to taxpayers authorized by Suframa: by specific registration, or, for an incentivized industry, by specific registration and an approved technical-economic project. They MUST NOT apply to arms and ammunition, tobacco and its products, alcoholic beverages, passenger cars, oil, lubricants and fuels derived from oil (except the internal sales to the ZFM of the refinery located there that meets its basic production process), or perfumery and cosmetics of NCM positions 3303 to 3307 (except those intended only for consumption in the ZFM or made from regional fauna and flora under a basic production process). Operations between related parties MUST use the market value. The incentives MUST NOT apply while the taxpayer's Suframa registration is blocked or its incentive suspended, nor after it is cancelled. The internal sales of the refinery located in the ZFM MUST be a separate item of the result, and excluded oil products entering that refinery, imports included, MUST NOT get the treatment of this clause.",
+   "sublabel": "arms, tobacco, drink, car…"
+  },
+  {
+   "id": "a3x",
+   "lane": "ap",
+   "col": 3,
+   "type": "external",
+   "label": "General rule",
+   "explanation": "[C-ZFM ¶1] The rules of this clause MUST apply only until the end date the Constitution sets for the Zona Franca de Manaus (ZFM), and only to taxpayers authorized by Suframa: by specific registration, or, for an incentivized industry, by specific registration and an approved technical-economic project. They MUST NOT apply to arms and ammunition, tobacco and its products, alcoholic beverages, passenger cars, oil, lubricants and fuels derived from oil (except the internal sales to the ZFM of the refinery located there that meets its basic production process), or perfumery and cosmetics of NCM positions 3303 to 3307 (except those intended only for consumption in the ZFM or made from regional fauna and flora under a basic production process). Operations between related parties MUST use the market value. The incentives MUST NOT apply while the taxpayer's Suframa registration is blocked or its incentive suspended, nor after it is cancelled. The internal sales of the refinery located in the ZFM MUST be a separate item of the result, and excluded oil products entering that refinery, imports included, MUST NOT get the treatment of this clause.",
+   "sublabel": "excluded product",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "cbs-ibs-general.html",
+     "label": "CBS and IBS"
+    }
+   ]
+  },
+  {
+   "id": "a4",
+   "lane": "ap",
+   "col": 4,
+   "type": "security",
+   "label": "Free-trade area?",
+   "explanation": "[C-FREE-TRADE-AREAS ¶1] The rules of this clause MUST apply only until the end date the Constitution sets for them, in the free-trade areas of Tabatinga, Guajará-Mirim, Boa Vista and Bonfim, Macapá and Santana, Brasiléia with its extension to Epitaciolândia, and Cruzeiro do Sul, and only to taxpayers authorized by Suframa: by specific registration, or, for an incentivized industry, by specific registration and an approved project to industrialize products made predominantly from regional raw materials. They MUST NOT apply to the goods the Zona Franca de Manaus rules exclude. Operations between related parties MUST use the market value.",
+   "sublabel": "outside Manaus"
+  },
+  {
+   "id": "a5",
+   "lane": "ap",
+   "col": 5,
+   "type": "security",
+   "label": "Operation type?",
+   "explanation": "[C-ZFM ¶2-6] The import of material goods by an incentivized industry for use in the ZFM MUST have CBS and IBS suspended, except for excluded goods and goods for personal use not needed for its project; the suspension MUST become an exemption when the goods are consumed or incorporated in the importer's production in the ZFM under its approved project within the period the law sets from the import document's issue, or, for fixed assets, after their full depreciation or the period the law sets in fixed assets, whichever comes first, and goods sent out of the ZFM before that, or whose electronic clearance or entry is not proven, MUST pay the suspended taxes with legal additions from the date of the import document, by registering a fiscal event on that document; the amount paid without additions MUST give credit, except for personal-use goods. A temporary exit of those goods for repair, revision, cleaning, reconditioning, a fair or exhibition, industrialization to order where the basic production process allows it, calibration or testing, or training, returning within the days the regulation sets from its document, MUST NOT end the … (continued in the RFC)",
+   "sublabel": "in ZFM"
+  },
+  {
+   "id": "m1",
+   "lane": "imp",
+   "col": 0,
+   "type": "security",
+   "label": "Incentivized industry?",
+   "explanation": "[C-ZFM ¶2] The import of material goods by an incentivized industry for use in the ZFM MUST have CBS and IBS suspended, except for excluded goods and goods for personal use not needed for its project; the suspension MUST become an exemption when the goods are consumed or incorporated in the importer's production in the ZFM under its approved project within the period the law sets from the import document's issue, or, for fixed assets, after their full depreciation or the period the law sets in fixed assets, whichever comes first, and goods sent out of the ZFM before that, or whose electronic clearance or entry is not proven, MUST pay the suspended taxes with legal additions from the date of the import document, by registering a fiscal event on that document; the amount paid without additions MUST give credit, except for personal-use goods. A temporary exit of those goods for repair, revision, cleaning, reconditioning, a fair or exhibition, industrialization to order where the basic production process allows it, calibration or testing, or training, returning within the days the regulation sets from its document, MUST NOT end the … (continued in the RFC)",
+   "sublabel": "approved project"
+  },
+  {
+   "id": "m1x",
+   "lane": "imp",
+   "col": 0,
+   "type": "database",
+   "label": "Suspended → exemption",
+   "explanation": "[C-ZFM ¶2] The import of material goods by an incentivized industry for use in the ZFM MUST have CBS and IBS suspended, except for excluded goods and goods for personal use not needed for its project; the suspension MUST become an exemption when the goods are consumed or incorporated in the importer's production in the ZFM under its approved project within the period the law sets from the import document's issue, or, for fixed assets, after their full depreciation or the period the law sets in fixed assets, whichever comes first, and goods sent out of the ZFM before that, or whose electronic clearance or entry is not proven, MUST pay the suspended taxes with legal additions from the date of the import document, by registering a fiscal event on that document; the amount paid without additions MUST give credit, except for personal-use goods. A temporary exit of those goods for repair, revision, cleaning, reconditioning, a fair or exhibition, industrialization to order where the basic production process allows it, calibration or testing, or training, returning within the days the regulation sets from its document, MUST NOT end the … (continued in the RFC)",
+   "sublabel": "leaves early: pays",
+   "yOffset": 110
+  },
+  {
+   "id": "m2",
+   "lane": "imp",
+   "col": 1,
+   "type": "security",
+   "label": "In-person resale?",
+   "explanation": "[C-ZFM ¶5] The following presumed credits MUST be granted, usable only to offset the same tax the taxpayer owes and expiring the period the law sets after the first day of the month after their appropriation. An authorized taxpayer under the regular regime or Simples Nacional that imports material goods for in-person resale in the ZFM MUST deduct from the import IBS a presumed IBS credit of the percentage the law sets of the import IBS rate, and MUST pay it back with legal additions when the resale is not in person, entry is not proven, or the goods are resold or transferred out of the ZFM; the importer's result MUST provide that credit per item for the fiscal event the legislation defines, and the importer MUST keep full credit of the import IBS on the import document. From 2029-01-01, an authorized regular-regime taxpayer MUST have a presumed IBS credit on national industrialized goods acquired at the zero IBS rate, of the percentage the law sets for the goods' region of origin over the value of the operation (only on the value added when goods return from industrialization to order), reversed when entry is not proven or the … (continued in the RFC)",
+   "sublabel": "enabled taxpayer"
+  },
+  {
+   "id": "m2x",
+   "lane": "imp",
+   "col": 1,
+   "type": "database",
+   "label": "IBS presumed credit",
+   "explanation": "[C-ZFM ¶5] The following presumed credits MUST be granted, usable only to offset the same tax the taxpayer owes and expiring the period the law sets after the first day of the month after their appropriation. An authorized taxpayer under the regular regime or Simples Nacional that imports material goods for in-person resale in the ZFM MUST deduct from the import IBS a presumed IBS credit of the percentage the law sets of the import IBS rate, and MUST pay it back with legal additions when the resale is not in person, entry is not proven, or the goods are resold or transferred out of the ZFM; the importer's result MUST provide that credit per item for the fiscal event the legislation defines, and the importer MUST keep full credit of the import IBS on the import document. From 2029-01-01, an authorized regular-regime taxpayer MUST have a presumed IBS credit on national industrialized goods acquired at the zero IBS rate, of the percentage the law sets for the goods' region of origin over the value of the operation (only on the value added when goods return from industrialization to order), reversed when entry is not proven or the … (continued in the RFC)",
+   "sublabel": "refund if it leaves ZFM",
+   "yOffset": 110
+  },
+  {
+   "id": "m3",
+   "lane": "imp",
+   "col": 2,
+   "type": "external",
+   "label": "Ordinary import",
+   "explanation": "[C-ZFM ¶2] The import of material goods by an incentivized industry for use in the ZFM MUST have CBS and IBS suspended, except for excluded goods and goods for personal use not needed for its project; the suspension MUST become an exemption when the goods are consumed or incorporated in the importer's production in the ZFM under its approved project within the period the law sets from the import document's issue, or, for fixed assets, after their full depreciation or the period the law sets in fixed assets, whichever comes first, and goods sent out of the ZFM before that, or whose electronic clearance or entry is not proven, MUST pay the suspended taxes with legal additions from the date of the import document, by registering a fiscal event on that document; the amount paid without additions MUST give credit, except for personal-use goods. A temporary exit of those goods for repair, revision, cleaning, reconditioning, a fair or exhibition, industrialization to order where the basic production process allows it, calibration or testing, or training, returning within the days the regulation sets from its document, MUST NOT end the … (continued in the RFC)",
+   "sublabel": "foreign trade flow",
+   "drilldowns": [
+    {
+     "href": "foreign-trade.html",
+     "label": "Foreign trade"
+    }
+   ]
+  },
+  {
+   "id": "n1",
+   "lane": "rem",
+   "col": 0,
+   "type": "security",
+   "label": "Domestic manufactured?",
+   "explanation": "[C-ZFM ¶2] The import of material goods by an incentivized industry for use in the ZFM MUST have CBS and IBS suspended, except for excluded goods and goods for personal use not needed for its project; the suspension MUST become an exemption when the goods are consumed or incorporated in the importer's production in the ZFM under its approved project within the period the law sets from the import document's issue, or, for fixed assets, after their full depreciation or the period the law sets in fixed assets, whichever comes first, and goods sent out of the ZFM before that, or whose electronic clearance or entry is not proven, MUST pay the suspended taxes with legal additions from the date of the import document, by registering a fiscal event on that document; the amount paid without additions MUST give credit, except for personal-use goods. A temporary exit of those goods for repair, revision, cleaning, reconditioning, a fair or exhibition, industrialization to order where the basic production process allows it, calibration or testing, or training, returning within the days the regulation sets from its document, MUST NOT end the … (continued in the RFC)",
+   "sublabel": "to ZFM-enabled buyer"
+  },
+  {
+   "id": "n1x",
+   "lane": "rem",
+   "col": 0,
+   "type": "external",
+   "label": "General rule",
+   "explanation": "[C-ZFM ¶4] An operation in which an incentivized industry sends intermediate material goods, other than excluded goods and goods for personal use, to another incentivized industry, with delivery in the ZFM, MUST have zero CBS and IBS rates; when the intermediate goods are sent back after industrialization to order, the zero rates MUST apply to the value added in that industrialization. An operation by a legal entity established in the ZFM with national material goods or physically provided services, for a person or company located in the ZFM, MUST have a zero CBS rate. In these zero-rate operations the seller keeps its credits. Other operations in or to the ZFM MUST follow the general rules.",
+   "sublabel": "other goods",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "cbs-ibs-general.html",
+     "label": "CBS and IBS"
+    }
+   ]
+  },
+  {
+   "id": "n2",
+   "lane": "rem",
+   "col": 1,
+   "type": "backend",
+   "label": "Zero rate",
+   "explanation": "[C-ZFM ¶2] The import of material goods by an incentivized industry for use in the ZFM MUST have CBS and IBS suspended, except for excluded goods and goods for personal use not needed for its project; the suspension MUST become an exemption when the goods are consumed or incorporated in the importer's production in the ZFM under its approved project within the period the law sets from the import document's issue, or, for fixed assets, after their full depreciation or the period the law sets in fixed assets, whichever comes first, and goods sent out of the ZFM before that, or whose electronic clearance or entry is not proven, MUST pay the suspended taxes with legal additions from the date of the import document, by registering a fiscal event on that document; the amount paid without additions MUST give credit, except for personal-use goods. A temporary exit of those goods for repair, revision, cleaning, reconditioning, a fair or exhibition, industrialization to order where the basic production process allows it, calibration or testing, or training, returning within the days the regulation sets from its document, MUST NOT end the … (continued in the RFC)",
+   "sublabel": "seller keeps credit"
+  },
+  {
+   "id": "n3",
+   "lane": "rem",
+   "col": 2,
+   "type": "security",
+   "label": "Internment?",
+   "explanation": "[C-ZFM ¶3] Entry into the ZFM MUST be proven only by Suframa's internamento fiscal event on the document, which requires the destination State and municipal administrations' event completing the electronic clearance on that document. The recipient MUST present the document for electronic clearance within the days the regulation sets from its issue, extendable on request, with extra days for chassis, bodies and serial-numbered machines; a document for electricity MUST be deemed presented the days the regulation sets after its issue; symbolic operations and supplies for consumption outside the area MUST NOT need presentation; and a document for a recipient that is not a taxpayer MUST be deemed presented the days the regulation sets after its issue. Without the internamento event within the days the regulation sets from the document, extendable on justified request to Suframa, the goods MUST be deemed not to have entered. Foreign goods entering with a CBS or IBS benefit MUST have a prior Suframa import licence, and the importer MUST issue an entry document, presented within the days the regulation sets.",
+   "sublabel": "Suframa event"
+  },
+  {
+   "id": "n3x",
+   "lane": "rem",
+   "col": 2,
+   "type": "external",
+   "label": "Seller pays",
+   "explanation": "[C-ZFM ¶2-3] The import of material goods by an incentivized industry for use in the ZFM MUST have CBS and IBS suspended, except for excluded goods and goods for personal use not needed for its project; the suspension MUST become an exemption when the goods are consumed or incorporated in the importer's production in the ZFM under its approved project within the period the law sets from the import document's issue, or, for fixed assets, after their full depreciation or the period the law sets in fixed assets, whichever comes first, and goods sent out of the ZFM before that, or whose electronic clearance or entry is not proven, MUST pay the suspended taxes with legal additions from the date of the import document, by registering a fiscal event on that document; the amount paid without additions MUST give credit, except for personal-use goods. A temporary exit of those goods for repair, revision, cleaning, reconditioning, a fair or exhibition, industrialization to order where the basic production process allows it, calibration or testing, or training, returning within the days the regulation sets from its document, MUST NOT end the … (continued in the RFC)",
+   "sublabel": "non-internment event",
+   "yOffset": 110
+  },
+  {
+   "id": "n4",
+   "lane": "rem",
+   "col": 3,
+   "type": "security",
+   "label": "Since 2029?",
+   "explanation": "[C-ZFM ¶2] The import of material goods by an incentivized industry for use in the ZFM MUST have CBS and IBS suspended, except for excluded goods and goods for personal use not needed for its project; the suspension MUST become an exemption when the goods are consumed or incorporated in the importer's production in the ZFM under its approved project within the period the law sets from the import document's issue, or, for fixed assets, after their full depreciation or the period the law sets in fixed assets, whichever comes first, and goods sent out of the ZFM before that, or whose electronic clearance or entry is not proven, MUST pay the suspended taxes with legal additions from the date of the import document, by registering a fiscal event on that document; the amount paid without additions MUST give credit, except for personal-use goods. A temporary exit of those goods for repair, revision, cleaning, reconditioning, a fair or exhibition, industrialization to order where the basic production process allows it, calibration or testing, or training, returning within the days the regulation sets from its document, MUST NOT end the … (continued in the RFC)",
+   "sublabel": "IBS on entry into AM"
+  },
+  {
+   "id": "n4x",
+   "lane": "rem",
+   "col": 3,
+   "type": "backend",
+   "label": "IBS on entry",
+   "explanation": "[C-ZFM ¶2] The import of material goods by an incentivized industry for use in the ZFM MUST have CBS and IBS suspended, except for excluded goods and goods for personal use not needed for its project; the suspension MUST become an exemption when the goods are consumed or incorporated in the importer's production in the ZFM under its approved project within the period the law sets from the import document's issue, or, for fixed assets, after their full depreciation or the period the law sets in fixed assets, whichever comes first, and goods sent out of the ZFM before that, or whose electronic clearance or entry is not proven, MUST pay the suspended taxes with legal additions from the date of the import document, by registering a fiscal event on that document; the amount paid without additions MUST give credit, except for personal-use goods. A temporary exit of those goods for repair, revision, cleaning, reconditioning, a fair or exhibition, industrialization to order where the basic production process allows it, calibration or testing, or training, returning within the days the regulation sets from its document, MUST NOT end the … (continued in the RFC)",
+   "sublabel": "unless incentivized industry",
+   "yOffset": 110
+  },
+  {
+   "id": "n5",
+   "lane": "rem",
+   "col": 4,
+   "type": "database",
+   "label": "IBS presumed credit",
+   "explanation": "[C-ZFM ¶5] The following presumed credits MUST be granted, usable only to offset the same tax the taxpayer owes and expiring the period the law sets after the first day of the month after their appropriation. An authorized taxpayer under the regular regime or Simples Nacional that imports material goods for in-person resale in the ZFM MUST deduct from the import IBS a presumed IBS credit of the percentage the law sets of the import IBS rate, and MUST pay it back with legal additions when the resale is not in person, entry is not proven, or the goods are resold or transferred out of the ZFM; the importer's result MUST provide that credit per item for the fiscal event the legislation defines, and the importer MUST keep full credit of the import IBS on the import document. From 2029-01-01, an authorized regular-regime taxpayer MUST have a presumed IBS credit on national industrialized goods acquired at the zero IBS rate, of the percentage the law sets for the goods' region of origin over the value of the operation (only on the value added when goods return from industrialization to order), reversed when entry is not proven or the … (continued in the RFC)",
+   "sublabel": "% per region, from 2029"
+  },
+  {
+   "id": "z1",
+   "lane": "int",
+   "col": 0,
+   "type": "security",
+   "label": "Between industries?",
+   "explanation": "[C-ZFM ¶4] An operation in which an incentivized industry sends intermediate material goods, other than excluded goods and goods for personal use, to another incentivized industry, with delivery in the ZFM, MUST have zero CBS and IBS rates; when the intermediate goods are sent back after industrialization to order, the zero rates MUST apply to the value added in that industrialization. An operation by a legal entity established in the ZFM with national material goods or physically provided services, for a person or company located in the ZFM, MUST have a zero CBS rate. In these zero-rate operations the seller keeps its credits. Other operations in or to the ZFM MUST follow the general rules.",
+   "sublabel": "intermediate good"
+  },
+  {
+   "id": "z1x",
+   "lane": "int",
+   "col": 0,
+   "type": "database",
+   "label": "Zero rate",
+   "explanation": "[C-ZFM ¶4-5] An operation in which an incentivized industry sends intermediate material goods, other than excluded goods and goods for personal use, to another incentivized industry, with delivery in the ZFM, MUST have zero CBS and IBS rates; when the intermediate goods are sent back after industrialization to order, the zero rates MUST apply to the value added in that industrialization. An operation by a legal entity established in the ZFM with national material goods or physically provided services, for a person or company located in the ZFM, MUST have a zero CBS rate. In these zero-rate operations the seller keeps its credits. Other operations in or to the ZFM MUST follow the general rules. The following presumed credits MUST be granted, usable only to offset the same tax the taxpayer owes and expiring the period the law sets after the first day of the month after their appropriation. An authorized taxpayer under the regular regime or Simples Nacional that imports material goods for in-person resale in the ZFM MUST deduct from the import IBS a presumed IBS credit of the percentage the law sets of the import IBS rate, and MUST … (continued in the RFC)",
+   "sublabel": "presumed credit 2029+",
+   "yOffset": 110
+  },
+  {
+   "id": "z2",
+   "lane": "int",
+   "col": 1,
+   "type": "security",
+   "label": "Domestic good or service?",
+   "explanation": "[C-ZFM ¶4] An operation in which an incentivized industry sends intermediate material goods, other than excluded goods and goods for personal use, to another incentivized industry, with delivery in the ZFM, MUST have zero CBS and IBS rates; when the intermediate goods are sent back after industrialization to order, the zero rates MUST apply to the value added in that industrialization. An operation by a legal entity established in the ZFM with national material goods or physically provided services, for a person or company located in the ZFM, MUST have a zero CBS rate. In these zero-rate operations the seller keeps its credits. Other operations in or to the ZFM MUST follow the general rules.",
+   "sublabel": "for those in ZFM"
+  },
+  {
+   "id": "z2x",
+   "lane": "int",
+   "col": 1,
+   "type": "database",
+   "label": "CBS zero",
+   "explanation": "[C-ZFM ¶4] An operation in which an incentivized industry sends intermediate material goods, other than excluded goods and goods for personal use, to another incentivized industry, with delivery in the ZFM, MUST have zero CBS and IBS rates; when the intermediate goods are sent back after industrialization to order, the zero rates MUST apply to the value added in that industrialization. An operation by a legal entity established in the ZFM with national material goods or physically provided services, for a person or company located in the ZFM, MUST have a zero CBS rate. In these zero-rate operations the seller keeps its credits. Other operations in or to the ZFM MUST follow the general rules.",
+   "sublabel": "seller keeps credit",
+   "yOffset": 110
+  },
+  {
+   "id": "z3",
+   "lane": "int",
+   "col": 2,
+   "type": "external",
+   "label": "General rule",
+   "explanation": "[C-ZFM ¶4] An operation in which an incentivized industry sends intermediate material goods, other than excluded goods and goods for personal use, to another incentivized industry, with delivery in the ZFM, MUST have zero CBS and IBS rates; when the intermediate goods are sent back after industrialization to order, the zero rates MUST apply to the value added in that industrialization. An operation by a legal entity established in the ZFM with national material goods or physically provided services, for a person or company located in the ZFM, MUST have a zero CBS rate. In these zero-rate operations the seller keeps its credits. Other operations in or to the ZFM MUST follow the general rules.",
+   "sublabel": "other operations",
+   "drilldowns": [
+    {
+     "href": "cbs-ibs-general.html",
+     "label": "CBS and IBS"
+    }
+   ]
+  },
+  {
+   "id": "d1",
+   "lane": "ind",
+   "col": 0,
+   "type": "backend",
+   "label": "Sale of output",
+   "explanation": "[C-ZFM ¶6] An incentivized industry that sends material goods it produced under its approved project to the national territory, including the ZFM, other than in the intermediate-goods operation above, MUST have a presumed CBS credit of the percentage the law sets over the value of the operation, higher for products whose IPI rate was reduced to zero under the ZFM rule and for goods without a national similar, and, from 2029-01-01, a presumed IBS credit of the percentage the law sets for final consumer, capital, intermediate and information technology goods over its IBS debit balance of the period. These credits MUST NOT apply to operations not taxed, exempt, at zero rate, suspended or deferred, or with excluded goods; in sales to the União whose IBS rates are reduced to zero under the government-purchase rules, the IBS credit MUST be computed on the debit balance the rates without that reduction would give. Regular-regime buyers of these goods MUST take full credit of the CBS and IBS on the document. The CBS credit MUST be usable from the issue of the sale document, and MUST be kept on sales to State, Distrito Federal and municipal … (continued in the RFC)",
+   "sublabel": "into national territory"
+  },
+  {
+   "id": "d2",
+   "lane": "ind",
+   "col": 1,
+   "type": "security",
+   "label": "Taxed operation?",
+   "explanation": "[C-ZFM ¶6] An incentivized industry that sends material goods it produced under its approved project to the national territory, including the ZFM, other than in the intermediate-goods operation above, MUST have a presumed CBS credit of the percentage the law sets over the value of the operation, higher for products whose IPI rate was reduced to zero under the ZFM rule and for goods without a national similar, and, from 2029-01-01, a presumed IBS credit of the percentage the law sets for final consumer, capital, intermediate and information technology goods over its IBS debit balance of the period. These credits MUST NOT apply to operations not taxed, exempt, at zero rate, suspended or deferred, or with excluded goods; in sales to the União whose IBS rates are reduced to zero under the government-purchase rules, the IBS credit MUST be computed on the debit balance the rates without that reduction would give. Regular-regime buyers of these goods MUST take full credit of the CBS and IBS on the document. The CBS credit MUST be usable from the issue of the sale document, and MUST be kept on sales to State, Distrito Federal and municipal … (continued in the RFC)",
+   "sublabel": "not exempt, zero, suspended"
+  },
+  {
+   "id": "d2x",
+   "lane": "ind",
+   "col": 1,
+   "type": "external",
+   "label": "No presumed credit",
+   "explanation": "[C-ZFM ¶6] An incentivized industry that sends material goods it produced under its approved project to the national territory, including the ZFM, other than in the intermediate-goods operation above, MUST have a presumed CBS credit of the percentage the law sets over the value of the operation, higher for products whose IPI rate was reduced to zero under the ZFM rule and for goods without a national similar, and, from 2029-01-01, a presumed IBS credit of the percentage the law sets for final consumer, capital, intermediate and information technology goods over its IBS debit balance of the period. These credits MUST NOT apply to operations not taxed, exempt, at zero rate, suspended or deferred, or with excluded goods; in sales to the União whose IBS rates are reduced to zero under the government-purchase rules, the IBS credit MUST be computed on the debit balance the rates without that reduction would give. Regular-regime buyers of these goods MUST take full credit of the CBS and IBS on the document. The CBS credit MUST be usable from the issue of the sale document, and MUST be kept on sales to State, Distrito Federal and municipal … (continued in the RFC)",
+   "sublabel": "tax-free operation",
+   "yOffset": 110
+  },
+  {
+   "id": "d3",
+   "lane": "ind",
+   "col": 2,
+   "type": "backend",
+   "label": "CBS presumed credit",
+   "explanation": "[C-ZFM ¶6] An incentivized industry that sends material goods it produced under its approved project to the national territory, including the ZFM, other than in the intermediate-goods operation above, MUST have a presumed CBS credit of the percentage the law sets over the value of the operation, higher for products whose IPI rate was reduced to zero under the ZFM rule and for goods without a national similar, and, from 2029-01-01, a presumed IBS credit of the percentage the law sets for final consumer, capital, intermediate and information technology goods over its IBS debit balance of the period. These credits MUST NOT apply to operations not taxed, exempt, at zero rate, suspended or deferred, or with excluded goods; in sales to the União whose IBS rates are reduced to zero under the government-purchase rules, the IBS credit MUST be computed on the debit balance the rates without that reduction would give. Regular-regime buyers of these goods MUST take full credit of the CBS and IBS on the document. The CBS credit MUST be usable from the issue of the sale document, and MUST be kept on sales to State, Distrito Federal and municipal … (continued in the RFC)",
+   "sublabel": "larger: IPI zero, no equivalent"
+  },
+  {
+   "id": "d4",
+   "lane": "ind",
+   "col": 3,
+   "type": "security",
+   "label": "Since 2029?",
+   "explanation": "[C-ZFM ¶6] An incentivized industry that sends material goods it produced under its approved project to the national territory, including the ZFM, other than in the intermediate-goods operation above, MUST have a presumed CBS credit of the percentage the law sets over the value of the operation, higher for products whose IPI rate was reduced to zero under the ZFM rule and for goods without a national similar, and, from 2029-01-01, a presumed IBS credit of the percentage the law sets for final consumer, capital, intermediate and information technology goods over its IBS debit balance of the period. These credits MUST NOT apply to operations not taxed, exempt, at zero rate, suspended or deferred, or with excluded goods; in sales to the União whose IBS rates are reduced to zero under the government-purchase rules, the IBS credit MUST be computed on the debit balance the rates without that reduction would give. Regular-regime buyers of these goods MUST take full credit of the CBS and IBS on the document. The CBS credit MUST be usable from the issue of the sale document, and MUST be kept on sales to State, Distrito Federal and municipal … (continued in the RFC)",
+   "sublabel": "IBS"
+  },
+  {
+   "id": "d4x",
+   "lane": "ind",
+   "col": 3,
+   "type": "backend",
+   "label": "IBS presumed credit",
+   "explanation": "[C-ZFM ¶6] An incentivized industry that sends material goods it produced under its approved project to the national territory, including the ZFM, other than in the intermediate-goods operation above, MUST have a presumed CBS credit of the percentage the law sets over the value of the operation, higher for products whose IPI rate was reduced to zero under the ZFM rule and for goods without a national similar, and, from 2029-01-01, a presumed IBS credit of the percentage the law sets for final consumer, capital, intermediate and information technology goods over its IBS debit balance of the period. These credits MUST NOT apply to operations not taxed, exempt, at zero rate, suspended or deferred, or with excluded goods; in sales to the União whose IBS rates are reduced to zero under the government-purchase rules, the IBS credit MUST be computed on the debit balance the rates without that reduction would give. Regular-regime buyers of these goods MUST take full credit of the CBS and IBS on the document. The CBS credit MUST be usable from the issue of the sale document, and MUST be kept on sales to State, Distrito Federal and municipal … (continued in the RFC)",
+   "sublabel": "sub-settlement per %",
+   "yOffset": 110
+  },
+  {
+   "id": "d5",
+   "lane": "ind",
+   "col": 4,
+   "type": "backend",
+   "label": "Regular buyer",
+   "explanation": "[C-ZFM ¶6] An incentivized industry that sends material goods it produced under its approved project to the national territory, including the ZFM, other than in the intermediate-goods operation above, MUST have a presumed CBS credit of the percentage the law sets over the value of the operation, higher for products whose IPI rate was reduced to zero under the ZFM rule and for goods without a national similar, and, from 2029-01-01, a presumed IBS credit of the percentage the law sets for final consumer, capital, intermediate and information technology goods over its IBS debit balance of the period. These credits MUST NOT apply to operations not taxed, exempt, at zero rate, suspended or deferred, or with excluded goods; in sales to the União whose IBS rates are reduced to zero under the government-purchase rules, the IBS credit MUST be computed on the debit balance the rates without that reduction would give. Regular-regime buyers of these goods MUST take full credit of the CBS and IBS on the document. The CBS credit MUST be usable from the issue of the sale document, and MUST be kept on sales to State, Distrito Federal and municipal … (continued in the RFC)",
+   "sublabel": "full credit"
+  },
+  {
+   "id": "d6",
+   "lane": "ind",
+   "col": 5,
+   "type": "database",
+   "label": "IPI zero",
+   "explanation": "[C-ZFM ¶7] From 2027-01-01, the IPI rate MUST be zero for the products of the list the União publishes under the ZFM rule, which excludes information and communication technology goods. For goods without a national similar whose production is installed in the ZFM, and for products industrialized in the ZFM that have a positive IPI rate, the IPI table rate MUST be the one the União sets, never below the minimum the law sets; [[RFC-0003:C-IPI-SCOPE]] applies that rate to the same products made outside the ZFM.",
+   "sublabel": "federal list",
+   "drilldowns": [
+    {
+     "href": "iss-ipi.html",
+     "label": "IPI"
+    }
+   ]
+  },
+  {
+   "id": "l1",
+   "lane": "alc",
+   "col": 0,
+   "type": "backend",
+   "label": "ZFM rules",
+   "explanation": "[C-FREE-TRADE-AREAS ¶1] The rules of this clause MUST apply only until the end date the Constitution sets for them, in the free-trade areas of Tabatinga, Guajará-Mirim, Boa Vista and Bonfim, Macapá and Santana, Brasiléia with its extension to Epitaciolândia, and Cruzeiro do Sul, and only to taxpayers authorized by Suframa: by specific registration, or, for an incentivized industry, by specific registration and an approved project to industrialize products made predominantly from regional raw materials. They MUST NOT apply to the goods the Zona Franca de Manaus rules exclude. Operations between related parties MUST use the market value. [C-FREE-TRADE-AREAS ¶4] The rules of [[RFC-0003:C-ZFM]] on a blocked, suspended or cancelled Suframa registration, temporary exits of suspended goods, payment of suspended taxes by fiscal event, the recipient's Suframa number, the non-entry event, foreign goods with a national similar, the taxable event, declaration and refund of the entry IBS, electronic clearance and internamento, prior import licences, recording of presumed credits by fiscal event, and the reversal on exits out of the area within … (continued in the RFC)",
+   "sublabel": "with differences"
+  },
+  {
+   "id": "l2",
+   "lane": "alc",
+   "col": 1,
+   "type": "security",
+   "label": "Incentivized import?",
+   "explanation": "[C-FREE-TRADE-AREAS ¶2] From 2027-01-01, the import of material goods by an incentivized regular-regime industry for incorporation in its production MUST have CBS and IBS suspended, except for excluded goods and goods for personal use not needed for its project; the suspension MUST become an exemption when the goods are consumed or incorporated in production in the area, or after their full depreciation or the period the law sets in fixed assets, whichever comes first, and goods sent out of the area before that MUST pay the suspended taxes with legal additions. An operation from outside a free-trade area that sends national industrialized material goods to an authorized taxpayer in it under the regular regime or Simples Nacional, except for goods for personal use not needed for the recipient's approved project, MUST have zero CBS and IBS rates, the seller keeping its credits; when entry into the area is not proven within the regulation's deadline, the seller MUST pay the CBS and IBS that would be due without the zero rates, with legal additions, and the IBS so paid gives credit except for the additions. From 2029-01-01, IBS MUST be … (continued in the RFC)",
+   "sublabel": "regional raw material"
+  },
+  {
+   "id": "l2x",
+   "lane": "alc",
+   "col": 1,
+   "type": "database",
+   "label": "Suspended → exemption",
+   "explanation": "[C-FREE-TRADE-AREAS ¶2] From 2027-01-01, the import of material goods by an incentivized regular-regime industry for incorporation in its production MUST have CBS and IBS suspended, except for excluded goods and goods for personal use not needed for its project; the suspension MUST become an exemption when the goods are consumed or incorporated in production in the area, or after their full depreciation or the period the law sets in fixed assets, whichever comes first, and goods sent out of the area before that MUST pay the suspended taxes with legal additions. An operation from outside a free-trade area that sends national industrialized material goods to an authorized taxpayer in it under the regular regime or Simples Nacional, except for goods for personal use not needed for the recipient's approved project, MUST have zero CBS and IBS rates, the seller keeping its credits; when entry into the area is not proven within the regulation's deadline, the seller MUST pay the CBS and IBS that would be due without the zero rates, with legal additions, and the IBS so paid gives credit except for the additions. From 2029-01-01, IBS MUST be … (continued in the RFC)",
+   "sublabel": "leaves early: pays",
+   "yOffset": 110
+  },
+  {
+   "id": "l3",
+   "lane": "alc",
+   "col": 2,
+   "type": "security",
+   "label": "Domestic shipment?",
+   "explanation": "[C-FREE-TRADE-AREAS ¶2] From 2027-01-01, the import of material goods by an incentivized regular-regime industry for incorporation in its production MUST have CBS and IBS suspended, except for excluded goods and goods for personal use not needed for its project; the suspension MUST become an exemption when the goods are consumed or incorporated in production in the area, or after their full depreciation or the period the law sets in fixed assets, whichever comes first, and goods sent out of the area before that MUST pay the suspended taxes with legal additions. An operation from outside a free-trade area that sends national industrialized material goods to an authorized taxpayer in it under the regular regime or Simples Nacional, except for goods for personal use not needed for the recipient's approved project, MUST have zero CBS and IBS rates, the seller keeping its credits; when entry into the area is not proven within the regulation's deadline, the seller MUST pay the CBS and IBS that would be due without the zero rates, with legal additions, and the IBS so paid gives credit except for the additions. From 2029-01-01, IBS MUST be … (continued in the RFC)",
+   "sublabel": "to area-enabled buyer"
+  },
+  {
+   "id": "l3x",
+   "lane": "alc",
+   "col": 2,
+   "type": "database",
+   "label": "Zero rate",
+   "explanation": "[C-FREE-TRADE-AREAS ¶2] From 2027-01-01, the import of material goods by an incentivized regular-regime industry for incorporation in its production MUST have CBS and IBS suspended, except for excluded goods and goods for personal use not needed for its project; the suspension MUST become an exemption when the goods are consumed or incorporated in production in the area, or after their full depreciation or the period the law sets in fixed assets, whichever comes first, and goods sent out of the area before that MUST pay the suspended taxes with legal additions. An operation from outside a free-trade area that sends national industrialized material goods to an authorized taxpayer in it under the regular regime or Simples Nacional, except for goods for personal use not needed for the recipient's approved project, MUST have zero CBS and IBS rates, the seller keeping its credits; when entry into the area is not proven within the regulation's deadline, the seller MUST pay the CBS and IBS that would be due without the zero rates, with legal additions, and the IBS so paid gives credit except for the additions. From 2029-01-01, IBS MUST be … (continued in the RFC)",
+   "sublabel": "IBS on entry 2029+",
+   "yOffset": 110
+  },
+  {
+   "id": "l4",
+   "lane": "alc",
+   "col": 3,
+   "type": "security",
+   "label": "Local sale?",
+   "explanation": "[C-FREE-TRADE-AREAS ¶2] From 2027-01-01, the import of material goods by an incentivized regular-regime industry for incorporation in its production MUST have CBS and IBS suspended, except for excluded goods and goods for personal use not needed for its project; the suspension MUST become an exemption when the goods are consumed or incorporated in production in the area, or after their full depreciation or the period the law sets in fixed assets, whichever comes first, and goods sent out of the area before that MUST pay the suspended taxes with legal additions. An operation from outside a free-trade area that sends national industrialized material goods to an authorized taxpayer in it under the regular regime or Simples Nacional, except for goods for personal use not needed for the recipient's approved project, MUST have zero CBS and IBS rates, the seller keeping its credits; when entry into the area is not proven within the regulation's deadline, the seller MUST pay the CBS and IBS that would be due without the zero rates, with legal additions, and the IBS so paid gives credit except for the additions. From 2029-01-01, IBS MUST be … (continued in the RFC)",
+   "sublabel": "domestic good or service"
+  },
+  {
+   "id": "l4x",
+   "lane": "alc",
+   "col": 3,
+   "type": "database",
+   "label": "CBS zero",
+   "explanation": "[C-FREE-TRADE-AREAS ¶2] From 2027-01-01, the import of material goods by an incentivized regular-regime industry for incorporation in its production MUST have CBS and IBS suspended, except for excluded goods and goods for personal use not needed for its project; the suspension MUST become an exemption when the goods are consumed or incorporated in production in the area, or after their full depreciation or the period the law sets in fixed assets, whichever comes first, and goods sent out of the area before that MUST pay the suspended taxes with legal additions. An operation from outside a free-trade area that sends national industrialized material goods to an authorized taxpayer in it under the regular regime or Simples Nacional, except for goods for personal use not needed for the recipient's approved project, MUST have zero CBS and IBS rates, the seller keeping its credits; when entry into the area is not proven within the regulation's deadline, the seller MUST pay the CBS and IBS that would be due without the zero rates, with legal additions, and the IBS so paid gives credit except for the additions. From 2029-01-01, IBS MUST be … (continued in the RFC)",
+   "sublabel": "seller keeps credit",
+   "yOffset": 110
+  },
+  {
+   "id": "l5",
+   "lane": "alc",
+   "col": 4,
+   "type": "database",
+   "label": "Presumed credits",
+   "explanation": "[C-FREE-TRADE-AREAS ¶3] The following presumed credits MUST be granted, usable only to offset the same tax the taxpayer owes and expiring the period the law sets after the first day of the month after their appropriation. From 2027-01-01, an authorized taxpayer under the regular regime or Simples Nacional that imports material goods for in-person resale in the area MUST deduct from the import IBS a presumed IBS credit of the percentage the law sets of the import IBS rate, and MUST pay it back with legal additions when the resale is not in person, entry is not proven, or the goods are resold or transferred out of the area. From 2029-01-01, an authorized regular-regime taxpayer MUST have a presumed IBS credit on national industrialized goods acquired at the zero IBS rate, of the percentage the law sets for the goods' region of origin over the value of the operation, reversed when entry is not proven or the goods are resold or transferred out of the area; from 2029 to 2032, that percentage MUST be reduced in the proportion the law sets for the year. From 2027-01-01, an incentivized regular-regime industry that sends material goods it … (continued in the RFC)",
+   "sublabel": "resale, origin, industry"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "a1",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "a1",
+   "to": "a1x",
+   "label": "no",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e2",
+   "from": "a1",
+   "to": "a2",
+   "label": "yes",
+   "role": "main"
+  },
+  {
+   "id": "e3",
+   "from": "a2",
+   "to": "a2x",
+   "label": "no",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e4",
+   "from": "a2",
+   "to": "a3",
+   "label": "yes",
+   "role": "main"
+  },
+  {
+   "id": "e5",
+   "from": "a3",
+   "to": "a3x",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e6",
+   "from": "a3",
+   "to": "a4",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e7",
+   "from": "a4",
+   "to": "l1",
+   "label": "yes",
+   "role": "main"
+  },
+  {
+   "id": "e8",
+   "from": "a4",
+   "to": "a5",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e9",
+   "from": "a5",
+   "to": "m1",
+   "label": "import",
+   "role": "main"
+  },
+  {
+   "id": "e10",
+   "from": "a5",
+   "to": "n1",
+   "label": "shipment",
+   "role": "main"
+  },
+  {
+   "id": "e11",
+   "from": "a5",
+   "to": "z1",
+   "label": "domestic",
+   "role": "main"
+  },
+  {
+   "id": "e12",
+   "from": "a5",
+   "to": "d1",
+   "label": "industry sells",
+   "role": "main"
+  },
+  {
+   "id": "e13",
+   "from": "m1",
+   "to": "m1x",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e14",
+   "from": "m1",
+   "to": "m2",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e15",
+   "from": "m2",
+   "to": "m2x",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e16",
+   "from": "m2",
+   "to": "m3",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e17",
+   "from": "n1",
+   "to": "n1x",
+   "label": "no",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e18",
+   "from": "n1",
+   "to": "n2",
+   "label": "yes",
+   "role": "main"
+  },
+  {
+   "id": "e19",
+   "from": "n2",
+   "to": "n3",
+   "role": "main"
+  },
+  {
+   "id": "e20",
+   "from": "n3",
+   "to": "n3x",
+   "label": "no",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e21",
+   "from": "n3",
+   "to": "n4",
+   "label": "yes",
+   "role": "main"
+  },
+  {
+   "id": "e22",
+   "from": "n4",
+   "to": "n4x",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e23",
+   "from": "n4x",
+   "to": "n5",
+   "role": "main",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e24",
+   "from": "n4",
+   "to": "n5",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e25",
+   "from": "z1",
+   "to": "z1x",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e26",
+   "from": "z1",
+   "to": "z2",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e27",
+   "from": "z2",
+   "to": "z2x",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e28",
+   "from": "z2",
+   "to": "z3",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e29",
+   "from": "d1",
+   "to": "d2",
+   "role": "main"
+  },
+  {
+   "id": "e30",
+   "from": "d2",
+   "to": "d2x",
+   "label": "no",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e31",
+   "from": "d2",
+   "to": "d3",
+   "label": "yes",
+   "role": "main"
+  },
+  {
+   "id": "e32",
+   "from": "d3",
+   "to": "d4",
+   "role": "main"
+  },
+  {
+   "id": "e33",
+   "from": "d4",
+   "to": "d4x",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e34",
+   "from": "d4x",
+   "to": "d5",
+   "role": "main",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e35",
+   "from": "d4",
+   "to": "d5",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e36",
+   "from": "d5",
+   "to": "d6",
+   "role": "main"
+  },
+  {
+   "id": "e37",
+   "from": "l1",
+   "to": "l2",
+   "role": "main"
+  },
+  {
+   "id": "e38",
+   "from": "l2",
+   "to": "l2x",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e39",
+   "from": "l2",
+   "to": "l3",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e40",
+   "from": "l3",
+   "to": "l3x",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e41",
+   "from": "l3",
+   "to": "l4",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e42",
+   "from": "l4",
+   "to": "l4x",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e43",
+   "from": "l4",
+   "to": "l5",
+   "label": "no",
+   "role": "main"
+  }
+ ]
+}

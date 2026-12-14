@@ -1,0 +1,974 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · ICMS until 2032",
+  "locale": "en",
+  "quality_profile": "showcase",
+  "output": ".archify/rfc-0003-flows/en/icms.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "inc",
+   "label": "1. Levied?"
+  },
+  {
+   "id": "esp",
+   "label": "2. Special cases"
+  },
+  {
+   "id": "base",
+   "label": "3. Base and internal rate"
+  },
+  {
+   "id": "inter",
+   "label": "4. Interstate and DIFAL"
+  },
+  {
+   "id": "st",
+   "label": "5. Tax substitution (ST)"
+  },
+  {
+   "id": "cred",
+   "label": "6. Credits and settlement"
+  },
+  {
+   "id": "comp",
+   "label": "7. Benefit compensation",
+   "variant": "exception"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "i1",
+  "i2",
+  "i3",
+  "i4"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "inc",
+   "col": 0,
+   "type": "frontend",
+   "label": "Start",
+   "explanation": "[C-ICMS-INCIDENCE ¶1] Until 2032-12-31, ICMS MUST be calculated on: operations involving the circulation of goods, including the supply of food and drink by bars, restaurants and similar establishments; interstate and intermunicipal transport services of people, goods or valuables, by any means; onerous communication services by any means; the supply of goods together with services outside the municipalities' taxing power, on the whole amount; the supply of goods together with services subject to ISS, on the goods, when the ISS law expressly subjects those goods to ICMS; the entry of goods or assets imported from abroad by any person, taxpayer or not, whatever their purpose; services provided abroad or begun abroad; and the entry into a UF, from another UF, of petroleum, its lubricants and fuels, and of electricity, when not intended for trading or industrialization. Whether an operation is taxed MUST NOT depend on its legal form.",
+   "sublabel": "item operation"
+  },
+  {
+   "id": "i1",
+   "lane": "inc",
+   "col": 1,
+   "type": "security",
+   "label": "By 2032-12-31?",
+   "explanation": "[C-ICMS-INCIDENCE ¶1] Until 2032-12-31, ICMS MUST be calculated on: operations involving the circulation of goods, including the supply of food and drink by bars, restaurants and similar establishments; interstate and intermunicipal transport services of people, goods or valuables, by any means; onerous communication services by any means; the supply of goods together with services outside the municipalities' taxing power, on the whole amount; the supply of goods together with services subject to ISS, on the goods, when the ISS law expressly subjects those goods to ICMS; the entry of goods or assets imported from abroad by any person, taxpayer or not, whatever their purpose; services provided abroad or begun abroad; and the entry into a UF, from another UF, of petroleum, its lubricants and fuels, and of electricity, when not intended for trading or industrialization. Whether an operation is taxed MUST NOT depend on its legal form. [C-ICMS-TRANSITION ¶3] From 2029 to 2032, when the same operation is a taxable event of ICMS or ISS and of IBS in different calendar years, the legislation in force in the calendar year of the first of … (continued in the RFC)",
+   "sublabel": "taxable event"
+  },
+  {
+   "id": "i1x",
+   "lane": "inc",
+   "col": 1,
+   "type": "external",
+   "label": "No ICMS",
+   "explanation": "[C-ICMS-TRANSITION ¶3] From 2029 to 2032, when the same operation is a taxable event of ICMS or ISS and of IBS in different calendar years, the legislation in force in the calendar year of the first of them MUST govern those taxes. When the temporal element of the ICMS or ISS taxable event has not been completed by 2032-12-31, ICMS and ISS MUST NOT be levied on the operation and only IBS MUST be due, the remaining IBS being calculated under the legislation in force on 2033-01-01.",
+   "sublabel": "IBS only",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "transition.html",
+     "label": "Transition"
+    }
+   ]
+  },
+  {
+   "id": "i2",
+   "lane": "inc",
+   "col": 2,
+   "type": "security",
+   "label": "ICMS case?",
+   "explanation": "[C-ICMS-INCIDENCE ¶1] Until 2032-12-31, ICMS MUST be calculated on: operations involving the circulation of goods, including the supply of food and drink by bars, restaurants and similar establishments; interstate and intermunicipal transport services of people, goods or valuables, by any means; onerous communication services by any means; the supply of goods together with services outside the municipalities' taxing power, on the whole amount; the supply of goods together with services subject to ISS, on the goods, when the ISS law expressly subjects those goods to ICMS; the entry of goods or assets imported from abroad by any person, taxpayer or not, whatever their purpose; services provided abroad or begun abroad; and the entry into a UF, from another UF, of petroleum, its lubricants and fuels, and of electricity, when not intended for trading or industrialization. Whether an operation is taxed MUST NOT depend on its legal form.",
+   "sublabel": "goods, transport, telecom"
+  },
+  {
+   "id": "i2x",
+   "lane": "inc",
+   "col": 2,
+   "type": "external",
+   "label": "Outside ICMS",
+   "explanation": "[C-ICMS-INCIDENCE ¶1] Until 2032-12-31, ICMS MUST be calculated on: operations involving the circulation of goods, including the supply of food and drink by bars, restaurants and similar establishments; interstate and intermunicipal transport services of people, goods or valuables, by any means; onerous communication services by any means; the supply of goods together with services outside the municipalities' taxing power, on the whole amount; the supply of goods together with services subject to ISS, on the goods, when the ISS law expressly subjects those goods to ICMS; the entry of goods or assets imported from abroad by any person, taxpayer or not, whatever their purpose; services provided abroad or begun abroad; and the entry into a UF, from another UF, of petroleum, its lubricants and fuels, and of electricity, when not intended for trading or industrialization. Whether an operation is taxed MUST NOT depend on its legal form.",
+   "sublabel": "ISS service",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "iss-ipi.html",
+     "label": "ISS"
+    }
+   ]
+  },
+  {
+   "id": "i3",
+   "lane": "inc",
+   "col": 3,
+   "type": "security",
+   "label": "Not levied?",
+   "explanation": "[C-ICMS-INCIDENCE ¶2] ICMS MUST NOT be charged on: operations with books, newspapers, periodicals and the paper for printing them; operations with phonograms and videophonograms of Brazilian musical works and the media carrying them, except their industrial replication; communication services by free-to-air radio and television broadcasting; operations and services that send goods or services abroad ([[RFC-0003:C-ICMS-IMPORTS-EXPORTS]]); interstate operations with electricity and with petroleum, its lubricants and fuels, intended for industrialization or trading, except the single-phase fuels of [[RFC-0003:C-ICMS-FUELS]]; operations with gold defined by law as a financial asset or exchange instrument; goods used or to be used by the supplier itself in providing a service subject to ISS, except where the ISS law provides otherwise; the transfer of ownership of an establishment; fiduciary alienation in guarantee, including the creditor's sale on the debtor's default; leasing, except the sale of the leased asset to the lessee; the transfer of salvaged goods to insurers; the licensing and assignment of use of software, in any form, … (continued in the RFC)",
+   "sublabel": "books, export, gold…"
+  },
+  {
+   "id": "i3x",
+   "lane": "inc",
+   "col": 3,
+   "type": "external",
+   "label": "Not levied",
+   "explanation": "[C-ICMS-INCIDENCE ¶2] ICMS MUST NOT be charged on: operations with books, newspapers, periodicals and the paper for printing them; operations with phonograms and videophonograms of Brazilian musical works and the media carrying them, except their industrial replication; communication services by free-to-air radio and television broadcasting; operations and services that send goods or services abroad ([[RFC-0003:C-ICMS-IMPORTS-EXPORTS]]); interstate operations with electricity and with petroleum, its lubricants and fuels, intended for industrialization or trading, except the single-phase fuels of [[RFC-0003:C-ICMS-FUELS]]; operations with gold defined by law as a financial asset or exchange instrument; goods used or to be used by the supplier itself in providing a service subject to ISS, except where the ISS law provides otherwise; the transfer of ownership of an establishment; fiduciary alienation in guarantee, including the creditor's sale on the debtor's default; leasing, except the sale of the leased asset to the lessee; the transfer of salvaged goods to insurers; the licensing and assignment of use of software, in any form, … (continued in the RFC)",
+   "sublabel": "export keeps credit",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "foreign-trade.html",
+     "label": "Export"
+    }
+   ]
+  },
+  {
+   "id": "i4",
+   "lane": "inc",
+   "col": 4,
+   "type": "security",
+   "label": "Simples or MEI?",
+   "explanation": "[C-ICMS-INCIDENCE ¶4] A Simples Nacional or MEI taxpayer MUST pay ICMS under [[RFC-0003:C-SIMPLES-CALCULATION]] and [[RFC-0003:C-MEI]], the rules of this section applying to it only where [[RFC-0003:C-SIMPLES-OUTSIDE]] places the ICMS outside the single payment.",
+   "sublabel": "ICMS in the DAS"
+  },
+  {
+   "id": "i4x",
+   "lane": "inc",
+   "col": 4,
+   "type": "external",
+   "label": "In the DAS",
+   "explanation": "[C-ICMS-INCIDENCE ¶4] A Simples Nacional or MEI taxpayer MUST pay ICMS under [[RFC-0003:C-SIMPLES-CALCULATION]] and [[RFC-0003:C-MEI]], the rules of this section applying to it only where [[RFC-0003:C-SIMPLES-OUTSIDE]] places the ICMS outside the single payment.",
+   "sublabel": "exceptions outside it",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "simples-mei.html",
+     "label": "Simples and MEI"
+    }
+   ]
+  },
+  {
+   "id": "e1",
+   "lane": "esp",
+   "col": 0,
+   "type": "security",
+   "label": "Single-stage fuel?",
+   "explanation": "[C-ICMS-FUELS ¶1] ICMS MUST be levied only once, whatever their purpose, on gasoline and its streams and anhydrous fuel ethanol, on diesel and its streams and biodiesel, and on liquefied petroleum gas, including that derived from natural gas, the streams being the liquid hydrocarbons derived from petroleum or natural gas mechanically blended to produce gasoline or diesel under the ANP's rules. Its rates MUST be specific per unit of measure, uniform nationwide and possibly differentiated per product, as the UFs' agreement sets; its taxpayers MUST be the producer and those treated as producers, including residual producers, mechanical blenders, petrochemical plants and refinery bases, and the importer; and its taxable event MUST be the exit from the taxpayer's establishment or the customs clearance. The UFs' agreement MAY make another taxpayer or a depositary liable for retaining and paying it, including on the biofuel blended later, and later operations MUST NOT be charged again, their documents carrying the ICMS charged earlier where the agreement requires. The non-incidence of interstate operations with fuels for trading or … (continued in the RFC)",
+   "sublabel": "gasoline, diesel, LPG"
+  },
+  {
+   "id": "e1x",
+   "lane": "esp",
+   "col": 0,
+   "type": "database",
+   "label": "Ad rem, once",
+   "explanation": "[C-ICMS-FUELS] ICMS MUST be levied only once, whatever their purpose, on gasoline and its streams and anhydrous fuel ethanol, on diesel and its streams and biodiesel, and on liquefied petroleum gas, including that derived from natural gas, the streams being the liquid hydrocarbons derived from petroleum or natural gas mechanically blended to produce gasoline or diesel under the ANP's rules. Its rates MUST be specific per unit of measure, uniform nationwide and possibly differentiated per product, as the UFs' agreement sets; its taxpayers MUST be the producer and those treated as producers, including residual producers, mechanical blenders, petrochemical plants and refinery bases, and the importer; and its taxable event MUST be the exit from the taxpayer's establishment or the customs clearance. The UFs' agreement MAY make another taxpayer or a depositary liable for retaining and paying it, including on the biofuel blended later, and later operations MUST NOT be charged again, their documents carrying the ICMS charged earlier where the agreement requires. The non-incidence of interstate operations with fuels for trading or … (continued in the RFC)",
+   "sublabel": "Consumption UF",
+   "yOffset": 110
+  },
+  {
+   "id": "e2",
+   "lane": "esp",
+   "col": 1,
+   "type": "security",
+   "label": "Energy or telecom?",
+   "explanation": "[C-ICMS-ENERGY-COMMUNICATION] The UF law MAY make electricity generators or distributors liable, as taxpayers or substitutes, for the ICMS from production or import to the last operation, calculated on the price of the final operation and paid to the UF where that operation takes place; in an interstate operation with electricity for a final consumer, the ICMS MUST go to the UF where the acquirer is and be paid by the sender. An acquirer of electricity from another UF not intended for trading or industrialization, including a consumer that buys in the free market, MUST be charged the ICMS on its entry, on the value of the operation from which the entry results, paid by whoever the UF law and the UFs' agreements make liable. Whether the transmission and distribution services and the sector charges linked to electricity operations enter the base MUST follow the rule in force on the taxable event date, including the court decisions that suspend or restore the exclusion the law provides, under [[RFC-0003:C-CONTESTED-RULES]]. Electricity injected and compensated under the distributed micro- and mini-generation scheme MUST be taxed or … (continued in the RFC)",
+   "sublabel": "own rules"
+  },
+  {
+   "id": "e2x",
+   "lane": "esp",
+   "col": 1,
+   "type": "database",
+   "label": "In the consumption UF",
+   "explanation": "[C-ICMS-ENERGY-COMMUNICATION] The UF law MAY make electricity generators or distributors liable, as taxpayers or substitutes, for the ICMS from production or import to the last operation, calculated on the price of the final operation and paid to the UF where that operation takes place; in an interstate operation with electricity for a final consumer, the ICMS MUST go to the UF where the acquirer is and be paid by the sender. An acquirer of electricity from another UF not intended for trading or industrialization, including a consumer that buys in the free market, MUST be charged the ICMS on its entry, on the value of the operation from which the entry results, paid by whoever the UF law and the UFs' agreements make liable. Whether the transmission and distribution services and the sector charges linked to electricity operations enter the base MUST follow the rule in force on the taxable event date, including the court decisions that suspend or restore the exclusion the law provides, under [[RFC-0003:C-CONTESTED-RULES]]. Electricity injected and compensated under the distributed micro- and mini-generation scheme MUST be taxed or … (continued in the RFC)",
+   "sublabel": "TUSD/TUST per decision",
+   "yOffset": 110
+  },
+  {
+   "id": "e3",
+   "lane": "esp",
+   "col": 2,
+   "type": "security",
+   "label": "Import?",
+   "explanation": "[C-ICMS-IMPORTS-EXPORTS ¶1] On imports, the ICMS MUST be calculated on the base of [[RFC-0003:C-ICMS-BASE]], with the ICMS itself in the base, at the internal rate of the UF entitled to it under [[RFC-0003:C-ICMS-PLACE-TIMING]], for any importer, taxpayer or not, and MUST be paid at customs clearance, the release of the goods depending on proof of its payment or exemption, unless the UF law defers it or provides otherwise. Imports under special customs regimes, international parcels under the simplified taxation regime and travellers' baggage MUST be taxed, suspended or exempt as the UFs' agreements provide, international parcels at the uniform rate those agreements set.",
+   "sublabel": "entry from abroad"
+  },
+  {
+   "id": "e3x",
+   "lane": "esp",
+   "col": 2,
+   "type": "database",
+   "label": "Recipient's UF",
+   "explanation": "[C-ICMS-IMPORTS-EXPORTS ¶1] On imports, the ICMS MUST be calculated on the base of [[RFC-0003:C-ICMS-BASE]], with the ICMS itself in the base, at the internal rate of the UF entitled to it under [[RFC-0003:C-ICMS-PLACE-TIMING]], for any importer, taxpayer or not, and MUST be paid at customs clearance, the release of the goods depending on proof of its payment or exemption, unless the UF law defers it or provides otherwise. Imports under special customs regimes, international parcels under the simplified taxation regime and travellers' baggage MUST be taxed, suspended or exempt as the UFs' agreements provide, international parcels at the uniform rate those agreements set. [C-ICMS-BASE ¶1] The ICMS base MUST be: the value of the operation, in the exit of goods and in the transfer of goods in deposit or of their ownership; the value of the operation, including goods and service, in the supply of food and drink; the price of the service, in transport and communication; the value of the operation in the supply of goods with services outside the municipalities' taxing power, and the current price of the goods supplied or used when the … (continued in the RFC)",
+   "sublabel": "paid on clearance",
+   "yOffset": 110
+  },
+  {
+   "id": "e4",
+   "lane": "esp",
+   "col": 3,
+   "type": "security",
+   "label": "Transfer?",
+   "explanation": "[C-ICMS-INCIDENCE ¶3] In a transfer between establishments of the same owner, the credits of the previous operations MUST stay with the taxpayer: in an interstate transfer, the destination UF MUST receive them by credit transfer, limited to the interstate rate applied to the value given to the transfer, and the origin UF MUST keep any positive difference between those credits and the amount transferred. The taxpayer MAY instead opt to treat its transfers as taxed operations, at the internal rates in internal transfers and at the interstate rates in interstate ones, as the UFs' agreement regulates.",
+   "sublabel": "same owner"
+  },
+  {
+   "id": "e4x",
+   "lane": "esp",
+   "col": 3,
+   "type": "database",
+   "label": "No ICMS",
+   "explanation": "[C-ICMS-INCIDENCE ¶3] In a transfer between establishments of the same owner, the credits of the previous operations MUST stay with the taxpayer: in an interstate transfer, the destination UF MUST receive them by credit transfer, limited to the interstate rate applied to the value given to the transfer, and the origin UF MUST keep any positive difference between those credits and the amount transferred. The taxpayer MAY instead opt to treat its transfers as taxed operations, at the internal rates in internal transfers and at the interstate rates in interstate ones, as the UFs' agreement regulates.",
+   "sublabel": "transferred credit",
+   "yOffset": 110
+  },
+  {
+   "id": "b1",
+   "lane": "base",
+   "col": 0,
+   "type": "backend",
+   "label": "Taxpayer and place",
+   "explanation": "[C-ICMS-TAXPAYERS] The ICMS taxpayer MUST be the person who, habitually or in a volume showing commercial intent, carries out operations with goods or interstate or intermunicipal transport or communication services, even when begun abroad; and, even without habitualness or commercial intent, the person who imports goods or assets whatever their purpose, receives a service provided or begun abroad, buys at auction seized or abandoned goods, or acquires from another UF petroleum lubricants and fuels or electricity not intended for trading or industrialization. For the rate difference of [[RFC-0003:C-ICMS-DIFAL]], the taxpayer MUST be the recipient when it is an ICMS taxpayer and the supplier when it is not. Each establishment of the same owner MUST be treated as autonomous, a vehicle used in street trading or in fishing counting as an establishment, and all of them MUST answer for the owner's ICMS. Where the UF law makes a taxpayer or a depositary liable for the ICMS as a substitute, [[RFC-0003:C-ICMS-SUBSTITUTION]] MUST apply; the liability of third parties whose acts or omissions contributed to non-payment is assessed by the tax … (continued in the RFC)",
+   "sublabel": "separate establishment"
+  },
+  {
+   "id": "b2",
+   "lane": "base",
+   "col": 1,
+   "type": "backend",
+   "label": "Base",
+   "explanation": "[C-ICMS-BASE ¶1-2] The ICMS base MUST be: the value of the operation, in the exit of goods and in the transfer of goods in deposit or of their ownership; the value of the operation, including goods and service, in the supply of food and drink; the price of the service, in transport and communication; the value of the operation in the supply of goods with services outside the municipalities' taxing power, and the current price of the goods supplied or used when the ISS law subjects them to ICMS; in imports, the value of the goods in the import documents, converted at the exchange rate used for import duty with no later adjustment, or the value the customs authority sets in its place, plus import duty, IPI, IOF on foreign exchange and any other taxes, fees, contributions and customs charges; in a service provided abroad, its value plus all charges related to its use; in an auction purchase, the value of the operation plus import duty, IPI and all charges borne by the buyer; in the interstate entry of fuels and electricity not intended for trading or industrialization, the value of the operation from which the entry results; and, in … (continued in the RFC)",
+   "sublabel": "value + inner ICMS + freight"
+  },
+  {
+   "id": "b3",
+   "lane": "base",
+   "col": 2,
+   "type": "security",
+   "label": "No value?",
+   "explanation": "[C-ICMS-BASE ¶3] When the value of the operation is missing, the base MUST be: the current price of the goods or of a similar good in the local wholesale market, or else the regional one, when the sender is a producer, extractor or generator, including of electricity; the cash price FOB at the industrial establishment, when the sender is an industrial; and the cash price FOB at the commercial establishment in sales to other traders or industrials, when the sender is a trader; each of these prices being the price the sender charged in its most recent operation or, if it has made no sale, the current price of the goods or of a similar good in the local or regional wholesale market; and, when a trader does not sell to other traders or industrials or there is no similar good, the percentage of the current retail price the law sets. A service without a set price MUST be taxed on its current value at the place of the service. When freight charged by an establishment of the same owner as the goods, or of a company interdependent with it as the law defines, exceeds the normal local prices for a similar service, the excess MUST be treated … (continued in the RFC)",
+   "sublabel": "operation without price"
+  },
+  {
+   "id": "b3x",
+   "lane": "base",
+   "col": 2,
+   "type": "backend",
+   "label": "Current price",
+   "explanation": "[C-ICMS-BASE ¶3] When the value of the operation is missing, the base MUST be: the current price of the goods or of a similar good in the local wholesale market, or else the regional one, when the sender is a producer, extractor or generator, including of electricity; the cash price FOB at the industrial establishment, when the sender is an industrial; and the cash price FOB at the commercial establishment in sales to other traders or industrials, when the sender is a trader; each of these prices being the price the sender charged in its most recent operation or, if it has made no sale, the current price of the goods or of a similar good in the local or regional wholesale market; and, when a trader does not sell to other traders or industrials or there is no similar good, the percentage of the current retail price the law sets. A service without a set price MUST be taxed on its current value at the place of the service. When freight charged by an establishment of the same owner as the goods, or of a company interdependent with it as the law defines, exceeds the normal local prices for a similar service, the excess MUST be treated … (continued in the RFC)",
+   "sublabel": "or cost",
+   "yOffset": 110
+  },
+  {
+   "id": "b4",
+   "lane": "base",
+   "col": 3,
+   "type": "security",
+   "label": "Interstate?",
+   "explanation": "[C-ICMS-RATES ¶1] The ICMS rates MUST be the internal rates the law of each UF sets for each good or service, as effective-dated data; the rates on fuels, natural gas, electricity, communications and collective transport, which the law treats as essential, MUST NOT exceed the UF's rate for operations in general. Interstate operations and services MUST use the interstate rates the Federal Senate sets: the general rate; the lower rate for operations from the South and Southeast regions, except Espírito Santo, to the North, Northeast and Center-West regions and to Espírito Santo; the rate for goods imported from abroad that were not industrialized after clearance, or whose import content, as stated in the import-content record the UFs' agreement requires, exceeds the percentage the resolution sets, except the goods that resolution excludes; and the rate for interstate air transport of passengers, cargo and mail. An operation or service for a non-taxpayer in another UF MUST use the interstate rate, with the difference of [[RFC-0003:C-ICMS-DIFAL]].",
+   "sublabel": "another UF"
+  },
+  {
+   "id": "b5",
+   "lane": "base",
+   "col": 4,
+   "type": "backend",
+   "label": "Internal rate",
+   "explanation": "[C-ICMS-RATES ¶1-2] The ICMS rates MUST be the internal rates the law of each UF sets for each good or service, as effective-dated data; the rates on fuels, natural gas, electricity, communications and collective transport, which the law treats as essential, MUST NOT exceed the UF's rate for operations in general. Interstate operations and services MUST use the interstate rates the Federal Senate sets: the general rate; the lower rate for operations from the South and Southeast regions, except Espírito Santo, to the North, Northeast and Center-West regions and to Espírito Santo; the rate for goods imported from abroad that were not industrialized after clearance, or whose import content, as stated in the import-content record the UFs' agreement requires, exceeds the percentage the resolution sets, except the goods that resolution excludes; and the rate for interstate air transport of passengers, cargo and mail. An operation or service for a non-taxpayer in another UF MUST use the interstate rate, with the difference of [[RFC-0003:C-ICMS-DIFAL]]. Where the UF law creates an additional ICMS rate for its fund against poverty, within … (continued in the RFC)",
+   "sublabel": "+ poverty fund"
+  },
+  {
+   "id": "b6",
+   "lane": "base",
+   "col": 5,
+   "type": "database",
+   "label": "Item ICMS",
+   "explanation": "[C-ICMS-RATES ¶3] For taxable events from 2029-01-01 to 2032-12-31, every ICMS rate, including the single-phase fuel rates and the interstate rates, MUST be the rate in force in the law on 2028-12-31 reduced by the percentage the law sets for each year, and every benefit or incentive MUST be reduced in the same proportion, as [[RFC-0003:C-ICMS-BENEFITS]] specifies. ICMS MUST NOT be charged on taxable events from 2033-01-01.",
+   "sublabel": "2029–2032: lower rate"
+  },
+  {
+   "id": "j1",
+   "lane": "inter",
+   "col": 0,
+   "type": "backend",
+   "label": "Interstate",
+   "explanation": "[C-ICMS-RATES ¶1] The ICMS rates MUST be the internal rates the law of each UF sets for each good or service, as effective-dated data; the rates on fuels, natural gas, electricity, communications and collective transport, which the law treats as essential, MUST NOT exceed the UF's rate for operations in general. Interstate operations and services MUST use the interstate rates the Federal Senate sets: the general rate; the lower rate for operations from the South and Southeast regions, except Espírito Santo, to the North, Northeast and Center-West regions and to Espírito Santo; the rate for goods imported from abroad that were not industrialized after clearance, or whose import content, as stated in the import-content record the UFs' agreement requires, exceeds the percentage the resolution sets, except the goods that resolution excludes; and the rate for interstate air transport of passengers, cargo and mail. An operation or service for a non-taxpayer in another UF MUST use the interstate rate, with the difference of [[RFC-0003:C-ICMS-DIFAL]].",
+   "sublabel": "12%, 7%; 4% imported"
+  },
+  {
+   "id": "j2",
+   "lane": "inter",
+   "col": 1,
+   "type": "security",
+   "label": "End consumer?",
+   "explanation": "[C-ICMS-DIFAL ¶1] In an operation or service that sends goods or services to a final consumer in another UF, the ICMS MUST be split: the origin UF MUST receive the ICMS at the interstate rate, and the destination UF the difference between its internal rate, including the additional for its poverty fund, and the interstate rate.",
+   "sublabel": "use, consumption, asset"
+  },
+  {
+   "id": "j2q",
+   "lane": "inter",
+   "col": 1,
+   "type": "security",
+   "label": "Recipient a taxpayer?",
+   "explanation": "[C-ICMS-DIFAL ¶2] When the final consumer is an ICMS taxpayer, the recipient MUST pay that difference on the entry of goods from another UF for its use, consumption or fixed assets and on the use of a service begun in another UF not linked to a later operation, on two bases: the value of the operation or service in the origin UF, set with the interstate rate, for the ICMS due to the origin UF, and the value in the destination UF, set with the destination internal rate, for the ICMS due to the destination UF. When the final consumer is not a taxpayer, the supplier MUST pay the difference to the destination UF on the exit of the goods and on the start of an interstate transport service not linked to a later operation whose customer is not a taxpayer of the destination UF, on the value of the operation or the price of the service, set with the destination internal rate in the way that UF's law provides.",
+   "sublabel": "of ICMS",
+   "yOffset": 110
+  },
+  {
+   "id": "j2a",
+   "lane": "inter",
+   "col": 1,
+   "type": "database",
+   "label": "Recipient DIFAL",
+   "explanation": "[C-ICMS-DIFAL ¶2] When the final consumer is an ICMS taxpayer, the recipient MUST pay that difference on the entry of goods from another UF for its use, consumption or fixed assets and on the use of a service begun in another UF not linked to a later operation, on two bases: the value of the operation or service in the origin UF, set with the interstate rate, for the ICMS due to the origin UF, and the value in the destination UF, set with the destination internal rate, for the ICMS due to the destination UF. When the final consumer is not a taxpayer, the supplier MUST pay the difference to the destination UF on the exit of the goods and on the start of an interstate transport service not linked to a later operation whose customer is not a taxpayer of the destination UF, on the value of the operation or the price of the service, set with the destination internal rate in the way that UF's law provides.",
+   "sublabel": "double base",
+   "yOffset": 220
+  },
+  {
+   "id": "j2b",
+   "lane": "inter",
+   "col": 2,
+   "type": "database",
+   "label": "Sender DIFAL",
+   "explanation": "[C-ICMS-DIFAL ¶2-3] When the final consumer is an ICMS taxpayer, the recipient MUST pay that difference on the entry of goods from another UF for its use, consumption or fixed assets and on the use of a service begun in another UF not linked to a later operation, on two bases: the value of the operation or service in the origin UF, set with the interstate rate, for the ICMS due to the origin UF, and the value in the destination UF, set with the destination internal rate, for the ICMS due to the destination UF. When the final consumer is not a taxpayer, the supplier MUST pay the difference to the destination UF on the exit of the goods and on the start of an interstate transport service not linked to a later operation whose customer is not a taxpayer of the destination UF, on the value of the operation or the price of the service, set with the destination internal rate in the way that UF's law provides. The difference MUST be due to the UF where the goods physically enter or the service ends when that differs from the UF of the non-taxpayer acquirer. In interstate passenger transport for a customer who is not a taxpayer, the … (continued in the RFC)",
+   "sublabel": "UF of physical entry",
+   "yOffset": 220
+  },
+  {
+   "id": "j3",
+   "lane": "inter",
+   "col": 2,
+   "type": "security",
+   "label": "ST by agreement?",
+   "explanation": "[C-ICMS-SUBSTITUTION ¶1] Where the UF law, for the goods, services and operations it lists, makes a taxpayer or a depositary liable for the ICMS on previous, concurrent or later operations or services, including the rate difference owed by a taxpayer recipient in another UF, that substitute MUST calculate and pay that ICMS; in interstate operations, this MUST apply only under an agreement among the UFs concerned. The entry of the goods into the acquirer's establishment, or into another it indicates, MUST also count as a taxable event for the substitution.",
+   "sublabel": "agreement or protocol"
+  },
+  {
+   "id": "j4",
+   "lane": "inter",
+   "col": 3,
+   "type": "database",
+   "label": "ICMS to origin",
+   "explanation": "[C-ICMS-RATES ¶1] The ICMS rates MUST be the internal rates the law of each UF sets for each good or service, as effective-dated data; the rates on fuels, natural gas, electricity, communications and collective transport, which the law treats as essential, MUST NOT exceed the UF's rate for operations in general. Interstate operations and services MUST use the interstate rates the Federal Senate sets: the general rate; the lower rate for operations from the South and Southeast regions, except Espírito Santo, to the North, Northeast and Center-West regions and to Espírito Santo; the rate for goods imported from abroad that were not industrialized after clearance, or whose import content, as stated in the import-content record the UFs' agreement requires, exceeds the percentage the resolution sets, except the goods that resolution excludes; and the rate for interstate air transport of passengers, cargo and mail. An operation or service for a non-taxpayer in another UF MUST use the interstate rate, with the difference of [[RFC-0003:C-ICMS-DIFAL]].",
+   "sublabel": "interstate rate"
+  },
+  {
+   "id": "t1",
+   "lane": "st",
+   "col": 0,
+   "type": "security",
+   "label": "Prior stage?",
+   "explanation": "[C-ICMS-SUBSTITUTION ¶2] For previous or concurrent operations, the base MUST be the value of the substituted taxpayer's operation or service, and the liable party MUST pay the ICMS at the entry or receipt of the goods, assets or service, at its own later exit even when exempt or untaxed, or at any exit or event that prevents the event that triggers the payment.",
+   "sublabel": "or concurrent"
+  },
+  {
+   "id": "t1x",
+   "lane": "st",
+   "col": 0,
+   "type": "database",
+   "label": "Substituted party's base",
+   "explanation": "[C-ICMS-SUBSTITUTION ¶2] For previous or concurrent operations, the base MUST be the value of the substituted taxpayer's operation or service, and the liable party MUST pay the ICMS at the entry or receipt of the goods, assets or service, at its own later exit even when exempt or untaxed, or at any exit or event that prevents the event that triggers the payment.",
+   "sublabel": "paid on entry",
+   "yOffset": 110
+  },
+  {
+   "id": "t2",
+   "lane": "st",
+   "col": 1,
+   "type": "security",
+   "label": "Later stage?",
+   "explanation": "[C-ICMS-SUBSTITUTION ¶3] For later operations, the base MUST be the final consumer price, single or maximum, that a public body sets; where there is none, as the destination UF's law defines, the weighted average final consumer price (PMPF), the final consumer price the manufacturer or importer suggests, or the sum of the substitute's or intermediate substituted taxpayer's own price, the insurance, freight and other charges billed or transferable to the buyer, and the value-added margin (MVA) the destination UF or the agreement sets, with any adjustment of that margin they provide for interstate operations; and, for goods under substitution that a taxpayer buys from another UF for its use, consumption or fixed assets, the value of the interstate operation plus the ICMS corresponding to the difference between the destination internal rate and the interstate rate. The ICMS by substitution MUST be the destination UF's internal rate applied to that base minus the ICMS on the substitute's own operation; for a Simples Nacional substitute, the amount deducted MUST be the interstate rate applied to its operation, and, in a transfer between … (continued in the RFC)",
+   "sublabel": "product listed in UF"
+  },
+  {
+   "id": "t2x",
+   "lane": "st",
+   "col": 1,
+   "type": "external",
+   "label": "No ST",
+   "explanation": "[C-ICMS-SUBSTITUTION ¶1] Where the UF law, for the goods, services and operations it lists, makes a taxpayer or a depositary liable for the ICMS on previous, concurrent or later operations or services, including the rate difference owed by a taxpayer recipient in another UF, that substitute MUST calculate and pay that ICMS; in interstate operations, this MUST apply only under an agreement among the UFs concerned. The entry of the goods into the acquirer's establishment, or into another it indicates, MUST also count as a taxable event for the substitution.",
+   "sublabel": "Own ICMS only",
+   "yOffset": 110
+  },
+  {
+   "id": "t3",
+   "lane": "st",
+   "col": 2,
+   "type": "backend",
+   "label": "Presumed base",
+   "explanation": "[C-ICMS-SUBSTITUTION ¶3] For later operations, the base MUST be the final consumer price, single or maximum, that a public body sets; where there is none, as the destination UF's law defines, the weighted average final consumer price (PMPF), the final consumer price the manufacturer or importer suggests, or the sum of the substitute's or intermediate substituted taxpayer's own price, the insurance, freight and other charges billed or transferable to the buyer, and the value-added margin (MVA) the destination UF or the agreement sets, with any adjustment of that margin they provide for interstate operations; and, for goods under substitution that a taxpayer buys from another UF for its use, consumption or fixed assets, the value of the interstate operation plus the ICMS corresponding to the difference between the destination internal rate and the interstate rate. The ICMS by substitution MUST be the destination UF's internal rate applied to that base minus the ICMS on the substitute's own operation; for a Simples Nacional substitute, the amount deducted MUST be the interstate rate applied to its operation, and, in a transfer between … (continued in the RFC)",
+   "sublabel": "final price, PMPF, MVA"
+  },
+  {
+   "id": "t4",
+   "lane": "st",
+   "col": 3,
+   "type": "security",
+   "label": "Interstate?",
+   "explanation": "[C-ICMS-SUBSTITUTION ¶4-5] Unless the agreement provides otherwise, substitution MUST NOT apply to interstate operations: to an industrial establishment that manufactures the same goods; in transfers between establishments of the sender, except to a retail establishment; to an industrial establishment that uses the goods as raw material, intermediate product or packaging and does not trade them; to an establishment that its UF makes the substitute for the internal operation; and with goods made at a non-relevant industrial scale, as the agreement defines. In those cases, except the last, the recipient MUST be the liable party unless its UF law provides otherwise. The destination UF MAY still apply substitution between interdependent companies, except to retail. The ICMS by substitution in interstate operations MUST be due on the day the agreement sets in the month after the exit when the substitute is registered in the destination UF, at the exit when it is not, and on the day the agreement sets in the second month after the exit for a registered Simples Nacional substitute. The substituted taxpayer MUST have refunded the ICMS paid … (continued in the RFC)",
+   "sublabel": "only with agreement"
+  },
+  {
+   "id": "t4x",
+   "lane": "st",
+   "col": 3,
+   "type": "backend",
+   "label": "Due on sale",
+   "explanation": "[C-ICMS-SUBSTITUTION ¶5] The ICMS by substitution in interstate operations MUST be due on the day the agreement sets in the month after the exit when the substitute is registered in the destination UF, at the exit when it is not, and on the day the agreement sets in the second month after the exit for a registered Simples Nacional substitute. The substituted taxpayer MUST have refunded the ICMS paid by substitution for a presumed taxable event that does not occur, including goods later sent to another UF; the UF MAY have that refund made through a document issued in the name of a supplier registered as substitute; and, where the actual sale value to the final consumer differs from the presumed base, the difference MUST be calculated, as a refund when lower and, where the UF law requires, as a complement when higher. A refund request not decided within the period the law sets MAY be credited by the taxpayer, updated as the tax is, and MUST be reversed with the legal additions if finally denied. The documents of later operations MUST carry the ICMS retained earlier where the UF law requires, and the calculation MUST keep that amount … (continued in the RFC)",
+   "sublabel": "unless agreed",
+   "yOffset": 110
+  },
+  {
+   "id": "t5",
+   "lane": "st",
+   "col": 4,
+   "type": "database",
+   "label": "ICMS-ST withheld",
+   "explanation": "[C-ICMS-SUBSTITUTION ¶3] For later operations, the base MUST be the final consumer price, single or maximum, that a public body sets; where there is none, as the destination UF's law defines, the weighted average final consumer price (PMPF), the final consumer price the manufacturer or importer suggests, or the sum of the substitute's or intermediate substituted taxpayer's own price, the insurance, freight and other charges billed or transferable to the buyer, and the value-added margin (MVA) the destination UF or the agreement sets, with any adjustment of that margin they provide for interstate operations; and, for goods under substitution that a taxpayer buys from another UF for its use, consumption or fixed assets, the value of the interstate operation plus the ICMS corresponding to the difference between the destination internal rate and the interstate rate. The ICMS by substitution MUST be the destination UF's internal rate applied to that base minus the ICMS on the substitute's own operation; for a Simples Nacional substitute, the amount deducted MUST be the interstate rate applied to its operation, and, in a transfer between … (continued in the RFC)",
+   "sublabel": "base × rate − own"
+  },
+  {
+   "id": "c0",
+   "lane": "cred",
+   "col": 0,
+   "type": "frontend",
+   "label": "Inbound with ICMS",
+   "explanation": "[C-ICMS-CREDITS ¶1] ICMS MUST be non-cumulative: the ICMS due in each operation or service MUST be offset by the ICMS charged in previous operations by the same or another UF, the taxpayer taking a credit for the ICMS charged on the operations from which goods entered its establishment, really or symbolically, including those for its fixed assets, and on the interstate and intermunicipal transport and communication services it received. The credit MUST require a proper document and, where the UF law requires, bookkeeping within the deadline and conditions it sets, and the right to use it MUST end the period the law sets after the document's issue date. Where the supplier pays the rate difference of [[RFC-0003:C-ICMS-DIFAL]], its credits MUST be deducted only from the ICMS due to the origin UF.",
+   "sublabel": "purchase or service"
+  },
+  {
+   "id": "c1",
+   "lane": "cred",
+   "col": 1,
+   "type": "security",
+   "label": "Credit barred?",
+   "explanation": "[C-ICMS-CREDITS ¶2] Credits MUST NOT be taken on: entries and services from exempt or untaxed operations; goods and services alien to the establishment's activity, vehicles for personal transport being presumed alien unless proven otherwise; goods and services for industrialization, rural production, trading or services whose resulting exit or service is exempt or untaxed, except exits abroad and exits of paper for printing books, newspapers and periodicals, unless the UFs' agreement provides otherwise; goods for the establishment's use or consumption entered before 2033-01-01; electricity, except when it is resold, consumed in industrialization or consumed in proportion to exports, until 2033-01-01; and communication services, except when used in providing services of the same nature or in proportion to exports, until 2033-01-01. A base reduction MUST be treated as a partial exemption, with credits annulled in proportion, unless the benefit keeps them, as the courts have settled.",
+   "sublabel": "exempt, unrelated, use…"
+  },
+  {
+   "id": "c1x",
+   "lane": "cred",
+   "col": 1,
+   "type": "external",
+   "label": "No credit",
+   "explanation": "[C-ICMS-CREDITS ¶2] Credits MUST NOT be taken on: entries and services from exempt or untaxed operations; goods and services alien to the establishment's activity, vehicles for personal transport being presumed alien unless proven otherwise; goods and services for industrialization, rural production, trading or services whose resulting exit or service is exempt or untaxed, except exits abroad and exits of paper for printing books, newspapers and periodicals, unless the UFs' agreement provides otherwise; goods for the establishment's use or consumption entered before 2033-01-01; electricity, except when it is resold, consumed in industrialization or consumed in proportion to exports, until 2033-01-01; and communication services, except when used in providing services of the same nature or in proportion to exports, until 2033-01-01. A base reduction MUST be treated as a partial exemption, with credits annulled in proportion, unless the benefit keeps them, as the courts have settled.",
+   "sublabel": "legal bar",
+   "yOffset": 110
+  },
+  {
+   "id": "c2",
+   "lane": "cred",
+   "col": 2,
+   "type": "security",
+   "label": "Fixed asset?",
+   "explanation": "[C-ICMS-CREDITS ¶3] The credit on goods for fixed assets MUST be taken in equal monthly fractions over the period the law sets, starting in the month of entry, each month's fraction multiplied by the ratio of taxed exits and services to all exits and services of the period, exits and services abroad and exits of paper for printing books, newspapers and periodicals counting as taxed, and adjusted day by day for settlement periods longer or shorter than a month. After the asset is sold before the end of that period, the remaining fractions MUST NOT be taken, and at its end any remaining balance MUST be cancelled.",
+   "sublabel": "asset good"
+  },
+  {
+   "id": "c2x",
+   "lane": "cred",
+   "col": 2,
+   "type": "backend",
+   "label": "1/48 per month",
+   "explanation": "[C-ICMS-CREDITS ¶3] The credit on goods for fixed assets MUST be taken in equal monthly fractions over the period the law sets, starting in the month of entry, each month's fraction multiplied by the ratio of taxed exits and services to all exits and services of the period, exits and services abroad and exits of paper for printing books, newspapers and periodicals counting as taxed, and adjusted day by day for settlement periods longer or shorter than a month. After the asset is sold before the end of that period, the remaining fractions MUST NOT be taken, and at its end any remaining balance MUST be cancelled.",
+   "sublabel": "proportional to sales",
+   "yOffset": 110
+  },
+  {
+   "id": "c3",
+   "lane": "cred",
+   "col": 3,
+   "type": "security",
+   "label": "Later exempt sale?",
+   "explanation": "[C-ICMS-CREDITS ¶4] The taxpayer MUST reverse the credit it took whenever the goods or service: are the object of an exempt or untaxed exit or service that was unforeseeable at entry; are integrated or consumed in an industrialization whose resulting exit is exempt or untaxed; come to be used for purposes alien to the activity; or perish, deteriorate or are lost. Credits on goods and services later sent abroad or used in operations with paper for printing books, newspapers and periodicals MUST NOT be reversed, and credits not taken or reversed MAY be used in later taxed operations with the same goods. Taxed operations after an exempt or untaxed exit of agricultural products, or of other goods where the UF law allows, MUST give credit for the ICMS charged in the operations before the exempt or untaxed one.",
+   "sublabel": "loss, unrelated use"
+  },
+  {
+   "id": "c3x",
+   "lane": "cred",
+   "col": 3,
+   "type": "backend",
+   "label": "Reversal",
+   "explanation": "[C-ICMS-CREDITS ¶4] The taxpayer MUST reverse the credit it took whenever the goods or service: are the object of an exempt or untaxed exit or service that was unforeseeable at entry; are integrated or consumed in an industrialization whose resulting exit is exempt or untaxed; come to be used for purposes alien to the activity; or perish, deteriorate or are lost. Credits on goods and services later sent abroad or used in operations with paper for printing books, newspapers and periodicals MUST NOT be reversed, and credits not taken or reversed MAY be used in later taxed operations with the same goods. Taxed operations after an exempt or untaxed exit of agricultural products, or of other goods where the UF law allows, MUST give credit for the ICMS charged in the operations before the exempt or untaxed one.",
+   "sublabel": "of credit taken",
+   "yOffset": -110
+  },
+  {
+   "id": "c4",
+   "lane": "cred",
+   "col": 4,
+   "type": "security",
+   "label": "UF benefit?",
+   "explanation": "[C-ICMS-BENEFITS] Exemptions, base reductions, presumed credits, deferrals, suspensions, reduced rates and the other ICMS benefits MUST apply only as granted by the UFs under agreements among them, including those reinstated under the law that validated earlier benefits, for the period that law sets, as effective-dated data per UF, each with its conditions as required facts of the operation. Each benefit MUST state whether it keeps or annuls the credits of the inputs and, when it is silent, exemptions and base reductions MUST annul them under [[RFC-0003:C-ICMS-CREDITS]]. An optional benefit that replaces actual credits, such as a presumed credit, MUST apply only to a Location that has opted for it, and then MUST exclude the credits it replaces. For taxable events from 2029-01-01 to 2032-12-31, the percentages and other parameters used to calculate each benefit or incentive MUST be reduced in the same proportion as the rates under [[RFC-0003:C-ICMS-RATES]], under the rules the CONFAZ sets, unless the rate reduction already reduces the benefit proportionally.",
+   "sublabel": "CONFAZ agreement"
+  },
+  {
+   "id": "c4x",
+   "lane": "cred",
+   "col": 4,
+   "type": "backend",
+   "label": "Apply the benefit",
+   "explanation": "[C-ICMS-BENEFITS] Exemptions, base reductions, presumed credits, deferrals, suspensions, reduced rates and the other ICMS benefits MUST apply only as granted by the UFs under agreements among them, including those reinstated under the law that validated earlier benefits, for the period that law sets, as effective-dated data per UF, each with its conditions as required facts of the operation. Each benefit MUST state whether it keeps or annuls the credits of the inputs and, when it is silent, exemptions and base reductions MUST annul them under [[RFC-0003:C-ICMS-CREDITS]]. An optional benefit that replaces actual credits, such as a presumed credit, MUST apply only to a Location that has opted for it, and then MUST exclude the credits it replaces. For taxable events from 2029-01-01 to 2032-12-31, the percentages and other parameters used to calculate each benefit or incentive MUST be reduced in the same proportion as the rates under [[RFC-0003:C-ICMS-RATES]], under the rules the CONFAZ sets, unless the rate reduction already reduces the benefit proportionally.",
+   "sublabel": "2029–2032 reduces",
+   "yOffset": 110
+  },
+  {
+   "id": "c5",
+   "lane": "cred",
+   "col": 5,
+   "type": "database",
+   "label": "Settlement",
+   "explanation": "[C-ICMS-SETTLEMENT] ICMS MUST be settled per establishment for the period the UF law sets: the debits of the period MUST be offset by its credits plus the credit balance of earlier periods, a debit balance MUST be paid by the deadline the UF sets, a credit balance MUST be carried to the next period, and the debit and credit balances of the taxpayer's establishments in the same UF MUST be offset against each other. Where the UF law provides, settlement MUST instead compare credits and debits per good or service within a period or in each operation, or the ICMS MUST be paid in periodic instalments estimated by the establishment's size or activity, the difference found at the end of the period against its regular bookkeeping being paid when positive or offset against the next instalments when negative. The ICMS due to another UF, including the rate difference of [[RFC-0003:C-ICMS-DIFAL]] and the substitution by a supplier not registered there, MUST be paid by the means and at the time that UF and the UFs' agreements set, for each operation where they require it. Advance payments the UF law requires on interstate acquisitions, with or … (continued in the RFC)",
+   "sublabel": "per establishment"
+  },
+  {
+   "id": "k1",
+   "lane": "comp",
+   "col": 0,
+   "type": "security",
+   "label": "Onerous benefit?",
+   "explanation": "[C-ICMS-BENEFIT-COMPENSATION ¶1] A taxpayer holding an onerous ICMS benefit, one a UF granted for a fixed term and under conditions that burden or restrict its activity, granted by 2023-05-31 or migrated in the cases the law allows, with its conditions met, and qualified by the Receita Federal for compensation on a request filed from 2026-01-01 to 2028-12-31, MUST have calculated, for each month from 2029-01-01 to 2032-12-31, per grant act and type of benefit, the credit owed to it for the reduction of the benefit's level under [[RFC-0003:C-ICMS-BENEFITS]], from the benefit's economic effect and that reduction, using as parameter the law in force on 2023-05-31 or at the start of a migrated benefit, recorded in its fiscal bookkeeping as the Receita Federal's rules require. Benefits that the law excludes, including those compensated in another way under the Constitution, MUST NOT be included.",
+   "sublabel": "enabled at Receita"
+  },
+  {
+   "id": "k1x",
+   "lane": "comp",
+   "col": 0,
+   "type": "external",
+   "label": "No compensation",
+   "explanation": "[C-ICMS-BENEFIT-COMPENSATION ¶1] A taxpayer holding an onerous ICMS benefit, one a UF granted for a fixed term and under conditions that burden or restrict its activity, granted by 2023-05-31 or migrated in the cases the law allows, with its conditions met, and qualified by the Receita Federal for compensation on a request filed from 2026-01-01 to 2028-12-31, MUST have calculated, for each month from 2029-01-01 to 2032-12-31, per grant act and type of benefit, the credit owed to it for the reduction of the benefit's level under [[RFC-0003:C-ICMS-BENEFITS]], from the benefit's economic effect and that reduction, using as parameter the law in force on 2023-05-31 or at the start of a migrated benefit, recorded in its fiscal bookkeeping as the Receita Federal's rules require. Benefits that the law excludes, including those compensated in another way under the Constitution, MUST NOT be included.",
+   "sublabel": "common benefit",
+   "yOffset": 110
+  },
+  {
+   "id": "k2",
+   "lane": "comp",
+   "col": 1,
+   "type": "backend",
+   "label": "Economic effect",
+   "explanation": "[C-ICMS-BENEFIT-COMPENSATION ¶2] The economic effect MUST be: the share of the ICMS on the operation that the taxpayer keeps through the benefit, such as a presumed or granted credit; the discount on the ICMS payable for paying early ICMS whose deadline had been extended; for an extended payment deadline, the financial gain lost through the rate reduction, measured with the accumulated Selic rate from the month after the normal due date to the month to which payment was deferred, up to December 2032; or another effect the Receita Federal lists as equivalent. It MUST be net of every tax amount the benefit made the taxpayer give up or assume, such as ICMS credits not taken and fund contributions made to enjoy it, and MUST NOT be reduced by the costs, expenses and investments made as its conditions.",
+   "sublabel": "loss from reduction"
+  },
+  {
+   "id": "k3",
+   "lane": "comp",
+   "col": 2,
+   "type": "database",
+   "label": "Monthly credit",
+   "explanation": "[C-ICMS-BENEFIT-COMPENSATION ¶3] The right to claim each month's credit MUST end the period the law sets after the deadline for filing the bookkeeping that contains it, and amounts received in excess MUST be returned with Selic interest plus the additional interest the law sets. The IRPJ and CSLL treatment of the amounts received is in [[RFC-0003:C-LUCRO-REAL]].",
+   "sublabel": "2029 to 2032"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "i1",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "i1",
+   "to": "i1x",
+   "label": "no",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e2",
+   "from": "i1",
+   "to": "i2",
+   "label": "yes",
+   "role": "main"
+  },
+  {
+   "id": "e3",
+   "from": "i2",
+   "to": "i2x",
+   "label": "no",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e4",
+   "from": "i2",
+   "to": "i3",
+   "label": "yes",
+   "role": "main"
+  },
+  {
+   "id": "e5",
+   "from": "i3",
+   "to": "i3x",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e6",
+   "from": "i3",
+   "to": "i4",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e7",
+   "from": "i4",
+   "to": "i4x",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e8",
+   "from": "i4",
+   "to": "e1",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e9",
+   "from": "e1",
+   "to": "e1x",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e10",
+   "from": "e1",
+   "to": "e2",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e11",
+   "from": "e2",
+   "to": "e2x",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e12",
+   "from": "e2",
+   "to": "e3",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e13",
+   "from": "e3",
+   "to": "e3x",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e14",
+   "from": "e3",
+   "to": "e4",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e15",
+   "from": "e4",
+   "to": "e4x",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e16",
+   "from": "e4",
+   "to": "b1",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e17",
+   "from": "b1",
+   "to": "b2",
+   "role": "main"
+  },
+  {
+   "id": "e18",
+   "from": "b2",
+   "to": "b3",
+   "role": "main"
+  },
+  {
+   "id": "e19",
+   "from": "b3",
+   "to": "b3x",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e20",
+   "from": "b3x",
+   "to": "b4",
+   "role": "main",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e21",
+   "from": "b3",
+   "to": "b4",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e22",
+   "from": "b4",
+   "to": "j1",
+   "label": "yes",
+   "role": "main"
+  },
+  {
+   "id": "e23",
+   "from": "b4",
+   "to": "b5",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e24",
+   "from": "b5",
+   "to": "b6",
+   "role": "main"
+  },
+  {
+   "id": "e25",
+   "from": "j1",
+   "to": "j2",
+   "role": "main"
+  },
+  {
+   "id": "e26",
+   "from": "j2",
+   "to": "j2q",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e27",
+   "from": "j2q",
+   "to": "j2a",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e28",
+   "from": "j2q",
+   "to": "j2b",
+   "label": "no",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e29",
+   "from": "j2",
+   "to": "j3",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e30",
+   "from": "j3",
+   "to": "t1",
+   "label": "yes",
+   "role": "main"
+  },
+  {
+   "id": "e31",
+   "from": "j3",
+   "to": "j4",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e32",
+   "from": "t1",
+   "to": "t1x",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e33",
+   "from": "t1",
+   "to": "t2",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e34",
+   "from": "t2",
+   "to": "t2x",
+   "label": "no",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e35",
+   "from": "t2",
+   "to": "t3",
+   "label": "yes",
+   "role": "main"
+  },
+  {
+   "id": "e36",
+   "from": "t3",
+   "to": "t4",
+   "role": "main"
+  },
+  {
+   "id": "e37",
+   "from": "t4",
+   "to": "t4x",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e38",
+   "from": "t4x",
+   "to": "t5",
+   "role": "main",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e39",
+   "from": "t4",
+   "to": "t5",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e40",
+   "from": "c0",
+   "to": "c1",
+   "role": "main"
+  },
+  {
+   "id": "e41",
+   "from": "c1",
+   "to": "c1x",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e42",
+   "from": "c1",
+   "to": "c2",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e43",
+   "from": "c2",
+   "to": "c2x",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e44",
+   "from": "c2x",
+   "to": "c3",
+   "role": "main",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e45",
+   "from": "c2",
+   "to": "c3",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e46",
+   "from": "c3",
+   "to": "c3x",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e47",
+   "from": "c3x",
+   "to": "c4",
+   "role": "main",
+   "toSide": "top"
+  },
+  {
+   "id": "e48",
+   "from": "c3",
+   "to": "c4",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e49",
+   "from": "c4",
+   "to": "c4x",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e50",
+   "from": "c4x",
+   "to": "c5",
+   "role": "main",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e51",
+   "from": "c4",
+   "to": "c5",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e52",
+   "from": "k1",
+   "to": "k1x",
+   "label": "no",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e53",
+   "from": "k1",
+   "to": "k2",
+   "label": "yes",
+   "role": "main"
+  },
+  {
+   "id": "e54",
+   "from": "k2",
+   "to": "k3",
+   "role": "main"
+  }
+ ]
+}
