@@ -129,7 +129,13 @@
    "type": "external",
    "label": "Fluxo de planos de saúde",
    "explanation": "[C-HEALTH-PLANS ¶1] Health plans supplied by health insurers, benefit administrators, health plan operating cooperatives, health insurance cooperatives and other health plan operators, and funeral assistance plans, MUST be taxed under this specific regime.",
-   "yOffset": -110
+   "yOffset": -110,
+   "drilldowns": [
+    {
+     "href": "saude.html",
+     "label": "Fluxo de planos de saúde"
+    }
+   ]
   },
   {
    "id": "q_prg",

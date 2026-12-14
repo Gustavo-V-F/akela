@@ -1,0 +1,293 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · Fluxo de planos de saúde",
+  "locale": "pt-BR",
+  "quality_profile": "showcase",
+  "output": ".archify/rfc-0003-flows/pt-br/saude.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "sa",
+   "label": "Planos de saúde e assistência funeral"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "q1",
+  "q2",
+  "b1",
+  "qa",
+  "a1"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "sa",
+   "col": 0,
+   "type": "frontend",
+   "label": "Início",
+   "explanation": "[C-HEALTH-PLANS ¶1] Health plans supplied by health insurers, benefit administrators, health plan operating cooperatives, health insurance cooperatives and other health plan operators, and funeral assistance plans, MUST be taxed under this specific regime.",
+   "sublabel": "operadora, regime de caixa",
+   "drilldowns": [
+    {
+     "href": "especificos.html",
+     "label": "Fluxo dos regimes específicos"
+    }
+   ]
+  },
+  {
+   "id": "q1",
+   "lane": "sa",
+   "col": 1,
+   "type": "security",
+   "label": "Exterior?",
+   "explanation": "[C-HEALTH-PLANS ¶4] Health plan intermediation MUST be taxed on the value of the operation at the rate of health plans, or under Simples Nacional when the intermediary is in it and has not opted for the regular regime. If imports of health plan services become allowed, they MUST be taxed at the rate of the same services in Brazil on the value of the operation, reduced by any presumed-margin factor the regulation sets; and if their supply to residents abroad for use abroad becomes allowed, it MUST be an immune export.",
+   "sublabel": "se a lei permitir"
+  },
+  {
+   "id": "q2",
+   "lane": "sa",
+   "col": 2,
+   "type": "security",
+   "label": "Intermediação?",
+   "explanation": "[C-HEALTH-PLANS ¶4] Health plan intermediation MUST be taxed on the value of the operation at the rate of health plans, or under Simples Nacional when the intermediary is in it and has not opted for the regular regime. If imports of health plan services become allowed, they MUST be taxed at the rate of the same services in Brazil on the value of the operation, reduced by any presumed-margin factor the regulation sets; and if their supply to residents abroad for use abroad becomes allowed, it MUST be an immune export.",
+   "sublabel": "corretagem de plano"
+  },
+  {
+   "id": "b1",
+   "lane": "sa",
+   "col": 3,
+   "type": "backend",
+   "label": "Prêmios − sinistros",
+   "explanation": "[C-HEALTH-PLANS ¶2] The base MUST be, on a cash basis, the premiums and considerations received, including for co-responsibility assumed, and the financial revenue of the assets backing the technical reserves, taxed in full in the period in which, cumulatively, the asset is settled or redeemed (periodic income counting as a redemption) and the technical provisions it backs decrease from the previous period, and only on revenue earned from 2027-01-01; financial revenue not linked to investing the premiums and considerations MUST NOT be part of it. The base MUST be reduced by: the claims for events that occurred, actually paid, being all the care costs of the beneficiaries' use of the coverage, whether goods and services the entity buys directly or reimbursements to beneficiaries, and the co-responsibility ceded to another operator that serves the beneficiaries and assumes the risk; the cancellations and refunds of premiums and considerations counted as revenue; the intermediation paid; and the administration fee paid to benefit administrators and the other amounts paid to the other entities of this regime. Care costs MUST be … (continua na RFC; cláusulas: C-HEALTH-PLANS ¶2)",
+   "sublabel": "menos cancelamentos e corretagem"
+  },
+  {
+   "id": "qa",
+   "lane": "sa",
+   "col": 4,
+   "type": "security",
+   "label": "Plano para animais?",
+   "explanation": "[C-HEALTH-PLANS ¶3] The CBS and IBS rates MUST be nationally uniform and equal to the reference rates of each sphere reduced by the percentage the law sets; for health plans for domestic animals, by the smaller percentage the law sets for them. The buyer of a health plan MUST NOT take credit, except a regular-regime employer for plans for its employees and their dependents under a collective labour agreement, whose credit MUST be the CBS and IBS the operator paid in the period times the proportion of the premiums and considerations for those employees and dependents to all the operator's premiums and considerations of the period, excluding the part whose cost is passed on to the employees, so that, when amounts are discounted from employees, the credit is proportional to the part the employer bears, and MUST be taken on the information the operators report to the tax authorities. Domestic animal health plans MUST NOT give credit.",
+   "sublabel": "pet"
+  },
+  {
+   "id": "a1",
+   "lane": "sa",
+   "col": 5,
+   "type": "backend",
+   "label": "Alíquota reduzida",
+   "explanation": "[C-HEALTH-PLANS ¶3] The CBS and IBS rates MUST be nationally uniform and equal to the reference rates of each sphere reduced by the percentage the law sets; for health plans for domestic animals, by the smaller percentage the law sets for them. The buyer of a health plan MUST NOT take credit, except a regular-regime employer for plans for its employees and their dependents under a collective labour agreement, whose credit MUST be the CBS and IBS the operator paid in the period times the proportion of the premiums and considerations for those employees and dependents to all the operator's premiums and considerations of the period, excluding the part whose cost is passed on to the employees, so that, when amounts are discounted from employees, the credit is proportional to the part the employer bears, and MUST be taken on the information the operators report to the tax authorities. Domestic animal health plans MUST NOT give credit.",
+   "sublabel": "crédito só do empregador"
+  },
+  {
+   "id": "a2",
+   "lane": "sa",
+   "col": 4,
+   "type": "backend",
+   "label": "Redução menor",
+   "explanation": "[C-HEALTH-PLANS ¶3] The CBS and IBS rates MUST be nationally uniform and equal to the reference rates of each sphere reduced by the percentage the law sets; for health plans for domestic animals, by the smaller percentage the law sets for them. The buyer of a health plan MUST NOT take credit, except a regular-regime employer for plans for its employees and their dependents under a collective labour agreement, whose credit MUST be the CBS and IBS the operator paid in the period times the proportion of the premiums and considerations for those employees and dependents to all the operator's premiums and considerations of the period, excluding the part whose cost is passed on to the employees, so that, when amounts are discounted from employees, the credit is proportional to the part the employer bears, and MUST be taken on the information the operators report to the tax authorities. Domestic animal health plans MUST NOT give credit.",
+   "sublabel": "sem crédito para ninguém",
+   "yOffset": 110
+  },
+  {
+   "id": "ap",
+   "lane": "sa",
+   "col": 5,
+   "type": "backend",
+   "label": "Apuração mensal",
+   "explanation": "[C-SPECIFIC-COMMON ¶1-2] The settlement of the financial services, health plan and prognostic contest regimes MUST be monthly. When the base of one of these regimes is negative in a period, the taxpayer MAY deduct the negative amount, without correction, from the positive bases of later periods within the period the law sets, counted from the last business day of the period. Taxpayers under the financial services, health plan, prognostic contest and real estate regimes MUST take credit on their acquisitions as [[RFC-0003:C-CBS-IBS-CREDITS]] specifies, except where a specific regime of the goods or services acquired provides otherwise, and their settlement under these regimes MUST NOT reverse credits, in whole or in part. Credit MUST NOT be taken on amounts deducted from the base of a specific regime, and an amount MUST NOT be deducted twice.",
+   "sublabel": "base negativa vai para depois",
+   "yOffset": 110
+  },
+  {
+   "id": "cont",
+   "lane": "sa",
+   "col": 5,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-SPECIFIC-COMMON ¶1] The settlement of the financial services, health plan and prognostic contest regimes MUST be monthly. When the base of one of these regimes is negative in a period, the taxpayer MAY deduct the negative amount, without correction, from the positive bases of later periods within the period the law sets, counted from the last business day of the period.",
+   "sublabel": "Fluxo do regime regular",
+   "yOffset": 220,
+   "drilldowns": [
+    {
+     "href": "regular.html",
+     "label": "Fluxo do regime regular"
+    }
+   ]
+  },
+  {
+   "id": "q1b",
+   "lane": "sa",
+   "col": 1,
+   "type": "security",
+   "label": "Importação?",
+   "explanation": "[C-HEALTH-PLANS ¶4] Health plan intermediation MUST be taxed on the value of the operation at the rate of health plans, or under Simples Nacional when the intermediary is in it and has not opted for the regular regime. If imports of health plan services become allowed, they MUST be taxed at the rate of the same services in Brazil on the value of the operation, reduced by any presumed-margin factor the regulation sets; and if their supply to residents abroad for use abroad becomes allowed, it MUST be an immune export.",
+   "sublabel": "prestador no exterior",
+   "yOffset": 110
+  },
+  {
+   "id": "ex",
+   "lane": "sa",
+   "col": 0,
+   "type": "backend",
+   "label": "Exportação imune",
+   "explanation": "[C-HEALTH-PLANS ¶4] Health plan intermediation MUST be taxed on the value of the operation at the rate of health plans, or under Simples Nacional when the intermediary is in it and has not opted for the regular regime. If imports of health plan services become allowed, they MUST be taxed at the rate of the same services in Brazil on the value of the operation, reduced by any presumed-margin factor the regulation sets; and if their supply to residents abroad for use abroad becomes allowed, it MUST be an immune export.",
+   "sublabel": "uso no exterior",
+   "yOffset": 220
+  },
+  {
+   "id": "c1",
+   "lane": "sa",
+   "col": 0,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-HEALTH-PLANS ¶4] Health plan intermediation MUST be taxed on the value of the operation at the rate of health plans, or under Simples Nacional when the intermediary is in it and has not opted for the regular regime. If imports of health plan services become allowed, they MUST be taxed at the rate of the same services in Brazil on the value of the operation, reduced by any presumed-margin factor the regulation sets; and if their supply to residents abroad for use abroad becomes allowed, it MUST be an immune export.",
+   "sublabel": "Fluxo do regime regular",
+   "yOffset": 330,
+   "drilldowns": [
+    {
+     "href": "regular.html",
+     "label": "Fluxo do regime regular"
+    }
+   ]
+  },
+  {
+   "id": "bm",
+   "lane": "sa",
+   "col": 2,
+   "type": "backend",
+   "label": "Valor × fator de margem",
+   "explanation": "[C-HEALTH-PLANS ¶4] Health plan intermediation MUST be taxed on the value of the operation at the rate of health plans, or under Simples Nacional when the intermediary is in it and has not opted for the regular regime. If imports of health plan services become allowed, they MUST be taxed at the rate of the same services in Brazil on the value of the operation, reduced by any presumed-margin factor the regulation sets; and if their supply to residents abroad for use abroad becomes allowed, it MUST be an immune export.",
+   "sublabel": "alíquota do plano no Brasil",
+   "yOffset": 220
+  },
+  {
+   "id": "bi",
+   "lane": "sa",
+   "col": 2,
+   "type": "backend",
+   "label": "Valor da intermediação",
+   "explanation": "[C-HEALTH-PLANS ¶4] Health plan intermediation MUST be taxed on the value of the operation at the rate of health plans, or under Simples Nacional when the intermediary is in it and has not opted for the regular regime. If imports of health plan services become allowed, they MUST be taxed at the rate of the same services in Brazil on the value of the operation, reduced by any presumed-margin factor the regulation sets; and if their supply to residents abroad for use abroad becomes allowed, it MUST be an immune export.",
+   "sublabel": "alíquota de plano de saúde",
+   "yOffset": -110
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "q1",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "q1",
+   "to": "q2",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e2",
+   "from": "q2",
+   "to": "b1",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e3",
+   "from": "b1",
+   "to": "qa",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "qa",
+   "to": "a1",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e5",
+   "from": "qa",
+   "to": "a2",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e6",
+   "from": "a2",
+   "to": "ap",
+   "role": "main"
+  },
+  {
+   "id": "e7",
+   "from": "a1",
+   "to": "ap",
+   "role": "main"
+  },
+  {
+   "id": "e8",
+   "from": "ap",
+   "to": "cont",
+   "role": "main"
+  },
+  {
+   "id": "e9",
+   "from": "q1",
+   "to": "q1b",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e10",
+   "from": "q1b",
+   "to": "bm",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e11",
+   "from": "q1b",
+   "to": "ex",
+   "label": "não",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e12",
+   "from": "ex",
+   "to": "c1",
+   "role": "main"
+  },
+  {
+   "id": "e13",
+   "from": "bm",
+   "to": "qa",
+   "role": "main"
+  },
+  {
+   "id": "e14",
+   "from": "q2",
+   "to": "bi",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e15",
+   "from": "bi",
+   "to": "qa",
+   "role": "main"
+  }
+ ]
+}
