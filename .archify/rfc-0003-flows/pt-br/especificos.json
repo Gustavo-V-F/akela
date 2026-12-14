@@ -203,7 +203,13 @@
    "type": "external",
    "label": "Fluxo de bares e restaurantes",
    "explanation": "[C-BARS-RESTAURANTS ¶1] The supply of food and non-alcoholic beverages prepared at the establishment by bars and restaurants, snack bars, pastry shops, bakeries, tea houses, juice bars, sweet and savoury shops, cafés, ice-cream parlours and similar establishments MUST be taxed under this specific regime, except industrialized non-alcoholic beverages, even when prepared together with others at the establishment. The regime MUST NOT apply to: food supplied to a company under contract, classified in NBS 1.0301.31.00, 1.0301.32.00 or 1.0301.39.00, or supplied by a company classified in CNAE 5620-1/01; food products and non-alcoholic beverages bought from third parties and not prepared at the establishment; and alcoholic beverages, even when prepared there.",
-   "yOffset": 220
+   "yOffset": 220,
+   "drilldowns": [
+    {
+     "href": "bares.html",
+     "label": "Fluxo de bares e restaurantes"
+    }
+   ]
   },
   {
    "id": "q_hot",

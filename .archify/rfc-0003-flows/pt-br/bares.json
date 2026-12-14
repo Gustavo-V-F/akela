@@ -1,0 +1,260 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · Fluxo de bares e restaurantes",
+  "locale": "pt-BR",
+  "quality_profile": "showcase",
+  "output": ".archify/rfc-0003-flows/pt-br/bares.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "ba",
+   "label": "Bares, restaurantes e similares"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "q1",
+  "q2",
+  "q3",
+  "q4",
+  "b5"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "ba",
+   "col": 0,
+   "type": "frontend",
+   "label": "Início",
+   "explanation": "[C-BARS-RESTAURANTS ¶1] The supply of food and non-alcoholic beverages prepared at the establishment by bars and restaurants, snack bars, pastry shops, bakeries, tea houses, juice bars, sweet and savoury shops, cafés, ice-cream parlours and similar establishments MUST be taxed under this specific regime, except industrialized non-alcoholic beverages, even when prepared together with others at the establishment. The regime MUST NOT apply to: food supplied to a company under contract, classified in NBS 1.0301.31.00, 1.0301.32.00 or 1.0301.39.00, or supplied by a company classified in CNAE 5620-1/01; food products and non-alcoholic beverages bought from third parties and not prepared at the establishment; and alcoholic beverages, even when prepared there.",
+   "sublabel": "bar, restaurante, padaria…",
+   "drilldowns": [
+    {
+     "href": "especificos.html",
+     "label": "Fluxo dos regimes específicos"
+    }
+   ]
+  },
+  {
+   "id": "q1",
+   "lane": "ba",
+   "col": 1,
+   "type": "security",
+   "label": "Preparado no local?",
+   "explanation": "[C-BARS-RESTAURANTS ¶1] The supply of food and non-alcoholic beverages prepared at the establishment by bars and restaurants, snack bars, pastry shops, bakeries, tea houses, juice bars, sweet and savoury shops, cafés, ice-cream parlours and similar establishments MUST be taxed under this specific regime, except industrialized non-alcoholic beverages, even when prepared together with others at the establishment. The regime MUST NOT apply to: food supplied to a company under contract, classified in NBS 1.0301.31.00, 1.0301.32.00 or 1.0301.39.00, or supplied by a company classified in CNAE 5620-1/01; food products and non-alcoholic beverages bought from third parties and not prepared at the establishment; and alcoholic beverages, even when prepared there.",
+   "sublabel": "comida ou bebida feita ali"
+  },
+  {
+   "id": "q2",
+   "lane": "ba",
+   "col": 2,
+   "type": "security",
+   "label": "Bebida excluída?",
+   "explanation": "[C-BARS-RESTAURANTS ¶1] The supply of food and non-alcoholic beverages prepared at the establishment by bars and restaurants, snack bars, pastry shops, bakeries, tea houses, juice bars, sweet and savoury shops, cafés, ice-cream parlours and similar establishments MUST be taxed under this specific regime, except industrialized non-alcoholic beverages, even when prepared together with others at the establishment. The regime MUST NOT apply to: food supplied to a company under contract, classified in NBS 1.0301.31.00, 1.0301.32.00 or 1.0301.39.00, or supplied by a company classified in CNAE 5620-1/01; food products and non-alcoholic beverages bought from third parties and not prepared at the establishment; and alcoholic beverages, even when prepared there.",
+   "sublabel": "alcoólica ou industrializada"
+  },
+  {
+   "id": "q3",
+   "lane": "ba",
+   "col": 3,
+   "type": "security",
+   "label": "Refeição a empresa?",
+   "explanation": "[C-BARS-RESTAURANTS ¶1] The supply of food and non-alcoholic beverages prepared at the establishment by bars and restaurants, snack bars, pastry shops, bakeries, tea houses, juice bars, sweet and savoury shops, cafés, ice-cream parlours and similar establishments MUST be taxed under this specific regime, except industrialized non-alcoholic beverages, even when prepared together with others at the establishment. The regime MUST NOT apply to: food supplied to a company under contract, classified in NBS 1.0301.31.00, 1.0301.32.00 or 1.0301.39.00, or supplied by a company classified in CNAE 5620-1/01; food products and non-alcoholic beverages bought from third parties and not prepared at the establishment; and alcoholic beverages, even when prepared there.",
+   "sublabel": "por contrato, NBS ou CNAE da lei"
+  },
+  {
+   "id": "q4",
+   "lane": "ba",
+   "col": 4,
+   "type": "security",
+   "label": "Documento separa?",
+   "explanation": "[C-BARS-RESTAURANTS ¶3] The fiscal document MUST separate the amounts under this regime from those under the general rules, otherwise the whole operation MUST follow the general rules; the tip and the platform amounts MUST be separated on it to be excluded, otherwise the base MUST be the whole value of the food and beverages under the regime, and the tip's share MUST be measured against the value of the food and beverages under the regime.",
+   "sublabel": "itens do regime e gerais"
+  },
+  {
+   "id": "b5",
+   "lane": "ba",
+   "col": 5,
+   "type": "backend",
+   "label": "Valor − gorjeta",
+   "explanation": "[C-BARS-RESTAURANTS ¶2-3] The base MUST be the value of the supply of the food and of those beverages, excluding the tip, when it is passed on in full to the employees, apart from the amounts the employer retains by law, and does not exceed the share of the total value of the food and beverages the law sets; and excluding the amounts not passed on to the bar or restaurant for delivery and for intermediation of the order by a digital platform. The CBS and IBS rates MUST be reduced by the percentage the law sets, and the buyer MUST NOT take credit. The fiscal document MUST separate the amounts under this regime from those under the general rules, otherwise the whole operation MUST follow the general rules; the tip and the platform amounts MUST be separated on it to be excluded, otherwise the base MUST be the whole value of the food and beverages under the regime, and the tip's share MUST be measured against the value of the food and beverages under the regime.",
+   "sublabel": "e plataforma, se separadas"
+  },
+  {
+   "id": "a5",
+   "lane": "ba",
+   "col": 5,
+   "type": "backend",
+   "label": "Alíquota reduzida",
+   "explanation": "[C-BARS-RESTAURANTS ¶2] The base MUST be the value of the supply of the food and of those beverages, excluding the tip, when it is passed on in full to the employees, apart from the amounts the employer retains by law, and does not exceed the share of the total value of the food and beverages the law sets; and excluding the amounts not passed on to the bar or restaurant for delivery and for intermediation of the order by a digital platform. The CBS and IBS rates MUST be reduced by the percentage the law sets, and the buyer MUST NOT take credit.",
+   "sublabel": "comprador sem crédito",
+   "yOffset": 110
+  },
+  {
+   "id": "cr",
+   "lane": "ba",
+   "col": 5,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-BARS-RESTAURANTS ¶2] The base MUST be the value of the supply of the food and of those beverages, excluding the tip, when it is passed on in full to the employees, apart from the amounts the employer retains by law, and does not exceed the share of the total value of the food and beverages the law sets; and excluding the amounts not passed on to the bar or restaurant for delivery and for intermediation of the order by a digital platform. The CBS and IBS rates MUST be reduced by the percentage the law sets, and the buyer MUST NOT take credit.",
+   "sublabel": "Fluxo do regime regular",
+   "yOffset": 220,
+   "drilldowns": [
+    {
+     "href": "regular.html",
+     "label": "Fluxo do regime regular"
+    }
+   ]
+  },
+  {
+   "id": "x1",
+   "lane": "ba",
+   "col": 1,
+   "type": "external",
+   "label": "Fluxo do cálculo geral",
+   "explanation": "[C-BARS-RESTAURANTS ¶1] The supply of food and non-alcoholic beverages prepared at the establishment by bars and restaurants, snack bars, pastry shops, bakeries, tea houses, juice bars, sweet and savoury shops, cafés, ice-cream parlours and similar establishments MUST be taxed under this specific regime, except industrialized non-alcoholic beverages, even when prepared together with others at the establishment. The regime MUST NOT apply to: food supplied to a company under contract, classified in NBS 1.0301.31.00, 1.0301.32.00 or 1.0301.39.00, or supplied by a company classified in CNAE 5620-1/01; food products and non-alcoholic beverages bought from third parties and not prepared at the establishment; and alcoholic beverages, even when prepared there.",
+   "sublabel": "comprado pronto de terceiros",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "calculo.html",
+     "label": "Fluxo do cálculo geral"
+    }
+   ]
+  },
+  {
+   "id": "x2",
+   "lane": "ba",
+   "col": 2,
+   "type": "external",
+   "label": "Fluxo do cálculo geral",
+   "explanation": "[C-BARS-RESTAURANTS ¶1] The supply of food and non-alcoholic beverages prepared at the establishment by bars and restaurants, snack bars, pastry shops, bakeries, tea houses, juice bars, sweet and savoury shops, cafés, ice-cream parlours and similar establishments MUST be taxed under this specific regime, except industrialized non-alcoholic beverages, even when prepared together with others at the establishment. The regime MUST NOT apply to: food supplied to a company under contract, classified in NBS 1.0301.31.00, 1.0301.32.00 or 1.0301.39.00, or supplied by a company classified in CNAE 5620-1/01; food products and non-alcoholic beverages bought from third parties and not prepared at the establishment; and alcoholic beverages, even when prepared there.",
+   "sublabel": "mesmo preparada no local",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "calculo.html",
+     "label": "Fluxo do cálculo geral"
+    }
+   ]
+  },
+  {
+   "id": "x3",
+   "lane": "ba",
+   "col": 3,
+   "type": "external",
+   "label": "Fluxo do cálculo geral",
+   "explanation": "[C-BARS-RESTAURANTS ¶1] The supply of food and non-alcoholic beverages prepared at the establishment by bars and restaurants, snack bars, pastry shops, bakeries, tea houses, juice bars, sweet and savoury shops, cafés, ice-cream parlours and similar establishments MUST be taxed under this specific regime, except industrialized non-alcoholic beverages, even when prepared together with others at the establishment. The regime MUST NOT apply to: food supplied to a company under contract, classified in NBS 1.0301.31.00, 1.0301.32.00 or 1.0301.39.00, or supplied by a company classified in CNAE 5620-1/01; food products and non-alcoholic beverages bought from third parties and not prepared at the establishment; and alcoholic beverages, even when prepared there.",
+   "sublabel": "fornecimento contratado",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "calculo.html",
+     "label": "Fluxo do cálculo geral"
+    }
+   ]
+  },
+  {
+   "id": "x4",
+   "lane": "ba",
+   "col": 4,
+   "type": "external",
+   "label": "Fluxo do cálculo geral",
+   "explanation": "[C-BARS-RESTAURANTS ¶3] The fiscal document MUST separate the amounts under this regime from those under the general rules, otherwise the whole operation MUST follow the general rules; the tip and the platform amounts MUST be separated on it to be excluded, otherwise the base MUST be the whole value of the food and beverages under the regime, and the tip's share MUST be measured against the value of the food and beverages under the regime.",
+   "sublabel": "toda a operação",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "calculo.html",
+     "label": "Fluxo do cálculo geral"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "q1",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "q1",
+   "to": "q2",
+   "label": "sim",
+   "role": "main"
+  },
+  {
+   "id": "e2",
+   "from": "q2",
+   "to": "q3",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e3",
+   "from": "q3",
+   "to": "q4",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "q4",
+   "to": "b5",
+   "label": "sim",
+   "role": "main"
+  },
+  {
+   "id": "e5",
+   "from": "b5",
+   "to": "a5",
+   "role": "main"
+  },
+  {
+   "id": "e6",
+   "from": "a5",
+   "to": "cr",
+   "role": "main"
+  },
+  {
+   "id": "e7",
+   "from": "q1",
+   "to": "x1",
+   "label": "não",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e8",
+   "from": "q2",
+   "to": "x2",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e9",
+   "from": "q3",
+   "to": "x3",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e10",
+   "from": "q4",
+   "to": "x4",
+   "label": "não",
+   "role": "branch",
+   "variant": "dashed"
+  }
+ ]
+}
