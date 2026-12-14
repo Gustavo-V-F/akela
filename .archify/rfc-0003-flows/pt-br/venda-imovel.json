@@ -1,0 +1,222 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · Fluxo da venda de imóvel",
+  "locale": "pt-BR",
+  "quality_profile": "showcase",
+  "output": ".archify/rfc-0003-flows/pt-br/venda-imovel.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "vi",
+   "label": "Venda de imóvel, regime regular"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "b1",
+  "q1",
+  "q2",
+  "q3",
+  "a1"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "vi",
+   "col": 0,
+   "type": "frontend",
+   "label": "Início",
+   "explanation": "[C-REAL-ESTATE-BASE ¶1] The taxable event MUST occur, on a sale, at the act of sale, which includes adjudication, the contract or any later adjustment of it, a promise or reservation with a down payment, or the fulfilment of a suspensive condition; on an assignment or onerous act over real rights, at the act, including later adjustments other than those of guarantee; on a lease, administration or brokerage, at each payment; and on construction services, at the supply, or at the payment when supplied to the direct administration, an autarchy or a public foundation. A payment before the supply, including earnest money (arras or sinal), MUST be taxed as an advance even while a suspensive condition is pending. A security deposit (caução) MUST NOT be taxed when received, only when and in the proportion it is applied in favour of its holder. [C-REAL-ESTATE-SETTLEMENT ¶3] CBS and IBS MUST be settled for each construction project, development or land subdivision under its own CNPJ or CPF, as a separate cost centre, and the project's registration number MUST be among the facts of each acquisition used in it. Each property MUST be identified … (continua na RFC)",
+   "sublabel": "venda, incorporação ou loteamento",
+   "drilldowns": [
+    {
+     "href": "imoveis.html",
+     "label": "Fluxo de imóveis"
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "lane": "vi",
+   "col": 1,
+   "type": "backend",
+   "label": "Base − redutor de ajuste",
+   "explanation": "[C-REAL-ESTATE-BASE ¶2] The base MUST be the value of the operation, including interest and monetary variations, the monetary correction of the price balance that is actually received, adjustment surcharges, interest, fines and charges, conditional discounts, and any other amount charged as part of the value. The base of a lease MUST exclude, when borne by the tenant and their payment is unequivocally proven, the taxes and fees levied on the property, the condominium charges, and the annual foro and occupation fee; improvements or any other consideration paid for by the tenant MUST NOT be deducted. When more than one broker takes part in a deal, each broker's base MUST be the part of the fee agreed with that broker, excluding the amounts the parties pay directly and those passed between brokers, and each broker MUST be liable for the taxes on its own part. When the value of an operation is arbitrated, the reference value the tax administrations publish for the property MAY be used as evidence. Where the market value applies, it MUST be, in this order: for a sale, the supplier's most recent sale to unrelated parties of a property … (continua na RFC)",
+   "sublabel": "custo corrigido pelo IPCA"
+  },
+  {
+   "id": "q1",
+   "lane": "vi",
+   "col": 2,
+   "type": "security",
+   "label": "Residencial novo?",
+   "explanation": "[C-REAL-ESTATE-REDUCERS ¶4] When the taxpayer chooses, the sale of a new residential property or residential lot by a regular-regime taxpayer MUST deduct, after the adjustment reducer and up to the base, the social reducer the law sets for each new residential property or residential lot, updated monthly by IPCA, once per property; a new property MUST be one never occupied or used, and a property fully rebuilt after the total demolition of the previous building MUST count as new. When the taxpayer chooses, a residential lease by a regular-regime taxpayer MUST deduct, up to the base, the monthly social reducer per property the law sets, updated monthly by IPCA. In a subdivision by partnership, the social reducer MUST be applied in proportion to each partner's share.",
+   "sublabel": "imóvel ou lote nunca usado"
+  },
+  {
+   "id": "q2",
+   "lane": "vi",
+   "col": 3,
+   "type": "security",
+   "label": "A partir de 2029?",
+   "explanation": "[C-REAL-ESTATE-TRANSITION ¶3] From 2029-01-01, when the seller of real estate chooses the deduction and has not opted for the development or subdivision options above, the IBS base of the sale MUST be reduced by the amounts paid for goods and services acquired from 2027-01-01 to 2032-12-31 and used in the development, land subdivision or construction of the property, when those acquisitions were subject to ICMS or ISS, were recorded as a direct production cost, and were covered by a proper fiscal document. In a sale resulting from development or land subdivision, indirect costs and expenses subject to ICMS or ISS MAY also be deducted, allocated to the project in the proportion of its direct costs to the taxpayer's total direct costs. Each deducted amount MUST be the CBS and IBS base of the acquisition on its fiscal document multiplied by the factor the law sets for the year of acquisition. A deduction larger than the IBS base of a period MAY be carried to earlier or later periods of the same property or project, and it MUST NOT prevent the credits of the acquisitions or the adjustment and social reducers.",
+   "sublabel": "dedução do IBS, se optar"
+  },
+  {
+   "id": "q3",
+   "lane": "vi",
+   "col": 4,
+   "type": "security",
+   "label": "Incorporação ou loteamento?",
+   "explanation": "[C-REAL-ESTATE-SETTLEMENT ¶2] In development and land subdivision, the CBS and IBS on the sale of each unit MUST be due on each payment, at the rates in force on the date of the act of sale, and the adjustment reducer and, when applicable, the social reducer MUST be deducted from the base of each payment in proportion to the total value of the property, counting for new residential properties and residential lots also the payments made before 2027-01-01. Credits MAY offset the CBS and IBS due in each period; a credit balance MAY be refunded to the account of the segregated assets until the development or subdivision is complete, and refunded or offset against the taxpayer's other operations afterwards. [C-REAL-ESTATE-REDUCERS ¶2] The ITBI and laudêmio on the acquisition, and the urban-planning and environmental counterparts paid or delivered to public entities, including onerous building grants and the share of public areas donated in a subdivision, MUST be added to the reducer on the date of their payment or delivery when not already in its initial value, and acquisitions used for those counterparts MUST NOT give credit. The … (continua na RFC)",
+   "sublabel": "venda de unidade"
+  },
+  {
+   "id": "a1",
+   "lane": "vi",
+   "col": 5,
+   "type": "backend",
+   "label": "Alíquota reduzida",
+   "explanation": "[C-REAL-ESTATE-SETTLEMENT ¶1] The CBS and IBS rates of the operations of the real estate regime MUST be reduced by the percentage the law sets for them, and those of leases, onerous assignments and rentals by the larger percentage the law sets for these.",
+   "sublabel": "% de redução da lei"
+  },
+  {
+   "id": "r2",
+   "lane": "vi",
+   "col": 2,
+   "type": "backend",
+   "label": "Redutor social",
+   "explanation": "[C-REAL-ESTATE-REDUCERS ¶4] When the taxpayer chooses, the sale of a new residential property or residential lot by a regular-regime taxpayer MUST deduct, after the adjustment reducer and up to the base, the social reducer the law sets for each new residential property or residential lot, updated monthly by IPCA, once per property; a new property MUST be one never occupied or used, and a property fully rebuilt after the total demolition of the previous building MUST count as new. When the taxpayer chooses, a residential lease by a regular-regime taxpayer MUST deduct, up to the base, the monthly social reducer per property the law sets, updated monthly by IPCA. In a subdivision by partnership, the social reducer MUST be applied in proportion to each partner's share.",
+   "sublabel": "se optar, uma vez por imóvel",
+   "yOffset": 110
+  },
+  {
+   "id": "d2",
+   "lane": "vi",
+   "col": 3,
+   "type": "backend",
+   "label": "Dedução do IBS",
+   "explanation": "[C-REAL-ESTATE-TRANSITION ¶3] From 2029-01-01, when the seller of real estate chooses the deduction and has not opted for the development or subdivision options above, the IBS base of the sale MUST be reduced by the amounts paid for goods and services acquired from 2027-01-01 to 2032-12-31 and used in the development, land subdivision or construction of the property, when those acquisitions were subject to ICMS or ISS, were recorded as a direct production cost, and were covered by a proper fiscal document. In a sale resulting from development or land subdivision, indirect costs and expenses subject to ICMS or ISS MAY also be deducted, allocated to the project in the proportion of its direct costs to the taxpayer's total direct costs. Each deducted amount MUST be the CBS and IBS base of the acquisition on its fiscal document multiplied by the factor the law sets for the year of acquisition. A deduction larger than the IBS base of a period MAY be carried to earlier or later periods of the same property or project, and it MUST NOT prevent the credits of the acquisitions or the adjustment and social reducers.",
+   "sublabel": "compras com ICMS ou ISS",
+   "yOffset": -110
+  },
+  {
+   "id": "p3",
+   "lane": "vi",
+   "col": 4,
+   "type": "backend",
+   "label": "Devido a cada parcela",
+   "explanation": "[C-REAL-ESTATE-SETTLEMENT ¶2] In development and land subdivision, the CBS and IBS on the sale of each unit MUST be due on each payment, at the rates in force on the date of the act of sale, and the adjustment reducer and, when applicable, the social reducer MUST be deducted from the base of each payment in proportion to the total value of the property, counting for new residential properties and residential lots also the payments made before 2027-01-01. Credits MAY offset the CBS and IBS due in each period; a credit balance MAY be refunded to the account of the segregated assets until the development or subdivision is complete, and refunded or offset against the taxpayer's other operations afterwards. [C-REAL-ESTATE-REDUCERS ¶2] The ITBI and laudêmio on the acquisition, and the urban-planning and environmental counterparts paid or delivered to public entities, including onerous building grants and the share of public areas donated in a subdivision, MUST be added to the reducer on the date of their payment or delivery when not already in its initial value, and acquisitions used for those counterparts MUST NOT give credit. The … (continua na RFC)",
+   "sublabel": "alíquotas da data da venda",
+   "yOffset": 110
+  },
+  {
+   "id": "cont",
+   "lane": "vi",
+   "col": 5,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-REAL-ESTATE-SETTLEMENT ¶3] CBS and IBS MUST be settled for each construction project, development or land subdivision under its own CNPJ or CPF, as a separate cost centre, and the project's registration number MUST be among the facts of each acquisition used in it. Each property MUST be identified by its registration code in the national real estate registry (CIB). In a judicial auction, adjudication or redemption, the buyer MUST be the taxpayer, as [[RFC-0003:C-CBS-IBS-TAXPAYERS]] provides for judicial auctions, and the operation MUST be taxed as a sale by a regular-regime taxpayer when an adjustment reducer is linked to the property, and as a sale by someone outside the regular regime otherwise. In a silent partnership (sociedade em conta de participação), the real estate operations MUST follow [[RFC-0003:C-CBS-IBS-TAXPAYERS]]. Co-owners of an undivided property MAY choose to pay CBS and IBS under a single CNPJ.",
+   "sublabel": "Fluxo do regime regular",
+   "yOffset": -110,
+   "drilldowns": [
+    {
+     "href": "regular.html",
+     "label": "Fluxo do regime regular"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "b1",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "b1",
+   "to": "q1",
+   "role": "main"
+  },
+  {
+   "id": "e2",
+   "from": "q1",
+   "to": "q2",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e3",
+   "from": "q2",
+   "to": "q3",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "q3",
+   "to": "a1",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e5",
+   "from": "a1",
+   "to": "cont",
+   "role": "main"
+  },
+  {
+   "id": "e6",
+   "from": "q1",
+   "to": "r2",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e7",
+   "from": "r2",
+   "to": "q2",
+   "role": "main",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e8",
+   "from": "q2",
+   "to": "d2",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e9",
+   "from": "d2",
+   "to": "q3",
+   "role": "main",
+   "toSide": "top"
+  },
+  {
+   "id": "e10",
+   "from": "q3",
+   "to": "p3",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e11",
+   "from": "p3",
+   "to": "a1",
+   "role": "main",
+   "toSide": "bottom"
+  }
+ ]
+}

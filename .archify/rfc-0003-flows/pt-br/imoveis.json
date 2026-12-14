@@ -140,7 +140,13 @@
    "label": "Fluxo da venda de imóvel",
    "explanation": "[C-REAL-ESTATE-REDUCERS ¶1-4] From 2027-01-01, each property owned by a regular-regime taxpayer MUST carry an adjustment reducer, used only to reduce the base of its sale by a regular-regime taxpayer. Its initial value MUST be, for a property owned on 2026-12-31, the acquisition value corrected by IPCA to that date or, at the taxpayer's choice, the property's reference value, or a market estimate under the regulation when no reference value is available; for a property under construction on 2026-12-31, the land acquisition value plus the goods and services acquired before 2027-01-01 that count as production cost or direct expense, proven by proper fiscal documents, all corrected by IPCA to that date; and, for a property acquired from someone outside the regular regime from 2027-01-01, the acquisition value. In that last case, the reducer MUST be limited to the seller's own acquisition value corrected by IPCA when the sale happens within the period the law sets after the seller's acquisition, the seller had acquired the property from a regular-regime taxpayer, and the seller's capital-gain income tax and acquisition ITBI are not … (continua na RFC)",
    "sublabel": "redutores e parcelas",
-   "yOffset": -110
+   "yOffset": -110,
+   "drilldowns": [
+    {
+     "href": "venda-imovel.html",
+     "label": "Fluxo da venda de imóvel"
+    }
+   ]
   },
   {
    "id": "l5",
