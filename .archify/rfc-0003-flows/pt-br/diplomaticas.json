@@ -1,0 +1,162 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · Fluxo de missões diplomáticas",
+  "locale": "pt-BR",
+  "quality_profile": "showcase",
+  "output": ".archify/rfc-0003-flows/pt-br/diplomaticas.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "di",
+   "label": "Missões diplomáticas, consulados e organismos internacionais"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "q1",
+  "q2",
+  "t1",
+  "cr"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "di",
+   "col": 0,
+   "type": "frontend",
+   "label": "Início",
+   "explanation": "[C-DIPLOMATIC ¶1] Operations with goods and services covered by an international treaty or convention ratified by Brazil, including those with diplomatic missions, consular posts, representations of international organizations and their accredited staff, MUST follow the treatment that the act of the Ministry of Finance and the IBS managing committee sets for each treaty or convention, and the general rules where it sets none. The reimbursement of the CBS and IBS paid on goods and services for permanent diplomatic missions and consular posts and their accredited staff, approved by the Ministry of Foreign Affairs according to the treatment of Brazilian missions in the other country, is made by the tax authorities and MUST NOT change the supplier's result.",
+   "sublabel": "missão, consulado ou organismo",
+   "drilldowns": [
+    {
+     "href": "especificos.html",
+     "label": "Fluxo dos regimes específicos"
+    }
+   ]
+  },
+  {
+   "id": "q1",
+   "lane": "di",
+   "col": 1,
+   "type": "security",
+   "label": "Coberta por tratado?",
+   "explanation": "[C-DIPLOMATIC ¶1] Operations with goods and services covered by an international treaty or convention ratified by Brazil, including those with diplomatic missions, consular posts, representations of international organizations and their accredited staff, MUST follow the treatment that the act of the Ministry of Finance and the IBS managing committee sets for each treaty or convention, and the general rules where it sets none. The reimbursement of the CBS and IBS paid on goods and services for permanent diplomatic missions and consular posts and their accredited staff, approved by the Ministry of Foreign Affairs according to the treatment of Brazilian missions in the other country, is made by the tax authorities and MUST NOT change the supplier's result.",
+   "sublabel": "ratificado pelo Brasil"
+  },
+  {
+   "id": "g1",
+   "lane": "di",
+   "col": 1,
+   "type": "external",
+   "label": "Fluxo do cálculo geral",
+   "explanation": "[C-DIPLOMATIC ¶1] Operations with goods and services covered by an international treaty or convention ratified by Brazil, including those with diplomatic missions, consular posts, representations of international organizations and their accredited staff, MUST follow the treatment that the act of the Ministry of Finance and the IBS managing committee sets for each treaty or convention, and the general rules where it sets none. The reimbursement of the CBS and IBS paid on goods and services for permanent diplomatic missions and consular posts and their accredited staff, approved by the Ministry of Foreign Affairs according to the treatment of Brazilian missions in the other country, is made by the tax authorities and MUST NOT change the supplier's result.",
+   "sublabel": "fora do regime",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "calculo.html",
+     "label": "Fluxo do cálculo geral"
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "lane": "di",
+   "col": 2,
+   "type": "security",
+   "label": "Ato define tratamento?",
+   "explanation": "[C-DIPLOMATIC ¶1] Operations with goods and services covered by an international treaty or convention ratified by Brazil, including those with diplomatic missions, consular posts, representations of international organizations and their accredited staff, MUST follow the treatment that the act of the Ministry of Finance and the IBS managing committee sets for each treaty or convention, and the general rules where it sets none. The reimbursement of the CBS and IBS paid on goods and services for permanent diplomatic missions and consular posts and their accredited staff, approved by the Ministry of Foreign Affairs according to the treatment of Brazilian missions in the other country, is made by the tax authorities and MUST NOT change the supplier's result.",
+   "sublabel": "Fazenda e comitê gestor do IBS"
+  },
+  {
+   "id": "g2",
+   "lane": "di",
+   "col": 2,
+   "type": "external",
+   "label": "Fluxo do cálculo geral",
+   "explanation": "[C-DIPLOMATIC ¶1] Operations with goods and services covered by an international treaty or convention ratified by Brazil, including those with diplomatic missions, consular posts, representations of international organizations and their accredited staff, MUST follow the treatment that the act of the Ministry of Finance and the IBS managing committee sets for each treaty or convention, and the general rules where it sets none. The reimbursement of the CBS and IBS paid on goods and services for permanent diplomatic missions and consular posts and their accredited staff, approved by the Ministry of Foreign Affairs according to the treatment of Brazilian missions in the other country, is made by the tax authorities and MUST NOT change the supplier's result.",
+   "sublabel": "reembolso não muda o resultado",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "calculo.html",
+     "label": "Fluxo do cálculo geral"
+    }
+   ]
+  },
+  {
+   "id": "t1",
+   "lane": "di",
+   "col": 3,
+   "type": "backend",
+   "label": "Tratamento do ato",
+   "explanation": "[C-DIPLOMATIC ¶1] Operations with goods and services covered by an international treaty or convention ratified by Brazil, including those with diplomatic missions, consular posts, representations of international organizations and their accredited staff, MUST follow the treatment that the act of the Ministry of Finance and the IBS managing committee sets for each treaty or convention, and the general rules where it sets none. The reimbursement of the CBS and IBS paid on goods and services for permanent diplomatic missions and consular posts and their accredited staff, approved by the Ministry of Foreign Affairs according to the treatment of Brazilian missions in the other country, is made by the tax authorities and MUST NOT change the supplier's result.",
+   "sublabel": "para aquele tratado"
+  },
+  {
+   "id": "cr",
+   "lane": "di",
+   "col": 4,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-DIPLOMATIC ¶1] Operations with goods and services covered by an international treaty or convention ratified by Brazil, including those with diplomatic missions, consular posts, representations of international organizations and their accredited staff, MUST follow the treatment that the act of the Ministry of Finance and the IBS managing committee sets for each treaty or convention, and the general rules where it sets none. The reimbursement of the CBS and IBS paid on goods and services for permanent diplomatic missions and consular posts and their accredited staff, approved by the Ministry of Foreign Affairs according to the treatment of Brazilian missions in the other country, is made by the tax authorities and MUST NOT change the supplier's result.",
+   "sublabel": "Fluxo do regime regular",
+   "drilldowns": [
+    {
+     "href": "regular.html",
+     "label": "Fluxo do regime regular"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "q1",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "q1",
+   "to": "q2",
+   "label": "sim",
+   "role": "main"
+  },
+  {
+   "id": "e2",
+   "from": "q2",
+   "to": "t1",
+   "label": "sim",
+   "role": "main"
+  },
+  {
+   "id": "e3",
+   "from": "t1",
+   "to": "cr",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "q1",
+   "to": "g1",
+   "label": "não",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e5",
+   "from": "q2",
+   "to": "g2",
+   "label": "não",
+   "role": "branch",
+   "variant": "dashed"
+  }
+ ]
+}
