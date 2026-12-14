@@ -319,7 +319,13 @@
    "label": "Fluxo da SAF de futebol",
    "explanation": "[C-FOOTBALL-TEF ¶1] A football corporation (Sociedade Anônima do Futebol, SAF), a company whose main activity is professional women's and men's football, MUST be under the specific football regime (Tributação Específica do Futebol, TEF). Under the TEF, CBS and IBS MUST be paid monthly in a unified payment, on a cash basis, on all receipts of the month, including prizes, fan-membership programs, the assignment of athletes' sports rights and image rights, and athlete transfers, at the TEF rates valid in that month, the IBS rate being split between the state and municipal shares as the law sets. From 2027-01-01 to 2032-12-31, the TEF CBS and IBS rates MUST be the transition rates the law sets for the TEF. The unified payment MUST also cover IRPJ, CSLL and the employer social security contributions the law lists, at the federal TEF rate the law sets on the same base, apportioned among those taxes in the shares the law sets; the SAF MUST NOT calculate them under [[RFC-0003:C-LUCRO-REAL]], [[RFC-0003:C-LUCRO-PRESUMIDO]], [[RFC-0003:C-LUCRO-ARBITRADO]] or [[RFC-0003:C-PAYROLL-CONTRIBUTIONS]]. Every other tax MUST apply to the SAF as to any other company.",
    "sublabel": "regime da TEF",
-   "yOffset": 330
+   "yOffset": 330,
+   "drilldowns": [
+    {
+     "href": "saf.html",
+     "label": "Fluxo da SAF de futebol"
+    }
+   ]
   }
  ],
  "edges": [
