@@ -1,0 +1,11 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-EXPORT-DUTY"
+title = "Export duty"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+Export duty MUST be calculated on the export of the goods the executive's act lists, with the exporter as taxpayer and the registration of the export declaration as taxable event, on the export price the law defines converted into reais at the exchange rate of that date, at the rate the act sets for the goods' classification and, where it sets one, their destination."""

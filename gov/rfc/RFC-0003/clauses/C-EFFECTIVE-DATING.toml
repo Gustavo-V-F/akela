@@ -10,7 +10,7 @@ status = "active"
 text = """
 Every item of fiscal data MUST have a validity period. The fiscal module's code MUST NOT contain a rate, share, base reduction, exemption, threshold or transition rule as a fixed value.
 
-Each tax of an operation MUST be calculated with the fiscal data valid on the date this RFC designates for it, which is that tax's taxable event date unless a clause names another date, such as the original operation's date for a return.
+Each tax of an operation MUST be calculated with the fiscal data valid on the date this RFC designates for it, which is that tax's taxable event date unless a clause names another date, such as the original operation's date for a return; an original operation before 2027-01-01 follows [[RFC-0003:C-PRE-2027-DOCUMENTS]].
 
 A calculation whose taxable event date falls before 2027-01-01 MUST be refused, with a message saying that the date is not supported, except the PIS/Pasep and Cofins of [[RFC-0003:C-PIS-COFINS-RECEIPTS]], whose fiscal data valid on that taxable event date MUST be available.
 

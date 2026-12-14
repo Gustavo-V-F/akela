@@ -1,0 +1,11 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-RESOURCE-COMPENSATION"
+title = "Petroleum, gas and water-resource compensations"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+A concessionaire or contractor for petroleum and natural gas production MUST calculate the royalties and, where due, the special participation, and a hydroelectric generator MUST calculate the financial compensation for the use of water resources, at the rates and on the bases the law sets."""

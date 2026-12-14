@@ -8,6 +8,6 @@ status = "active"
 
 [content]
 text = """
-Every amount and value base in a result MUST be rounded to 2 decimal places, and every percentage rate to 4, when first calculated, and the rounded number MUST be used thereafter. A quantity base MUST keep the precision of the document's quantity. Each tax amount MUST be the base times its rate, rounded to 2 decimal places; the IBS amount of an item MUST be the sum of its UF amount and its municipal amount, each the base times its own rate, rounded, and each total of an operation MUST equal the sum of the corresponding amounts of its items.
+Every amount and value base in a result MUST be rounded to 2 decimal places, and every percentage rate to 4, when first calculated, and the rounded number MUST be used thereafter. A quantity base MUST keep the precision of the document's quantity, and a specific rate per unit of measure the precision of its fiscal data. Each tax amount MUST be the base times its rate, rounded to 2 decimal places; the IBS amount of an item MUST be the sum of its UF amount and its municipal amount, each the base times its own rate, rounded, and each total of an operation MUST equal the sum of the corresponding amounts of its items.
 
 Ties MUST be rounded to the even digit (ABNT NBR 5891), as the Receita Federal reference calculators do."""

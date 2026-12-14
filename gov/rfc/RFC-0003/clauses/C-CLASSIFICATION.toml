@@ -10,4 +10,4 @@ status = "active"
 text = """
 Each item of an operation MUST carry, for CBS and IBS, the tax situation code (CST) and the tax classification code (cClassTrib) of the national table valid on its taxable event date, and, when it is subject to IS, the CST and cClassTrib of IS.
 
-The classification MUST determine the treatment of the item: its kind of rate, its rate reductions, deferral, presumed credits, and whether the buyer may take credit. A classification that the national table does not link to the item's NCM or NBS MUST be refused."""
+The classification MUST determine the treatment of the item: its kind of rate, its rate reductions, deferral, presumed credits, and whether the buyer may take credit. A classification whose entry in the national table restricts it to listed NCM or NBS codes MUST be refused for an item whose NCM or NBS is not among them."""

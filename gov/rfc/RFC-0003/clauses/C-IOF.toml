@@ -1,0 +1,11 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-IOF"
+title = "IOF on loans and factoring"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+A taxpayer that lends money to another legal entity or to an individual MUST calculate the IOF on that credit operation under the rules for loans by financial institutions, at the daily and additional rates the law sets, on the principal and over the term the law defines, and MUST collect it as the party the law makes liable. A taxpayer that carries out factoring MUST calculate the IOF on its operations in the same way. The IOF that a financial institution charges the taxpayer MUST be recorded as charged."""

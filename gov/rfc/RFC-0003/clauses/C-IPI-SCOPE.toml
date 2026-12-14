@@ -8,6 +8,6 @@ status = "active"
 
 [content]
 text = """
-From 2027-01-01, IPI MUST be calculated only on products whose rate the law keeps above zero: products made outside the Zona Franca de Manaus of the kinds whose industrialization is incentivized there, except those the União lists with a zero rate under [[RFC-0003:C-ZFM]], and the goods without a national similar for which [[RFC-0003:C-ZFM]] sets a minimum rate. Every other product MUST have a zero IPI rate, which MUST still be stated with the product's classification in the IPI table (TIPI).
+From 2027-01-01, IPI MUST be calculated only on products whose rate the law keeps above zero: products made outside the Zona Franca de Manaus of the kinds whose industrialization is incentivized there, except those the União lists with a zero rate under [[RFC-0003:C-ZFM]], and the goods without a national similar and the products industrialized in the ZFM with a positive rate, for which [[RFC-0003:C-ZFM]] sets the rate. Every other product MUST have a zero IPI rate, which, with the product's classification in the IPI table (TIPI), MUST still be provided in the result.
 
-Operations that refer to documents issued before 2027-01-01, such as returns, MUST use the IPI values copied from the original document, as [[RFC-0003:C-SCOPE]] specifies."""
+Operations that refer to documents issued before 2027-01-01, such as returns, MUST use the IPI values stated in the original document, as [[RFC-0003:C-PRE-2027-DOCUMENTS]] specifies."""

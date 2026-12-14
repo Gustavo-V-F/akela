@@ -8,10 +8,10 @@ status = "active"
 
 [content]
 text = """
-Exports of goods and services MUST be immune, as [[RFC-0003:C-CBS-IBS-EXPORTS]] specifies.
+The immunity of exports is specified in [[RFC-0003:C-CBS-IBS-EXPORTS]].
 
 Supplies MUST also be immune when made by: the União, the States, the Distrito Federal and the municipalities, their autarchies and the foundations they set up and maintain, and the public company that provides postal services, only in operations related to their essential purposes or arising from them, and never in operations of economic activities under the rules for private enterprises or in which the user pays a price or tariff; religious entities and temples of any cult, being nonprofit private legal entities whose purpose is to profess and practise a religion, and the nonprofit welfare organizations they maintain that supply goods and services in social assistance without discrimination or requirement of any kind; and political parties with their institutes and foundations, workers' unions, and nonprofit education and social welfare institutions, when they meet all the requirements of the Código Tributário Nacional, art. 14.
 
-Supplies MUST also be immune when they are of: books, newspapers, periodicals and the paper for printing them; musical phonograms and videophonograms produced in Brazil with musical or lyrical-musical works by Brazilian authors or works performed by Brazilian artists, and the physical media or digital files containing them, except at the industrial replication of laser-read optical media; free-to-air sound and image broadcasting; and gold when the law defines it as a financial asset or exchange instrument.
+Supplies MUST also be immune when they are of: books, newspapers, periodicals and the paper for printing them; musical phonograms and videophonograms produced in Brazil with musical or lyrical-musical works by Brazilian authors or works performed by Brazilian artists, and the physical media or digital files containing them, except at the industrial replication of laser-read optical media; free-to-air sound broadcasting and sound-and-image broadcasting; and gold when the law defines it as a financial asset or exchange instrument.
 
 The immunities of the entities above MUST NOT apply to their own acquisitions of goods and services. The immunity of public entities MUST NOT relieve the promissory buyer of real estate from the tax on it."""

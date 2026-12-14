@@ -8,7 +8,7 @@ status = "active"
 
 [content]
 text = """
-The rate reductions and presumed credits of the differentiated regimes MUST be uniform across Brazil and MUST apply to each entity's standard rate, as [[RFC-0003:C-CBS-IBS-RATES]] specifies. They MUST apply to imports of the same goods and services when their own requirements are met, except international parcels under the simplified taxation regime, which keep them only for finished medicines imported by an individual for own use.
+The rate reductions and presumed credits of the differentiated regimes MUST be uniform across Brazil and MUST apply to each entity's standard rate, as [[RFC-0003:C-CBS-IBS-RATES]] specifies. They MUST apply to imports of the same goods and services when their own requirements are met, except as [[RFC-0003:C-CBS-IBS-IMPORTS]] provides for international parcels under the simplified taxation regime.
 
 A presumed credit of a differentiated regime MUST be taken only when the buyer has issued the electronic document of the acquisition identifying the supplier, and has actually paid the supplier.
 

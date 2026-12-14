@@ -8,7 +8,7 @@ status = "active"
 
 [content]
 text = """
-The IS taxpayer MUST be: the manufacturer, on the first supply, on the incorporation of the good into its fixed assets, on its transfer free of charge and on its consumption; the importer, on the entry of the goods into Brazil; the buyer at an auction; the producer that extracts a mineral good; and the supplier of prognostic contests and fantasy sports, even when resident abroad.
+The IS taxpayer MUST be: the manufacturer, on the first supply, on the incorporation of the good into its fixed assets, on its transfer free of charge and on its consumption; the importer, on the entry of the goods into Brazil; the buyer at an auction; the producer that extracts a mineral good; and the supplier of prognostic contests and fantasy sports, even when resident abroad. The IS MUST also be due, as liable party, from: the carrier of taxed products it carries without fiscal documents proving their origin; the holder of taxed products held for sale or industrialization without such documents; and the owner, holder or carrier of domestic products that left the manufacturer immune for export and are found in Brazil otherwise than in the transit cases [[RFC-0003:C-IS-INCIDENCE]] lists; the manufacturer that contributed to the last case MUST be jointly liable.
 
 IS MUST NOT be levied on the supply of goods for the specific purpose of export to a trading company qualified as [[RFC-0003:C-CBS-IBS-EXPORTS]] requires; the trading company MUST pay the IS not paid on that supply, as of the original taxable event and with late-payment additions, in the same cases in which it must pay the suspended CBS and IBS.
 

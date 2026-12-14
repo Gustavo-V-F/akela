@@ -1,0 +1,11 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-CONSOLIDATED-RESULTS"
+title = "Results across Locations"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+A result that consolidates more than one establishment of a taxpayer, such as the CBS and IBS settlement, ICMS offsets between establishments, IRPJ and CSLL, and the Simples Nacional revenue limits, MUST use the operations of every Location of the same taxpayer, identified by its CNPJ root or its CPF. When the operations of any of those Locations for the period are not available, that result MUST be refused, naming the missing Locations. A result for a single operation MUST NOT depend on other Locations."""

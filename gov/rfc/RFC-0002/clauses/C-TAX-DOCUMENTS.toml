@@ -1,0 +1,22 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-TAX-DOCUMENTS"
+title = "Documents the tax calculation requires"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+Each document MUST carry, in the fields its layout defines, the values the tax calculation of [[RFC-0003]] provides for it, including deferred, suspended, reduced and presumed-credit amounts, the percentages the buyer needs for its credit and the identifiers the calculation took from the operation's facts. The Location app MUST register, as the events the layout defines, the amounts the calculation provides for events.
+
+The Location app MUST issue, within the deadline the legislation sets:
+
+1. the document of an advance paid before a supply of goods or services, except when the corresponding supplies are documented within the days the legislation sets after the payment; that document MAY be issued before the payment;
+2. the document that reverses a CBS or IBS credit on goods that perish, deteriorate, or are stolen, robbed or lost, or that turn out to be for personal use, linked to the acquisition document, stating the amount per tax and, for personal use, the individual recipient;
+3. the document of a return, issued by the buyer when it issues fiscal documents and otherwise by the supplier, and the document of a cancellation, issued by the supplier;
+4. the document that corrects an overstated CBS or IBS and, when the Location is the buyer of an operation that gave it credit, the acceptance of that correction the legislation provides.
+
+The delivery or availability date stated on a document of material goods MUST NOT be more than the number of days the legislation sets after its issue date, and MAY be postponed only before that date passes and within the same limit.
+
+When the payment recipient starts a payment transaction and chooses not to send the payment provider the data that link the operation to the transaction, the document MUST carry those data."""

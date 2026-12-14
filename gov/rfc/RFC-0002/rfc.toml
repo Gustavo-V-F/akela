@@ -35,6 +35,7 @@ clauses = [
     "clauses/C-IBS-CBS-ONLY.toml",
     "clauses/C-REQUIRED-DATA.toml",
     "clauses/C-DOCUMENT-INTEGRITY.toml",
+    "clauses/C-TAX-DOCUMENTS.toml",
 ]
 
 [[changelog]]
@@ -44,6 +45,7 @@ notes = "Initial draft"
 added = [
     "C-SOFTWARE-CREDENTIAL requires every software or developer credential a UF imposes, and the technical responsible party on every document",
     "C-DOCUMENT-INTEGRITY forbids issuing documents with suppressed or reduced values or recording operations without their documents, and covers cancellation limits, EPEC values and the voiding deadline",
+    "C-TAX-DOCUMENTS carries the values and events the RFC-0003 tax calculation provides and the documents it requires (advance, credit reversal, return, cancellation, correction, split-payment link)",
 ]
 changed = [
     "C-CERTIFICATE-CUSTODY also requires requests authenticated with the issuer certificate (mutual TLS) to be made from a designated machine",
