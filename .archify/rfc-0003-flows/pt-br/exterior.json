@@ -77,7 +77,13 @@
    "label": "Fluxo dos regimes aduaneiros",
    "explanation": "[C-CUSTOMS-REGIMES ¶1-7] The CBS and IBS on the import of tangible goods MUST be suspended while the goods are under a special customs regime of transit, of warehousing, of temporary stay in or temporary exit from Brazil, or of inward processing (aperfeiçoamento, which includes Recof), as the customs law governs each regime. Goods admitted to the certified customs warehouse regime MUST instead be treated as exported. The CBS and IBS on the import of goods under the duty-free shop regime MUST also be suspended, and so MUST those on a domestic acquisition under that regime that is not an export under [[RFC-0003:C-CBS-IBS-EXPORTS]]; a delivery to a Brazilian company authorized to run a duty-free shop MUST be an immune export. The CBS and IBS on the supply of goods for use or consumption on board aircraft only in international traffic bound abroad, delivered in a customs primary zone or a bonded organized port area, MUST be suspended until the export customs clearance is formalized, when that supply MUST be an export. A suspension under a special customs regime MUST convert into zero rate when the goods are destroyed under customs … (continua na RFC; cláusulas: C-CUSTOMS-REGIMES ¶1-7)",
    "sublabel": "suspensão e saída do regime",
-   "yOffset": 110
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "aduaneiros.html",
+     "label": "Fluxo dos regimes aduaneiros"
+    }
+   ]
   },
   {
    "id": "q3",

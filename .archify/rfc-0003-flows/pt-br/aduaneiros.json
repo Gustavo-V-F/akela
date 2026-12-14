@@ -1,0 +1,507 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · Fluxo dos regimes aduaneiros (CBS e IBS)",
+  "locale": "pt-BR",
+  "quality_profile": "showcase",
+  "output": ".archify/rfc-0003-flows/pt-br/aduaneiros.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "ad",
+   "label": "CBS e IBS nos regimes aduaneiros especiais"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "q_rep",
+  "q_bag",
+  "q_rem",
+  "q_cdc",
+  "q_fre",
+  "q_cmb"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "ad",
+   "col": 0,
+   "type": "frontend",
+   "label": "Início",
+   "explanation": "[C-CUSTOMS-REGIMES ¶1] The CBS and IBS on the import of tangible goods MUST be suspended while the goods are under a special customs regime of transit, of warehousing, of temporary stay in or temporary exit from Brazil, or of inward processing (aperfeiçoamento, which includes Recof), as the customs law governs each regime. Goods admitted to the certified customs warehouse regime MUST instead be treated as exported. The CBS and IBS on the import of goods under the duty-free shop regime MUST also be suspended, and so MUST those on a domestic acquisition under that regime that is not an export under [[RFC-0003:C-CBS-IBS-EXPORTS]]; a delivery to a Brazilian company authorized to run a duty-free shop MUST be an immune export. The CBS and IBS on the supply of goods for use or consumption on board aircraft only in international traffic bound abroad, delivered in a customs primary zone or a bonded organized port area, MUST be suspended until the export customs clearance is formalized, when that supply MUST be an export. A suspension under a special customs regime MUST convert into zero rate when the goods are destroyed under customs … (continua na RFC; cláusulas: C-CUSTOMS-REGIMES ¶1)",
+   "sublabel": "bem em regime aduaneiro",
+   "drilldowns": [
+    {
+     "href": "exterior.html",
+     "label": "Fluxo do comércio exterior"
+    }
+   ]
+  },
+  {
+   "id": "q_rep",
+   "lane": "ad",
+   "col": 1,
+   "type": "security",
+   "label": "Repetro?",
+   "explanation": "[C-REPETRO ¶1] For taxable events up to the date the law sets, the CBS and IBS MUST be suspended, as the customs law governs Repetro, on:",
+   "sublabel": "petróleo e gás"
+  },
+  {
+   "id": "x_rep",
+   "lane": "ad",
+   "col": 1,
+   "type": "external",
+   "label": "Fluxo do Repetro",
+   "explanation": "[C-REPETRO ¶1-3] For taxable events up to the date the law sets, the CBS and IBS MUST be suspended, as the customs law governs Repetro, on: 1. the import of goods listed in the regulation for oil, natural gas and other fluid hydrocarbons exploration, development and production, staying temporarily in Brazil (Repetro-Temporário);\n2. the import of goods listed in the regulation for liquefied natural gas transport, handling, transfer, storage or regasification (GNL-Temporário);\n3. the import of goods listed in the regulation staying permanently in Brazil and used in the activities of item 1 (Repetro-Permanente), except vessels for cabotage, inland, port support or maritime support navigation;\n4. the import or domestic acquisition of raw materials, intermediate products and packaging fully used to make a final product supplied to a company that uses it in the activities of item 1 (Repetro-Industrialização), including those of an intermediate manufacturer that makes an intermediate product for that process;\n5. the acquisition of that final product (Repetro-Nacional);\n6. the import or domestic acquisition of goods listed in the regulation … (continua na RFC; cláusulas: C-REPETRO ¶1-3)",
+   "sublabel": "suspensões do setor",
+   "yOffset": -110
+  },
+  {
+   "id": "q_bag",
+   "lane": "ad",
+   "col": 2,
+   "type": "security",
+   "label": "Bagagem?",
+   "explanation": "[C-CUSTOMS-REGIMES ¶5] The import of travellers' and crew members' baggage, accompanied or not, MUST be exempt, and so MUST international parcels that are exempt from import duty, sent by an individual to an individual, without the intermediation of a digital platform. In an international parcel under the simplified taxation regime, the foreign supplier MUST be jointly liable and MUST register in the regular regime, a digital platform through which the operation took place MUST be liable, and the recipient MUST be jointly liable when the foreign supplier is not registered or neither the supplier nor the platform paid.",
+   "sublabel": "de viajante ou tripulante"
+  },
+  {
+   "id": "r_ise",
+   "lane": "ad",
+   "col": 2,
+   "type": "database",
+   "label": "Isenta",
+   "explanation": "[C-CUSTOMS-REGIMES ¶5] The import of travellers' and crew members' baggage, accompanied or not, MUST be exempt, and so MUST international parcels that are exempt from import duty, sent by an individual to an individual, without the intermediation of a digital platform. In an international parcel under the simplified taxation regime, the foreign supplier MUST be jointly liable and MUST register in the regular regime, a digital platform through which the operation took place MUST be liable, and the recipient MUST be jointly liable when the foreign supplier is not registered or neither the supplier nor the platform paid.",
+   "sublabel": "sem CBS e IBS",
+   "yOffset": -110
+  },
+  {
+   "id": "q_rem",
+   "lane": "ad",
+   "col": 3,
+   "type": "security",
+   "label": "Remessa internacional?",
+   "explanation": "[C-CUSTOMS-REGIMES ¶5] The import of travellers' and crew members' baggage, accompanied or not, MUST be exempt, and so MUST international parcels that are exempt from import duty, sent by an individual to an individual, without the intermediation of a digital platform. In an international parcel under the simplified taxation regime, the foreign supplier MUST be jointly liable and MUST register in the regular regime, a digital platform through which the operation took place MUST be liable, and the recipient MUST be jointly liable when the foreign supplier is not registered or neither the supplier nor the platform paid.",
+   "sublabel": "encomenda do exterior"
+  },
+  {
+   "id": "q_pf",
+   "lane": "ad",
+   "col": 3,
+   "type": "security",
+   "label": "Entre pessoas físicas?",
+   "explanation": "[C-CUSTOMS-REGIMES ¶5] The import of travellers' and crew members' baggage, accompanied or not, MUST be exempt, and so MUST international parcels that are exempt from import duty, sent by an individual to an individual, without the intermediation of a digital platform. In an international parcel under the simplified taxation regime, the foreign supplier MUST be jointly liable and MUST register in the regular regime, a digital platform through which the operation took place MUST be liable, and the recipient MUST be jointly liable when the foreign supplier is not registered or neither the supplier nor the platform paid.",
+   "sublabel": "isenta de II, sem plataforma",
+   "yOffset": -110
+  },
+  {
+   "id": "x_imp",
+   "lane": "ad",
+   "col": 3,
+   "type": "external",
+   "label": "Fluxo de importação de bens",
+   "explanation": "[C-CUSTOMS-REGIMES ¶5] The import of travellers' and crew members' baggage, accompanied or not, MUST be exempt, and so MUST international parcels that are exempt from import duty, sent by an individual to an individual, without the intermediation of a digital platform. In an international parcel under the simplified taxation regime, the foreign supplier MUST be jointly liable and MUST register in the regular regime, a digital platform through which the operation took place MUST be liable, and the recipient MUST be jointly liable when the foreign supplier is not registered or neither the supplier nor the platform paid. [C-CBS-IBS-IMPORTS ¶5] The place of an import of tangible goods MUST be where the goods are delivered to the final recipient, including in international parcels, that is, where they are used as fixed assets, resold, used in industrialization or used or consumed, and, for goods for resale stored after clearance, where the own or third-party warehouse lies; the main domicile of the buyer of goods in a customs warehouse; or where the loss was established. The place MUST be the one stated in the … (continua na RFC; cláusulas: C-CUSTOMS-REGIMES ¶5, C-CBS-IBS-IMPORTS ¶5)",
+   "sublabel": "RTS: fornecedor responde",
+   "yOffset": -220,
+   "drilldowns": [
+    {
+     "href": "importacao-bens.html",
+     "label": "Fluxo de importação de bens materiais"
+    }
+   ]
+  },
+  {
+   "id": "q_cdc",
+   "lane": "ad",
+   "col": 4,
+   "type": "security",
+   "label": "Depósito certificado?",
+   "explanation": "[C-CUSTOMS-REGIMES ¶1] The CBS and IBS on the import of tangible goods MUST be suspended while the goods are under a special customs regime of transit, of warehousing, of temporary stay in or temporary exit from Brazil, or of inward processing (aperfeiçoamento, which includes Recof), as the customs law governs each regime. Goods admitted to the certified customs warehouse regime MUST instead be treated as exported. The CBS and IBS on the import of goods under the duty-free shop regime MUST also be suspended, and so MUST those on a domestic acquisition under that regime that is not an export under [[RFC-0003:C-CBS-IBS-EXPORTS]]; a delivery to a Brazilian company authorized to run a duty-free shop MUST be an immune export. The CBS and IBS on the supply of goods for use or consumption on board aircraft only in international traffic bound abroad, delivered in a customs primary zone or a bonded organized port area, MUST be suspended until the export customs clearance is formalized, when that supply MUST be an export. A suspension under a special customs regime MUST convert into zero rate when the goods are destroyed under customs … (continua na RFC; cláusulas: C-CUSTOMS-REGIMES ¶1)",
+   "sublabel": "entreposto alfandegado certificado"
+  },
+  {
+   "id": "x_cdc",
+   "lane": "ad",
+   "col": 4,
+   "type": "external",
+   "label": "Fluxo de exportação",
+   "explanation": "[C-CUSTOMS-REGIMES ¶1] The CBS and IBS on the import of tangible goods MUST be suspended while the goods are under a special customs regime of transit, of warehousing, of temporary stay in or temporary exit from Brazil, or of inward processing (aperfeiçoamento, which includes Recof), as the customs law governs each regime. Goods admitted to the certified customs warehouse regime MUST instead be treated as exported. The CBS and IBS on the import of goods under the duty-free shop regime MUST also be suspended, and so MUST those on a domestic acquisition under that regime that is not an export under [[RFC-0003:C-CBS-IBS-EXPORTS]]; a delivery to a Brazilian company authorized to run a duty-free shop MUST be an immune export. The CBS and IBS on the supply of goods for use or consumption on board aircraft only in international traffic bound abroad, delivered in a customs primary zone or a bonded organized port area, MUST be suspended until the export customs clearance is formalized, when that supply MUST be an export. A suspension under a special customs regime MUST convert into zero rate when the goods are … (continua na RFC; cláusulas: C-CUSTOMS-REGIMES ¶1, C-CUSTOMS-REGIMES ¶7)",
+   "sublabel": "tratado como exportado",
+   "yOffset": -110,
+   "drilldowns": [
+    {
+     "href": "exportacao.html",
+     "label": "Fluxo de exportação"
+    }
+   ]
+  },
+  {
+   "id": "q_fre",
+   "lane": "ad",
+   "col": 5,
+   "type": "security",
+   "label": "Loja franca ou bordo?",
+   "explanation": "[C-CUSTOMS-REGIMES ¶1] The CBS and IBS on the import of tangible goods MUST be suspended while the goods are under a special customs regime of transit, of warehousing, of temporary stay in or temporary exit from Brazil, or of inward processing (aperfeiçoamento, which includes Recof), as the customs law governs each regime. Goods admitted to the certified customs warehouse regime MUST instead be treated as exported. The CBS and IBS on the import of goods under the duty-free shop regime MUST also be suspended, and so MUST those on a domestic acquisition under that regime that is not an export under [[RFC-0003:C-CBS-IBS-EXPORTS]]; a delivery to a Brazilian company authorized to run a duty-free shop MUST be an immune export. The CBS and IBS on the supply of goods for use or consumption on board aircraft only in international traffic bound abroad, delivered in a customs primary zone or a bonded organized port area, MUST be suspended until the export customs clearance is formalized, when that supply MUST be an export. A suspension under a special customs regime MUST convert into zero rate when the goods are destroyed under customs … (continua na RFC; cláusulas: C-CUSTOMS-REGIMES ¶1)",
+   "sublabel": "free shop ou consumo a bordo"
+  },
+  {
+   "id": "s_fre",
+   "lane": "ad",
+   "col": 5,
+   "type": "backend",
+   "label": "Suspensão",
+   "explanation": "[C-CUSTOMS-REGIMES ¶1] The CBS and IBS on the import of tangible goods MUST be suspended while the goods are under a special customs regime of transit, of warehousing, of temporary stay in or temporary exit from Brazil, or of inward processing (aperfeiçoamento, which includes Recof), as the customs law governs each regime. Goods admitted to the certified customs warehouse regime MUST instead be treated as exported. The CBS and IBS on the import of goods under the duty-free shop regime MUST also be suspended, and so MUST those on a domestic acquisition under that regime that is not an export under [[RFC-0003:C-CBS-IBS-EXPORTS]]; a delivery to a Brazilian company authorized to run a duty-free shop MUST be an immune export. The CBS and IBS on the supply of goods for use or consumption on board aircraft only in international traffic bound abroad, delivered in a customs primary zone or a bonded organized port area, MUST be suspended until the export customs clearance is formalized, when that supply MUST be an export. A suspension under a special customs regime MUST convert into zero rate when the goods are … (continua na RFC; cláusulas: C-CUSTOMS-REGIMES ¶1, C-CUSTOMS-REGIMES ¶7)",
+   "sublabel": "exportado ao sair do país",
+   "yOffset": -110
+  },
+  {
+   "id": "q_cmb",
+   "lane": "ad",
+   "col": 5,
+   "type": "security",
+   "label": "Combustível de aeronave?",
+   "explanation": "[C-CUSTOMS-REGIMES ¶6] The supply of fuel or lubricant to aircraft in international traffic bound abroad, delivered only in a customs primary zone or a bonded organized port area, MUST be treated as an export once the export customs clearance is formalized.",
+   "sublabel": "tráfego internacional",
+   "yOffset": 110
+  },
+  {
+   "id": "x_cmb",
+   "lane": "ad",
+   "col": 5,
+   "type": "external",
+   "label": "Fluxo de exportação",
+   "explanation": "[C-CUSTOMS-REGIMES ¶6] The supply of fuel or lubricant to aircraft in international traffic bound abroad, delivered only in a customs primary zone or a bonded organized port area, MUST be treated as an export once the export customs clearance is formalized.",
+   "sublabel": "após o despacho",
+   "yOffset": 220,
+   "drilldowns": [
+    {
+     "href": "exportacao.html",
+     "label": "Fluxo de exportação"
+    }
+   ]
+  },
+  {
+   "id": "q_tmp",
+   "lane": "ad",
+   "col": 4,
+   "type": "security",
+   "label": "Admissão temporária?",
+   "explanation": "[C-CUSTOMS-REGIMES ¶2] For goods admitted temporarily for economic use, the suspension MUST be partial: the CBS and IBS MUST be paid in proportion to the time the goods stay in Brazil, at the percentage the law sets for each day of the period granted, applied to the CBS and IBS originally due, and corrected by the Selic rate from the date they were due when paid later. The proportional payment MUST NOT apply: until the date the law sets, to goods listed in the regulation for oil and natural gas exploration, development and production staying temporarily in Brazil, nor to goods listed in the regulation for liquefied natural gas transport, handling, transfer, storage or regasification; and, while the Zona Franca de Manaus lasts, to goods imported temporarily for economic use by companies under its regime while they stay in it, which MUST have full suspension. In the temporary import of aircraft, their parts and engines by a regular-regime taxpayer under a leasing contract, CBS and IBS MUST NOT be paid on the import, and the lease payments MUST be taxed as the financial services regime provides for imports.",
+   "sublabel": "para utilização econômica",
+   "yOffset": 110
+  },
+  {
+   "id": "s_tmp",
+   "lane": "ad",
+   "col": 4,
+   "type": "backend",
+   "label": "Suspensão parcial",
+   "explanation": "[C-CUSTOMS-REGIMES ¶2] For goods admitted temporarily for economic use, the suspension MUST be partial: the CBS and IBS MUST be paid in proportion to the time the goods stay in Brazil, at the percentage the law sets for each day of the period granted, applied to the CBS and IBS originally due, and corrected by the Selic rate from the date they were due when paid later. The proportional payment MUST NOT apply: until the date the law sets, to goods listed in the regulation for oil and natural gas exploration, development and production staying temporarily in Brazil, nor to goods listed in the regulation for liquefied natural gas transport, handling, transfer, storage or regasification; and, while the Zona Franca de Manaus lasts, to goods imported temporarily for economic use by companies under its regime while they stay in it, which MUST have full suspension. In the temporary import of aircraft, their parts and engines by a regular-regime taxpayer under a leasing contract, CBS and IBS MUST NOT be paid on the import, and the lease payments MUST be taxed as the financial services regime provides for imports.",
+   "sublabel": "paga por dia de permanência",
+   "yOffset": 220
+  },
+  {
+   "id": "q_ape",
+   "lane": "ad",
+   "col": 3,
+   "type": "security",
+   "label": "Aperfeiçoamento?",
+   "explanation": "[C-CUSTOMS-REGIMES ¶3] Under Recof and under drawback in its suspension mode, the suspension MUST cover imported and domestically acquired goods; under drawback it MUST NOT cover energy with economic value or fuels, and MUST depend on the beneficiary itself exporting the resulting product. A beneficiary of an inward processing regime MUST pay the suspended CBS and IBS on goods that, while the regime lasts, are not used or consumed in producing the exported final goods, are used against the concession act, or go to the domestic market as imported or acquired or incorporated into the final goods; under drawback, late-payment additions MUST apply when they go to the domestic market later than the period the law sets after the export deadline. The exemption and refund modes of drawback MUST NOT apply to CBS and IBS. Goods bound abroad placed under customs transit or the other regimes the regulation lists MUST keep the treatment of [[RFC-0003:C-CBS-IBS-EXPORTS]], and goods placed under the customs warehouse regime for use or consumption in producing goods to be exported MUST have the CBS and IBS suspended.",
+   "sublabel": "drawback ou Recof",
+   "yOffset": 110
+  },
+  {
+   "id": "s_ape",
+   "lane": "ad",
+   "col": 3,
+   "type": "backend",
+   "label": "Suspensão",
+   "explanation": "[C-CUSTOMS-REGIMES ¶3] Under Recof and under drawback in its suspension mode, the suspension MUST cover imported and domestically acquired goods; under drawback it MUST NOT cover energy with economic value or fuels, and MUST depend on the beneficiary itself exporting the resulting product. A beneficiary of an inward processing regime MUST pay the suspended CBS and IBS on goods that, while the regime lasts, are not used or consumed in producing the exported final goods, are used against the concession act, or go to the domestic market as imported or acquired or incorporated into the final goods; under drawback, late-payment additions MUST apply when they go to the domestic market later than the period the law sets after the export deadline. The exemption and refund modes of drawback MUST NOT apply to CBS and IBS. Goods bound abroad placed under customs transit or the other regimes the regulation lists MUST keep the treatment of [[RFC-0003:C-CBS-IBS-EXPORTS]], and goods placed under the customs warehouse regime for use or consumption in producing goods to be exported MUST have the CBS and IBS suspended.",
+   "sublabel": "paga se não exportar",
+   "yOffset": 220
+  },
+  {
+   "id": "q_out",
+   "lane": "ad",
+   "col": 2,
+   "type": "security",
+   "label": "Saída temporária?",
+   "explanation": "[C-CUSTOMS-REGIMES ¶4] When national or nationalized goods leave Brazil temporarily for transformation, processing, improvement or assembly, the CBS and IBS on their return MUST be the difference between the CBS and IBS on the resulting product and those that would be due on the same date on the goods sent out if they were imported from the country where the operation took place. When they leave for repair or restoration, the CBS and IBS on their return MUST be calculated on the value of the goods and services used in it.",
+   "sublabel": "volta após operação",
+   "yOffset": 110
+  },
+  {
+   "id": "s_out",
+   "lane": "ad",
+   "col": 2,
+   "type": "backend",
+   "label": "Imposto no retorno",
+   "explanation": "[C-CUSTOMS-REGIMES ¶4] When national or nationalized goods leave Brazil temporarily for transformation, processing, improvement or assembly, the CBS and IBS on their return MUST be the difference between the CBS and IBS on the resulting product and those that would be due on the same date on the goods sent out if they were imported from the country where the operation took place. When they leave for repair or restoration, the CBS and IBS on their return MUST be calculated on the value of the goods and services used in it.",
+   "sublabel": "diferença ou valor do reparo",
+   "yOffset": 220
+  },
+  {
+   "id": "s_def",
+   "lane": "ad",
+   "col": 1,
+   "type": "backend",
+   "label": "Suspensão no regime",
+   "explanation": "[C-CUSTOMS-REGIMES ¶1] The CBS and IBS on the import of tangible goods MUST be suspended while the goods are under a special customs regime of transit, of warehousing, of temporary stay in or temporary exit from Brazil, or of inward processing (aperfeiçoamento, which includes Recof), as the customs law governs each regime. Goods admitted to the certified customs warehouse regime MUST instead be treated as exported. The CBS and IBS on the import of goods under the duty-free shop regime MUST also be suspended, and so MUST those on a domestic acquisition under that regime that is not an export under [[RFC-0003:C-CBS-IBS-EXPORTS]]; a delivery to a Brazilian company authorized to run a duty-free shop MUST be an immune export. The CBS and IBS on the supply of goods for use or consumption on board aircraft only in international traffic bound abroad, delivered in a customs primary zone or a bonded organized port area, MUST be suspended until the export customs clearance is formalized, when that supply MUST be an export. A suspension under a special customs regime MUST convert into zero rate when the goods are … (continua na RFC; cláusulas: C-CUSTOMS-REGIMES ¶1, C-CUSTOMS-REGIMES ¶7)",
+   "sublabel": "trânsito, depósito, permanência",
+   "yOffset": 110
+  },
+  {
+   "id": "f1",
+   "lane": "ad",
+   "col": 1,
+   "type": "frontend",
+   "label": "Fim",
+   "explanation": "[C-CUSTOMS-REGIMES ¶7] When a beneficiary does not comply with a special customs regime, including when the goods are destroyed, perish, deteriorate, or are stolen, robbed or lost, except where this RFC provides otherwise, the suspended CBS and IBS MUST be due with late-payment additions from the release of the admission declaration or the export registration. Where destruction ends the regime, its residue, if economically usable, MUST be cleared for consumption as if imported in its current state, paying CBS and IBS, or re-exported. Goods sold under the duty-free shop regime to a traveller through a customs port or airport MUST be exported when the traveller leaves Brazil, and MUST be taxed when the traveller enters Brazil, except where [[RFC-0003:C-DIPLOMATIC]] applies; goods sold to a traveller crossing by land MUST be taxed, with the same exception. The beneficiary of goods admitted under the certified customs warehouse regime that are not actually shipped abroad or taken across the border MUST pay the CBS and IBS of their supply with late-payment additions from its taxable event, except goods delivered for incorporation … (continua na RFC; cláusulas: C-CUSTOMS-REGIMES ¶7)",
+   "yOffset": 220
+  },
+  {
+   "id": "f_fre",
+   "lane": "ad",
+   "col": 5,
+   "type": "frontend",
+   "label": "Fim",
+   "explanation": "[C-CUSTOMS-REGIMES ¶7] When a beneficiary does not comply with a special customs regime, including when the goods are destroyed, perish, deteriorate, or are stolen, robbed or lost, except where this RFC provides otherwise, the suspended CBS and IBS MUST be due with late-payment additions from the release of the admission declaration or the export registration. Where destruction ends the regime, its residue, if economically usable, MUST be cleared for consumption as if imported in its current state, paying CBS and IBS, or re-exported. Goods sold under the duty-free shop regime to a traveller through a customs port or airport MUST be exported when the traveller leaves Brazil, and MUST be taxed when the traveller enters Brazil, except where [[RFC-0003:C-DIPLOMATIC]] applies; goods sold to a traveller crossing by land MUST be taxed, with the same exception. The beneficiary of goods admitted under the certified customs warehouse regime that are not actually shipped abroad or taken across the border MUST pay the CBS and IBS of their supply with late-payment additions from its taxable event, except goods delivered for incorporation … (continua na RFC; cláusulas: C-CUSTOMS-REGIMES ¶7)",
+   "yOffset": -220
+  },
+  {
+   "id": "c_tmp",
+   "lane": "ad",
+   "col": 4,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-CUSTOMS-REGIMES ¶2] For goods admitted temporarily for economic use, the suspension MUST be partial: the CBS and IBS MUST be paid in proportion to the time the goods stay in Brazil, at the percentage the law sets for each day of the period granted, applied to the CBS and IBS originally due, and corrected by the Selic rate from the date they were due when paid later. The proportional payment MUST NOT apply: until the date the law sets, to goods listed in the regulation for oil and natural gas exploration, development and production staying temporarily in Brazil, nor to goods listed in the regulation for liquefied natural gas transport, handling, transfer, storage or regasification; and, while the Zona Franca de Manaus lasts, to goods imported temporarily for economic use by companies under its regime while they stay in it, which MUST have full suspension. In the temporary import of aircraft, their parts and engines by a regular-regime taxpayer under a leasing contract, CBS and IBS MUST NOT be paid on the import, and the lease payments MUST be taxed as the financial services regime provides for imports.",
+   "sublabel": "Fluxo do regime regular",
+   "yOffset": 330,
+   "drilldowns": [
+    {
+     "href": "regular.html",
+     "label": "Fluxo do regime regular"
+    }
+   ]
+  },
+  {
+   "id": "f_ape",
+   "lane": "ad",
+   "col": 3,
+   "type": "frontend",
+   "label": "Fim",
+   "explanation": "[C-CUSTOMS-REGIMES ¶3] Under Recof and under drawback in its suspension mode, the suspension MUST cover imported and domestically acquired goods; under drawback it MUST NOT cover energy with economic value or fuels, and MUST depend on the beneficiary itself exporting the resulting product. A beneficiary of an inward processing regime MUST pay the suspended CBS and IBS on goods that, while the regime lasts, are not used or consumed in producing the exported final goods, are used against the concession act, or go to the domestic market as imported or acquired or incorporated into the final goods; under drawback, late-payment additions MUST apply when they go to the domestic market later than the period the law sets after the export deadline. The exemption and refund modes of drawback MUST NOT apply to CBS and IBS. Goods bound abroad placed under customs transit or the other regimes the regulation lists MUST keep the treatment of [[RFC-0003:C-CBS-IBS-EXPORTS]], and goods placed under the customs warehouse regime for use or consumption in producing goods to be exported MUST have the CBS and IBS suspended.",
+   "yOffset": 330
+  },
+  {
+   "id": "c_out",
+   "lane": "ad",
+   "col": 2,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-CUSTOMS-REGIMES ¶4] When national or nationalized goods leave Brazil temporarily for transformation, processing, improvement or assembly, the CBS and IBS on their return MUST be the difference between the CBS and IBS on the resulting product and those that would be due on the same date on the goods sent out if they were imported from the country where the operation took place. When they leave for repair or restoration, the CBS and IBS on their return MUST be calculated on the value of the goods and services used in it.",
+   "sublabel": "Fluxo do regime regular",
+   "yOffset": 330,
+   "drilldowns": [
+    {
+     "href": "regular.html",
+     "label": "Fluxo do regime regular"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "q_rep",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "q_rep",
+   "to": "q_bag",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e2",
+   "from": "q_bag",
+   "to": "q_rem",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e3",
+   "from": "q_rem",
+   "to": "q_cdc",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "q_cdc",
+   "to": "q_fre",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e5",
+   "from": "q_fre",
+   "to": "q_cmb",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e6",
+   "from": "q_rep",
+   "to": "x_rep",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e7",
+   "from": "q_bag",
+   "to": "r_ise",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e8",
+   "from": "q_rem",
+   "to": "q_pf",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e9",
+   "from": "q_pf",
+   "to": "r_ise",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e10",
+   "from": "q_pf",
+   "to": "x_imp",
+   "label": "não",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e11",
+   "from": "q_cdc",
+   "to": "x_cdc",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e12",
+   "from": "q_fre",
+   "to": "s_fre",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e13",
+   "from": "q_cmb",
+   "to": "x_cmb",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e14",
+   "from": "q_cmb",
+   "to": "q_tmp",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e15",
+   "from": "q_tmp",
+   "to": "s_tmp",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e16",
+   "from": "q_tmp",
+   "to": "q_ape",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e17",
+   "from": "q_ape",
+   "to": "s_ape",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e18",
+   "from": "q_ape",
+   "to": "q_out",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e19",
+   "from": "q_out",
+   "to": "s_out",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e20",
+   "from": "q_out",
+   "to": "s_def",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e21",
+   "from": "s_def",
+   "to": "f1",
+   "role": "main"
+  },
+  {
+   "id": "e22",
+   "from": "s_fre",
+   "to": "f_fre",
+   "role": "main"
+  },
+  {
+   "id": "e23",
+   "from": "s_tmp",
+   "to": "c_tmp",
+   "role": "main"
+  },
+  {
+   "id": "e24",
+   "from": "s_ape",
+   "to": "f_ape",
+   "role": "main"
+  },
+  {
+   "id": "e25",
+   "from": "s_out",
+   "to": "c_out",
+   "role": "main"
+  }
+ ]
+}
