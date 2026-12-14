@@ -108,7 +108,13 @@
    "type": "external",
    "label": "Fluxo de combustíveis",
    "explanation": "[C-FUELS ¶1] CBS and IBS MUST be levied only once on operations with the following fuels, even when started abroad and whatever their purpose: gasoline and its streams; anhydrous fuel ethanol (EAC); diesel oil and its streams; biodiesel (B100); liquefied petroleum gas, including that derived from natural gas; hydrated fuel ethanol (EHC); aviation kerosene; fuel oil; processed natural gas; biomethane; vehicular natural gas; and the other fuels the ANP specifies and authorizes that an act of the IBS managing committee and the União lists. B100 produced from raw material acquired from family farming MUST take the CBS rate the União's act sets for it, when one is set. Streams MUST be the liquid hydrocarbons derived from petroleum or natural gas used in mechanical blending to produce gasoline or diesel under the ANP's norms. The start of this regime for processed natural gas, biomethane and vehicular natural gas MUST be fiscal data, since an act may postpone it. The non-fuel liquid hydrocarbons derived from petroleum or natural gas, naphtha included, acquired as inputs by petrochemical plants authorized by the ANP MUST have CBS and IBS … (continua na RFC)",
-   "yOffset": 110
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "combustiveis.html",
+     "label": "Fluxo de combustíveis"
+    }
+   ]
   },
   {
    "id": "x3",
