@@ -1,0 +1,177 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · Fluxo do tratamento do item",
+  "locale": "pt-BR",
+  "quality_profile": "showcase",
+  "output": ".archify/rfc-0003-flows/pt-br/tratamento.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "tr",
+   "label": "Tratamento de CBS e IBS do item"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "q1",
+  "q2",
+  "q3",
+  "e1"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "tr",
+   "col": 0,
+   "type": "frontend",
+   "label": "Início",
+   "explanation": "[C-CLASSIFICATION ¶2] The classification MUST determine the treatment of the item: its kind of rate, its rate reductions, deferral, presumed credits, and whether the buyer may take credit. A classification whose entry in the national table restricts it to listed NCM or NBS codes MUST be refused for an item whose NCM or NBS is not among them.",
+   "sublabel": "item com CBS e IBS, regime regular",
+   "drilldowns": [
+    {
+     "href": "cbs-ibs.html",
+     "label": "Fluxo de CBS e IBS"
+    }
+   ]
+  },
+  {
+   "id": "q1",
+   "lane": "tr",
+   "col": 1,
+   "type": "security",
+   "label": "Regime específico?",
+   "explanation": "[C-SPECIFIC-COMMON ¶3] Operations, imports and exports of suppliers under a specific regime that the regime does not cover MUST follow the general rules, and so MUST every matter a specific regime does not expressly govern. Financial services and health plans acquired by the União, the States, the Distrito Federal and the municipalities MUST follow the rules of [[RFC-0003:C-GOVERNMENT-PURCHASES]] for acquisitions by the direct administration, autarchies and public foundations.",
+   "sublabel": "imóveis, combustíveis, financeiro…"
+  },
+  {
+   "id": "q2",
+   "lane": "tr",
+   "col": 2,
+   "type": "security",
+   "label": "ZFM ou ALC?",
+   "explanation": "[C-ZFM ¶1] The rules of this clause MUST apply only until the end date the Constitution sets for the Zona Franca de Manaus (ZFM), and only to taxpayers authorized by Suframa: by specific registration, or, for an incentivized industry, by specific registration and an approved technical-economic project. They MUST NOT apply to arms and ammunition, tobacco and its products, alcoholic beverages, passenger cars, oil, lubricants and fuels derived from oil (except the internal sales to the ZFM of the refinery located there that meets its basic production process), or perfumery and cosmetics of NCM positions 3303 to 3307 (except those intended only for consumption in the ZFM or made from regional fauna and flora under a basic production process). Operations between related parties MUST use the market value. The incentives MUST NOT apply while the taxpayer's Suframa registration is blocked or its incentive suspended, nor after it is cancelled. The internal sales of the refinery located in the ZFM MUST be a separate item of the result, and excluded oil products entering that refinery, imports included, MUST NOT get the treatment of this … (continua na RFC)",
+   "sublabel": "operação com benefício da Suframa"
+  },
+  {
+   "id": "q3",
+   "lane": "tr",
+   "col": 3,
+   "type": "security",
+   "label": "Regime diferenciado?",
+   "explanation": "[C-DIFFERENTIATED-GENERAL ¶1-3] The rate reductions and presumed credits of the differentiated regimes MUST be uniform across Brazil and MUST apply to each entity's standard rate, as [[RFC-0003:C-CBS-IBS-RATES]] specifies. They MUST apply to imports of the same goods and services when their own requirements are met, except as [[RFC-0003:C-CBS-IBS-IMPORTS]] provides for international parcels under the simplified taxation regime. A presumed credit of a differentiated regime MUST be taken only when the buyer has issued the electronic document of the acquisition identifying the supplier, and has actually paid the supplier. The goods and services of a differentiated regime that the law lists by NCM or NBS MUST be identified by those codes, through the classification of [[RFC-0003:C-CLASSIFICATION]]; a condition the law adds to the code, such as a registration with a public body or the kind of buyer, MUST be a fact required for the reduction, and the reduction MUST NOT apply when that fact is missing.",
+   "sublabel": "redução, alíquota zero, crédito presumido"
+  },
+  {
+   "id": "e1",
+   "lane": "tr",
+   "col": 4,
+   "type": "external",
+   "label": "Cálculo geral",
+   "explanation": "[C-CBS-IBS-PLACE ¶1] The place of the operation MUST be determined as LC 214/2025 art. 11 provides, and the IBS rates MUST be those of the UF and the municipality of that place, or of the Distrito Federal when the place is there. [C-CBS-IBS-BASE ¶1] The CBS and IBS base MUST be the value of the operation: the whole amount the supplier charges on any account, including adjustment surcharges, interest, fines and charges, conditional discounts, freight charged as part of the value when the supplier carries the goods or has them carried on its behalf, taxes, public prices and tariffs levied on the operation or borne by the supplier (IS included), and any other amount charged or received as part of the value, such as insurance and fees. [C-CBS-IBS-RATES ¶1] The CBS rate MUST be the rate of the União, and the IBS rate the sum of the rate of the UF and the rate of the municipality of the place of the operation. In the Distrito Federal both IBS rates MUST be those of the Distrito Federal, and in Fernando de Noronha the municipal rate MUST be that of the State of Pernambuco. Each rate MUST be the standard rate the entity set by its own law, … (continua na RFC)",
+   "sublabel": "local, base, alíquota, créditos"
+  },
+  {
+   "id": "x1",
+   "lane": "tr",
+   "col": 1,
+   "type": "external",
+   "label": "Fluxo do regime específico",
+   "explanation": "[C-SPECIFIC-COMMON ¶3] Operations, imports and exports of suppliers under a specific regime that the regime does not cover MUST follow the general rules, and so MUST every matter a specific regime does not expressly govern. Financial services and health plans acquired by the União, the States, the Distrito Federal and the municipalities MUST follow the rules of [[RFC-0003:C-GOVERNMENT-PURCHASES]] for acquisitions by the direct administration, autarchies and public foundations.",
+   "sublabel": "regras gerais no que faltar",
+   "yOffset": 110
+  },
+  {
+   "id": "b2",
+   "lane": "tr",
+   "col": 2,
+   "type": "backend",
+   "label": "Benefícios da ZFM ou ALC",
+   "explanation": "[C-ZFM ¶1] The rules of this clause MUST apply only until the end date the Constitution sets for the Zona Franca de Manaus (ZFM), and only to taxpayers authorized by Suframa: by specific registration, or, for an incentivized industry, by specific registration and an approved technical-economic project. They MUST NOT apply to arms and ammunition, tobacco and its products, alcoholic beverages, passenger cars, oil, lubricants and fuels derived from oil (except the internal sales to the ZFM of the refinery located there that meets its basic production process), or perfumery and cosmetics of NCM positions 3303 to 3307 (except those intended only for consumption in the ZFM or made from regional fauna and flora under a basic production process). Operations between related parties MUST use the market value. The incentives MUST NOT apply while the taxpayer's Suframa registration is blocked or its incentive suspended, nor after it is cancelled. The internal sales of the refinery located in the ZFM MUST be a separate item of the result, and excluded oil products entering that refinery, imports included, MUST NOT get the treatment of this … (continua na RFC)",
+   "sublabel": "alíquota zero, crédito presumido",
+   "yOffset": 110
+  },
+  {
+   "id": "b3",
+   "lane": "tr",
+   "col": 3,
+   "type": "backend",
+   "label": "Redução do regime",
+   "explanation": "[C-DIFFERENTIATED-GENERAL ¶1-3] The rate reductions and presumed credits of the differentiated regimes MUST be uniform across Brazil and MUST apply to each entity's standard rate, as [[RFC-0003:C-CBS-IBS-RATES]] specifies. They MUST apply to imports of the same goods and services when their own requirements are met, except as [[RFC-0003:C-CBS-IBS-IMPORTS]] provides for international parcels under the simplified taxation regime. A presumed credit of a differentiated regime MUST be taken only when the buyer has issued the electronic document of the acquisition identifying the supplier, and has actually paid the supplier. The goods and services of a differentiated regime that the law lists by NCM or NBS MUST be identified by those codes, through the classification of [[RFC-0003:C-CLASSIFICATION]]; a condition the law adds to the code, such as a registration with a public body or the kind of buyer, MUST be a fact required for the reduction, and the reduction MUST NOT apply when that fact is missing.",
+   "sublabel": "sobre a alíquota padrão",
+   "yOffset": -110
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "q1",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "q1",
+   "to": "q2",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e2",
+   "from": "q2",
+   "to": "q3",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e3",
+   "from": "q3",
+   "to": "e1",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "q1",
+   "to": "x1",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e5",
+   "from": "q2",
+   "to": "b2",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e6",
+   "from": "b2",
+   "to": "q3",
+   "role": "main",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e7",
+   "from": "q3",
+   "to": "b3",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e8",
+   "from": "b3",
+   "to": "e1",
+   "role": "main",
+   "toSide": "top"
+  }
+ ]
+}

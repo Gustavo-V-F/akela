@@ -48,7 +48,13 @@
    "type": "backend",
    "label": "CBS e IBS",
    "explanation": "[C-CBS-IBS-INCIDENCE ¶1] CBS and IBS MUST be calculated on every onerous operation with goods or services, that is, every supply with consideration, including sale, exchange, giving in payment and any other disposal, lease, licensing, concession, assignment, onerous loan, donation with consideration for the donor, onerous creation of rights in rem, leasing and the provision of services. Operations with goods cover movable and immovable, tangible and intangible goods, rights included, and their lease and temporary assignment; energy with economic value counts as a tangible good; every other operation is an operation with services. An operation of a taxpayer MUST be taxed whatever its legal form, its validity or its profit, including operations with non-current assets and operations outside the taxpayer's usual activity. The acquisitions and supplies of an individual taxpayer that are unrelated to the individual's economic activity MUST follow the rules for non-taxpayers. [C-SPECIFIC-COMMON ¶1] The settlement of the financial services, health plan and prognostic contest regimes MUST be monthly. When the base of one of these regimes … (continua na RFC)",
-   "sublabel": "gerais ou de regime específico"
+   "sublabel": "gerais ou de regime específico",
+   "drilldowns": [
+    {
+     "href": "cbs-ibs.html",
+     "label": "Fluxo de CBS e IBS"
+    }
+   ]
   },
   {
    "id": "q2",
@@ -110,6 +116,15 @@
    "explanation": "[C-IRPJ-CSLL-REGIMES ¶1] A legal entity outside Simples Nacional MUST calculate IRPJ and CSLL under Lucro Real, Lucro Presumido or Lucro Arbitrado. Lucro Real MUST apply to the entities the law obliges, such as those whose revenue exceeds the limit the law sets, financial institutions, those with profits, income or capital gains from abroad and those enjoying benefits the law conditions on it; the others MAY opt for Lucro Presumido by paying the first quota of the tax due for the first quarter, the option holding for the whole calendar year. Lucro Arbitrado MUST apply when the authority arbitrates the profit, and the taxpayer MAY opt for it, knowing its gross revenue, in the cases the law allows.",
    "sublabel": "Lucro Real, Presumido ou Arbitrado",
    "yOffset": -220
+  },
+  {
+   "id": "fim",
+   "lane": "reg",
+   "col": 5,
+   "type": "frontend",
+   "label": "Fim",
+   "explanation": "[C-IRPJ-CSLL-REGIMES ¶1] A legal entity outside Simples Nacional MUST calculate IRPJ and CSLL under Lucro Real, Lucro Presumido or Lucro Arbitrado. Lucro Real MUST apply to the entities the law obliges, such as those whose revenue exceeds the limit the law sets, financial institutions, those with profits, income or capital gains from abroad and those enjoying benefits the law conditions on it; the others MAY opt for Lucro Presumido by paying the first quota of the tax due for the first quarter, the option holding for the whole calendar year. Lucro Arbitrado MUST apply when the authority arbitrates the profit, and the taxpayer MAY opt for it, knowing its gross revenue, in the cases the law allows.",
+   "yOffset": -330
   },
   {
    "id": "b2",
@@ -192,6 +207,12 @@
   },
   {
    "id": "e7",
+   "from": "e1",
+   "to": "fim",
+   "role": "main"
+  },
+  {
+   "id": "e8",
    "from": "q5",
    "to": "e1",
    "label": "não",
@@ -201,7 +222,7 @@
    "toSide": "right"
   },
   {
-   "id": "e8",
+   "id": "e9",
    "from": "q2",
    "to": "b2",
    "label": "sim",
@@ -209,14 +230,14 @@
    "variant": "dashed"
   },
   {
-   "id": "e9",
+   "id": "e10",
    "from": "b2",
    "to": "q3",
    "role": "main",
    "toSide": "bottom"
   },
   {
-   "id": "e10",
+   "id": "e11",
    "from": "q3",
    "to": "b3",
    "label": "sim",
@@ -224,14 +245,14 @@
    "variant": "dashed"
   },
   {
-   "id": "e11",
+   "id": "e12",
    "from": "b3",
    "to": "q4",
    "role": "main",
    "toSide": "top"
   },
   {
-   "id": "e12",
+   "id": "e13",
    "from": "q4",
    "to": "b4",
    "label": "sim",
@@ -239,7 +260,7 @@
    "variant": "dashed"
   },
   {
-   "id": "e13",
+   "id": "e14",
    "from": "b4",
    "to": "q5",
    "role": "main",

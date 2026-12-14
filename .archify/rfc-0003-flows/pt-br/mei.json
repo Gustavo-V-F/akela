@@ -99,22 +99,37 @@
   {
    "id": "e1",
    "lane": "mei",
-   "col": 1,
-   "type": "database",
+   "col": 2,
+   "type": "backend",
    "label": "DAS do Simples no excesso",
    "explanation": "[C-MEI ¶2] When its revenue exceeds the MEI limit by no more than the percentage the law sets, it MUST pay the single payment of [[RFC-0003:C-SIMPLES-CALCULATION]] on the excess and leave MEI from the next calendar year; when the excess is larger, it MUST pay that single payment on its whole revenue, retroactively to the start of the year or of its activities. [C-SIMPLES-CALCULATION ¶1] The single monthly payment (DAS) MUST be, for each activity, the month's gross revenue from that activity multiplied by its effective rate: the nominal rate of the bracket of the gross revenue of the twelve months before the month calculated (RBT12) in that activity's annex applied to RBT12, minus that bracket's deduction, divided by RBT12. In the first month of activity, RBT12 MUST be the month's revenue times twelve and, in the following months until twelve months of activity, the average monthly revenue of the months of activity before the month calculated, times twelve. The annex MUST be Annex I for trading, Annex II for industry, and Annex III, IV or V for services as the law classifies them, the services the law lists going to Annex III when … (continua na RFC)",
    "sublabel": "sai do MEI no ano seguinte",
-   "yOffset": 220
+   "yOffset": 110
   },
   {
    "id": "e2",
    "lane": "mei",
-   "col": 2,
-   "type": "database",
-   "label": "DAS do Simples sobre tudo",
+   "col": 1,
+   "type": "external",
+   "label": "Fluxo do Simples",
    "explanation": "[C-MEI ¶2] When its revenue exceeds the MEI limit by no more than the percentage the law sets, it MUST pay the single payment of [[RFC-0003:C-SIMPLES-CALCULATION]] on the excess and leave MEI from the next calendar year; when the excess is larger, it MUST pay that single payment on its whole revenue, retroactively to the start of the year or of its activities. [C-SIMPLES-CALCULATION ¶1] The single monthly payment (DAS) MUST be, for each activity, the month's gross revenue from that activity multiplied by its effective rate: the nominal rate of the bracket of the gross revenue of the twelve months before the month calculated (RBT12) in that activity's annex applied to RBT12, minus that bracket's deduction, divided by RBT12. In the first month of activity, RBT12 MUST be the month's revenue times twelve and, in the following months until twelve months of activity, the average monthly revenue of the months of activity before the month calculated, times twelve. The annex MUST be Annex I for trading, Annex II for industry, and Annex III, IV or V for services as the law classifies them, the services the law lists going to Annex III when … (continua na RFC)",
-   "sublabel": "retroativo ao início do ano",
-   "yOffset": 220
+   "sublabel": "DAS retroativo sobre tudo",
+   "yOffset": 220,
+   "drilldowns": [
+    {
+     "href": "simples.html",
+     "label": "Fluxo do Simples"
+    }
+   ]
+  },
+  {
+   "id": "fim",
+   "lane": "mei",
+   "col": 5,
+   "type": "frontend",
+   "label": "Fim",
+   "explanation": "[C-MEI ¶1] An individual entrepreneur whose gross revenue in the calendar year does not exceed the MEI limit the law sets, proportional to the months of activity in the year it starts, who carries on only the activities the CGSN allows, has at most the number of employees the law allows and has opted for MEI, MUST pay a fixed monthly amount made of the social security contribution, at the percentage of the minimum wage the law sets or the higher percentage it sets for the MEI autonomous cargo carrier, and of the ICMS, ISS, IBS and CBS amounts the law sets for its activities, as effective-dated data. It MUST NOT calculate those taxes per operation, but MUST pay outside the fixed amount the taxes [[RFC-0003:C-SIMPLES-OUTSIDE]] places there, such as on imports. For an employee, it MUST pay the employer contribution at the percentage the law sets on the wage and withhold the employee's contribution.",
+   "yOffset": 110
   },
   {
    "id": "p1",
@@ -189,6 +204,12 @@
   },
   {
    "id": "e7",
+   "from": "e1",
+   "to": "m2",
+   "role": "main"
+  },
+  {
+   "id": "e8",
    "from": "q1",
    "to": "e2",
    "label": "não",
@@ -196,7 +217,13 @@
    "variant": "dashed"
   },
   {
-   "id": "e8",
+   "id": "e9",
+   "from": "m5",
+   "to": "fim",
+   "role": "main"
+  },
+  {
+   "id": "e10",
    "from": "m3",
    "to": "p1",
    "label": "sim",
@@ -204,14 +231,14 @@
    "variant": "dashed"
   },
   {
-   "id": "e9",
+   "id": "e11",
    "from": "p1",
    "to": "m4",
    "role": "main",
    "toSide": "bottom"
   },
   {
-   "id": "e10",
+   "id": "e12",
    "from": "m4",
    "to": "f1",
    "label": "sim",
@@ -219,7 +246,7 @@
    "variant": "dashed"
   },
   {
-   "id": "e11",
+   "id": "e13",
    "from": "f1",
    "to": "m5",
    "role": "main",

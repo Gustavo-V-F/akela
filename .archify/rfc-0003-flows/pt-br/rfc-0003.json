@@ -79,11 +79,20 @@
    "id": "ax",
    "lane": "reg",
    "col": 1,
-   "type": "external",
+   "type": "database",
    "label": "Antes de 2027",
    "explanation": "[C-EFFECTIVE-DATING ¶3] A calculation whose taxable event date falls before 2027-01-01 MUST be refused, with a message saying that the date is not supported, except the PIS/Pasep and Cofins of [[RFC-0003:C-PIS-COFINS-RECEIPTS]], whose fiscal data valid on that taxable event date MUST be available.",
    "sublabel": "fora deste cálculo",
    "yOffset": 160
+  },
+  {
+   "id": "fim",
+   "lane": "reg",
+   "col": 1,
+   "type": "frontend",
+   "label": "Fim",
+   "explanation": "[C-SCOPE ¶1] This RFC specifies how Akela's Brazil fiscal module calculates the taxes of a taxpayer from the facts its activity provides: which taxes and contributions apply, and the base, rate and amount of each, for every taxable event on or after 2027-01-01, and for the PIS/Pasep and Cofins due from that date on earlier taxable events ([[RFC-0003:C-PIS-COFINS-RECEIPTS]]).",
+   "yOffset": 270
   },
   {
    "id": "m2",
@@ -154,6 +163,12 @@
   },
   {
    "id": "e5",
+   "from": "ax",
+   "to": "fim",
+   "role": "main"
+  },
+  {
+   "id": "e6",
    "from": "q1",
    "to": "m2",
    "label": "sim",
@@ -161,7 +176,7 @@
    "variant": "dashed"
   },
   {
-   "id": "e6",
+   "id": "e7",
    "from": "q2",
    "to": "n2",
    "label": "sim",
