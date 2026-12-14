@@ -1,0 +1,261 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · Fluxo de serviços e bens imateriais importados",
+  "locale": "pt-BR",
+  "quality_profile": "showcase",
+  "output": ".archify/rfc-0003-flows/pt-br/importacao-servicos.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "is",
+   "label": "CBS e IBS na importação de serviços e bens imateriais"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "q1",
+  "q2",
+  "q3",
+  "b1",
+  "a1"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "is",
+   "col": 0,
+   "type": "frontend",
+   "label": "Início",
+   "explanation": "[C-CBS-IBS-IMPORTS ¶1-2] CBS and IBS MUST be calculated on every import of goods or services, by any person or entity, registered or not, whatever its purpose. Except where this clause or a specific regime provides otherwise, imports MUST follow the rules for onerous operations. An import of a service or an intangible good, rights included, MUST be a supply by a resident abroad that is consumed in Brazil, even when supplied abroad: when the place of the operation is in Brazil under LC 214/2025 art. 11, items II to IX, or otherwise when the buyer or the recipient resides in Brazil. A service by a resident abroad MUST also be an import when it is performed in Brazil, relates to real estate or movable goods located in Brazil, or relates to movable goods sent abroad for the service and returned after it. When consumption is partly in Brazil and partly abroad, only the part consumed in Brazil MUST be an import. Services and intangible goods whose value is in the customs value of imported tangible goods MUST be taxed with those goods. For these imports, the taxable event date and the base MUST be those of a supply in Brazil, and the … (continua na RFC; cláusulas: C-CBS-IBS-IMPORTS ¶1-2)",
+   "sublabel": "serviço ou direito do exterior",
+   "drilldowns": [
+    {
+     "href": "exterior.html",
+     "label": "Fluxo do comércio exterior"
+    }
+   ]
+  },
+  {
+   "id": "q1",
+   "lane": "is",
+   "col": 1,
+   "type": "security",
+   "label": "Consumido no Brasil?",
+   "explanation": "[C-CBS-IBS-IMPORTS ¶2] An import of a service or an intangible good, rights included, MUST be a supply by a resident abroad that is consumed in Brazil, even when supplied abroad: when the place of the operation is in Brazil under LC 214/2025 art. 11, items II to IX, or otherwise when the buyer or the recipient resides in Brazil. A service by a resident abroad MUST also be an import when it is performed in Brazil, relates to real estate or movable goods located in Brazil, or relates to movable goods sent abroad for the service and returned after it. When consumption is partly in Brazil and partly abroad, only the part consumed in Brazil MUST be an import. Services and intangible goods whose value is in the customs value of imported tangible goods MUST be taxed with those goods. For these imports, the taxable event date and the base MUST be those of a supply in Brazil, and the rates those of the same supply in Brazil, with the IBS rates of the place of the operation or, failing one, of the buyer's or recipient's main domicile. The buyer MUST be the taxpayer, or the recipient when the buyer resides abroad, and a regular-regime … (continua na RFC; cláusulas: C-CBS-IBS-IMPORTS ¶2)",
+   "sublabel": "ou executado aqui"
+  },
+  {
+   "id": "r0",
+   "lane": "is",
+   "col": 1,
+   "type": "database",
+   "label": "Sem CBS e IBS",
+   "explanation": "[C-CBS-IBS-IMPORTS ¶2] An import of a service or an intangible good, rights included, MUST be a supply by a resident abroad that is consumed in Brazil, even when supplied abroad: when the place of the operation is in Brazil under LC 214/2025 art. 11, items II to IX, or otherwise when the buyer or the recipient resides in Brazil. A service by a resident abroad MUST also be an import when it is performed in Brazil, relates to real estate or movable goods located in Brazil, or relates to movable goods sent abroad for the service and returned after it. When consumption is partly in Brazil and partly abroad, only the part consumed in Brazil MUST be an import. Services and intangible goods whose value is in the customs value of imported tangible goods MUST be taxed with those goods. For these imports, the taxable event date and the base MUST be those of a supply in Brazil, and the rates those of the same supply in Brazil, with the IBS rates of the place of the operation or, failing one, of the buyer's or recipient's main domicile. The buyer MUST be the taxpayer, or the recipient when the buyer resides abroad, and a regular-regime … (continua na RFC; cláusulas: C-CBS-IBS-IMPORTS ¶2)",
+   "sublabel": "consumo no exterior",
+   "yOffset": 110
+  },
+  {
+   "id": "f0",
+   "lane": "is",
+   "col": 1,
+   "type": "frontend",
+   "label": "Fim",
+   "explanation": "[C-CBS-IBS-IMPORTS ¶2] An import of a service or an intangible good, rights included, MUST be a supply by a resident abroad that is consumed in Brazil, even when supplied abroad: when the place of the operation is in Brazil under LC 214/2025 art. 11, items II to IX, or otherwise when the buyer or the recipient resides in Brazil. A service by a resident abroad MUST also be an import when it is performed in Brazil, relates to real estate or movable goods located in Brazil, or relates to movable goods sent abroad for the service and returned after it. When consumption is partly in Brazil and partly abroad, only the part consumed in Brazil MUST be an import. Services and intangible goods whose value is in the customs value of imported tangible goods MUST be taxed with those goods. For these imports, the taxable event date and the base MUST be those of a supply in Brazil, and the rates those of the same supply in Brazil, with the IBS rates of the place of the operation or, failing one, of the buyer's or recipient's main domicile. The buyer MUST be the taxpayer, or the recipient when the buyer resides abroad, and a regular-regime … (continua na RFC; cláusulas: C-CBS-IBS-IMPORTS ¶2)",
+   "yOffset": 220
+  },
+  {
+   "id": "q2",
+   "lane": "is",
+   "col": 2,
+   "type": "security",
+   "label": "No valor aduaneiro?",
+   "explanation": "[C-CBS-IBS-IMPORTS ¶2] An import of a service or an intangible good, rights included, MUST be a supply by a resident abroad that is consumed in Brazil, even when supplied abroad: when the place of the operation is in Brazil under LC 214/2025 art. 11, items II to IX, or otherwise when the buyer or the recipient resides in Brazil. A service by a resident abroad MUST also be an import when it is performed in Brazil, relates to real estate or movable goods located in Brazil, or relates to movable goods sent abroad for the service and returned after it. When consumption is partly in Brazil and partly abroad, only the part consumed in Brazil MUST be an import. Services and intangible goods whose value is in the customs value of imported tangible goods MUST be taxed with those goods. For these imports, the taxable event date and the base MUST be those of a supply in Brazil, and the rates those of the same supply in Brazil, with the IBS rates of the place of the operation or, failing one, of the buyer's or recipient's main domicile. The buyer MUST be the taxpayer, or the recipient when the buyer resides abroad, and a regular-regime … (continua na RFC; cláusulas: C-CBS-IBS-IMPORTS ¶2)",
+   "sublabel": "de bem material importado"
+  },
+  {
+   "id": "xb",
+   "lane": "is",
+   "col": 2,
+   "type": "external",
+   "label": "Fluxo de importação de bens",
+   "explanation": "[C-CBS-IBS-IMPORTS ¶2] An import of a service or an intangible good, rights included, MUST be a supply by a resident abroad that is consumed in Brazil, even when supplied abroad: when the place of the operation is in Brazil under LC 214/2025 art. 11, items II to IX, or otherwise when the buyer or the recipient resides in Brazil. A service by a resident abroad MUST also be an import when it is performed in Brazil, relates to real estate or movable goods located in Brazil, or relates to movable goods sent abroad for the service and returned after it. When consumption is partly in Brazil and partly abroad, only the part consumed in Brazil MUST be an import. Services and intangible goods whose value is in the customs value of imported tangible goods MUST be taxed with those goods. For these imports, the taxable event date and the base MUST be those of a supply in Brazil, and the rates those of the same supply in Brazil, with the IBS rates of the place of the operation or, failing one, of the buyer's or recipient's main domicile. The buyer MUST be the taxpayer, or the recipient when the buyer resides abroad, and … (continua na RFC; cláusulas: C-CBS-IBS-IMPORTS ¶2, C-CBS-IBS-IMPORTS ¶5)",
+   "sublabel": "tributado com o bem",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "importacao-bens.html",
+     "label": "Fluxo de importação de bens materiais"
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "lane": "is",
+   "col": 3,
+   "type": "security",
+   "label": "Parte consumida fora?",
+   "explanation": "[C-CBS-IBS-IMPORTS ¶2] An import of a service or an intangible good, rights included, MUST be a supply by a resident abroad that is consumed in Brazil, even when supplied abroad: when the place of the operation is in Brazil under LC 214/2025 art. 11, items II to IX, or otherwise when the buyer or the recipient resides in Brazil. A service by a resident abroad MUST also be an import when it is performed in Brazil, relates to real estate or movable goods located in Brazil, or relates to movable goods sent abroad for the service and returned after it. When consumption is partly in Brazil and partly abroad, only the part consumed in Brazil MUST be an import. Services and intangible goods whose value is in the customs value of imported tangible goods MUST be taxed with those goods. For these imports, the taxable event date and the base MUST be those of a supply in Brazil, and the rates those of the same supply in Brazil, with the IBS rates of the place of the operation or, failing one, of the buyer's or recipient's main domicile. The buyer MUST be the taxpayer, or the recipient when the buyer resides abroad, and a regular-regime … (continua na RFC; cláusulas: C-CBS-IBS-IMPORTS ¶2)",
+   "sublabel": "Brasil e exterior"
+  },
+  {
+   "id": "pp",
+   "lane": "is",
+   "col": 3,
+   "type": "backend",
+   "label": "Só a parte do Brasil",
+   "explanation": "[C-CBS-IBS-IMPORTS ¶2] An import of a service or an intangible good, rights included, MUST be a supply by a resident abroad that is consumed in Brazil, even when supplied abroad: when the place of the operation is in Brazil under LC 214/2025 art. 11, items II to IX, or otherwise when the buyer or the recipient resides in Brazil. A service by a resident abroad MUST also be an import when it is performed in Brazil, relates to real estate or movable goods located in Brazil, or relates to movable goods sent abroad for the service and returned after it. When consumption is partly in Brazil and partly abroad, only the part consumed in Brazil MUST be an import. Services and intangible goods whose value is in the customs value of imported tangible goods MUST be taxed with those goods. For these imports, the taxable event date and the base MUST be those of a supply in Brazil, and the rates those of the same supply in Brazil, with the IBS rates of the place of the operation or, failing one, of the buyer's or recipient's main domicile. The buyer MUST be the taxpayer, or the recipient when the buyer resides abroad, and a regular-regime … (continua na RFC; cláusulas: C-CBS-IBS-IMPORTS ¶2)",
+   "sublabel": "o resto não é importação",
+   "yOffset": -110
+  },
+  {
+   "id": "b1",
+   "lane": "is",
+   "col": 4,
+   "type": "backend",
+   "label": "Valor da operação",
+   "explanation": "[C-CBS-IBS-IMPORTS ¶2] An import of a service or an intangible good, rights included, MUST be a supply by a resident abroad that is consumed in Brazil, even when supplied abroad: when the place of the operation is in Brazil under LC 214/2025 art. 11, items II to IX, or otherwise when the buyer or the recipient resides in Brazil. A service by a resident abroad MUST also be an import when it is performed in Brazil, relates to real estate or movable goods located in Brazil, or relates to movable goods sent abroad for the service and returned after it. When consumption is partly in Brazil and partly abroad, only the part consumed in Brazil MUST be an import. Services and intangible goods whose value is in the customs value of imported tangible goods MUST be taxed with those goods. For these imports, the taxable event date and the base MUST be those of a supply in Brazil, and the rates those of the same supply in Brazil, with the IBS rates of the place of the operation or, failing one, of the buyer's or recipient's main domicile. The buyer MUST be the taxpayer, or the recipient when the buyer resides abroad, and a regular-regime … (continua na RFC; cláusulas: C-CBS-IBS-IMPORTS ¶2)",
+   "sublabel": "data e base do mercado interno"
+  },
+  {
+   "id": "a1",
+   "lane": "is",
+   "col": 5,
+   "type": "backend",
+   "label": "Alíquotas do serviço",
+   "explanation": "[C-CBS-IBS-IMPORTS ¶2] An import of a service or an intangible good, rights included, MUST be a supply by a resident abroad that is consumed in Brazil, even when supplied abroad: when the place of the operation is in Brazil under LC 214/2025 art. 11, items II to IX, or otherwise when the buyer or the recipient resides in Brazil. A service by a resident abroad MUST also be an import when it is performed in Brazil, relates to real estate or movable goods located in Brazil, or relates to movable goods sent abroad for the service and returned after it. When consumption is partly in Brazil and partly abroad, only the part consumed in Brazil MUST be an import. Services and intangible goods whose value is in the customs value of imported tangible goods MUST be taxed with those goods. For these imports, the taxable event date and the base MUST be those of a supply in Brazil, and the rates those of the same supply in Brazil, with the IBS rates of the place of the operation or, failing one, of the buyer's or recipient's main domicile. The buyer MUST be the taxpayer, or the recipient when the buyer resides abroad, and a regular-regime … (continua na RFC; cláusulas: C-CBS-IBS-IMPORTS ¶2)",
+   "sublabel": "IBS do local ou do domicílio"
+  },
+  {
+   "id": "t1",
+   "lane": "is",
+   "col": 5,
+   "type": "backend",
+   "label": "Comprador paga",
+   "explanation": "[C-CBS-IBS-IMPORTS ¶2] An import of a service or an intangible good, rights included, MUST be a supply by a resident abroad that is consumed in Brazil, even when supplied abroad: when the place of the operation is in Brazil under LC 214/2025 art. 11, items II to IX, or otherwise when the buyer or the recipient resides in Brazil. A service by a resident abroad MUST also be an import when it is performed in Brazil, relates to real estate or movable goods located in Brazil, or relates to movable goods sent abroad for the service and returned after it. When consumption is partly in Brazil and partly abroad, only the part consumed in Brazil MUST be an import. Services and intangible goods whose value is in the customs value of imported tangible goods MUST be taxed with those goods. For these imports, the taxable event date and the base MUST be those of a supply in Brazil, and the rates those of the same supply in Brazil, with the IBS rates of the place of the operation or, failing one, of the buyer's or recipient's main domicile. The buyer MUST be the taxpayer, or the recipient when the buyer resides abroad, and a regular-regime … (continua na RFC; cláusulas: C-CBS-IBS-IMPORTS ¶2)",
+   "sublabel": "ou destinatário; fornecedor solidário",
+   "yOffset": 110
+  },
+  {
+   "id": "c1",
+   "lane": "is",
+   "col": 4,
+   "type": "backend",
+   "label": "Crédito do comprador",
+   "explanation": "[C-CBS-IBS-IMPORTS ¶2] An import of a service or an intangible good, rights included, MUST be a supply by a resident abroad that is consumed in Brazil, even when supplied abroad: when the place of the operation is in Brazil under LC 214/2025 art. 11, items II to IX, or otherwise when the buyer or the recipient resides in Brazil. A service by a resident abroad MUST also be an import when it is performed in Brazil, relates to real estate or movable goods located in Brazil, or relates to movable goods sent abroad for the service and returned after it. When consumption is partly in Brazil and partly abroad, only the part consumed in Brazil MUST be an import. Services and intangible goods whose value is in the customs value of imported tangible goods MUST be taxed with those goods. For these imports, the taxable event date and the base MUST be those of a supply in Brazil, and the rates those of the same supply in Brazil, with the IBS rates of the place of the operation or, failing one, of the buyer's or recipient's main domicile. The buyer MUST be the taxpayer, or the recipient when the buyer resides abroad, and a regular-regime … (continua na RFC; cláusulas: C-CBS-IBS-IMPORTS ¶2)",
+   "sublabel": "regime regular",
+   "yOffset": 110
+  },
+  {
+   "id": "cr",
+   "lane": "is",
+   "col": 3,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-CBS-IBS-IMPORTS ¶2] An import of a service or an intangible good, rights included, MUST be a supply by a resident abroad that is consumed in Brazil, even when supplied abroad: when the place of the operation is in Brazil under LC 214/2025 art. 11, items II to IX, or otherwise when the buyer or the recipient resides in Brazil. A service by a resident abroad MUST also be an import when it is performed in Brazil, relates to real estate or movable goods located in Brazil, or relates to movable goods sent abroad for the service and returned after it. When consumption is partly in Brazil and partly abroad, only the part consumed in Brazil MUST be an import. Services and intangible goods whose value is in the customs value of imported tangible goods MUST be taxed with those goods. For these imports, the taxable event date and the base MUST be those of a supply in Brazil, and the rates those of the same supply in Brazil, with the IBS rates of the place of the operation or, failing one, of the buyer's or recipient's main domicile. The buyer MUST be the taxpayer, or the recipient when the buyer resides abroad, and a regular-regime … (continua na RFC; cláusulas: C-CBS-IBS-IMPORTS ¶2)",
+   "sublabel": "Fluxo do regime regular",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "regular.html",
+     "label": "Fluxo do regime regular"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "q1",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "q1",
+   "to": "q2",
+   "label": "sim",
+   "role": "main"
+  },
+  {
+   "id": "e2",
+   "from": "q2",
+   "to": "q3",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e3",
+   "from": "q3",
+   "to": "b1",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "b1",
+   "to": "a1",
+   "role": "main"
+  },
+  {
+   "id": "e5",
+   "from": "a1",
+   "to": "t1",
+   "role": "main"
+  },
+  {
+   "id": "e6",
+   "from": "t1",
+   "to": "c1",
+   "role": "main"
+  },
+  {
+   "id": "e7",
+   "from": "c1",
+   "to": "cr",
+   "role": "main"
+  },
+  {
+   "id": "e8",
+   "from": "q1",
+   "to": "r0",
+   "label": "não",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e9",
+   "from": "r0",
+   "to": "f0",
+   "role": "main"
+  },
+  {
+   "id": "e10",
+   "from": "q2",
+   "to": "xb",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e11",
+   "from": "q3",
+   "to": "pp",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e12",
+   "from": "pp",
+   "to": "b1",
+   "role": "main",
+   "toSide": "top"
+  }
+ ]
+}
