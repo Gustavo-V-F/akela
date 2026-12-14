@@ -123,7 +123,13 @@
    "type": "external",
    "label": "Fluxo de pagamentos",
    "explanation": "[C-FINANCIAL-FUNDS-PAYMENTS ¶1-5] Services to investment funds that are not financial services MUST follow the general rules and, where applicable, the differentiated regimes. An investment fund and its quota holders MUST NOT take credit on the CBS and IBS of the fund's suppliers, unless the fund is a regular-regime taxpayer. Management and administration of resources supplied to the investor rather than to a fund, such as managed portfolios, MUST be taxed at the rates of this regime, without credit for the buyer. Operations related to the FGTS MUST have zero rate when carried out by its operating agent, and, when carried out by its financial agents and other banks, the rates whose sum the law sets for each year, split in proportion to the reference rates and applied to the value of the services excluding CBS, IBS and ISS. The FGTS MUST NOT be a taxpayer. Operations related to the other guarantee funds and funds executing public policies provided by law, as the tax authorities list them, including the administration services supplied to them, MUST NOT be taxed, and those funds MUST NOT be taxpayers. Payment … (continua na RFC; cláusulas: C-FINANCIAL-FUNDS-PAYMENTS ¶1-5)",
-   "yOffset": 110
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "pagamentos.html",
+     "label": "Fluxo de pagamentos"
+    }
+   ]
   },
   {
    "id": "x4",
