@@ -108,7 +108,13 @@
    "type": "external",
    "label": "Fluxo de leasing",
    "explanation": "[C-FINANCIAL-LEASING-CONSORTIUM ¶1-3] In leasing, the revenue MUST be taxed on a cash basis, as received: operating lease instalments at the rate for renting the asset, under the real estate regime for real estate; the sale of an asset under operating lease at the rate for selling it, under the real estate regime for real estate; financial lease instalments, measured at present value at the rate of the contract's financial charges, at the rate of this regime; and the guaranteed residual value paid on exercising the purchase option, even in instalments, at the rate for selling the asset, under the real estate regime for real estate and under the general rules otherwise. The residual value taxed MUST be at least the acquisition cost of the leased asset, whatever the contract says, also when the asset is sold to a third party; when the contractual residual value is below that cost, the rate of financial charges MUST be recalculated so that the residual value taxed equals the cost; and the financial lease instalments and the residual value taxed MUST add up to all the lessor received for the lease and the sale over … (continua na RFC; cláusulas: C-FINANCIAL-LEASING-CONSORTIUM ¶1-3)",
-   "yOffset": 110
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "leasing.html",
+     "label": "Fluxo de leasing"
+    }
+   ]
   },
   {
    "id": "x3",
