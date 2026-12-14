@@ -1,0 +1,474 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · ISS e IPI",
+  "locale": "pt-BR",
+  "quality_profile": "showcase",
+  "output": ".archify/rfc-0003-flows/pt-br/iss-ipi.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "t",
+   "label": "1. Qual tributo?"
+  },
+  {
+   "id": "iss",
+   "label": "2. ISS (até 2032)"
+  },
+  {
+   "id": "ipi",
+   "label": "3. IPI"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "a1",
+  "a2",
+  "a3"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "t",
+   "col": 0,
+   "type": "frontend",
+   "label": "Início",
+   "explanation": "[C-ISS-INCIDENCE ¶1] Until 2032-12-31, ISS MUST be calculated on the provision of the services in the list annexed to the ISS law, even when they are not the provider's main activity and whatever name is given to them, including services provided with public goods and services exploited under authorization, permission or concession and paid by the end user through a tariff, price or toll, and services coming from abroad or begun abroad. The services in that list MUST NOT be subject to ICMS, even when they involve the supply of goods, except where the list provides otherwise ([[RFC-0003:C-ICMS-INCIDENCE]]); the licensing and assignment of use of software MUST be subject to ISS, as the courts have settled. [C-IPI-CALCULATION ¶1] IPI MUST be levied on industrialized products, national or foreign, at the customs clearance of imported products and at the exit from an industrial establishment or from an establishment treated as industrial, industrialization being any operation that changes the nature, working, finish, presentation or purpose of a product or improves it for consumption, such as transformation, processing, assembly, … (continua na RFC)",
+   "sublabel": "item da operação"
+  },
+  {
+   "id": "a1",
+   "lane": "t",
+   "col": 1,
+   "type": "security",
+   "label": "Serviço da lista?",
+   "explanation": "[C-ISS-INCIDENCE ¶1] Until 2032-12-31, ISS MUST be calculated on the provision of the services in the list annexed to the ISS law, even when they are not the provider's main activity and whatever name is given to them, including services provided with public goods and services exploited under authorization, permission or concession and paid by the end user through a tariff, price or toll, and services coming from abroad or begun abroad. The services in that list MUST NOT be subject to ICMS, even when they involve the supply of goods, except where the list provides otherwise ([[RFC-0003:C-ICMS-INCIDENCE]]); the licensing and assignment of use of software MUST be subject to ISS, as the courts have settled.",
+   "sublabel": "LC 116, até 2032"
+  },
+  {
+   "id": "a2",
+   "lane": "t",
+   "col": 2,
+   "type": "security",
+   "label": "Industrializado?",
+   "explanation": "[C-IPI-CALCULATION ¶1] IPI MUST be levied on industrialized products, national or foreign, at the customs clearance of imported products and at the exit from an industrial establishment or from an establishment treated as industrial, industrialization being any operation that changes the nature, working, finish, presentation or purpose of a product or improves it for consumption, such as transformation, processing, assembly, packaging and renovation, except the operations the IPI regulation (RIPI) excludes. The taxpayer MUST be the importer, the industrial establishment, the establishments RIPI treats as industrial, and the buyer at auction of seized or abandoned products.",
+   "sublabel": "saída de indústria ou importação"
+  },
+  {
+   "id": "a3",
+   "lane": "t",
+   "col": 3,
+   "type": "external",
+   "label": "Sem ISS nem IPI",
+   "explanation": "[C-ISS-INCIDENCE ¶1] Until 2032-12-31, ISS MUST be calculated on the provision of the services in the list annexed to the ISS law, even when they are not the provider's main activity and whatever name is given to them, including services provided with public goods and services exploited under authorization, permission or concession and paid by the end user through a tariff, price or toll, and services coming from abroad or begun abroad. The services in that list MUST NOT be subject to ICMS, even when they involve the supply of goods, except where the list provides otherwise ([[RFC-0003:C-ICMS-INCIDENCE]]); the licensing and assignment of use of software MUST be subject to ISS, as the courts have settled.",
+   "sublabel": "só CBS, IBS, ICMS",
+   "drilldowns": [
+    {
+     "href": "icms.html",
+     "label": "ICMS"
+    },
+    {
+     "href": "cbs-ibs-general.html",
+     "label": "CBS e IBS"
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "lane": "iss",
+   "col": 0,
+   "type": "security",
+   "label": "Simples ou MEI?",
+   "explanation": "[C-ISS-INCIDENCE ¶3] A Simples Nacional or MEI taxpayer MUST pay ISS under [[RFC-0003:C-SIMPLES-CALCULATION]] and [[RFC-0003:C-MEI]], the rules of this section applying to it only where [[RFC-0003:C-SIMPLES-OUTSIDE]] places the ISS outside the single payment.",
+   "sublabel": "ISS no DAS"
+  },
+  {
+   "id": "s1x",
+   "lane": "iss",
+   "col": 0,
+   "type": "external",
+   "label": "No DAS",
+   "explanation": "[C-ISS-INCIDENCE ¶3] A Simples Nacional or MEI taxpayer MUST pay ISS under [[RFC-0003:C-SIMPLES-CALCULATION]] and [[RFC-0003:C-MEI]], the rules of this section applying to it only where [[RFC-0003:C-SIMPLES-OUTSIDE]] places the ISS outside the single payment.",
+   "sublabel": "retenção: alíquota efetiva",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "simples-mei.html",
+     "label": "Simples e MEI"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "lane": "iss",
+   "col": 1,
+   "type": "security",
+   "label": "Não incide?",
+   "explanation": "[C-ISS-INCIDENCE ¶2] ISS MUST NOT be charged on: the export of services abroad, which MUST NOT include services developed in Brazil whose result occurs here, even when a resident abroad pays for them; services under an employment relationship, by casual workers, by directors and members of advisory or fiscal boards of companies and foundations, and by managing partners and managing delegates; and the value intermediated in the securities market, bank deposits, and the principal, interest and late charges of credit operations by financial institutions.",
+   "sublabel": "exportação, emprego…"
+  },
+  {
+   "id": "s2x",
+   "lane": "iss",
+   "col": 1,
+   "type": "external",
+   "label": "Sem ISS",
+   "explanation": "[C-ISS-INCIDENCE ¶2] ISS MUST NOT be charged on: the export of services abroad, which MUST NOT include services developed in Brazil whose result occurs here, even when a resident abroad pays for them; services under an employment relationship, by casual workers, by directors and members of advisory or fiscal boards of companies and foundations, and by managing partners and managing delegates; and the value intermediated in the securities market, bank deposits, and the principal, interest and late charges of credit operations by financial institutions.",
+   "sublabel": "resultado fora do país",
+   "yOffset": 110
+  },
+  {
+   "id": "s3",
+   "lane": "iss",
+   "col": 2,
+   "type": "security",
+   "label": "Local é exceção?",
+   "explanation": "[C-ISS-PLACE] ISS MUST be due at the provider's establishment, the place where it carries on the activity of providing services, permanently or temporarily, as an economic or professional unit, whatever its name, or, without an establishment, at its domicile, except where the ISS law sets the place: of the customer's or intermediary's establishment, or of its domicile when it has none, for services from abroad; of the installation, for the assignment of scaffolding, stages, roofing and other temporary structures (list item 3.05); of the execution of the work, for civil construction (7.02), for the supervision of engineering, architecture and urban planning works (7.19) and for intramunicipal towing, cranes and lifting (14.14); of the demolition (7.04); of the buildings, roads, bridges, ports and similar works repaired or renovated (7.05); of the execution, for waste sweeping, collection, treatment, recycling and disposal (7.09), for the cleaning and upkeep of public ways, buildings, chimneys, pools, parks and gardens (7.10), for decoration, gardening and tree cutting (7.11), for effluent control and treatment (7.12), for … (continua na RFC)",
+   "sublabel": "obra, limpeza, exterior…"
+  },
+  {
+   "id": "s3x",
+   "lane": "iss",
+   "col": 2,
+   "type": "backend",
+   "label": "Município da execução",
+   "explanation": "[C-ISS-PLACE] ISS MUST be due at the provider's establishment, the place where it carries on the activity of providing services, permanently or temporarily, as an economic or professional unit, whatever its name, or, without an establishment, at its domicile, except where the ISS law sets the place: of the customer's or intermediary's establishment, or of its domicile when it has none, for services from abroad; of the installation, for the assignment of scaffolding, stages, roofing and other temporary structures (list item 3.05); of the execution of the work, for civil construction (7.02), for the supervision of engineering, architecture and urban planning works (7.19) and for intramunicipal towing, cranes and lifting (14.14); of the demolition (7.04); of the buildings, roads, bridges, ports and similar works repaired or renovated (7.05); of the execution, for waste sweeping, collection, treatment, recycling and disposal (7.09), for the cleaning and upkeep of public ways, buildings, chimneys, pools, parks and gardens (7.10), for decoration, gardening and tree cutting (7.11), for effluent control and treatment (7.12), for … (continua na RFC)",
+   "sublabel": "ou do tomador",
+   "yOffset": 110
+  },
+  {
+   "id": "s4",
+   "lane": "iss",
+   "col": 3,
+   "type": "security",
+   "label": "Trabalho pessoal?",
+   "explanation": "[C-ISS-BASE-RATES ¶1] The ISS base MUST be the price of the service. It MUST exclude the value of the materials the provider supplies in civil construction (7.02) and in the repair and renovation of buildings, roads, bridges, ports and similar works (7.05), as the municipal law and the courts' reading define them, under [[RFC-0003:C-CONTESTED-RULES]]. Where the service is the personal work of the taxpayer itself, the ISS MUST be the fixed or variable amount the municipal law sets by the nature of the service or other factors, not by the pay for that work; and where a professional society provides the services the law lists, being those of physicians, nurses, obstetricians, orthoptists, speech therapists and prosthetists, veterinarians, accountants, auditors, bookkeepers and accounting technicians, industrial property agents, lawyers, engineers, architects, urban planners and agronomists, dentists, economists and psychologists, under the personal responsibility of its professionals, it MUST pay that amount for each qualified professional, partner or employee, who provides services in its name, while it meets the conditions the law and the courts set for that treatment.",
+   "sublabel": "ou sociedade profissional"
+  },
+  {
+   "id": "s4x",
+   "lane": "iss",
+   "col": 3,
+   "type": "database",
+   "label": "Valor fixo",
+   "explanation": "[C-ISS-BASE-RATES ¶1] The ISS base MUST be the price of the service. It MUST exclude the value of the materials the provider supplies in civil construction (7.02) and in the repair and renovation of buildings, roads, bridges, ports and similar works (7.05), as the municipal law and the courts' reading define them, under [[RFC-0003:C-CONTESTED-RULES]]. Where the service is the personal work of the taxpayer itself, the ISS MUST be the fixed or variable amount the municipal law sets by the nature of the service or other factors, not by the pay for that work; and where a professional society provides the services the law lists, being those of physicians, nurses, obstetricians, orthoptists, speech therapists and prosthetists, veterinarians, accountants, auditors, bookkeepers and accounting technicians, industrial property agents, lawyers, engineers, architects, urban planners and agronomists, dentists, economists and psychologists, under the personal responsibility of its professionals, it MUST pay that amount for each qualified professional, partner or employee, who provides services in its name, while it meets the conditions the law and the courts set for that treatment.",
+   "sublabel": "por profissional",
+   "yOffset": -110
+  },
+  {
+   "id": "s5",
+   "lane": "iss",
+   "col": 4,
+   "type": "backend",
+   "label": "Base e alíquota",
+   "explanation": "[C-ISS-BASE-RATES] The ISS base MUST be the price of the service. It MUST exclude the value of the materials the provider supplies in civil construction (7.02) and in the repair and renovation of buildings, roads, bridges, ports and similar works (7.05), as the municipal law and the courts' reading define them, under [[RFC-0003:C-CONTESTED-RULES]]. Where the service is the personal work of the taxpayer itself, the ISS MUST be the fixed or variable amount the municipal law sets by the nature of the service or other factors, not by the pay for that work; and where a professional society provides the services the law lists, being those of physicians, nurses, obstetricians, orthoptists, speech therapists and prosthetists, veterinarians, accountants, auditors, bookkeepers and accounting technicians, industrial property agents, lawyers, engineers, architects, urban planners and agronomists, dentists, economists and psychologists, under the personal responsibility of its professionals, it MUST pay that amount for each qualified professional, partner or employee, who provides services in its name, while it meets the conditions the law and … (continua na RFC)",
+   "sublabel": "preço; 2% a 5%"
+  },
+  {
+   "id": "s6",
+   "lane": "iss",
+   "col": 5,
+   "type": "security",
+   "label": "Tomador retém?",
+   "explanation": "[C-ISS-TAXPAYERS-WITHHOLDING] The ISS taxpayer MUST be the service provider. The customer or intermediary MUST withhold and pay the ISS in full, with fines and additions, whether or not it actually retained it: for services from abroad or begun abroad; when it is a legal entity, even immune or exempt, for the services of assignment of temporary structures (3.05), civil construction (7.02), demolition (7.04), repair and renovation works (7.05), waste (7.09), cleaning and upkeep (7.10), effluent control (7.12), forestry (7.16), shoring (7.17), works supervision (7.19), surveillance and security (11.02), labour supply (17.05) and event planning (17.10), except the remote monitoring and tracking of vehicles, cargo, people and animals; when it is a legal entity, even immune or exempt, and the provider's municipality breaches the minimum rate; and, for card transactions, the card schemes and acquirers for the ISS of the issuers only where the law providing it remains in force after the courts' decisions, under [[RFC-0003:C-CONTESTED-RULES]]. The municipal law MAY make other third persons linked to the taxable event liable for the ISS, … (continua na RFC)",
+   "sublabel": "lista e PJ, exterior"
+  },
+  {
+   "id": "s6x",
+   "lane": "iss",
+   "col": 5,
+   "type": "database",
+   "label": "Retido pelo tomador",
+   "explanation": "[C-ISS-TAXPAYERS-WITHHOLDING] The ISS taxpayer MUST be the service provider. The customer or intermediary MUST withhold and pay the ISS in full, with fines and additions, whether or not it actually retained it: for services from abroad or begun abroad; when it is a legal entity, even immune or exempt, for the services of assignment of temporary structures (3.05), civil construction (7.02), demolition (7.04), repair and renovation works (7.05), waste (7.09), cleaning and upkeep (7.10), effluent control (7.12), forestry (7.16), shoring (7.17), works supervision (7.19), surveillance and security (11.02), labour supply (17.05) and event planning (17.10), except the remote monitoring and tracking of vehicles, cargo, people and animals; when it is a legal entity, even immune or exempt, and the provider's municipality breaches the minimum rate; and, for card transactions, the card schemes and acquirers for the ISS of the issuers only where the law providing it remains in force after the courts' decisions, under [[RFC-0003:C-CONTESTED-RULES]]. The municipal law MAY make other third persons linked to the taxable event liable for the ISS, … (continua na RFC)",
+   "sublabel": "deduz do devido",
+   "yOffset": 110
+  },
+  {
+   "id": "s6n",
+   "lane": "iss",
+   "col": 5,
+   "type": "database",
+   "label": "Apuração no município",
+   "explanation": "[C-ISS-SETTLEMENT] ISS MUST be settled for each municipality entitled to it, for the period and by the deadline that municipality's law sets, through the national NFS-e environment where the municipality uses it. The ISS withheld by customers MUST be shown on the documents and MUST be deducted from the ISS the provider owes to the same municipality. The result MUST identify ISS paid under a municipal law void for breaching the minimum rate, which the provider can claim back from the municipality that granted the lower burden.",
+   "sublabel": "NFS-e nacional",
+   "yOffset": 220
+  },
+  {
+   "id": "p1",
+   "lane": "ipi",
+   "col": 0,
+   "type": "security",
+   "label": "Nota anterior a 2027?",
+   "explanation": "[C-IPI-SCOPE ¶2] Operations that refer to documents issued before 2027-01-01, such as returns, MUST use the IPI values stated in the original document, as [[RFC-0003:C-PRE-2027-DOCUMENTS]] specifies.",
+   "sublabel": "devolução"
+  },
+  {
+   "id": "p1x",
+   "lane": "ipi",
+   "col": 0,
+   "type": "database",
+   "label": "Valores da nota",
+   "explanation": "[C-IPI-SCOPE ¶2] Operations that refer to documents issued before 2027-01-01, such as returns, MUST use the IPI values stated in the original document, as [[RFC-0003:C-PRE-2027-DOCUMENTS]] specifies. [C-PRE-2027-DOCUMENTS] For an operation that refers to a document issued before 2027-01-01, by others or by the issuer itself, such as a return, the return of goods sent for repair or demonstration, or the resale of goods bought with tax substitution, the values this RFC takes from the original operation MUST be the values stated in that document, identified by its access key, and the calculation MUST NOT require fiscal data valid before 2027-01-01, except as [[RFC-0003:C-PIS-COFINS-RECEIPTS]] requires. The CBS credit on a return from 2027-01-01 of a sale made before that date MUST be calculated as [[RFC-0003:C-PIS-COFINS-CREDIT-BALANCE]] specifies.",
+   "sublabel": "original",
+   "yOffset": 110
+  },
+  {
+   "id": "p2",
+   "lane": "ipi",
+   "col": 1,
+   "type": "security",
+   "label": "Alíquota mantida?",
+   "explanation": "[C-IPI-SCOPE ¶1] From 2027-01-01, IPI MUST be calculated only on products whose rate the law keeps above zero: products made outside the Zona Franca de Manaus of the kinds whose industrialization is incentivized there, except those the União lists with a zero rate under [[RFC-0003:C-ZFM]], and the goods without a national similar and the products industrialized in the ZFM with a positive rate, for which [[RFC-0003:C-ZFM]] sets the rate. Every other product MUST have a zero IPI rate, which, with the product's classification in the IPI table (TIPI), MUST still be provided in the result.",
+   "sublabel": "produtos da ZFM fora dela"
+  },
+  {
+   "id": "p2x",
+   "lane": "ipi",
+   "col": 1,
+   "type": "database",
+   "label": "IPI zero",
+   "explanation": "[C-IPI-SCOPE ¶1] From 2027-01-01, IPI MUST be calculated only on products whose rate the law keeps above zero: products made outside the Zona Franca de Manaus of the kinds whose industrialization is incentivized there, except those the União lists with a zero rate under [[RFC-0003:C-ZFM]], and the goods without a national similar and the products industrialized in the ZFM with a positive rate, for which [[RFC-0003:C-ZFM]] sets the rate. Every other product MUST have a zero IPI rate, which, with the product's classification in the IPI table (TIPI), MUST still be provided in the result.",
+   "sublabel": "TIPI no resultado",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "zfm.html",
+     "label": "ZFM"
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "lane": "ipi",
+   "col": 2,
+   "type": "security",
+   "label": "Exportação?",
+   "explanation": "[C-IPI-CALCULATION ¶4] IPI MUST NOT be charged on exports, which the Constitution makes immune, nor on products under the Zona Franca de Manaus and free-trade-area regimes ([[RFC-0003:C-ZFM]], [[RFC-0003:C-FREE-TRADE-AREAS]]), and MUST be suspended, exempt or zero-rated as RIPI and the special regimes it covers, such as drawback, the customs regimes and the export processing zones, set, as effective-dated data, each with its conditions as required facts.",
+   "sublabel": "saída ao exterior"
+  },
+  {
+   "id": "p3x",
+   "lane": "ipi",
+   "col": 2,
+   "type": "database",
+   "label": "Imune",
+   "explanation": "[C-IPI-CALCULATION ¶4] IPI MUST NOT be charged on exports, which the Constitution makes immune, nor on products under the Zona Franca de Manaus and free-trade-area regimes ([[RFC-0003:C-ZFM]], [[RFC-0003:C-FREE-TRADE-AREAS]]), and MUST be suspended, exempt or zero-rated as RIPI and the special regimes it covers, such as drawback, the customs regimes and the export processing zones, set, as effective-dated data, each with its conditions as required facts.",
+   "sublabel": "mantém créditos",
+   "yOffset": 110
+  },
+  {
+   "id": "p4",
+   "lane": "ipi",
+   "col": 3,
+   "type": "backend",
+   "label": "Base",
+   "explanation": "[C-IPI-CALCULATION ¶2] The IPI base MUST be: in imports, the customs value plus import duty and the exchange charges the importer pays; in the exit from the establishment, the value of the operation, including the freight and other charges billed to the buyer that RIPI includes, under [[RFC-0003:C-CONTESTED-RULES]], and excluding unconditional discounts, as the courts have settled; never below the minimum base RIPI sets, by reference to the wholesale or retail price, in exits to related or interdependent parties and in its other cases; and, for products under a specific rate, the quantity in the unit of measure. The rate MUST be the TIPI rate of the product's classification, ad valorem or specific, as effective-dated data. IPI MUST NOT be part of its own base.",
+   "sublabel": "valor; importação: aduaneiro"
+  },
+  {
+   "id": "p5",
+   "lane": "ipi",
+   "col": 4,
+   "type": "backend",
+   "label": "Alíquota TIPI",
+   "explanation": "[C-IPI-CALCULATION ¶2] The IPI base MUST be: in imports, the customs value plus import duty and the exchange charges the importer pays; in the exit from the establishment, the value of the operation, including the freight and other charges billed to the buyer that RIPI includes, under [[RFC-0003:C-CONTESTED-RULES]], and excluding unconditional discounts, as the courts have settled; never below the minimum base RIPI sets, by reference to the wholesale or retail price, in exits to related or interdependent parties and in its other cases; and, for products under a specific rate, the quantity in the unit of measure. The rate MUST be the TIPI rate of the product's classification, ad valorem or specific, as effective-dated data. IPI MUST NOT be part of its own base.",
+   "sublabel": "ad valorem ou específica"
+  },
+  {
+   "id": "p6",
+   "lane": "ipi",
+   "col": 5,
+   "type": "database",
+   "label": "IPI devido",
+   "explanation": "[C-IPI-CALCULATION ¶3] IPI MUST be non-cumulative: the taxpayer MUST take credit for the IPI charged on the raw materials, intermediate products and packaging it acquires for industrialization and on products returned to it, and MUST NOT take credit on fixed assets or on inputs for products that are untaxed, the credits on inputs for exempt or zero-rated products being kept, used or refunded only as the law allows. IPI MUST be settled monthly per establishment, a debit balance paid by the deadline the law sets and a credit balance carried forward or refunded as the law allows.",
+   "sublabel": "crédito nas entradas"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "a1",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "a1",
+   "to": "s1",
+   "label": "sim",
+   "role": "main"
+  },
+  {
+   "id": "e2",
+   "from": "a1",
+   "to": "a2",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e3",
+   "from": "a2",
+   "to": "p1",
+   "label": "sim",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "a2",
+   "to": "a3",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e5",
+   "from": "s1",
+   "to": "s1x",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e6",
+   "from": "s1",
+   "to": "s2",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e7",
+   "from": "s2",
+   "to": "s2x",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e8",
+   "from": "s2",
+   "to": "s3",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e9",
+   "from": "s3",
+   "to": "s3x",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e10",
+   "from": "s3x",
+   "to": "s4",
+   "role": "main",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e11",
+   "from": "s3",
+   "to": "s4",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e12",
+   "from": "s4",
+   "to": "s4x",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e13",
+   "from": "s4",
+   "to": "s5",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e14",
+   "from": "s5",
+   "to": "s6",
+   "role": "main"
+  },
+  {
+   "id": "e15",
+   "from": "s6",
+   "to": "s6x",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e16",
+   "from": "s6",
+   "to": "s6n",
+   "label": "não",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e17",
+   "from": "p1",
+   "to": "p1x",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e18",
+   "from": "p1",
+   "to": "p2",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e19",
+   "from": "p2",
+   "to": "p2x",
+   "label": "não",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e20",
+   "from": "p2",
+   "to": "p3",
+   "label": "sim",
+   "role": "main"
+  },
+  {
+   "id": "e21",
+   "from": "p3",
+   "to": "p3x",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e22",
+   "from": "p3",
+   "to": "p4",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e23",
+   "from": "p4",
+   "to": "p5",
+   "role": "main"
+  },
+  {
+   "id": "e24",
+   "from": "p5",
+   "to": "p6",
+   "role": "main"
+  }
+ ]
+}

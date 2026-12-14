@@ -1,0 +1,1574 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · CBS e IBS: regra geral de um item",
+  "locale": "pt-BR",
+  "quality_profile": "showcase",
+  "output": ".archify/rfc-0003-flows/pt-br/cbs-ibs-general.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "inc",
+   "label": "1. Incide?"
+  },
+  {
+   "id": "resp",
+   "label": "2. Quem recolhe"
+  },
+  {
+   "id": "tempo",
+   "label": "3. Quando e onde"
+  },
+  {
+   "id": "base",
+   "label": "4. Base"
+  },
+  {
+   "id": "aliq",
+   "label": "5. Alíquota"
+  },
+  {
+   "id": "pag",
+   "label": "6. Pagamento e apuração"
+  },
+  {
+   "id": "cred",
+   "label": "7. Crédito na compra"
+  },
+  {
+   "id": "aj",
+   "label": "8. Eventos posteriores",
+   "variant": "exception"
+  }
+ ],
+ "mainPath": [
+  "i0",
+  "i1",
+  "i2",
+  "i3",
+  "i4",
+  "i5"
+ ],
+ "nodes": [
+  {
+   "id": "i0",
+   "lane": "inc",
+   "col": 0,
+   "type": "frontend",
+   "label": "Início",
+   "explanation": "[C-CBS-IBS-INCIDENCE ¶1] CBS and IBS MUST be calculated on every onerous operation with goods or services, that is, every supply with consideration, including sale, exchange, giving in payment and any other disposal, lease, licensing, concession, assignment, onerous loan, donation with consideration for the donor, onerous creation of rights in rem, leasing and the provision of services. Operations with goods cover movable and immovable, tangible and intangible goods, rights included, and their lease and temporary assignment; energy with economic value counts as a tangible good; every other operation is an operation with services. An operation of a taxpayer MUST be taxed whatever its legal form, its validity or its profit, including operations with non-current assets and operations outside the taxpayer's usual activity. The acquisitions and supplies of an individual taxpayer that are unrelated to the individual's economic activity MUST follow the rules for non-taxpayers.",
+   "sublabel": "item de uma operação"
+  },
+  {
+   "id": "i1",
+   "lane": "inc",
+   "col": 1,
+   "type": "security",
+   "label": "Não incidência?",
+   "explanation": "[C-CBS-IBS-INCIDENCE ¶3] CBS and IBS MUST NOT be calculated on: services of individuals as employees of the taxpayer or as its directors or members of its boards and of their advisory committees; transfers of goods between establishments of the same taxpayer; the write-off, liquidation or transfer, sale included, of equity interests; the transfer of goods in a merger, split-off or incorporation, or as paying in or return of capital; financial income, except where the financial services regime or the base of the operation includes it; dividends, interest on equity, interest or remuneration on capital paid by cooperatives, and the results of valuing equity interests; other operations with securities, except as the financial services regime provides; donations without consideration for the donor; transfers of public funds and goods to nonprofit civil society organizations under partnership, collaboration, cooperation, management or transfer agreements, grants and similar instruments of the public administration; a cooperative's allocations to its legal reserve funds and their reversal; a cooperative's pass-through to its members of … (continua na RFC)",
+   "sublabel": "dividendos, doação, folha…"
+  },
+  {
+   "id": "i1x",
+   "lane": "inc",
+   "col": 1,
+   "type": "external",
+   "label": "Não incide",
+   "explanation": "[C-CBS-IBS-INCIDENCE ¶3] CBS and IBS MUST NOT be calculated on: services of individuals as employees of the taxpayer or as its directors or members of its boards and of their advisory committees; transfers of goods between establishments of the same taxpayer; the write-off, liquidation or transfer, sale included, of equity interests; the transfer of goods in a merger, split-off or incorporation, or as paying in or return of capital; financial income, except where the financial services regime or the base of the operation includes it; dividends, interest on equity, interest or remuneration on capital paid by cooperatives, and the results of valuing equity interests; other operations with securities, except as the financial services regime provides; donations without consideration for the donor; transfers of public funds and goods to nonprofit civil society organizations under partnership, collaboration, cooperation, management or transfer agreements, grants and similar instruments of the public administration; a cooperative's allocations to its legal reserve funds and their reversal; a cooperative's pass-through to its members of … (continua na RFC)",
+   "sublabel": "resultado só classifica",
+   "yOffset": 110
+  },
+  {
+   "id": "i2",
+   "lane": "inc",
+   "col": 2,
+   "type": "security",
+   "label": "Onerosa?",
+   "explanation": "[C-CBS-IBS-INCIDENCE ¶1] CBS and IBS MUST be calculated on every onerous operation with goods or services, that is, every supply with consideration, including sale, exchange, giving in payment and any other disposal, lease, licensing, concession, assignment, onerous loan, donation with consideration for the donor, onerous creation of rights in rem, leasing and the provision of services. Operations with goods cover movable and immovable, tangible and intangible goods, rights included, and their lease and temporary assignment; energy with economic value counts as a tangible good; every other operation is an operation with services. An operation of a taxpayer MUST be taxed whatever its legal form, its validity or its profit, including operations with non-current assets and operations outside the taxpayer's usual activity. The acquisitions and supplies of an individual taxpayer that are unrelated to the individual's economic activity MUST follow the rules for non-taxpayers.",
+   "sublabel": "venda, locação, serviço…"
+  },
+  {
+   "id": "i2q",
+   "lane": "inc",
+   "col": 2,
+   "type": "security",
+   "label": "Gratuita tributável?",
+   "explanation": "[C-CBS-IBS-INCIDENCE ¶2] A supply free of charge or below market value MUST be taxed on the market value when it is: goods or services the taxpayer acquired with CBS and IBS credit and supplies to itself, when the taxpayer is an individual, to its partners, shareholders, directors and members of its boards and of their advisory committees, to its employees, or to the spouses, partners and relatives up to the third degree of any of them; goods or services the taxpayer produces or provides and supplies to those partners, shareholders, directors, board and committee members or employees, or to their spouses, partners and relatives up to the third degree; gifts and bonuses (brindes e bonificações); goods acquired or produced with credit and transferred to a partner or shareholder that is not a regular-regime taxpayer, as return of capital, dividends in kind or otherwise; or any other supply to a related party. A bonus shown on the document of the operation and not depending on a later event MUST NOT be taxed, except goods subject to a specific rate per unit of measure. A supply to those individuals of goods and services used mainly in … (continua na RFC)",
+   "sublabel": "brinde, parte relacionada",
+   "yOffset": 110
+  },
+  {
+   "id": "i2x",
+   "lane": "inc",
+   "col": 2,
+   "type": "external",
+   "label": "Não tributada",
+   "explanation": "[C-CBS-IBS-INCIDENCE ¶2-3] A supply free of charge or below market value MUST be taxed on the market value when it is: goods or services the taxpayer acquired with CBS and IBS credit and supplies to itself, when the taxpayer is an individual, to its partners, shareholders, directors and members of its boards and of their advisory committees, to its employees, or to the spouses, partners and relatives up to the third degree of any of them; goods or services the taxpayer produces or provides and supplies to those partners, shareholders, directors, board and committee members or employees, or to their spouses, partners and relatives up to the third degree; gifts and bonuses (brindes e bonificações); goods acquired or produced with credit and transferred to a partner or shareholder that is not a regular-regime taxpayer, as return of capital, dividends in kind or otherwise; or any other supply to a related party. A bonus shown on the document of the operation and not depending on a later event MUST NOT be taxed, except goods subject to a specific rate per unit of measure. A supply to those individuals of goods and services used mainly … (continua na RFC)",
+   "sublabel": "amostra, bonificação",
+   "yOffset": 220
+  },
+  {
+   "id": "i3",
+   "lane": "inc",
+   "col": 3,
+   "type": "security",
+   "label": "Imune?",
+   "explanation": "[C-CBS-IBS-IMMUNITIES] The immunity of exports is specified in [[RFC-0003:C-CBS-IBS-EXPORTS]]. Supplies MUST also be immune when made by: the União, the States, the Distrito Federal and the municipalities, their autarchies and the foundations they set up and maintain, and the public company that provides postal services, only in operations related to their essential purposes or arising from them, and never in operations of economic activities under the rules for private enterprises or in which the user pays a price or tariff; religious entities and temples of any cult, being nonprofit private legal entities whose purpose is to profess and practise a religion, and the nonprofit welfare organizations they maintain that supply goods and services in social assistance without discrimination or requirement of any kind; and political parties with their institutes and foundations, workers' unions, and nonprofit education and social welfare institutions, when they meet all the requirements of the Código Tributário Nacional, art. 14. Supplies MUST also be immune when they are of: books, newspapers, periodicals and the paper for printing … (continua na RFC)",
+   "sublabel": "entes, templos, livros…"
+  },
+  {
+   "id": "i3x",
+   "lane": "inc",
+   "col": 3,
+   "type": "external",
+   "label": "Imune",
+   "explanation": "[C-CBS-IBS-IMMUNITIES] The immunity of exports is specified in [[RFC-0003:C-CBS-IBS-EXPORTS]]. Supplies MUST also be immune when made by: the União, the States, the Distrito Federal and the municipalities, their autarchies and the foundations they set up and maintain, and the public company that provides postal services, only in operations related to their essential purposes or arising from them, and never in operations of economic activities under the rules for private enterprises or in which the user pays a price or tariff; religious entities and temples of any cult, being nonprofit private legal entities whose purpose is to profess and practise a religion, and the nonprofit welfare organizations they maintain that supply goods and services in social assistance without discrimination or requirement of any kind; and political parties with their institutes and foundations, workers' unions, and nonprofit education and social welfare institutions, when they meet all the requirements of the Código Tributário Nacional, art. 14. Supplies MUST also be immune when they are of: books, newspapers, periodicals and the paper for printing … (continua na RFC)",
+   "sublabel": "sem débito; classifica",
+   "yOffset": -110,
+   "drilldowns": [
+    {
+     "href": "foreign-trade.html",
+     "label": "Exportação"
+    }
+   ]
+  },
+  {
+   "id": "i4",
+   "lane": "inc",
+   "col": 4,
+   "type": "security",
+   "label": "Contribuinte?",
+   "explanation": "[C-CBS-IBS-TAXPAYERS ¶1] The taxpayer of CBS and IBS MUST be: the supplier that carries out operations in an economic activity, habitually or in a volume that characterizes an economic activity, or professionally, even in an unregulated profession; the buyer, even when not a taxpayer otherwise, of seized or abandoned goods in a public tender or of goods in a judicial auction; the importer; and anyone else the law names.",
+   "sublabel": "atividade econômica"
+  },
+  {
+   "id": "i4x",
+   "lane": "inc",
+   "col": 4,
+   "type": "external",
+   "label": "Não contribuinte",
+   "explanation": "[C-CBS-IBS-TAXPAYERS ¶2-3] The following MUST NOT be taxpayers unless they opt for the regular regime where the law allows: building condominiums; consortia of companies (Lei 6.404/1976, art. 278); silent partnerships (sociedade em conta de participação); the nanoentrepreneur, an individual who has not joined MEI and whose gross revenue is below the share of the MEI revenue limit the law sets, counting as revenue, for individuals who drive passengers or deliver goods, even through a digital platform, the share of the gross monthly amount received the law sets; the investment funds the law excludes (LC 214/2025, art. 26, §§5-A to 8-A); the rural producer and the autonomous cargo carrier under their own rules; nonprofit self-managed health plans and closed supplementary pension entities, while they meet the requirements of the Código Tributário Nacional, art. 14; and endowment funds (Lei 13.800/2019). A building condominium that opts for the regular regime MUST be taxed on all fees and other amounts it charges its co-owners and third parties. One that does not opt MUST, when the fees and other amounts it charges its co-owners are … (continua na RFC)",
+   "sublabel": "condomínio, SCP, nano…",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "differentiated-regimes.html",
+     "label": "Produtor rural e TAC"
+    }
+   ]
+  },
+  {
+   "id": "i5",
+   "lane": "inc",
+   "col": 5,
+   "type": "security",
+   "label": "Simples ou MEI?",
+   "explanation": "[C-CBS-IBS-RATES ¶5] Issuers under Simples Nacional that pay CBS and IBS within it, and MEI issuers, MUST follow the rules of their regime instead of this clause. [C-CBS-IBS-SETTLEMENT ¶1] A taxpayer that has not opted for Simples Nacional or MEI MUST be under the regular regime of CBS and IBS, which includes the differentiated and specific regimes. A Simples Nacional taxpayer MAY opt to pay CBS and IBS under the regular regime. A taxpayer that received a refund of CBS or IBS credits in the current or the previous calendar year MUST NOT leave the regular regime, whether by opting for Simples Nacional or MEI or by giving up any other optional entry into the regular regime.",
+   "sublabel": "CBS/IBS no DAS"
+  },
+  {
+   "id": "i5x",
+   "lane": "inc",
+   "col": 5,
+   "type": "external",
+   "label": "Regras do DAS",
+   "explanation": "[C-CBS-IBS-RATES ¶5] Issuers under Simples Nacional that pay CBS and IBS within it, and MEI issuers, MUST follow the rules of their regime instead of this clause.",
+   "sublabel": "fluxo Simples e MEI",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "simples-mei.html",
+     "label": "Simples e MEI"
+    }
+   ]
+  },
+  {
+   "id": "r1",
+   "lane": "resp",
+   "col": 0,
+   "type": "security",
+   "label": "Plataforma digital?",
+   "explanation": "[C-CBS-IBS-TAXPAYERS ¶4] A digital platform, one that intermediates operations carried out at a distance or electronically and controls at least one of billing, payment, terms and conditions, or delivery, MUST be liable for the CBS and IBS of the operations and imports it intermediates: in place of a supplier resident abroad; and jointly with a supplier resident in Brazil when the platform does not report those operations to the tax authorities, or the supplier is a taxpayer, registered or not, and issues no document for the operation or for its full value. A provider that only gives internet access, payment services as an institution authorized by the Banco Central do Brasil, advertising, or search or comparison of suppliers not charged on sales MUST NOT be a digital platform. When the platform is liable for a supplier registered in Brazil, the CBS and IBS MUST be calculated with that supplier's own rules; in every other case, with the rules of the regular regime, including its rates and its differentiated and specific regimes. A platform that, with the consent of a supplier resident in Brazil, issues documents in the supplier's … (continua na RFC)",
+   "sublabel": "intermedeia a distância"
+  },
+  {
+   "id": "r1x",
+   "lane": "resp",
+   "col": 0,
+   "type": "backend",
+   "label": "Plataforma responde",
+   "explanation": "[C-CBS-IBS-TAXPAYERS ¶4] A digital platform, one that intermediates operations carried out at a distance or electronically and controls at least one of billing, payment, terms and conditions, or delivery, MUST be liable for the CBS and IBS of the operations and imports it intermediates: in place of a supplier resident abroad; and jointly with a supplier resident in Brazil when the platform does not report those operations to the tax authorities, or the supplier is a taxpayer, registered or not, and issues no document for the operation or for its full value. A provider that only gives internet access, payment services as an institution authorized by the Banco Central do Brasil, advertising, or search or comparison of suppliers not charged on sales MUST NOT be a digital platform. When the platform is liable for a supplier registered in Brazil, the CBS and IBS MUST be calculated with that supplier's own rules; in every other case, with the rules of the regular regime, including its rates and its differentiated and specific regimes. A platform that, with the consent of a supplier resident in Brazil, issues documents in the supplier's … (continua na RFC)",
+   "sublabel": "pelo estrangeiro; solidária",
+   "yOffset": 110
+  },
+  {
+   "id": "r2",
+   "lane": "resp",
+   "col": 1,
+   "type": "security",
+   "label": "Exterior sem cadastro?",
+   "explanation": "[C-CBS-IBS-TAXPAYERS ¶5] When a supplier or platform resident abroad is not registered for CBS and IBS, the institution that makes the exchange transaction collects them at the reference rates on the remittance; the buyer or importer MUST pay any difference when the applicable rates are higher, and MUST receive it back when they are lower.",
+   "sublabel": "fornecedor ou plataforma"
+  },
+  {
+   "id": "r2x",
+   "lane": "resp",
+   "col": 1,
+   "type": "backend",
+   "label": "Câmbio recolhe",
+   "explanation": "[C-CBS-IBS-TAXPAYERS ¶5] When a supplier or platform resident abroad is not registered for CBS and IBS, the institution that makes the exchange transaction collects them at the reference rates on the remittance; the buyer or importer MUST pay any difference when the applicable rates are higher, and MUST receive it back when they are lower.",
+   "sublabel": "alíquota de referência",
+   "yOffset": -110
+  },
+  {
+   "id": "r3",
+   "lane": "resp",
+   "col": 2,
+   "type": "security",
+   "label": "Energia elétrica?",
+   "explanation": "[C-CBS-IBS-ELECTRICITY ¶1] In operations with electricity or rights related to it, the CBS and IBS on import, generation, trading, distribution and transmission MUST be collected only on the supply for consumption or to a taxpayer not under the regular regime, and only by: the distributor, on the supply to buyers in the regulated contracting environment and on the charges for the use of the distribution system by consumers in the free contracting environment; the seller, on purchases in the free contracting environment for the buyer's consumption or when the buyer is not under the regular regime; in multilateral purchases for consumption, the retail trader, for the consumer units it represents, or otherwise the consuming establishment; and the transmitter, on transmission and connection services to consumers connected directly to the basic transmission grid. The other operations of the chain MUST have no CBS and IBS collected.",
+   "sublabel": "cadeia de energia"
+  },
+  {
+   "id": "r3x",
+   "lane": "resp",
+   "col": 2,
+   "type": "backend",
+   "label": "Só no consumo",
+   "explanation": "[C-CBS-IBS-ELECTRICITY] In operations with electricity or rights related to it, the CBS and IBS on import, generation, trading, distribution and transmission MUST be collected only on the supply for consumption or to a taxpayer not under the regular regime, and only by: the distributor, on the supply to buyers in the regulated contracting environment and on the charges for the use of the distribution system by consumers in the free contracting environment; the seller, on purchases in the free contracting environment for the buyer's consumption or when the buyer is not under the regular regime; in multilateral purchases for consumption, the retail trader, for the consumer units it represents, or otherwise the consuming establishment; and the transmitter, on transmission and connection services to consumers connected directly to the basic transmission grid. The other operations of the chain MUST have no CBS and IBS collected. The base of the electricity a distributor supplies to a consumer unit MUST exclude the quantity the same unit injected into the distribution grid, plus the electricity credits from that unit in the same or … (continua na RFC)",
+   "sublabel": "distribuidora, vendedor…",
+   "yOffset": 110
+  },
+  {
+   "id": "r4",
+   "lane": "resp",
+   "col": 3,
+   "type": "security",
+   "label": "Óleo lubrificante usado?",
+   "explanation": "[C-CBS-IBS-TAXPAYERS ¶6] In the acquisition of used or contaminated lubricating oil from a regular-regime taxpayer, the re-refiner or collector authorized by the ANP MUST issue the document and calculate the CBS and IBS of the operation, and MAY do so once per period for all of the period's operations.",
+   "sublabel": "de contribuinte regular"
+  },
+  {
+   "id": "r4x",
+   "lane": "resp",
+   "col": 3,
+   "type": "backend",
+   "label": "Coletor emite",
+   "explanation": "[C-CBS-IBS-TAXPAYERS ¶6] In the acquisition of used or contaminated lubricating oil from a regular-regime taxpayer, the re-refiner or collector authorized by the ANP MUST issue the document and calculate the CBS and IBS of the operation, and MAY do so once per period for all of the period's operations.",
+   "sublabel": "rerrefinador recolhe",
+   "yOffset": -110
+  },
+  {
+   "id": "r5",
+   "lane": "resp",
+   "col": 4,
+   "type": "security",
+   "label": "Leilão ou importação?",
+   "explanation": "[C-CBS-IBS-TAXPAYERS ¶1] The taxpayer of CBS and IBS MUST be: the supplier that carries out operations in an economic activity, habitually or in a volume that characterizes an economic activity, or professionally, even in an unregulated profession; the buyer, even when not a taxpayer otherwise, of seized or abandoned goods in a public tender or of goods in a judicial auction; the importer; and anyone else the law names.",
+   "sublabel": "adquirente é contribuinte"
+  },
+  {
+   "id": "r5x",
+   "lane": "resp",
+   "col": 4,
+   "type": "backend",
+   "label": "Adquirente recolhe",
+   "explanation": "[C-CBS-IBS-TAXPAYERS ¶1] The taxpayer of CBS and IBS MUST be: the supplier that carries out operations in an economic activity, habitually or in a volume that characterizes an economic activity, or professionally, even in an unregulated profession; the buyer, even when not a taxpayer otherwise, of seized or abandoned goods in a public tender or of goods in a judicial auction; the importer; and anyone else the law names.",
+   "sublabel": "importador, arrematante",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "foreign-trade.html",
+     "label": "Importação"
+    }
+   ]
+  },
+  {
+   "id": "r6",
+   "lane": "resp",
+   "col": 5,
+   "type": "backend",
+   "label": "Responsável definido",
+   "explanation": "[C-CBS-IBS-TAXPAYERS ¶1] The taxpayer of CBS and IBS MUST be: the supplier that carries out operations in an economic activity, habitually or in a volume that characterizes an economic activity, or professionally, even in an unregulated profession; the buyer, even when not a taxpayer otherwise, of seized or abandoned goods in a public tender or of goods in a judicial auction; the importer; and anyone else the law names.",
+   "sublabel": "senão, o fornecedor"
+  },
+  {
+   "id": "t1",
+   "lane": "tempo",
+   "col": 0,
+   "type": "security",
+   "label": "Adiantamento?",
+   "explanation": "[C-CBS-IBS-TAXABLE-EVENT ¶2] An advance paid before the supply MUST be taxed on each parcel paid, excluding from it the taxes the base excludes (which MAY be estimated when they are not levied at the payment), at the rates in force on the earlier of the date of its fiscal document and the date of payment, and MUST be a debit of the period of payment. When the corresponding supplies occur and are documented within the days the regulation sets after the payment, the debit MUST fall in the period of those supplies; the document of the advance is specified in [[RFC-0002:C-TAX-DOCUMENTS]]. At the supply, the taxes MUST be calculated on the full value of the operation, advances included, at the rates in force on the supply date; a final amount above the advances MUST be a debit for the difference, and a final amount below them MUST follow the rules for returns and refunds. When the supply does not occur, cancellation of the contract included, the advance MUST be treated as a cancelled operation.",
+   "sublabel": "pago antes do fornecimento"
+  },
+  {
+   "id": "t1x",
+   "lane": "tempo",
+   "col": 0,
+   "type": "backend",
+   "label": "Débito na parcela",
+   "explanation": "[C-CBS-IBS-TAXABLE-EVENT ¶2] An advance paid before the supply MUST be taxed on each parcel paid, excluding from it the taxes the base excludes (which MAY be estimated when they are not levied at the payment), at the rates in force on the earlier of the date of its fiscal document and the date of payment, and MUST be a debit of the period of payment. When the corresponding supplies occur and are documented within the days the regulation sets after the payment, the debit MUST fall in the period of those supplies; the document of the advance is specified in [[RFC-0002:C-TAX-DOCUMENTS]]. At the supply, the taxes MUST be calculated on the full value of the operation, advances included, at the rates in force on the supply date; a final amount above the advances MUST be a debit for the difference, and a final amount below them MUST follow the rules for returns and refunds. When the supply does not occur, cancellation of the contract included, the advance MUST be treated as a cancelled operation.",
+   "sublabel": "acerta no fornecimento",
+   "yOffset": 110
+  },
+  {
+   "id": "t2",
+   "lane": "tempo",
+   "col": 1,
+   "type": "security",
+   "label": "Fornecimento contínuo?",
+   "explanation": "[C-CBS-IBS-TAXABLE-EVENT ¶1] The taxable event date of CBS and IBS MUST be the moment of supply of the goods or services. The supply MUST be deemed to occur: at the start of the transport, for a transport service begun in Brazil; at the end of the transport, for a cargo transport service begun abroad; at the end of the provision, for any other service; when goods are found without proper fiscal documentation; and at the acquisition, for goods bought in a public tender of seized or abandoned goods or in a judicial auction. For continuous or fractional supply, the taxable event date of each part of the consideration MUST be the earlier of the date that part falls due and the date it is paid. In the acquisitions of [[RFC-0003:C-GOVERNMENT-PURCHASES]] it MUST be the date of payment.",
+   "sublabel": "ou fracionado"
+  },
+  {
+   "id": "t2x",
+   "lane": "tempo",
+   "col": 1,
+   "type": "backend",
+   "label": "Cada parcela",
+   "explanation": "[C-CBS-IBS-TAXABLE-EVENT ¶1] The taxable event date of CBS and IBS MUST be the moment of supply of the goods or services. The supply MUST be deemed to occur: at the start of the transport, for a transport service begun in Brazil; at the end of the transport, for a cargo transport service begun abroad; at the end of the provision, for any other service; when goods are found without proper fiscal documentation; and at the acquisition, for goods bought in a public tender of seized or abandoned goods or in a judicial auction. For continuous or fractional supply, the taxable event date of each part of the consideration MUST be the earlier of the date that part falls due and the date it is paid. In the acquisitions of [[RFC-0003:C-GOVERNMENT-PURCHASES]] it MUST be the date of payment.",
+   "sublabel": "vencimento ou pagamento",
+   "yOffset": -110
+  },
+  {
+   "id": "t3",
+   "lane": "tempo",
+   "col": 2,
+   "type": "security",
+   "label": "Compra pública?",
+   "explanation": "[C-GOVERNMENT-PURCHASES ¶2] In an acquisition by the direct administration, an autarchy or a public foundation, all of the CBS and IBS MUST go to the contracting entity: the rates of the other entities MUST be zero, and the rate of the contracting entity MUST equal the sum of the CBS and IBS rates of the operation after the reducer. That rate is the CBS rate when the União contracts, and the IBS rate of the contracting State, municipality or Distrito Federal otherwise. An acquisition by a public consortium governed by public law MUST be treated as an acquisition by the municipality of the consortium's seat, with the document issued in the consortium's name. The IBS managing committee MUST be treated as a public consortium for this paragraph. In these acquisitions the taxable event MUST be the payment. This paragraph applies to imports too, and MUST NOT apply to an acquisition that is both made in person and exempt from public bidding. [C-CBS-IBS-TAXABLE-EVENT ¶1] The taxable event date of CBS and IBS MUST be the moment of supply of the goods or services. The supply MUST be deemed to occur: at the start of the transport, for a … (continua na RFC)",
+   "sublabel": "ente de direito público"
+  },
+  {
+   "id": "t3x",
+   "lane": "tempo",
+   "col": 2,
+   "type": "backend",
+   "label": "Fato gerador no pagamento",
+   "explanation": "[C-GOVERNMENT-PURCHASES ¶2] In an acquisition by the direct administration, an autarchy or a public foundation, all of the CBS and IBS MUST go to the contracting entity: the rates of the other entities MUST be zero, and the rate of the contracting entity MUST equal the sum of the CBS and IBS rates of the operation after the reducer. That rate is the CBS rate when the União contracts, and the IBS rate of the contracting State, municipality or Distrito Federal otherwise. An acquisition by a public consortium governed by public law MUST be treated as an acquisition by the municipality of the consortium's seat, with the document issued in the consortium's name. The IBS managing committee MUST be treated as a public consortium for this paragraph. In these acquisitions the taxable event MUST be the payment. This paragraph applies to imports too, and MUST NOT apply to an acquisition that is both made in person and exempt from public bidding.",
+   "sublabel": "administração direta",
+   "yOffset": 110
+  },
+  {
+   "id": "t4",
+   "lane": "tempo",
+   "col": 3,
+   "type": "backend",
+   "label": "Data do fornecimento",
+   "explanation": "[C-CBS-IBS-TAXABLE-EVENT ¶1] The taxable event date of CBS and IBS MUST be the moment of supply of the goods or services. The supply MUST be deemed to occur: at the start of the transport, for a transport service begun in Brazil; at the end of the transport, for a cargo transport service begun abroad; at the end of the provision, for any other service; when goods are found without proper fiscal documentation; and at the acquisition, for goods bought in a public tender of seized or abandoned goods or in a judicial auction. For continuous or fractional supply, the taxable event date of each part of the consideration MUST be the earlier of the date that part falls due and the date it is paid. In the acquisitions of [[RFC-0003:C-GOVERNMENT-PURCHASES]] it MUST be the date of payment. [C-CBS-IBS-TAXABLE-EVENT ¶3] Unless proven otherwise, the delivery or availability date stated on the fiscal document, within the limit of [[RFC-0002:C-TAX-DOCUMENTS]], MUST be the supply date of material goods. Without it, the supply date MUST be the date the goods leave the establishment or, failing that, the document's issue date.",
+   "sublabel": "entrega, saída, emissão"
+  },
+  {
+   "id": "t5",
+   "lane": "tempo",
+   "col": 4,
+   "type": "security",
+   "label": "Adquirente cadastrado?",
+   "explanation": "[C-CBS-IBS-PLACE ¶3] The main domicile of the buyer or recipient MUST be the place in its registration under the national single registry: for an individual, its permanent home or, without one or with more than one, where its economic relations are most relevant; for a legal entity, the establishment to which the goods or services are supplied. For a buyer or recipient not duly registered, it MUST be the place resulting from at least two non-conflicting criteria the supplier chooses among the address declared to the supplier, the address from other commercially relevant information gathered during the operation, the address in the registry of the payment arrangement used, and the IP address of the device used to contract or a geolocation method; when that is not possible, the address declared to the supplier.",
+   "sublabel": "cadastro nacional"
+  },
+  {
+   "id": "t5x",
+   "lane": "tempo",
+   "col": 4,
+   "type": "backend",
+   "label": "Dois critérios",
+   "explanation": "[C-CBS-IBS-PLACE ¶3] The main domicile of the buyer or recipient MUST be the place in its registration under the national single registry: for an individual, its permanent home or, without one or with more than one, where its economic relations are most relevant; for a legal entity, the establishment to which the goods or services are supplied. For a buyer or recipient not duly registered, it MUST be the place resulting from at least two non-conflicting criteria the supplier chooses among the address declared to the supplier, the address from other commercially relevant information gathered during the operation, the address in the registry of the payment arrangement used, and the IP address of the device used to contract or a geolocation method; when that is not possible, the address declared to the supplier.",
+   "sublabel": "endereço, pagamento, IP",
+   "yOffset": 110
+  },
+  {
+   "id": "t6",
+   "lane": "tempo",
+   "col": 5,
+   "type": "backend",
+   "label": "Local da operação",
+   "explanation": "[C-CBS-IBS-PLACE ¶1-2] The place of the operation MUST be determined as LC 214/2025 art. 11 provides, and the IBS rates MUST be those of the UF and the municipality of that place, or of the Distrito Federal when the place is there. The place MUST be: for movable tangible goods, where they are delivered or made available to the recipient, and in a non-presential sale the final destination the buyer indicates to the supplier, or to the carrier when the buyer is responsible for the transport, except that for land, water and air motor vehicles it MUST be the recipient's main domicile, and for goods bought in a public tender of seized or abandoned goods or in a judicial auction, or found without proper fiscal documentation, where the goods are; for real estate, intangible goods and rights related to it, services performed physically on it and its administration and intermediation, where the property lies, or the municipality with the largest part of its area when it spans more than one; for services performed physically on an individual or enjoyed in person by one, where performed, unless supplied at a distance, even partly; for the … (continua na RFC)",
+   "sublabel": "define UF e município"
+  },
+  {
+   "id": "b1",
+   "lane": "base",
+   "col": 0,
+   "type": "security",
+   "label": "Valor definido?",
+   "explanation": "[C-CBS-IBS-BASE ¶4] When the operation has no value or no set value, its value is not in money, or the parties are related, the base MUST be the market value: the value in comparable operations between unrelated parties, taken from the most recent operations of the taxpayer or of third parties within the period the regulation sets, weighing nature and quality, quantity, payment terms, delivery term, destination market and other circumstances that affect the price; failing that, in this order, the value of earlier operations (preferably within the period the regulation sets) with the needed adjustments, the total cost of production, acquisition or provision plus the gross profit from the books, or the total cost plus the expenses needed to keep the activity. For goods traded on commodity and futures exchanges the market value MUST be the average closing price on the date of the operation, and for virtual assets it MAY be their price on that date at one or more virtual-asset service providers, as the joint act provides. In an exchange (troca or permuta), each supply MUST be a separate operation whose base is the market value of what … (continua na RFC)",
+   "sublabel": "em dinheiro, sem vínculo"
+  },
+  {
+   "id": "b1x",
+   "lane": "base",
+   "col": 0,
+   "type": "backend",
+   "label": "Valor de mercado",
+   "explanation": "[C-CBS-IBS-BASE ¶4] When the operation has no value or no set value, its value is not in money, or the parties are related, the base MUST be the market value: the value in comparable operations between unrelated parties, taken from the most recent operations of the taxpayer or of third parties within the period the regulation sets, weighing nature and quality, quantity, payment terms, delivery term, destination market and other circumstances that affect the price; failing that, in this order, the value of earlier operations (preferably within the period the regulation sets) with the needed adjustments, the total cost of production, acquisition or provision plus the gross profit from the books, or the total cost plus the expenses needed to keep the activity. For goods traded on commodity and futures exchanges the market value MUST be the average closing price on the date of the operation, and for virtual assets it MAY be their price on that date at one or more virtual-asset service providers, as the joint act provides. In an exchange (troca or permuta), each supply MUST be a separate operation whose base is the market value of what … (continua na RFC)",
+   "sublabel": "comparáveis, custo…",
+   "yOffset": 110
+  },
+  {
+   "id": "b2",
+   "lane": "base",
+   "col": 1,
+   "type": "backend",
+   "label": "Valor da operação",
+   "explanation": "[C-CBS-IBS-BASE ¶1] The CBS and IBS base MUST be the value of the operation: the whole amount the supplier charges on any account, including adjustment surcharges, interest, fines and charges, conditional discounts, freight charged as part of the value when the supplier carries the goods or has them carried on its behalf, taxes, public prices and tariffs levied on the operation or borne by the supplier (IS included), and any other amount charged or received as part of the value, such as insurance and fees. [C-CBS-IBS-BASE ¶3] The base MUST include the gain when the market value of goods or services received in payment of a money debt (dação em pagamento) exceeds the debt's original value. [C-CBS-IBS-BASE ¶5] When the taxpayer contracts a derivative outside market conditions that hides all or part of the value of an operation, the gain on the derivative MUST be added to the base. In international passenger transport sold as a round trip, the base MUST be the share of the amount charged the law sets. In multilateral purchases of electricity, the base MUST be the value of the financial settlement computed by the electricity trading … (continua na RFC)",
+   "sublabel": "frete, juros, IS…"
+  },
+  {
+   "id": "b3",
+   "lane": "base",
+   "col": 2,
+   "type": "backend",
+   "label": "Exclusões",
+   "explanation": "[C-CBS-IBS-BASE ¶2] The base MUST exclude the CBS and IBS of the operation, IPI, unconditional discounts (shown on the document and not depending on a later event, including those given through a loyalty programme the supplier itself grants free of charge), reimbursements of amounts paid in operations on behalf of another (conta e ordem) or in another's name when their documents are issued in that other party's name, the public-lighting contribution (COSIP), and, until 2032-12-31, the ISS of the operation and the ICMS of the operation in every form it is charged: the supplier's own ICMS, the ICMS it charges by tax substitution, the single-phase ICMS on fuels, the additional for the state poverty funds and the rate difference due to the destination UF. For goods whose ICMS was retained or paid by tax substitution in a previous operation, the base MUST also exclude that ICMS, in the amount the reading of [[RFC-0003:C-CONTESTED-RULES]] gives: by default, the ICMS retained or paid for those goods as stated in their acquisition documents; for a Location that records a decision granting it, the ICMS computed at the internal rate on the tax-substitution base of its own operation.",
+   "sublabel": "CBS/IBS, IPI, ICMS, ISS…"
+  },
+  {
+   "id": "b4",
+   "lane": "base",
+   "col": 3,
+   "type": "security",
+   "label": "Vários fornecimentos?",
+   "explanation": "[C-CBS-IBS-INCIDENCE ¶4] When an operation supplies different goods and services, each supply and its value MUST be specified, unless all of them have the same tax treatment, or one is the main supply and the others are its accessories, being a condition or means for it; in that case the operation MUST be taxed as a single supply with the treatment of the main one. Treatments MUST be deemed different when the supplies differ in incidence, regime, exemption, taxable event date, place, rate, taxpayer or credit rules.",
+   "sublabel": "tratamentos diferentes"
+  },
+  {
+   "id": "b4x",
+   "lane": "base",
+   "col": 3,
+   "type": "backend",
+   "label": "Separa por item",
+   "explanation": "[C-CBS-IBS-INCIDENCE ¶4] When an operation supplies different goods and services, each supply and its value MUST be specified, unless all of them have the same tax treatment, or one is the main supply and the others are its accessories, being a condition or means for it; in that case the operation MUST be taxed as a single supply with the treatment of the main one. Treatments MUST be deemed different when the supplies differ in incidence, regime, exemption, taxable event date, place, rate, taxpayer or credit rules.",
+   "sublabel": "acessório segue principal",
+   "yOffset": 110
+  },
+  {
+   "id": "b5",
+   "lane": "base",
+   "col": 4,
+   "type": "security",
+   "label": "Mais de um benefício?",
+   "explanation": "[C-CBS-IBS-INCIDENCE ¶5] When more than one of the following applies to the same operation, the first in this order MUST prevail: zero rate; suspension that converts into zero rate; exemption; deferral; any other rate reduction. When more than one rate reduction applies, the largest MUST prevail, unless the law expressly provides that they add up. Immunity and non-incidence MUST prevail over all of them.",
+   "sublabel": "no mesmo item"
+  },
+  {
+   "id": "b5x",
+   "lane": "base",
+   "col": 4,
+   "type": "backend",
+   "label": "Prevalência",
+   "explanation": "[C-CBS-IBS-INCIDENCE ¶5] When more than one of the following applies to the same operation, the first in this order MUST prevail: zero rate; suspension that converts into zero rate; exemption; deferral; any other rate reduction. When more than one rate reduction applies, the largest MUST prevail, unless the law expressly provides that they add up. Immunity and non-incidence MUST prevail over all of them.",
+   "sublabel": "zero › suspensão › isenção…",
+   "yOffset": -110
+  },
+  {
+   "id": "b6",
+   "lane": "base",
+   "col": 5,
+   "type": "security",
+   "label": "Regime especial?",
+   "explanation": "[C-CBS-IBS-RATES ¶4] A rate reduction from a regime MUST apply to each entity's rate as defined above, transition rates and reduction included, except where the law sets a single national rate for the classification. The rates of a return or cancellation MUST be those charged in the original operation. [C-CBS-IBS-SETTLEMENT ¶1] A taxpayer that has not opted for Simples Nacional or MEI MUST be under the regular regime of CBS and IBS, which includes the differentiated and specific regimes. A Simples Nacional taxpayer MAY opt to pay CBS and IBS under the regular regime. A taxpayer that received a refund of CBS or IBS credits in the current or the previous calendar year MUST NOT leave the regular regime, whether by opting for Simples Nacional or MEI or by giving up any other optional entry into the regular regime.",
+   "sublabel": "diferenciado ou específico"
+  },
+  {
+   "id": "b6x",
+   "lane": "base",
+   "col": 5,
+   "type": "external",
+   "label": "Regras do regime",
+   "explanation": "[C-CBS-IBS-RATES ¶4] A rate reduction from a regime MUST apply to each entity's rate as defined above, transition rates and reduction included, except where the law sets a single national rate for the classification. The rates of a return or cancellation MUST be those charged in the original operation.",
+   "sublabel": "fluxos dos regimes",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "differentiated-regimes.html",
+     "label": "Diferenciados"
+    },
+    {
+     "href": "financial-services.html",
+     "label": "Financeiro e saúde"
+    },
+    {
+     "href": "real-estate.html",
+     "label": "Imóveis"
+    },
+    {
+     "href": "other-specific-regimes.html",
+     "label": "Demais específicos"
+    },
+    {
+     "href": "zfm.html",
+     "label": "ZFM e ALC"
+    }
+   ]
+  },
+  {
+   "id": "a1",
+   "lane": "aliq",
+   "col": 0,
+   "type": "security",
+   "label": "2027 ou 2028?",
+   "explanation": "[C-CBS-IBS-RATES ¶2] For taxable events from 2027-01-01 to 2028-12-31, the UF and municipal IBS rates MUST be the transition rates the law sets, whatever the entities' own laws set, and the CBS rate MUST be the rate of the União minus the transition reduction the law sets. For fuels under their specific regime, the CBS rate MUST NOT be reduced, and the transition IBS rates MUST apply to the value of the operation when the CBS is levied.",
+   "sublabel": "período de teste"
+  },
+  {
+   "id": "a1x",
+   "lane": "aliq",
+   "col": 0,
+   "type": "backend",
+   "label": "Alíquotas de transição",
+   "explanation": "[C-CBS-IBS-RATES ¶2] For taxable events from 2027-01-01 to 2028-12-31, the UF and municipal IBS rates MUST be the transition rates the law sets, whatever the entities' own laws set, and the CBS rate MUST be the rate of the União minus the transition reduction the law sets. For fuels under their specific regime, the CBS rate MUST NOT be reduced, and the transition IBS rates MUST apply to the value of the operation when the CBS is levied.",
+   "sublabel": "da lei; CBS reduzida",
+   "yOffset": 110
+  },
+  {
+   "id": "a2",
+   "lane": "aliq",
+   "col": 1,
+   "type": "backend",
+   "label": "Alíquota do ente",
+   "explanation": "[C-CBS-IBS-RATES ¶1] The CBS rate MUST be the rate of the União, and the IBS rate the sum of the rate of the UF and the rate of the municipality of the place of the operation. In the Distrito Federal both IBS rates MUST be those of the Distrito Federal, and in Fernando de Noronha the municipal rate MUST be that of the State of Pernambuco. Each rate MUST be the standard rate the entity set by its own law, either as the reference rate plus or minus a number of percentage points or as a rate of its own, as informed to the IBS managing committee and published by it; when an entity never informed its rate, its reference rate MUST apply, and when it changed its rate without informing it, the rate it informed before MUST apply.",
+   "sublabel": "padrão ou referência"
+  },
+  {
+   "id": "a3",
+   "lane": "aliq",
+   "col": 2,
+   "type": "security",
+   "label": "Abaixo do piso?",
+   "explanation": "[C-CBS-IBS-RATES ¶3] From 2029 to 2077, an IBS standard rate a State, the Distrito Federal or a municipality sets below the floor, which is the percentage the law sets for the year of the reference rate of its sphere, MUST be replaced by the floor.",
+   "sublabel": "2029 a 2077"
+  },
+  {
+   "id": "a3x",
+   "lane": "aliq",
+   "col": 2,
+   "type": "backend",
+   "label": "Usa o piso",
+   "explanation": "[C-CBS-IBS-RATES ¶3] From 2029 to 2077, an IBS standard rate a State, the Distrito Federal or a municipality sets below the floor, which is the percentage the law sets for the year of the reference rate of its sphere, MUST be replaced by the floor.",
+   "sublabel": "% da referência",
+   "yOffset": 110
+  },
+  {
+   "id": "a4",
+   "lane": "aliq",
+   "col": 3,
+   "type": "security",
+   "label": "Comprador público?",
+   "explanation": "[C-GOVERNMENT-PURCHASES] In an acquisition by a legal entity of internal public law, the CBS and IBS rates MUST be reduced uniformly by the government-purchase reducer valid on the taxable event date. The reducer MUST NOT apply when the acquisition is both made in person and exempt from public bidding, when the operation is subject to a nationally uniform rate, or when the supplier pays CBS and IBS within Simples Nacional or as MEI. In an acquisition by the direct administration, an autarchy or a public foundation, all of the CBS and IBS MUST go to the contracting entity: the rates of the other entities MUST be zero, and the rate of the contracting entity MUST equal the sum of the CBS and IBS rates of the operation after the reducer. That rate is the CBS rate when the União contracts, and the IBS rate of the contracting State, municipality or Distrito Federal otherwise. An acquisition by a public consortium governed by public law MUST be treated as an acquisition by the municipality of the consortium's seat, with the document issued in the consortium's name. The IBS managing committee MUST be treated as a public consortium for this … (continua na RFC)",
+   "sublabel": "redutor de compras"
+  },
+  {
+   "id": "a4x",
+   "lane": "aliq",
+   "col": 3,
+   "type": "backend",
+   "label": "Redutor aplicado",
+   "explanation": "[C-GOVERNMENT-PURCHASES] In an acquisition by a legal entity of internal public law, the CBS and IBS rates MUST be reduced uniformly by the government-purchase reducer valid on the taxable event date. The reducer MUST NOT apply when the acquisition is both made in person and exempt from public bidding, when the operation is subject to a nationally uniform rate, or when the supplier pays CBS and IBS within Simples Nacional or as MEI. In an acquisition by the direct administration, an autarchy or a public foundation, all of the CBS and IBS MUST go to the contracting entity: the rates of the other entities MUST be zero, and the rate of the contracting entity MUST equal the sum of the CBS and IBS rates of the operation after the reducer. That rate is the CBS rate when the União contracts, and the IBS rate of the contracting State, municipality or Distrito Federal otherwise. An acquisition by a public consortium governed by public law MUST be treated as an acquisition by the municipality of the consortium's seat, with the document issued in the consortium's name. The IBS managing committee MUST be treated as a public consortium for this … (continua na RFC)",
+   "sublabel": "tudo ao ente contratante",
+   "yOffset": -110
+  },
+  {
+   "id": "a5",
+   "lane": "aliq",
+   "col": 4,
+   "type": "database",
+   "label": "CBS e IBS do item",
+   "explanation": "[C-CBS-IBS-RATES ¶1] The CBS rate MUST be the rate of the União, and the IBS rate the sum of the rate of the UF and the rate of the municipality of the place of the operation. In the Distrito Federal both IBS rates MUST be those of the Distrito Federal, and in Fernando de Noronha the municipal rate MUST be that of the State of Pernambuco. Each rate MUST be the standard rate the entity set by its own law, either as the reference rate plus or minus a number of percentage points or as a rate of its own, as informed to the IBS managing committee and published by it; when an entity never informed its rate, its reference rate MUST apply, and when it changed its rate without informing it, the rate it informed before MUST apply. [C-ROUNDING] Every amount and value base in a result MUST be rounded to 2 decimal places, and every percentage rate to 4, when first calculated, and the rounded number MUST be used thereafter. A quantity base MUST keep the precision of the document's quantity, and a specific rate per unit of measure the precision of its fiscal data. Each tax amount MUST be the base times its rate, rounded to 2 decimal places; the … (continua na RFC)",
+   "sublabel": "base × alíquota"
+  },
+  {
+   "id": "p1",
+   "lane": "pag",
+   "col": 0,
+   "type": "security",
+   "label": "Split payment ativo?",
+   "explanation": "[C-CBS-IBS-PAYMENT ¶2] Whether split payment is in operation, for which payment instruments and with which procedure, MUST be fiscal data with validity periods.",
+   "sublabel": "dado com vigência"
+  },
+  {
+   "id": "p1x",
+   "lane": "pag",
+   "col": 0,
+   "type": "backend",
+   "label": "Retido no pagamento",
+   "explanation": "[C-CBS-IBS-PAYMENT ¶3-5] In the standard split payment procedure, the amount collected MUST be the positive difference between the CBS and IBS shown on the operation's document and the parts already extinguished. The party that starts the payment transaction MUST send the payment provider the data that link the operation to the transaction and identify its CBS and IBS; when the issuer starts it, the fiscal module MUST provide those data. When the payment recipient starts the transaction and chooses not to send the link, the fiscal module MUST provide those data for the document ([[RFC-0002:C-TAX-DOCUMENTS]]). A payment transaction started without the CBS and IBS amounts MUST be treated as opting for the simplified procedure, in which the amount collected is the percentage of the operation's value the tax authorities set for the sector or the taxpayer, for both taxes together. Amounts collected under the simplified procedure MUST extinguish, in the chronological order of the documents, first the debits of the period's operations whose buyer is not a regular-regime taxpayer, and then, at the end of the period, other debits not yet … (continua na RFC)",
+   "sublabel": "padrão ou % do setor",
+   "yOffset": 110
+  },
+  {
+   "id": "p2",
+   "lane": "pag",
+   "col": 1,
+   "type": "security",
+   "label": "Adquirente pagou?",
+   "explanation": "[C-CBS-IBS-PAYMENT ¶6] A regular-regime buyer that pays the supplier with an instrument that allows neither split payment procedure MAY pay the CBS and IBS of the operation itself. That amount MUST extinguish only the debits of that operation not yet extinguished, and the rest MUST be transferred back to the buyer.",
+   "sublabel": "meio sem split"
+  },
+  {
+   "id": "p2x",
+   "lane": "pag",
+   "col": 1,
+   "type": "backend",
+   "label": "Pago pelo adquirente",
+   "explanation": "[C-CBS-IBS-PAYMENT ¶6] A regular-regime buyer that pays the supplier with an instrument that allows neither split payment procedure MAY pay the CBS and IBS of the operation itself. That amount MUST extinguish only the debits of that operation not yet extinguished, and the rest MUST be transferred back to the buyer.",
+   "sublabel": "só débitos da operação",
+   "yOffset": -110
+  },
+  {
+   "id": "p4",
+   "lane": "pag",
+   "col": 2,
+   "type": "backend",
+   "label": "Apuração mensal",
+   "explanation": "[C-CBS-IBS-SETTLEMENT ¶2-3] The CBS and IBS settlement MUST be monthly and MUST consolidate the operations of all of the taxpayer's establishments, with all of its regular-regime debits and credits, including those of the differentiated and specific regimes, except where the law provides otherwise. For each period, the balance of CBS and the balance of IBS MUST each be: the debits of the taxable events of the period; minus the credits taken in the period, presumed credits included, and the balance to recover carried from earlier periods and not used or refunded; plus or minus the adjustments the regulation allows, including the reversal of credits taken in earlier periods; minus the debits of the period extinguished by split payment, by payment by the buyer or by payment by a liable party. A positive balance MUST be a balance to pay, due on the date the regulation sets. A negative balance MUST be a balance to recover, which the taxpayer MAY ask to be refunded, in whole or in part; the part not refunded MUST remain a credit for later periods. [C-CBS-IBS-PAYMENT ¶1] The CBS and IBS debts of an operation MUST be extinguished only by: … (continua na RFC)",
+   "sublabel": "todos estabelecimentos"
+  },
+  {
+   "id": "p5",
+   "lane": "pag",
+   "col": 3,
+   "type": "security",
+   "label": "Saldo positivo?",
+   "explanation": "[C-CBS-IBS-SETTLEMENT ¶3] For each period, the balance of CBS and the balance of IBS MUST each be: the debits of the taxable events of the period; minus the credits taken in the period, presumed credits included, and the balance to recover carried from earlier periods and not used or refunded; plus or minus the adjustments the regulation allows, including the reversal of credits taken in earlier periods; minus the debits of the period extinguished by split payment, by payment by the buyer or by payment by a liable party. A positive balance MUST be a balance to pay, due on the date the regulation sets. A negative balance MUST be a balance to recover, which the taxpayer MAY ask to be refunded, in whole or in part; the part not refunded MUST remain a credit for later periods. [C-CBS-IBS-CREDITS ¶9] The credits of a period MUST be used in this order: to offset the balance to pay of earlier periods that is overdue, not extinguished and not entered in the public debt roll, with its additions; to offset the debits of the same period, in the chronological order of the documents; and then to offset the debits of later periods, unless the … (continua na RFC)",
+   "sublabel": "débitos − créditos"
+  },
+  {
+   "id": "p5x",
+   "lane": "pag",
+   "col": 3,
+   "type": "database",
+   "label": "Saldo a recuperar",
+   "explanation": "[C-CBS-IBS-SETTLEMENT ¶3] For each period, the balance of CBS and the balance of IBS MUST each be: the debits of the taxable events of the period; minus the credits taken in the period, presumed credits included, and the balance to recover carried from earlier periods and not used or refunded; plus or minus the adjustments the regulation allows, including the reversal of credits taken in earlier periods; minus the debits of the period extinguished by split payment, by payment by the buyer or by payment by a liable party. A positive balance MUST be a balance to pay, due on the date the regulation sets. A negative balance MUST be a balance to recover, which the taxpayer MAY ask to be refunded, in whole or in part; the part not refunded MUST remain a credit for later periods.",
+   "sublabel": "ressarcir ou carregar",
+   "yOffset": 110
+  },
+  {
+   "id": "p6",
+   "lane": "pag",
+   "col": 4,
+   "type": "database",
+   "label": "Pagar no vencimento",
+   "explanation": "[C-CBS-IBS-SETTLEMENT ¶3] For each period, the balance of CBS and the balance of IBS MUST each be: the debits of the taxable events of the period; minus the credits taken in the period, presumed credits included, and the balance to recover carried from earlier periods and not used or refunded; plus or minus the adjustments the regulation allows, including the reversal of credits taken in earlier periods; minus the debits of the period extinguished by split payment, by payment by the buyer or by payment by a liable party. A positive balance MUST be a balance to pay, due on the date the regulation sets. A negative balance MUST be a balance to recover, which the taxpayer MAY ask to be refunded, in whole or in part; the part not refunded MUST remain a credit for later periods. [C-CBS-IBS-PAYMENT ¶7] A payment after the due date, by the taxpayer or by a liable party, MUST add a late-payment fine at the daily rate the law sets, from the day after the due date to the day of payment and up to the cap the law sets, and late-payment interest at the Selic rate from the first day of the month after the due date to the month before payment, … (continua na RFC)",
+   "sublabel": "atraso: multa e Selic"
+  },
+  {
+   "id": "c0",
+   "lane": "cred",
+   "col": 0,
+   "type": "frontend",
+   "label": "Compra recebida",
+   "explanation": "[C-CBS-IBS-CREDITS ¶1] A regular-regime taxpayer MUST take CBS and IBS credit on each of its acquisitions once the CBS and IBS debts of the acquisition are extinguished by any of the modalities of [[RFC-0003:C-CBS-IBS-PAYMENT]], except acquisitions for personal use ([[RFC-0003:C-CBS-IBS-PERSONAL-USE]]) and the other cases the law excludes. The credit MUST equal the CBS and the IBS shown on a valid electronic fiscal document of the acquisition and extinguished, or the presumed credit the law grants. CBS and IBS credits MUST be kept apart: a CBS credit MUST NOT offset an IBS debt, nor an IBS credit a CBS debt. Until split payment or payment by the buyer is in operation, the credit MUST depend only on the correct CBS and IBS being shown on the acquisition document, not on the extinction of the debt. In the acquisition of fuels under their specific regime, the credit MUST equal the CBS and IBS on the document, without proof of extinction.",
+   "sublabel": "Location é adquirente"
+  },
+  {
+   "id": "c1",
+   "lane": "cred",
+   "col": 1,
+   "type": "security",
+   "label": "Adquirente regular?",
+   "explanation": "[C-CBS-IBS-CREDITS ¶2] In an acquisition from a micro or small company that pays CBS and IBS within Simples Nacional, the buyer MUST take credit equal to the CBS and IBS charged within that regime, at the percentages stated on the document as [[RFC-0003:C-SIMPLES-CALCULATION]] specifies. An acquisition from a MEI MUST NOT give credit, except the presumed credits the law grants for it, such as those of [[RFC-0003:C-AUTONOMOUS-CARRIER]] and [[RFC-0003:C-USED-GOODS-RESALE]]. A Simples Nacional or MEI taxpayer that pays CBS and IBS within its regime MUST NOT take credits.",
+   "sublabel": "fora do DAS"
+  },
+  {
+   "id": "c1x",
+   "lane": "cred",
+   "col": 1,
+   "type": "external",
+   "label": "Sem crédito",
+   "explanation": "[C-CBS-IBS-CREDITS ¶2] In an acquisition from a micro or small company that pays CBS and IBS within Simples Nacional, the buyer MUST take credit equal to the CBS and IBS charged within that regime, at the percentages stated on the document as [[RFC-0003:C-SIMPLES-CALCULATION]] specifies. An acquisition from a MEI MUST NOT give credit, except the presumed credits the law grants for it, such as those of [[RFC-0003:C-AUTONOMOUS-CARRIER]] and [[RFC-0003:C-USED-GOODS-RESALE]]. A Simples Nacional or MEI taxpayer that pays CBS and IBS within its regime MUST NOT take credits.",
+   "sublabel": "Simples/MEI no DAS",
+   "yOffset": 110
+  },
+  {
+   "id": "c2",
+   "lane": "cred",
+   "col": 2,
+   "type": "security",
+   "label": "Uso pessoal?",
+   "explanation": "[C-CBS-IBS-PERSONAL-USE ¶1-2] Goods and services for personal use MUST NOT give CBS and IBS credit. Personal use MUST cover: jewels and precious stones and metals; works of art and antiques of historical or archaeological value; alcoholic beverages; tobacco products; arms and ammunition; recreational, sports and aesthetic goods and services; the goods and services for acquiring or maintaining any of these; and goods and services supplied free of charge or below market value to the taxpayer itself, when the taxpayer is an individual, to its partners, shareholders, directors and members of its boards and of their advisory committees, to its employees, or to the spouses, partners and relatives up to the third degree of any of them, including residential real estate and vehicles, with the goods and services for their acquisition and upkeep, insurance and fuel included. In a company whose main activity is managing the goods and financial assets of those individuals (family office), the goods and services related to that management MUST be personal use. Goods and services used mainly in the taxpayer's economic activity MUST NOT be … (continua na RFC)",
+   "sublabel": "joias, bebidas, lazer…"
+  },
+  {
+   "id": "c2x",
+   "lane": "cred",
+   "col": 2,
+   "type": "external",
+   "label": "Sem crédito",
+   "explanation": "[C-CBS-IBS-PERSONAL-USE ¶1] Goods and services for personal use MUST NOT give CBS and IBS credit. Personal use MUST cover: jewels and precious stones and metals; works of art and antiques of historical or archaeological value; alcoholic beverages; tobacco products; arms and ammunition; recreational, sports and aesthetic goods and services; the goods and services for acquiring or maintaining any of these; and goods and services supplied free of charge or below market value to the taxpayer itself, when the taxpayer is an individual, to its partners, shareholders, directors and members of its boards and of their advisory committees, to its employees, or to the spouses, partners and relatives up to the third degree of any of them, including residential real estate and vehicles, with the goods and services for their acquisition and upkeep, insurance and fuel included. In a company whose main activity is managing the goods and financial assets of those individuals (family office), the goods and services related to that management MUST be personal use. [C-CBS-IBS-PERSONAL-USE ¶3-4] A credit taken on goods or services that turn out to be … (continua na RFC)",
+   "sublabel": "estorna se já tomou",
+   "yOffset": 110
+  },
+  {
+   "id": "c3",
+   "lane": "cred",
+   "col": 3,
+   "type": "security",
+   "label": "Aquisição desonerada?",
+   "explanation": "[C-CBS-IBS-CREDITS ¶2-3] In an acquisition from a micro or small company that pays CBS and IBS within Simples Nacional, the buyer MUST take credit equal to the CBS and IBS charged within that regime, at the percentages stated on the document as [[RFC-0003:C-SIMPLES-CALCULATION]] specifies. An acquisition from a MEI MUST NOT give credit, except the presumed credits the law grants for it, such as those of [[RFC-0003:C-AUTONOMOUS-CARRIER]] and [[RFC-0003:C-USED-GOODS-RESALE]]. A Simples Nacional or MEI taxpayer that pays CBS and IBS within its regime MUST NOT take credits. Immune, exempt, zero-rated, deferred and suspended acquisitions MUST NOT give credit, except the presumed credits the law expressly grants. When a suspended tax becomes due, the credit MUST be taken only once that tax is extinguished, and never on its late-payment additions.",
+   "sublabel": "imune, isenta, zero, MEI"
+  },
+  {
+   "id": "c3x",
+   "lane": "cred",
+   "col": 3,
+   "type": "external",
+   "label": "Sem crédito",
+   "explanation": "[C-CBS-IBS-CREDITS ¶3] Immune, exempt, zero-rated, deferred and suspended acquisitions MUST NOT give credit, except the presumed credits the law expressly grants. When a suspended tax becomes due, the credit MUST be taken only once that tax is extinguished, and never on its late-payment additions.",
+   "sublabel": "salvo crédito presumido",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "differentiated-regimes.html",
+     "label": "Créditos presumidos"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "lane": "cred",
+   "col": 4,
+   "type": "security",
+   "label": "Débito extinto?",
+   "explanation": "[C-CBS-IBS-CREDITS ¶1] A regular-regime taxpayer MUST take CBS and IBS credit on each of its acquisitions once the CBS and IBS debts of the acquisition are extinguished by any of the modalities of [[RFC-0003:C-CBS-IBS-PAYMENT]], except acquisitions for personal use ([[RFC-0003:C-CBS-IBS-PERSONAL-USE]]) and the other cases the law excludes. The credit MUST equal the CBS and the IBS shown on a valid electronic fiscal document of the acquisition and extinguished, or the presumed credit the law grants. CBS and IBS credits MUST be kept apart: a CBS credit MUST NOT offset an IBS debt, nor an IBS credit a CBS debt. Until split payment or payment by the buyer is in operation, the credit MUST depend only on the correct CBS and IBS being shown on the acquisition document, not on the extinction of the debt. In the acquisition of fuels under their specific regime, the credit MUST equal the CBS and IBS on the document, without proof of extinction.",
+   "sublabel": "antes do split: só documento"
+  },
+  {
+   "id": "c4x",
+   "lane": "cred",
+   "col": 4,
+   "type": "external",
+   "label": "Aguarda extinção",
+   "explanation": "[C-CBS-IBS-CREDITS ¶1] A regular-regime taxpayer MUST take CBS and IBS credit on each of its acquisitions once the CBS and IBS debts of the acquisition are extinguished by any of the modalities of [[RFC-0003:C-CBS-IBS-PAYMENT]], except acquisitions for personal use ([[RFC-0003:C-CBS-IBS-PERSONAL-USE]]) and the other cases the law excludes. The credit MUST equal the CBS and the IBS shown on a valid electronic fiscal document of the acquisition and extinguished, or the presumed credit the law grants. CBS and IBS credits MUST be kept apart: a CBS credit MUST NOT offset an IBS debt, nor an IBS credit a CBS debt. Until split payment or payment by the buyer is in operation, the credit MUST depend only on the correct CBS and IBS being shown on the acquisition document, not on the extinction of the debt. In the acquisition of fuels under their specific regime, the credit MUST equal the CBS and IBS on the document, without proof of extinction.",
+   "sublabel": "crédito depois",
+   "yOffset": 110
+  },
+  {
+   "id": "c5",
+   "lane": "cred",
+   "col": 5,
+   "type": "database",
+   "label": "Crédito",
+   "explanation": "[C-CBS-IBS-CREDITS ¶1-2] A regular-regime taxpayer MUST take CBS and IBS credit on each of its acquisitions once the CBS and IBS debts of the acquisition are extinguished by any of the modalities of [[RFC-0003:C-CBS-IBS-PAYMENT]], except acquisitions for personal use ([[RFC-0003:C-CBS-IBS-PERSONAL-USE]]) and the other cases the law excludes. The credit MUST equal the CBS and the IBS shown on a valid electronic fiscal document of the acquisition and extinguished, or the presumed credit the law grants. CBS and IBS credits MUST be kept apart: a CBS credit MUST NOT offset an IBS debt, nor an IBS credit a CBS debt. Until split payment or payment by the buyer is in operation, the credit MUST depend only on the correct CBS and IBS being shown on the acquisition document, not on the extinction of the debt. In the acquisition of fuels under their specific regime, the credit MUST equal the CBS and IBS on the document, without proof of extinction. In an acquisition from a micro or small company that pays CBS and IBS within Simples Nacional, the buyer MUST take credit equal to the CBS and IBS charged within that regime, at the percentages … (continua na RFC)",
+   "sublabel": "Simples: % do documento"
+  },
+  {
+   "id": "e0",
+   "lane": "aj",
+   "col": 0,
+   "type": "frontend",
+   "label": "Evento posterior",
+   "explanation": "[C-CBS-IBS-CREDITS ¶5-8] The buyer MUST reverse the credit when the goods acquired perish, deteriorate, or are stolen, robbed or lost; for fixed assets stolen or robbed, in proportion to the remaining useful life by the depreciation rates the regulation sets. The reversal MUST be stated per tax and linked to the acquisition it reverses; when the acquisition of the goods cannot be identified, the reversal MUST take the acquisitions from the most recent backwards, within the quantities on their documents. The reversal of a credit wrongly taken in an earlier period MUST bear the late-payment additions from the date the credit was taken. In the return or cancellation of an operation whose buyer is not a regular-regime taxpayer, the regular-regime supplier MUST take credit, or reverse the debit, for the debits of the original operation. When the buyer is a regular-regime taxpayer, the buyer MUST constitute a debit or reverse the credit and the supplier MUST take credit or reverse the debit, as the regulation sets. An amount collected by split payment and transferred back to the supplier on a return or cancellation MUST NOT give credit … (continua na RFC)",
+   "sublabel": "após a operação"
+  },
+  {
+   "id": "e1",
+   "lane": "aj",
+   "col": 1,
+   "type": "security",
+   "label": "Devolução ou cancelamento?",
+   "explanation": "[C-CBS-IBS-CREDITS ¶6] In the return or cancellation of an operation whose buyer is not a regular-regime taxpayer, the regular-regime supplier MUST take credit, or reverse the debit, for the debits of the original operation. When the buyer is a regular-regime taxpayer, the buyer MUST constitute a debit or reverse the credit and the supplier MUST take credit or reverse the debit, as the regulation sets. An amount collected by split payment and transferred back to the supplier on a return or cancellation MUST NOT give credit to the supplier. The documents of returns and cancellations are specified in [[RFC-0002:C-TAX-DOCUMENTS]], and the limits on cancellation in [[RFC-0002:C-DOCUMENT-INTEGRITY]]. When a regular-regime buyer returns an operation that gave it no credit, the CBS and IBS stated on the return document MUST NOT be a debit for that buyer. A credit restored to the supplier MUST keep its original date of appropriation and other characteristics.",
+   "sublabel": "total ou parcial"
+  },
+  {
+   "id": "e1x",
+   "lane": "aj",
+   "col": 1,
+   "type": "database",
+   "label": "Fornecedor credita",
+   "explanation": "[C-CBS-IBS-CREDITS ¶6] In the return or cancellation of an operation whose buyer is not a regular-regime taxpayer, the regular-regime supplier MUST take credit, or reverse the debit, for the debits of the original operation. When the buyer is a regular-regime taxpayer, the buyer MUST constitute a debit or reverse the credit and the supplier MUST take credit or reverse the debit, as the regulation sets. An amount collected by split payment and transferred back to the supplier on a return or cancellation MUST NOT give credit to the supplier. The documents of returns and cancellations are specified in [[RFC-0002:C-TAX-DOCUMENTS]], and the limits on cancellation in [[RFC-0002:C-DOCUMENT-INTEGRITY]]. When a regular-regime buyer returns an operation that gave it no credit, the CBS and IBS stated on the return document MUST NOT be a debit for that buyer. A credit restored to the supplier MUST keep its original date of appropriation and other characteristics.",
+   "sublabel": "adquirente regular estorna",
+   "yOffset": 110
+  },
+  {
+   "id": "e2",
+   "lane": "aj",
+   "col": 2,
+   "type": "security",
+   "label": "Perda ou furto?",
+   "explanation": "[C-CBS-IBS-CREDITS ¶5] The buyer MUST reverse the credit when the goods acquired perish, deteriorate, or are stolen, robbed or lost; for fixed assets stolen or robbed, in proportion to the remaining useful life by the depreciation rates the regulation sets. The reversal MUST be stated per tax and linked to the acquisition it reverses; when the acquisition of the goods cannot be identified, the reversal MUST take the acquisitions from the most recent backwards, within the quantities on their documents. The reversal of a credit wrongly taken in an earlier period MUST bear the late-payment additions from the date the credit was taken.",
+   "sublabel": "perecimento, roubo"
+  },
+  {
+   "id": "e2x",
+   "lane": "aj",
+   "col": 2,
+   "type": "database",
+   "label": "Estorno do crédito",
+   "explanation": "[C-CBS-IBS-CREDITS ¶5] The buyer MUST reverse the credit when the goods acquired perish, deteriorate, or are stolen, robbed or lost; for fixed assets stolen or robbed, in proportion to the remaining useful life by the depreciation rates the regulation sets. The reversal MUST be stated per tax and linked to the acquisition it reverses; when the acquisition of the goods cannot be identified, the reversal MUST take the acquisitions from the most recent backwards, within the quantities on their documents. The reversal of a credit wrongly taken in an earlier period MUST bear the late-payment additions from the date the credit was taken.",
+   "sublabel": "ativo: vida útil restante",
+   "yOffset": 110
+  },
+  {
+   "id": "e3",
+   "lane": "aj",
+   "col": 3,
+   "type": "security",
+   "label": "Saída imune ou isenta?",
+   "explanation": "[C-CBS-IBS-CREDITS ¶4] Immune and exempt supplies MUST annul the credits on the earlier acquisitions in the proportion of the value of the immune and exempt supplies to the value of all of the supplier's supplies, except exports and supplies of books, newspapers, periodicals and the paper for printing them, and of free-to-air broadcasting. Zero-rated supplies MUST keep those credits, and supplies at a reduced rate MUST NOT reverse them, unless the law expressly requires it.",
+   "sublabel": "anula créditos"
+  },
+  {
+   "id": "e3x",
+   "lane": "aj",
+   "col": 3,
+   "type": "database",
+   "label": "Anulação proporcional",
+   "explanation": "[C-CBS-IBS-CREDITS ¶4] Immune and exempt supplies MUST annul the credits on the earlier acquisitions in the proportion of the value of the immune and exempt supplies to the value of all of the supplier's supplies, except exports and supplies of books, newspapers, periodicals and the paper for printing them, and of free-to-air broadcasting. Zero-rated supplies MUST keep those credits, and supplies at a reduced rate MUST NOT reverse them, unless the law expressly requires it.",
+   "sublabel": "exceto exportação, livros",
+   "yOffset": 110
+  },
+  {
+   "id": "e4",
+   "lane": "aj",
+   "col": 4,
+   "type": "security",
+   "label": "Documento corrigido?",
+   "explanation": "[C-CBS-IBS-CREDITS ¶7] When a fiscal document issued after the supply overstates the CBS or IBS, the correction of the amount to reduce ([[RFC-0002:C-TAX-DOCUMENTS]]) MUST have the same effects on the buyer and the supplier as a return of that amount; when the operation gave the buyer credit, those effects MUST depend on the buyer's acceptance. Where the joint act allows a fiscal document to be replaced after the supply for an error, the replacement MUST undo the effects of the replaced document: by the cancellation rules when the buyer changes; otherwise the tax already extinguished on the replaced document MUST extinguish the tax on the replacement up to its amount, keeping the original date and modality, and the buyer's credit MUST be kept and linked to the replacement, a reduction of the supplier's debit requiring the buyer's acceptance when the operation gave credit.",
+   "sublabel": "valor a maior"
+  },
+  {
+   "id": "e4x",
+   "lane": "aj",
+   "col": 4,
+   "type": "database",
+   "label": "Efeito de devolução",
+   "explanation": "[C-CBS-IBS-CREDITS ¶7] When a fiscal document issued after the supply overstates the CBS or IBS, the correction of the amount to reduce ([[RFC-0002:C-TAX-DOCUMENTS]]) MUST have the same effects on the buyer and the supplier as a return of that amount; when the operation gave the buyer credit, those effects MUST depend on the buyer's acceptance. Where the joint act allows a fiscal document to be replaced after the supply for an error, the replacement MUST undo the effects of the replaced document: by the cancellation rules when the buyer changes; otherwise the tax already extinguished on the replaced document MUST extinguish the tax on the replacement up to its amount, keeping the original date and modality, and the buyer's credit MUST be kept and linked to the replacement, a reduction of the supplier's debit requiring the buyer's acceptance when the operation gave credit.",
+   "sublabel": "aceite do adquirente",
+   "yOffset": 110
+  },
+  {
+   "id": "e5",
+   "lane": "aj",
+   "col": 5,
+   "type": "security",
+   "label": "Comprador falido?",
+   "explanation": "[C-CBS-IBS-CREDITS ¶8] A regular-regime supplier MUST take credit for the extinguished debits of supplies not paid by a buyer declared bankrupt, when the acquisition gave the buyer no credit, the supplier booked the operation from the period of its taxable event, and the payment of the bankrupt buyer's creditors has ended for good.",
+   "sublabel": "sem crédito ao comprador"
+  },
+  {
+   "id": "e5x",
+   "lane": "aj",
+   "col": 5,
+   "type": "database",
+   "label": "Fornecedor credita",
+   "explanation": "[C-CBS-IBS-CREDITS ¶8] A regular-regime supplier MUST take credit for the extinguished debits of supplies not paid by a buyer declared bankrupt, when the acquisition gave the buyer no credit, the supplier booked the operation from the period of its taxable event, and the payment of the bankrupt buyer's creditors has ended for good.",
+   "sublabel": "débito extinto não pago",
+   "yOffset": 110
+  },
+  {
+   "id": "e5n",
+   "lane": "aj",
+   "col": 5,
+   "type": "database",
+   "label": "Sem ajuste",
+   "explanation": "[C-EFFECTIVE-DATING ¶6] A change to fiscal data MUST NOT change the result stored for an operation already calculated.",
+   "sublabel": "resultado mantido",
+   "yOffset": 220
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "i0",
+   "to": "i1",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "i1",
+   "to": "i1x",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e2",
+   "from": "i1",
+   "to": "i2",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e3",
+   "from": "i2",
+   "to": "i2q",
+   "label": "não",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e4",
+   "from": "i2q",
+   "to": "i2x",
+   "label": "não",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e5",
+   "from": "i2q",
+   "to": "i3",
+   "label": "sim: valor de mercado",
+   "role": "main",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e6",
+   "from": "i2",
+   "to": "i3",
+   "label": "sim",
+   "role": "main"
+  },
+  {
+   "id": "e7",
+   "from": "i3",
+   "to": "i3x",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e8",
+   "from": "i3",
+   "to": "i4",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e9",
+   "from": "i4",
+   "to": "i4x",
+   "label": "não",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e10",
+   "from": "i4",
+   "to": "i5",
+   "label": "sim",
+   "role": "main"
+  },
+  {
+   "id": "e11",
+   "from": "i5",
+   "to": "i5x",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e12",
+   "from": "i5",
+   "to": "r1",
+   "label": "não, regular",
+   "role": "main"
+  },
+  {
+   "id": "e13",
+   "from": "r1",
+   "to": "r1x",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e14",
+   "from": "r1x",
+   "to": "r2",
+   "role": "main",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e15",
+   "from": "r1",
+   "to": "r2",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e16",
+   "from": "r2",
+   "to": "r2x",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e17",
+   "from": "r2x",
+   "to": "r3",
+   "role": "main",
+   "toSide": "top"
+  },
+  {
+   "id": "e18",
+   "from": "r2",
+   "to": "r3",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e19",
+   "from": "r3",
+   "to": "r3x",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e20",
+   "from": "r3x",
+   "to": "r4",
+   "role": "main",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e21",
+   "from": "r3",
+   "to": "r4",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e22",
+   "from": "r4",
+   "to": "r4x",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e23",
+   "from": "r4x",
+   "to": "r5",
+   "role": "main",
+   "toSide": "top"
+  },
+  {
+   "id": "e24",
+   "from": "r4",
+   "to": "r5",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e25",
+   "from": "r5",
+   "to": "r5x",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e26",
+   "from": "r5x",
+   "to": "r6",
+   "role": "main",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e27",
+   "from": "r5",
+   "to": "r6",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e28",
+   "from": "r6",
+   "to": "t1",
+   "role": "main"
+  },
+  {
+   "id": "e29",
+   "from": "t1",
+   "to": "t1x",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e30",
+   "from": "t1x",
+   "to": "t2",
+   "role": "main",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e31",
+   "from": "t1",
+   "to": "t2",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e32",
+   "from": "t2",
+   "to": "t2x",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e33",
+   "from": "t2x",
+   "to": "t3",
+   "role": "main",
+   "toSide": "top"
+  },
+  {
+   "id": "e34",
+   "from": "t2",
+   "to": "t3",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e35",
+   "from": "t3",
+   "to": "t3x",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e36",
+   "from": "t3x",
+   "to": "t4",
+   "role": "main",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e37",
+   "from": "t3",
+   "to": "t4",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e38",
+   "from": "t4",
+   "to": "t5",
+   "role": "main"
+  },
+  {
+   "id": "e39",
+   "from": "t5",
+   "to": "t5x",
+   "label": "não",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e40",
+   "from": "t5x",
+   "to": "t6",
+   "role": "main",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e41",
+   "from": "t5",
+   "to": "t6",
+   "label": "sim",
+   "role": "main"
+  },
+  {
+   "id": "e42",
+   "from": "t6",
+   "to": "b1",
+   "role": "main"
+  },
+  {
+   "id": "e43",
+   "from": "b1",
+   "to": "b1x",
+   "label": "não",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e44",
+   "from": "b1x",
+   "to": "b2",
+   "role": "main",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e45",
+   "from": "b1",
+   "to": "b2",
+   "label": "sim",
+   "role": "main"
+  },
+  {
+   "id": "e46",
+   "from": "b2",
+   "to": "b3",
+   "role": "main"
+  },
+  {
+   "id": "e47",
+   "from": "b3",
+   "to": "b4",
+   "role": "main"
+  },
+  {
+   "id": "e48",
+   "from": "b4",
+   "to": "b4x",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e49",
+   "from": "b4x",
+   "to": "b5",
+   "role": "main",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e50",
+   "from": "b4",
+   "to": "b5",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e51",
+   "from": "b5",
+   "to": "b5x",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e52",
+   "from": "b5x",
+   "to": "b6",
+   "role": "main",
+   "toSide": "top"
+  },
+  {
+   "id": "e53",
+   "from": "b5",
+   "to": "b6",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e54",
+   "from": "b6",
+   "to": "b6x",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e55",
+   "from": "b6",
+   "to": "a1",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e56",
+   "from": "a1",
+   "to": "a1x",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e57",
+   "from": "a1x",
+   "to": "a4",
+   "role": "main",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e58",
+   "from": "a1",
+   "to": "a2",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e59",
+   "from": "a2",
+   "to": "a3",
+   "role": "main"
+  },
+  {
+   "id": "e60",
+   "from": "a3",
+   "to": "a3x",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e61",
+   "from": "a3x",
+   "to": "a4",
+   "role": "main",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e62",
+   "from": "a3",
+   "to": "a4",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e63",
+   "from": "a4",
+   "to": "a4x",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e64",
+   "from": "a4x",
+   "to": "a5",
+   "role": "main",
+   "toSide": "top"
+  },
+  {
+   "id": "e65",
+   "from": "a4",
+   "to": "a5",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e66",
+   "from": "a5",
+   "to": "p1",
+   "role": "main"
+  },
+  {
+   "id": "e67",
+   "from": "p1",
+   "to": "p1x",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e68",
+   "from": "p1x",
+   "to": "p2",
+   "role": "main",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e69",
+   "from": "p1",
+   "to": "p2",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e70",
+   "from": "p2",
+   "to": "p2x",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e71",
+   "from": "p2x",
+   "to": "p4",
+   "role": "main",
+   "toSide": "top"
+  },
+  {
+   "id": "e72",
+   "from": "p2",
+   "to": "p4",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e73",
+   "from": "p4",
+   "to": "p5",
+   "role": "main"
+  },
+  {
+   "id": "e74",
+   "from": "p5",
+   "to": "p5x",
+   "label": "não",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e75",
+   "from": "p5",
+   "to": "p6",
+   "label": "sim",
+   "role": "main"
+  },
+  {
+   "id": "e76",
+   "from": "c0",
+   "to": "c1",
+   "role": "main"
+  },
+  {
+   "id": "e77",
+   "from": "c1",
+   "to": "c1x",
+   "label": "não",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e78",
+   "from": "c1",
+   "to": "c2",
+   "label": "sim",
+   "role": "main"
+  },
+  {
+   "id": "e79",
+   "from": "c2",
+   "to": "c2x",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e80",
+   "from": "c2",
+   "to": "c3",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e81",
+   "from": "c3",
+   "to": "c3x",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e82",
+   "from": "c3",
+   "to": "c4",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e83",
+   "from": "c4",
+   "to": "c4x",
+   "label": "não",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e84",
+   "from": "c4",
+   "to": "c5",
+   "label": "sim",
+   "role": "main"
+  },
+  {
+   "id": "e85",
+   "from": "e0",
+   "to": "e1",
+   "role": "main"
+  },
+  {
+   "id": "e86",
+   "from": "e1",
+   "to": "e1x",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e87",
+   "from": "e1",
+   "to": "e2",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e88",
+   "from": "e2",
+   "to": "e2x",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e89",
+   "from": "e2",
+   "to": "e3",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e90",
+   "from": "e3",
+   "to": "e3x",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e91",
+   "from": "e3",
+   "to": "e4",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e92",
+   "from": "e4",
+   "to": "e4x",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e93",
+   "from": "e4",
+   "to": "e5",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e94",
+   "from": "e5",
+   "to": "e5x",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e95",
+   "from": "e5",
+   "to": "e5n",
+   "label": "não",
+   "role": "branch",
+   "variant": "dashed"
+  }
+ ]
+}
