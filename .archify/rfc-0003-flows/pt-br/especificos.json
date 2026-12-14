@@ -105,7 +105,13 @@
    "type": "external",
    "label": "Fluxo financeiro",
    "explanation": "[C-FINANCIAL-SCOPE ¶1-3] Financial services MUST be taxed under this specific regime when supplied by the individuals and companies supervised by the bodies of the national financial system, and by the following even when not supervised: participants in payment arrangements and administrators of loyalty programmes that are not payment institutions; securitization companies; factoring companies; simple credit companies; correspondents registered with the Banco Central do Brasil; and any other supplier of financial services in an economic activity, habitually or in a volume that characterizes an economic activity, or professionally. Financial services MUST be: credit operations, including raising and on-lending funds, advances, loans, financing, discounting of bills, credit recovery and guarantees, but not securitization, factoring or the early settlement of payment arrangement receivables; exchange operations; operations with securities, including their acquisition, trading, settlement, custody, brokerage, distribution and other intermediation, and the activity of investment advisers and securities consultants; securitization; … (continua na RFC)",
-   "yOffset": -110
+   "yOffset": -110,
+   "drilldowns": [
+    {
+     "href": "financeiro.html",
+     "label": "Fluxo financeiro"
+    }
+   ]
   },
   {
    "id": "q_sau",
