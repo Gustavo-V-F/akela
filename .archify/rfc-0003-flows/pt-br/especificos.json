@@ -242,7 +242,7 @@
    "col": 2,
    "type": "security",
    "label": "Transporte coletivo?",
-   "explanation": "[C-PASSENGER-TRANSPORT ¶1] The following collective passenger transport MUST be taxed under this specific regime: by road between municipalities or between States; by rail or waterway between municipalities or between States; by rail or waterway of urban, semi-urban or metropolitan character, with routes and prices set by the public authority; and regional air transport of passengers or cargo. Road, rail and waterway transport MUST be under the regime only when public, under a public authorization, permission or concession. Collective transport MUST be transport open to the whole population with individual fares, and regional air transport MUST be domestic flights with origin or destination in the Legal Amazon or in regional capitals, sub-regional centres, zone centres or local centres as the IBGE defines them, on the routes an act lists.",
+   "explanation": "[C-PASSENGER-TRANSPORT ¶1] The following collective passenger transport MUST be taxed under this specific regime: by road between municipalities or between States; by rail or waterway between municipalities or between States; by rail or waterway of urban, semi-urban or metropolitan character, with routes and prices set by the public authority, except rail transport exempt under [[RFC-0003:C-PUBLIC-TRANSPORT]]; and regional air transport of passengers or cargo. Road, rail and waterway transport MUST be under the regime only when public, under a public authorization, permission or concession. Collective transport MUST be transport open to the whole population with individual fares, and regional air transport MUST be domestic flights with origin or destination in the Legal Amazon or in regional capitals, sub-regional centres, zone centres or local centres as the IBGE defines them, on the routes an act lists.",
    "sublabel": "passageiros, aéreo regional",
    "yOffset": 110
   },
@@ -252,8 +252,14 @@
    "col": 2,
    "type": "external",
    "label": "Fluxo de passageiros",
-   "explanation": "[C-PASSENGER-TRANSPORT ¶1] The following collective passenger transport MUST be taxed under this specific regime: by road between municipalities or between States; by rail or waterway between municipalities or between States; by rail or waterway of urban, semi-urban or metropolitan character, with routes and prices set by the public authority; and regional air transport of passengers or cargo. Road, rail and waterway transport MUST be under the regime only when public, under a public authorization, permission or concession. Collective transport MUST be transport open to the whole population with individual fares, and regional air transport MUST be domestic flights with origin or destination in the Legal Amazon or in regional capitals, sub-regional centres, zone centres or local centres as the IBGE defines them, on the routes an act lists.",
-   "yOffset": 220
+   "explanation": "[C-PASSENGER-TRANSPORT ¶1] The following collective passenger transport MUST be taxed under this specific regime: by road between municipalities or between States; by rail or waterway between municipalities or between States; by rail or waterway of urban, semi-urban or metropolitan character, with routes and prices set by the public authority, except rail transport exempt under [[RFC-0003:C-PUBLIC-TRANSPORT]]; and regional air transport of passengers or cargo. Road, rail and waterway transport MUST be under the regime only when public, under a public authorization, permission or concession. Collective transport MUST be transport open to the whole population with individual fares, and regional air transport MUST be domestic flights with origin or destination in the Legal Amazon or in regional capitals, sub-regional centres, zone centres or local centres as the IBGE defines them, on the routes an act lists. [C-PUBLIC-TRANSPORT ¶1] The supply of public collective passenger transport by road or by rail (urban trains, metro, light rail and monorail), of urban, semi-urban or metropolitan character, under a … (continua na RFC; cláusulas: C-PASSENGER-TRANSPORT ¶1, C-PUBLIC-TRANSPORT ¶1)",
+   "yOffset": 220,
+   "drilldowns": [
+    {
+     "href": "transporte.html",
+     "label": "Fluxo de transporte coletivo"
+    }
+   ]
   },
   {
    "id": "q_age",
