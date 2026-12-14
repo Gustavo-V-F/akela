@@ -74,7 +74,13 @@
    "type": "external",
    "label": "Cálculo geral",
    "explanation": "[C-CBS-IBS-PLACE ¶1] The place of the operation MUST be determined as LC 214/2025 art. 11 provides, and the IBS rates MUST be those of the UF and the municipality of that place, or of the Distrito Federal when the place is there. [C-CBS-IBS-BASE ¶1] The CBS and IBS base MUST be the value of the operation: the whole amount the supplier charges on any account, including adjustment surcharges, interest, fines and charges, conditional discounts, freight charged as part of the value when the supplier carries the goods or has them carried on its behalf, taxes, public prices and tariffs levied on the operation or borne by the supplier (IS included), and any other amount charged or received as part of the value, such as insurance and fees. [C-CBS-IBS-RATES ¶1] The CBS rate MUST be the rate of the União, and the IBS rate the sum of the rate of the UF and the rate of the municipality of the place of the operation. In the Distrito Federal both IBS rates MUST be those of the Distrito Federal, and in Fernando de Noronha the municipal rate MUST be that of the State of Pernambuco. Each rate MUST be the standard rate the entity set by its own law, … (continua na RFC)",
-   "sublabel": "local, base, alíquota, créditos"
+   "sublabel": "data, local, base e alíquota",
+   "drilldowns": [
+    {
+     "href": "calculo.html",
+     "label": "Fluxo do cálculo geral"
+    }
+   ]
   },
   {
    "id": "x1",

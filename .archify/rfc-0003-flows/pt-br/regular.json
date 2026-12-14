@@ -115,6 +115,16 @@
    "label": "IRPJ e CSLL do período",
    "explanation": "[C-IRPJ-CSLL-REGIMES ¶1] A legal entity outside Simples Nacional MUST calculate IRPJ and CSLL under Lucro Real, Lucro Presumido or Lucro Arbitrado. Lucro Real MUST apply to the entities the law obliges, such as those whose revenue exceeds the limit the law sets, financial institutions, those with profits, income or capital gains from abroad and those enjoying benefits the law conditions on it; the others MAY opt for Lucro Presumido by paying the first quota of the tax due for the first quarter, the option holding for the whole calendar year. Lucro Arbitrado MUST apply when the authority arbitrates the profit, and the taxpayer MAY opt for it, knowing its gross revenue, in the cases the law allows.",
    "sublabel": "Lucro Real, Presumido ou Arbitrado",
+   "yOffset": -330
+  },
+  {
+   "id": "ap",
+   "lane": "reg",
+   "col": 5,
+   "type": "backend",
+   "label": "Apuração de CBS e IBS",
+   "explanation": "[C-CBS-IBS-SETTLEMENT ¶2-3] The CBS and IBS settlement MUST be monthly and MUST consolidate the operations of all of the taxpayer's establishments, with all of its regular-regime debits and credits, including those of the differentiated and specific regimes, except where the law provides otherwise. For each period, the balance of CBS and the balance of IBS MUST each be: the debits of the taxable events of the period; minus the credits taken in the period, presumed credits included, and the balance to recover carried from earlier periods and not used or refunded; plus or minus the adjustments the regulation allows, including the reversal of credits taken in earlier periods; minus the debits of the period extinguished by split payment, by payment by the buyer or by payment by a liable party. A positive balance MUST be a balance to pay, due on the date the regulation sets. A negative balance MUST be a balance to recover, which the taxpayer MAY ask to be refunded, in whole or in part; the part not refunded MUST remain a credit for later periods. [C-CBS-IBS-PAYMENT ¶1] The CBS and IBS debts of an operation MUST be extinguished only by: … (continua na RFC)",
+   "sublabel": "mensal: débitos − créditos",
    "yOffset": -220
   },
   {
@@ -124,7 +134,7 @@
    "type": "frontend",
    "label": "Fim",
    "explanation": "[C-IRPJ-CSLL-REGIMES ¶1] A legal entity outside Simples Nacional MUST calculate IRPJ and CSLL under Lucro Real, Lucro Presumido or Lucro Arbitrado. Lucro Real MUST apply to the entities the law obliges, such as those whose revenue exceeds the limit the law sets, financial institutions, those with profits, income or capital gains from abroad and those enjoying benefits the law conditions on it; the others MAY opt for Lucro Presumido by paying the first quota of the tax due for the first quarter, the option holding for the whole calendar year. Lucro Arbitrado MUST apply when the authority arbitrates the profit, and the taxpayer MAY opt for it, knowing its gross revenue, in the cases the law allows.",
-   "yOffset": -330
+   "yOffset": -440
   },
   {
    "id": "b2",
@@ -202,19 +212,25 @@
   {
    "id": "e6",
    "from": "b5",
-   "to": "e1",
+   "to": "ap",
    "role": "main"
   },
   {
    "id": "e7",
+   "from": "ap",
+   "to": "e1",
+   "role": "main"
+  },
+  {
+   "id": "e8",
    "from": "e1",
    "to": "fim",
    "role": "main"
   },
   {
-   "id": "e8",
+   "id": "e9",
    "from": "q5",
-   "to": "e1",
+   "to": "ap",
    "label": "não",
    "role": "branch",
    "variant": "dashed",
@@ -222,7 +238,7 @@
    "toSide": "right"
   },
   {
-   "id": "e9",
+   "id": "e10",
    "from": "q2",
    "to": "b2",
    "label": "sim",
@@ -230,14 +246,14 @@
    "variant": "dashed"
   },
   {
-   "id": "e10",
+   "id": "e11",
    "from": "b2",
    "to": "q3",
    "role": "main",
    "toSide": "bottom"
   },
   {
-   "id": "e11",
+   "id": "e12",
    "from": "q3",
    "to": "b3",
    "label": "sim",
@@ -245,14 +261,14 @@
    "variant": "dashed"
   },
   {
-   "id": "e12",
+   "id": "e13",
    "from": "b3",
    "to": "q4",
    "role": "main",
    "toSide": "top"
   },
   {
-   "id": "e13",
+   "id": "e14",
    "from": "q4",
    "to": "b4",
    "label": "sim",
@@ -260,7 +276,7 @@
    "variant": "dashed"
   },
   {
-   "id": "e14",
+   "id": "e15",
    "from": "b4",
    "to": "q5",
    "role": "main",
