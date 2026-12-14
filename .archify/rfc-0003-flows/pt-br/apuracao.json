@@ -1,0 +1,186 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · Fluxo da apuração de CBS e IBS",
+  "locale": "pt-BR",
+  "quality_profile": "showcase",
+  "output": ".archify/rfc-0003-flows/pt-br/apuracao.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "ap",
+   "label": "Apuração mensal, todos os estabelecimentos"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "d1",
+  "c1",
+  "s1",
+  "x1",
+  "q1"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "ap",
+   "col": 0,
+   "type": "frontend",
+   "label": "Início",
+   "explanation": "[C-CBS-IBS-SETTLEMENT ¶2] The CBS and IBS settlement MUST be monthly and MUST consolidate the operations of all of the taxpayer's establishments, with all of its regular-regime debits and credits, including those of the differentiated and specific regimes, except where the law provides otherwise.",
+   "sublabel": "mês fechado, regime regular",
+   "drilldowns": [
+    {
+     "href": "regular.html",
+     "label": "Fluxo do regime regular"
+    }
+   ]
+  },
+  {
+   "id": "d1",
+   "lane": "ap",
+   "col": 1,
+   "type": "backend",
+   "label": "Débitos do mês",
+   "explanation": "[C-CBS-IBS-SETTLEMENT ¶3] For each period, the balance of CBS and the balance of IBS MUST each be: the debits of the taxable events of the period; minus the credits taken in the period, presumed credits included, and the balance to recover carried from earlier periods and not used or refunded; plus or minus the adjustments the regulation allows, including the reversal of credits taken in earlier periods; minus the debits of the period extinguished by split payment, by payment by the buyer or by payment by a liable party. A positive balance MUST be a balance to pay, due on the date the regulation sets. A negative balance MUST be a balance to recover, which the taxpayer MAY ask to be refunded, in whole or in part; the part not refunded MUST remain a credit for later periods. [C-CBS-IBS-TAXABLE-EVENT ¶2] An advance paid before the supply MUST be taxed on each parcel paid, excluding from it the taxes the base excludes (which MAY be estimated when they are not levied at the payment), at the rates in force on the earlier of the date of its fiscal document and the date of payment, and MUST be a debit of the period of payment. When the … (continua na RFC)",
+   "sublabel": "fatos geradores e adiantamentos"
+  },
+  {
+   "id": "c1",
+   "lane": "ap",
+   "col": 2,
+   "type": "backend",
+   "label": "Créditos do mês",
+   "explanation": "[C-CBS-IBS-CREDITS ¶1-9] A regular-regime taxpayer MUST take CBS and IBS credit on each of its acquisitions once the CBS and IBS debts of the acquisition are extinguished by any of the modalities of [[RFC-0003:C-CBS-IBS-PAYMENT]], except acquisitions for personal use ([[RFC-0003:C-CBS-IBS-PERSONAL-USE]]) and the other cases the law excludes. The credit MUST equal the CBS and the IBS shown on a valid electronic fiscal document of the acquisition and extinguished, or the presumed credit the law grants. CBS and IBS credits MUST be kept apart: a CBS credit MUST NOT offset an IBS debt, nor an IBS credit a CBS debt. Until split payment or payment by the buyer is in operation, the credit MUST depend only on the correct CBS and IBS being shown on the acquisition document, not on the extinction of the debt. In the acquisition of fuels under their specific regime, the credit MUST equal the CBS and IBS on the document, without proof of extinction. In an acquisition from a micro or small company that pays CBS and IBS within Simples Nacional, the buyer MUST take credit equal to the CBS and IBS charged within that regime, at the percentages … (continua na RFC)",
+   "sublabel": "sem uso pessoal; com presumidos"
+  },
+  {
+   "id": "s1",
+   "lane": "ap",
+   "col": 3,
+   "type": "backend",
+   "label": "Saldo",
+   "explanation": "[C-CBS-IBS-SETTLEMENT ¶3] For each period, the balance of CBS and the balance of IBS MUST each be: the debits of the taxable events of the period; minus the credits taken in the period, presumed credits included, and the balance to recover carried from earlier periods and not used or refunded; plus or minus the adjustments the regulation allows, including the reversal of credits taken in earlier periods; minus the debits of the period extinguished by split payment, by payment by the buyer or by payment by a liable party. A positive balance MUST be a balance to pay, due on the date the regulation sets. A negative balance MUST be a balance to recover, which the taxpayer MAY ask to be refunded, in whole or in part; the part not refunded MUST remain a credit for later periods. [C-CBS-IBS-CREDITS ¶9] The credits of a period MUST be used in this order: to offset the balance to pay of earlier periods that is overdue, not extinguished and not entered in the public debt roll, with its additions; to offset the debits of the same period, in the chronological order of the documents; and then to offset the debits of later periods, unless the … (continua na RFC)",
+   "sublabel": "CBS e IBS separados, com ajustes"
+  },
+  {
+   "id": "x1",
+   "lane": "ap",
+   "col": 4,
+   "type": "backend",
+   "label": "Descontar o já extinto",
+   "explanation": "[C-CBS-IBS-PAYMENT ¶1-6] The CBS and IBS debts of an operation MUST be extinguished only by: offset with credits; payment by the taxpayer; collection in the financial settlement of the payment transaction (split payment); payment by the buyer; or payment by a party the law makes liable. Offsets and payments by the taxpayer MUST be imputed to the debits of the period not yet extinguished, in the chronological order of the documents. Split payment and payment by the buyer MUST be linked to their operation. Payment by a liable party MUST be linked to its operation, or imputed in chronological order when it refers to none. The fiscal module MUST keep, for each operation, the amounts extinguished by each modality and the amounts transferred back to the supplier. Whether split payment is in operation, for which payment instruments and with which procedure, MUST be fiscal data with validity periods. In the standard split payment procedure, the amount collected MUST be the positive difference between the CBS and IBS shown on the operation's document and the parts already extinguished. The party that starts the payment transaction MUST send … (continua na RFC)",
+   "sublabel": "split payment ou comprador"
+  },
+  {
+   "id": "q1",
+   "lane": "ap",
+   "col": 5,
+   "type": "security",
+   "label": "Saldo a pagar?",
+   "explanation": "[C-CBS-IBS-SETTLEMENT ¶3] For each period, the balance of CBS and the balance of IBS MUST each be: the debits of the taxable events of the period; minus the credits taken in the period, presumed credits included, and the balance to recover carried from earlier periods and not used or refunded; plus or minus the adjustments the regulation allows, including the reversal of credits taken in earlier periods; minus the debits of the period extinguished by split payment, by payment by the buyer or by payment by a liable party. A positive balance MUST be a balance to pay, due on the date the regulation sets. A negative balance MUST be a balance to recover, which the taxpayer MAY ask to be refunded, in whole or in part; the part not refunded MUST remain a credit for later periods.",
+   "sublabel": "positivo depois dos descontos"
+  },
+  {
+   "id": "p1",
+   "lane": "ap",
+   "col": 5,
+   "type": "backend",
+   "label": "Pagar no vencimento",
+   "explanation": "[C-CBS-IBS-PAYMENT ¶7] A payment after the due date, by the taxpayer or by a liable party, MUST add a late-payment fine at the daily rate the law sets, from the day after the due date to the day of payment and up to the cap the law sets, and late-payment interest at the Selic rate from the first day of the month after the due date to the month before payment, plus the rate the law sets for the month of payment. Late-payment interest MUST also apply to unpaid punitive fines.",
+   "sublabel": "atraso: multa e Selic",
+   "yOffset": 110
+  },
+  {
+   "id": "r1",
+   "lane": "ap",
+   "col": 4,
+   "type": "backend",
+   "label": "Saldo a recuperar",
+   "explanation": "[C-CBS-IBS-SETTLEMENT ¶3] For each period, the balance of CBS and the balance of IBS MUST each be: the debits of the taxable events of the period; minus the credits taken in the period, presumed credits included, and the balance to recover carried from earlier periods and not used or refunded; plus or minus the adjustments the regulation allows, including the reversal of credits taken in earlier periods; minus the debits of the period extinguished by split payment, by payment by the buyer or by payment by a liable party. A positive balance MUST be a balance to pay, due on the date the regulation sets. A negative balance MUST be a balance to recover, which the taxpayer MAY ask to be refunded, in whole or in part; the part not refunded MUST remain a credit for later periods.",
+   "sublabel": "próximos meses ou ressarcimento",
+   "yOffset": 110
+  },
+  {
+   "id": "cont",
+   "lane": "ap",
+   "col": 5,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-CBS-IBS-SETTLEMENT ¶2] The CBS and IBS settlement MUST be monthly and MUST consolidate the operations of all of the taxpayer's establishments, with all of its regular-regime debits and credits, including those of the differentiated and specific regimes, except where the law provides otherwise.",
+   "sublabel": "Fluxo do regime regular",
+   "yOffset": 220,
+   "drilldowns": [
+    {
+     "href": "regular.html",
+     "label": "Fluxo do regime regular"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "d1",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "d1",
+   "to": "c1",
+   "role": "main"
+  },
+  {
+   "id": "e2",
+   "from": "c1",
+   "to": "s1",
+   "role": "main"
+  },
+  {
+   "id": "e3",
+   "from": "s1",
+   "to": "x1",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "x1",
+   "to": "q1",
+   "role": "main"
+  },
+  {
+   "id": "e5",
+   "from": "q1",
+   "to": "p1",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e6",
+   "from": "p1",
+   "to": "cont",
+   "role": "main"
+  },
+  {
+   "id": "e7",
+   "from": "q1",
+   "to": "r1",
+   "label": "não",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e8",
+   "from": "r1",
+   "to": "cont",
+   "role": "main"
+  }
+ ]
+}

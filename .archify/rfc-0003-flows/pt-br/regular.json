@@ -125,7 +125,13 @@
    "label": "Apuração de CBS e IBS",
    "explanation": "[C-CBS-IBS-SETTLEMENT ¶2-3] The CBS and IBS settlement MUST be monthly and MUST consolidate the operations of all of the taxpayer's establishments, with all of its regular-regime debits and credits, including those of the differentiated and specific regimes, except where the law provides otherwise. For each period, the balance of CBS and the balance of IBS MUST each be: the debits of the taxable events of the period; minus the credits taken in the period, presumed credits included, and the balance to recover carried from earlier periods and not used or refunded; plus or minus the adjustments the regulation allows, including the reversal of credits taken in earlier periods; minus the debits of the period extinguished by split payment, by payment by the buyer or by payment by a liable party. A positive balance MUST be a balance to pay, due on the date the regulation sets. A negative balance MUST be a balance to recover, which the taxpayer MAY ask to be refunded, in whole or in part; the part not refunded MUST remain a credit for later periods. [C-CBS-IBS-PAYMENT ¶1] The CBS and IBS debts of an operation MUST be extinguished only by: … (continua na RFC)",
    "sublabel": "mensal: débitos − créditos",
-   "yOffset": -220
+   "yOffset": -220,
+   "drilldowns": [
+    {
+     "href": "apuracao.html",
+     "label": "Fluxo da apuração de CBS e IBS"
+    }
+   ]
   },
   {
    "id": "fim",
