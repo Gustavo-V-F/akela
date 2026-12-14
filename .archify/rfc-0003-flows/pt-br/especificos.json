@@ -1,0 +1,194 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · Fluxo dos regimes específicos",
+  "locale": "pt-BR",
+  "quality_profile": "showcase",
+  "output": ".archify/rfc-0003-flows/pt-br/especificos.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "es",
+   "label": "Qual regime específico?"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "q1",
+  "q2",
+  "q3",
+  "q4",
+  "x5"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "es",
+   "col": 0,
+   "type": "frontend",
+   "label": "Início",
+   "explanation": "[C-SPECIFIC-COMMON ¶3] Operations, imports and exports of suppliers under a specific regime that the regime does not cover MUST follow the general rules, and so MUST every matter a specific regime does not expressly govern. Financial services and health plans acquired by the União, the States, the Distrito Federal and the municipalities MUST follow the rules of [[RFC-0003:C-GOVERNMENT-PURCHASES]] for acquisitions by the direct administration, autarchies and public foundations.",
+   "sublabel": "item de regime específico",
+   "drilldowns": [
+    {
+     "href": "tratamento.html",
+     "label": "Fluxo do tratamento do item"
+    }
+   ]
+  },
+  {
+   "id": "q1",
+   "lane": "es",
+   "col": 1,
+   "type": "security",
+   "label": "Imóveis?",
+   "explanation": "[C-REAL-ESTATE-SCOPE ¶1] Operations with real estate by issuers in the regular regime of CBS and IBS MUST follow the real estate regime of this RFC: sale, including sales resulting from development and land subdivision; onerous assignment and the onerous creation or transfer of real rights; lease, onerous assignment and rental, including easements, assignment of use or space, permission of use and rights of way; administration and brokerage services; and construction services, being building, infrastructure and other civil, hydraulic or electrical engineering works (with site preparation, earthworks, foundations, paving and drainage, and the on-site installation of goods permanently incorporated into the property, when physically linked to the works) and their extension, demolition, repair and renovation. Supplying materials alone, even delivered at the site, and materials supplied with the construction service but not permanently incorporated into the property MUST NOT be construction services; materials are incorporated when consumed during the works or not separable without harming the construction. Non-onerous operations and … (continua na RFC)",
+   "sublabel": "venda, locação, construção"
+  },
+  {
+   "id": "q2",
+   "lane": "es",
+   "col": 2,
+   "type": "security",
+   "label": "Combustíveis?",
+   "explanation": "[C-FUELS ¶1] CBS and IBS MUST be levied only once on operations with the following fuels, even when started abroad and whatever their purpose: gasoline and its streams; anhydrous fuel ethanol (EAC); diesel oil and its streams; biodiesel (B100); liquefied petroleum gas, including that derived from natural gas; hydrated fuel ethanol (EHC); aviation kerosene; fuel oil; processed natural gas; biomethane; vehicular natural gas; and the other fuels the ANP specifies and authorizes that an act of the IBS managing committee and the União lists. B100 produced from raw material acquired from family farming MUST take the CBS rate the União's act sets for it, when one is set. Streams MUST be the liquid hydrocarbons derived from petroleum or natural gas used in mechanical blending to produce gasoline or diesel under the ANP's norms. The start of this regime for processed natural gas, biomethane and vehicular natural gas MUST be fiscal data, since an act may postpone it. The non-fuel liquid hydrocarbons derived from petroleum or natural gas, naphtha included, acquired as inputs by petrochemical plants authorized by the ANP MUST have CBS and IBS … (continua na RFC)",
+   "sublabel": "incidência única (monofásica)"
+  },
+  {
+   "id": "q3",
+   "lane": "es",
+   "col": 3,
+   "type": "security",
+   "label": "Financeiro ou saúde?",
+   "explanation": "[C-FINANCIAL-SCOPE ¶1] Financial services MUST be taxed under this specific regime when supplied by the individuals and companies supervised by the bodies of the national financial system, and by the following even when not supervised: participants in payment arrangements and administrators of loyalty programmes that are not payment institutions; securitization companies; factoring companies; simple credit companies; correspondents registered with the Banco Central do Brasil; and any other supplier of financial services in an economic activity, habitually or in a volume that characterizes an economic activity, or professionally. [C-HEALTH-PLANS ¶1] Health plans supplied by health insurers, benefit administrators, health plan operating cooperatives, health insurance cooperatives and other health plan operators, and funeral assistance plans, MUST be taxed under this specific regime. [C-PROGNOSTIC-CONTESTS ¶1] Prognostic contests, physical or virtual, including every kind of lottery, fixed-odds betting, sweepstakes, horse race betting, other bets and fantasy sports, MUST be taxed under this specific regime. The base MUST be the … (continua na RFC)",
+   "sublabel": "inclui concursos de prognósticos"
+  },
+  {
+   "id": "q4",
+   "lane": "es",
+   "col": 4,
+   "type": "security",
+   "label": "Turismo ou transporte?",
+   "explanation": "[C-BARS-RESTAURANTS ¶1] The supply of food and non-alcoholic beverages prepared at the establishment by bars and restaurants, snack bars, pastry shops, bakeries, tea houses, juice bars, sweet and savoury shops, cafés, ice-cream parlours and similar establishments MUST be taxed under this specific regime, except industrialized non-alcoholic beverages, even when prepared together with others at the establishment. The regime MUST NOT apply to: food supplied to a company under contract, classified in NBS 1.0301.31.00, 1.0301.32.00 or 1.0301.39.00, or supplied by a company classified in CNAE 5620-1/01; food products and non-alcoholic beverages bought from third parties and not prepared at the establishment; and alcoholic beverages, even when prepared there. [C-HOTELS-PARKS ¶1] Hotel services, amusement parks and theme parks MUST be taxed under this specific regime. Hotel services MUST be the supply of temporary lodging, with the other services included in the price of the stay, in units for the exclusive use of guests in an establishment intended for it, or in a furnished residential property even if not for the guests' exclusive use; … (continua na RFC)",
+   "sublabel": "bares, hotéis, agências, passageiros"
+  },
+  {
+   "id": "x5",
+   "lane": "es",
+   "col": 5,
+   "type": "external",
+   "label": "Demais regimes específicos",
+   "explanation": "[C-COOPERATIVES ¶1] A cooperative MAY opt, between September 1 and the last day of November of the year before the one in which the option takes effect, or when it registers at the start of its activity with effect from the registration, irrevocably for the whole calendar year and for all its qualifying operations, for a specific regime in which the CBS and IBS rates MUST be zero on: the supply of goods or services by a member to its cooperative; the supply of goods or services by the cooperative to a member under the regular regime, financial services included even when charged by fees and commissions; operations between single cooperatives, central cooperatives, federations and confederations, and those originating from the cooperative banks they participate in; and the supply of tangible goods by an agricultural production cooperative to a member not under the regular regime, provided the cooperative annuls the credits it took on the goods supplied, and without annulling credits when the supply is zero-rated on another ground. The supply of agricultural and aquaculture inputs covered by … (continua na RFC)",
+   "sublabel": "cooperativas, SAF, diplomáticos"
+  },
+  {
+   "id": "x1",
+   "lane": "es",
+   "col": 1,
+   "type": "external",
+   "label": "Fluxo de imóveis",
+   "explanation": "[C-REAL-ESTATE-SCOPE ¶1] Operations with real estate by issuers in the regular regime of CBS and IBS MUST follow the real estate regime of this RFC: sale, including sales resulting from development and land subdivision; onerous assignment and the onerous creation or transfer of real rights; lease, onerous assignment and rental, including easements, assignment of use or space, permission of use and rights of way; administration and brokerage services; and construction services, being building, infrastructure and other civil, hydraulic or electrical engineering works (with site preparation, earthworks, foundations, paving and drainage, and the on-site installation of goods permanently incorporated into the property, when physically linked to the works) and their extension, demolition, repair and renovation. Supplying materials alone, even delivered at the site, and materials supplied with the construction service but not permanently incorporated into the property MUST NOT be construction services; materials are incorporated when consumed during the works or not separable without harming the construction. Non-onerous operations and … (continua na RFC)",
+   "yOffset": 110
+  },
+  {
+   "id": "x2",
+   "lane": "es",
+   "col": 2,
+   "type": "external",
+   "label": "Fluxo de combustíveis",
+   "explanation": "[C-FUELS ¶1] CBS and IBS MUST be levied only once on operations with the following fuels, even when started abroad and whatever their purpose: gasoline and its streams; anhydrous fuel ethanol (EAC); diesel oil and its streams; biodiesel (B100); liquefied petroleum gas, including that derived from natural gas; hydrated fuel ethanol (EHC); aviation kerosene; fuel oil; processed natural gas; biomethane; vehicular natural gas; and the other fuels the ANP specifies and authorizes that an act of the IBS managing committee and the União lists. B100 produced from raw material acquired from family farming MUST take the CBS rate the União's act sets for it, when one is set. Streams MUST be the liquid hydrocarbons derived from petroleum or natural gas used in mechanical blending to produce gasoline or diesel under the ANP's norms. The start of this regime for processed natural gas, biomethane and vehicular natural gas MUST be fiscal data, since an act may postpone it. The non-fuel liquid hydrocarbons derived from petroleum or natural gas, naphtha included, acquired as inputs by petrochemical plants authorized by the ANP MUST have CBS and IBS … (continua na RFC)",
+   "yOffset": 110
+  },
+  {
+   "id": "x3",
+   "lane": "es",
+   "col": 3,
+   "type": "external",
+   "label": "Fluxo financeiro e saúde",
+   "explanation": "[C-FINANCIAL-SCOPE ¶1] Financial services MUST be taxed under this specific regime when supplied by the individuals and companies supervised by the bodies of the national financial system, and by the following even when not supervised: participants in payment arrangements and administrators of loyalty programmes that are not payment institutions; securitization companies; factoring companies; simple credit companies; correspondents registered with the Banco Central do Brasil; and any other supplier of financial services in an economic activity, habitually or in a volume that characterizes an economic activity, or professionally. [C-HEALTH-PLANS ¶1] Health plans supplied by health insurers, benefit administrators, health plan operating cooperatives, health insurance cooperatives and other health plan operators, and funeral assistance plans, MUST be taxed under this specific regime. [C-PROGNOSTIC-CONTESTS ¶1] Prognostic contests, physical or virtual, including every kind of lottery, fixed-odds betting, sweepstakes, horse race betting, other bets and fantasy sports, MUST be taxed under this specific regime. The base MUST be the … (continua na RFC)",
+   "yOffset": 110
+  },
+  {
+   "id": "x4",
+   "lane": "es",
+   "col": 4,
+   "type": "external",
+   "label": "Fluxo de turismo e transporte",
+   "explanation": "[C-BARS-RESTAURANTS ¶1] The supply of food and non-alcoholic beverages prepared at the establishment by bars and restaurants, snack bars, pastry shops, bakeries, tea houses, juice bars, sweet and savoury shops, cafés, ice-cream parlours and similar establishments MUST be taxed under this specific regime, except industrialized non-alcoholic beverages, even when prepared together with others at the establishment. The regime MUST NOT apply to: food supplied to a company under contract, classified in NBS 1.0301.31.00, 1.0301.32.00 or 1.0301.39.00, or supplied by a company classified in CNAE 5620-1/01; food products and non-alcoholic beverages bought from third parties and not prepared at the establishment; and alcoholic beverages, even when prepared there. [C-HOTELS-PARKS ¶1] Hotel services, amusement parks and theme parks MUST be taxed under this specific regime. Hotel services MUST be the supply of temporary lodging, with the other services included in the price of the stay, in units for the exclusive use of guests in an establishment intended for it, or in a furnished residential property even if not for the guests' exclusive use; … (continua na RFC)",
+   "yOffset": 110
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "q1",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "q1",
+   "to": "q2",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e2",
+   "from": "q2",
+   "to": "q3",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e3",
+   "from": "q3",
+   "to": "q4",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "q4",
+   "to": "x5",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e5",
+   "from": "q1",
+   "to": "x1",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e6",
+   "from": "q2",
+   "to": "x2",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e7",
+   "from": "q3",
+   "to": "x3",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e8",
+   "from": "q4",
+   "to": "x4",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  }
+ ]
+}
