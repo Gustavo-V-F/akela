@@ -93,7 +93,13 @@
    "type": "external",
    "label": "Fluxo de imóveis",
    "explanation": "[C-REAL-ESTATE-SCOPE ¶1] Operations with real estate by issuers in the regular regime of CBS and IBS MUST follow the real estate regime of this RFC: sale, including sales resulting from development and land subdivision; onerous assignment and the onerous creation or transfer of real rights; lease, onerous assignment and rental, including easements, assignment of use or space, permission of use and rights of way; administration and brokerage services; and construction services, being building, infrastructure and other civil, hydraulic or electrical engineering works (with site preparation, earthworks, foundations, paving and drainage, and the on-site installation of goods permanently incorporated into the property, when physically linked to the works) and their extension, demolition, repair and renovation. Supplying materials alone, even delivered at the site, and materials supplied with the construction service but not permanently incorporated into the property MUST NOT be construction services; materials are incorporated when consumed during the works or not separable without harming the construction. Non-onerous operations and … (continua na RFC)",
-   "yOffset": 110
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "imoveis.html",
+     "label": "Fluxo de imóveis"
+    }
+   ]
   },
   {
    "id": "x2",
