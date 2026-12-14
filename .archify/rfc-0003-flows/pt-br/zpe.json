@@ -1,0 +1,271 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · Fluxo da ZPE (CBS e IBS)",
+  "locale": "pt-BR",
+  "quality_profile": "showcase",
+  "output": ".archify/rfc-0003-flows/pt-br/zpe.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "zp",
+   "label": "CBS e IBS nas zonas de processamento de exportação"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "q1",
+  "q2",
+  "q3",
+  "q4",
+  "g1"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "zp",
+   "col": 0,
+   "type": "frontend",
+   "label": "Início",
+   "explanation": "[C-EXPORT-PROCESSING-ZONES ¶1] A company authorized to operate in an export processing zone MUST have CBS and IBS suspended on its imports and domestic acquisitions of: new or used machines, apparatus, instruments and equipment needed for its activities and incorporated into its fixed assets, used goods only when imported as an industrial set paid in as capital; and raw materials, intermediate products and packaging fully used in producing the final product for export, electricity from renewable sources counting as raw material, also for service companies in the zone. The same MUST apply to these acquisitions between companies authorized to operate in such zones.",
+   "sublabel": "empresa autorizada na ZPE",
+   "drilldowns": [
+    {
+     "href": "exterior.html",
+     "label": "Fluxo do comércio exterior"
+    }
+   ]
+  },
+  {
+   "id": "q1",
+   "lane": "zp",
+   "col": 1,
+   "type": "security",
+   "label": "Venda no país?",
+   "explanation": "[C-EXPORT-PROCESSING-ZONES ¶3] Products the company industrializes or acquires for industrialization MAY be sold in Brazil when the company pays the suspended CBS and IBS on the related imports, as taxpayer, and on the related domestic acquisitions, as liable party, with a late-payment fine and correction by the Selic rate from the taxable events, plus the CBS and IBS of the sale itself.",
+   "sublabel": "produto da ZPE"
+  },
+  {
+   "id": "s1",
+   "lane": "zp",
+   "col": 1,
+   "type": "backend",
+   "label": "Paga as suspensões",
+   "explanation": "[C-EXPORT-PROCESSING-ZONES ¶3] Products the company industrializes or acquires for industrialization MAY be sold in Brazil when the company pays the suspended CBS and IBS on the related imports, as taxpayer, and on the related domestic acquisitions, as liable party, with a late-payment fine and correction by the Selic rate from the taxable events, plus the CBS and IBS of the sale itself.",
+   "sublabel": "multa e Selic, mais a venda",
+   "yOffset": 110
+  },
+  {
+   "id": "c1",
+   "lane": "zp",
+   "col": 1,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-EXPORT-PROCESSING-ZONES ¶3] Products the company industrializes or acquires for industrialization MAY be sold in Brazil when the company pays the suspended CBS and IBS on the related imports, as taxpayer, and on the related domestic acquisitions, as liable party, with a late-payment fine and correction by the Selic rate from the taxable events, plus the CBS and IBS of the sale itself.",
+   "sublabel": "Fluxo do regime regular",
+   "yOffset": 220,
+   "drilldowns": [
+    {
+     "href": "regular.html",
+     "label": "Fluxo do regime regular"
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "lane": "zp",
+   "col": 2,
+   "type": "security",
+   "label": "Ativo imobilizado?",
+   "explanation": "[C-EXPORT-PROCESSING-ZONES ¶1] A company authorized to operate in an export processing zone MUST have CBS and IBS suspended on its imports and domestic acquisitions of: new or used machines, apparatus, instruments and equipment needed for its activities and incorporated into its fixed assets, used goods only when imported as an industrial set paid in as capital; and raw materials, intermediate products and packaging fully used in producing the final product for export, electricity from renewable sources counting as raw material, also for service companies in the zone. The same MUST apply to these acquisitions between companies authorized to operate in such zones.",
+   "sublabel": "máquinas e equipamentos"
+  },
+  {
+   "id": "s2",
+   "lane": "zp",
+   "col": 2,
+   "type": "backend",
+   "label": "Suspensão",
+   "explanation": "[C-EXPORT-PROCESSING-ZONES ¶1-2] A company authorized to operate in an export processing zone MUST have CBS and IBS suspended on its imports and domestic acquisitions of: new or used machines, apparatus, instruments and equipment needed for its activities and incorporated into its fixed assets, used goods only when imported as an industrial set paid in as capital; and raw materials, intermediate products and packaging fully used in producing the final product for export, electricity from renewable sources counting as raw material, also for service companies in the zone. The same MUST apply to these acquisitions between companies authorized to operate in such zones. The suspension on fixed assets MUST convert into zero rate after the period the law sets from the taxable event. When the goods are used otherwise, or resold before that conversion, the company MUST pay the suspended CBS and IBS with late-payment additions from the taxable events, as taxpayer on imports and as liable party on domestic acquisitions. The suspension on raw materials, intermediate products and packaging MUST convert into zero rate on the export … (continua na RFC; cláusulas: C-EXPORT-PROCESSING-ZONES ¶1-2)",
+   "sublabel": "zero após o prazo; paga se desviar",
+   "yOffset": 110
+  },
+  {
+   "id": "f2",
+   "lane": "zp",
+   "col": 2,
+   "type": "frontend",
+   "label": "Fim",
+   "explanation": "[C-EXPORT-PROCESSING-ZONES ¶2] The suspension on fixed assets MUST convert into zero rate after the period the law sets from the taxable event. When the goods are used otherwise, or resold before that conversion, the company MUST pay the suspended CBS and IBS with late-payment additions from the taxable events, as taxpayer on imports and as liable party on domestic acquisitions. The suspension on raw materials, intermediate products and packaging MUST convert into zero rate on the export of the final product, or of services supplied or destined only abroad.",
+   "yOffset": 220
+  },
+  {
+   "id": "q3",
+   "lane": "zp",
+   "col": 3,
+   "type": "security",
+   "label": "Insumo do exportado?",
+   "explanation": "[C-EXPORT-PROCESSING-ZONES ¶1] A company authorized to operate in an export processing zone MUST have CBS and IBS suspended on its imports and domestic acquisitions of: new or used machines, apparatus, instruments and equipment needed for its activities and incorporated into its fixed assets, used goods only when imported as an industrial set paid in as capital; and raw materials, intermediate products and packaging fully used in producing the final product for export, electricity from renewable sources counting as raw material, also for service companies in the zone. The same MUST apply to these acquisitions between companies authorized to operate in such zones.",
+   "sublabel": "inclui energia renovável"
+  },
+  {
+   "id": "s3",
+   "lane": "zp",
+   "col": 3,
+   "type": "backend",
+   "label": "Suspensão",
+   "explanation": "[C-EXPORT-PROCESSING-ZONES ¶1-2] A company authorized to operate in an export processing zone MUST have CBS and IBS suspended on its imports and domestic acquisitions of: new or used machines, apparatus, instruments and equipment needed for its activities and incorporated into its fixed assets, used goods only when imported as an industrial set paid in as capital; and raw materials, intermediate products and packaging fully used in producing the final product for export, electricity from renewable sources counting as raw material, also for service companies in the zone. The same MUST apply to these acquisitions between companies authorized to operate in such zones. The suspension on fixed assets MUST convert into zero rate after the period the law sets from the taxable event. When the goods are used otherwise, or resold before that conversion, the company MUST pay the suspended CBS and IBS with late-payment additions from the taxable events, as taxpayer on imports and as liable party on domestic acquisitions. The suspension on raw materials, intermediate products and packaging MUST convert into zero rate on the export … (continua na RFC; cláusulas: C-EXPORT-PROCESSING-ZONES ¶1-2)",
+   "sublabel": "zero com a exportação",
+   "yOffset": 110
+  },
+  {
+   "id": "f3",
+   "lane": "zp",
+   "col": 3,
+   "type": "frontend",
+   "label": "Fim",
+   "explanation": "[C-EXPORT-PROCESSING-ZONES ¶2] The suspension on fixed assets MUST convert into zero rate after the period the law sets from the taxable event. When the goods are used otherwise, or resold before that conversion, the company MUST pay the suspended CBS and IBS with late-payment additions from the taxable events, as taxpayer on imports and as liable party on domestic acquisitions. The suspension on raw materials, intermediate products and packaging MUST convert into zero rate on the export of the final product, or of services supplied or destined only abroad.",
+   "yOffset": 220
+  },
+  {
+   "id": "q4",
+   "lane": "zp",
+   "col": 4,
+   "type": "security",
+   "label": "Transporte da ZPE?",
+   "explanation": "[C-EXPORT-PROCESSING-ZONES ¶4] The transport of the goods above into an export processing zone, and of goods exported from one, MUST have zero rate.",
+   "sublabel": "entrada de bens ou exportação"
+  },
+  {
+   "id": "r4",
+   "lane": "zp",
+   "col": 4,
+   "type": "database",
+   "label": "Alíquota zero",
+   "explanation": "[C-EXPORT-PROCESSING-ZONES ¶4] The transport of the goods above into an export processing zone, and of goods exported from one, MUST have zero rate.",
+   "sublabel": "no frete",
+   "yOffset": 110
+  },
+  {
+   "id": "f4",
+   "lane": "zp",
+   "col": 4,
+   "type": "frontend",
+   "label": "Fim",
+   "explanation": "[C-EXPORT-PROCESSING-ZONES ¶4] The transport of the goods above into an export processing zone, and of goods exported from one, MUST have zero rate.",
+   "yOffset": 220
+  },
+  {
+   "id": "g1",
+   "lane": "zp",
+   "col": 5,
+   "type": "external",
+   "label": "Fluxo do cálculo geral",
+   "explanation": "[C-EXPORT-PROCESSING-ZONES ¶1] A company authorized to operate in an export processing zone MUST have CBS and IBS suspended on its imports and domestic acquisitions of: new or used machines, apparatus, instruments and equipment needed for its activities and incorporated into its fixed assets, used goods only when imported as an industrial set paid in as capital; and raw materials, intermediate products and packaging fully used in producing the final product for export, electricity from renewable sources counting as raw material, also for service companies in the zone. The same MUST apply to these acquisitions between companies authorized to operate in such zones.",
+   "sublabel": "fora das regras da ZPE",
+   "drilldowns": [
+    {
+     "href": "calculo.html",
+     "label": "Fluxo do cálculo geral"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "q1",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "q1",
+   "to": "q2",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e2",
+   "from": "q2",
+   "to": "q3",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e3",
+   "from": "q3",
+   "to": "q4",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "q4",
+   "to": "g1",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e5",
+   "from": "q1",
+   "to": "s1",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e6",
+   "from": "s1",
+   "to": "c1",
+   "role": "main"
+  },
+  {
+   "id": "e7",
+   "from": "q2",
+   "to": "s2",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e8",
+   "from": "s2",
+   "to": "f2",
+   "role": "main"
+  },
+  {
+   "id": "e9",
+   "from": "q3",
+   "to": "s3",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e10",
+   "from": "s3",
+   "to": "f3",
+   "role": "main"
+  },
+  {
+   "id": "e11",
+   "from": "q4",
+   "to": "r4",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e12",
+   "from": "r4",
+   "to": "f4",
+   "role": "main"
+  }
+ ]
+}
