@@ -84,7 +84,13 @@
    "type": "external",
    "label": "Fluxo de mercado e ativos",
    "explanation": "[C-FINANCIAL-INSURANCE ¶1] Organized market administrators, market infrastructures and central depositories MUST be taxed on the value of their services at the rates of this regime, and a regular-regime buyer MUST be able to take credit at the amounts the supplier paid. [C-FINANCIAL-INSURANCE ¶6-7] Virtual asset services MUST be taxed on the value of the service. Digital representations of value that are securities MUST follow the rules for securities, and acquisitions of goods and services paid with virtual assets MUST follow the rules of the goods or services acquired. A regular-regime buyer of virtual asset services MUST be able to take credit at the amounts the supplier paid. Mutual asset protection MUST be taxed at the rate the law sets for it, with the administrator as taxpayer, on all the revenue from its operations and on any other amount that, whatever its name, form of charge, formal recipient or regulatory standing, is in substance consideration for the protection, the company that receives such an amount in its own name, a mutual protection association included, being the taxpayer for … (continua na RFC; cláusulas: C-FINANCIAL-INSURANCE ¶1, C-FINANCIAL-INSURANCE ¶6-7)",
-   "sublabel": "virtuais, mutualista…"
+   "sublabel": "virtuais, mutualista…",
+   "drilldowns": [
+    {
+     "href": "mercado.html",
+     "label": "Fluxo de mercado e ativos"
+    }
+   ]
   },
   {
    "id": "x1",
