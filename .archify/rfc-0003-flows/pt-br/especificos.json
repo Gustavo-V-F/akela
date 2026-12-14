@@ -153,7 +153,13 @@
    "type": "external",
    "label": "Fluxo de prognósticos",
    "explanation": "[C-PROGNOSTIC-CONTESTS ¶1] Prognostic contests, physical or virtual, including every kind of lottery, fixed-odds betting, sweepstakes, horse race betting, other bets and fantasy sports, MUST be taxed under this specific regime. The base MUST be the entity's own revenue from the activity, being the amount collected minus the prizes paid and the amounts the law allocates to public bodies, public funds and other beneficiaries; the IS MUST be part of the base. The amount collected MUST include the bets placed, those made with rewards or advantages the supplier offers included, whether or not the event has ended. Prizes paid MUST NOT be taxed, MUST include the amounts paid when a bet is closed before the end of its event, MUST NOT include rewards or advantages the supplier offers, and MUST be deducted when paid. Both deductions MUST be reduced in the proportion of export bets to all bets. The monthly base MUST be [(gross amount − deductions) − ISS] / (1 + IBS rate + CBS rate). The yield from investing the bettors' funds, except those of open bets, MUST be taxed under the financial services regime, and the entity's other … (continua na RFC; cláusulas: C-PROGNOSTIC-CONTESTS ¶1)",
-   "yOffset": -110
+   "yOffset": -110,
+   "drilldowns": [
+    {
+     "href": "prognosticos.html",
+     "label": "Fluxo de prognósticos"
+    }
+   ]
   },
   {
    "id": "q_coo",
