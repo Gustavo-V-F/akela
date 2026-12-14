@@ -6213,14 +6213,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       </div>
     </div>
 
-    <script id="archify-explanations-data" type="application/json">{"s0":"[C-SCOPE ¶1] This RFC specifies how Akela's Brazil fiscal module calculates the taxes of a taxpayer from the facts its activity provides: which taxes and contributions apply, and the base, rate and amount of each, for every taxable event on or after 2027-01-01, and for the PIS/Pasep and Cofins due from that date on earlier taxable events ([[RFC-0003:C-PIS-COFINS-RECEIPTS]]).","r1":"[C-SIMPLES-ELIGIBILITY ¶1] A microenterprise or small company whose gross revenue in the calendar year does not exceed the limit the law sets, that is not barred by its activity, its partners or its legal form as the law sets, and that has opted for Simples Nacional for the year MUST pay its taxes under [[RFC-0003:C-SIMPLES-CALCULATION]], the limit being proportional to the months of activity in the year it starts. Gross revenue MUST be the proceeds of sales and services and the result of operations on behalf of others, excluding returns, cancellations and unconditional discounts, as the Simples Nacional law defines it, and revenue from exports MAY count against a separate limit as that law provides. [C-MEI ¶1] An individual entrepreneur whose gross revenue in the calendar year does not exceed the MEI limit the law sets, proportional to the months of activity in the year it starts, who carries on only the activities the CGSN allows, has at most the number of employees the law allows and has opted for MEI, MUST pay a fixed monthly amount made of the social security contribution, at the percentage of the minimum wage the law sets or … (continua na RFC)","a1":"[C-EFFECTIVE-DATING ¶3] A calculation whose taxable event date falls before 2027-01-01 MUST be refused, with a message saying that the date is not supported, except the PIS/Pasep and Cofins of [[RFC-0003:C-PIS-COFINS-RECEIPTS]], whose fiscal data valid on that taxable event date MUST be available.","a1q":"[C-EFFECTIVE-DATING ¶3] A calculation whose taxable event date falls before 2027-01-01 MUST be refused, with a message saying that the date is not supported, except the PIS/Pasep and Cofins of [[RFC-0003:C-PIS-COFINS-RECEIPTS]], whose fiscal data valid on that taxable event date MUST be available. [C-PIS-COFINS-RECEIPTS ¶1] For an operation up to 2026-12-31, including one whose taxable event had begun but was not complete on 2025-01-16 (a pending taxable event under the Código Tributário Nacional, art. 105), on which PIS/Pasep and Cofins were due as the revenue was received (cash basis), each receipt from 2027-01-01 MUST be charged PIS/Pasep and Cofins and MUST NOT be charged CBS. Their base, rates and regime (cumulative, non-cumulative, single-phase or the unified payment of a real-estate development under the special tax regime) MUST be those in force on the date the revenue was earned on the accrual basis, which is the taxable event of those contributions. Under the non-cumulative regime, the credits of those contributions attributable to the operation MUST be deducted from the PIS/Pasep and Cofins due on each receipt only in … (continua na RFC)","a1p":"[C-PIS-COFINS-RECEIPTS ¶1] For an operation up to 2026-12-31, including one whose taxable event had begun but was not complete on 2025-01-16 (a pending taxable event under the Código Tributário Nacional, art. 105), on which PIS/Pasep and Cofins were due as the revenue was received (cash basis), each receipt from 2027-01-01 MUST be charged PIS/Pasep and Cofins and MUST NOT be charged CBS. Their base, rates and regime (cumulative, non-cumulative, single-phase or the unified payment of a real-estate development under the special tax regime) MUST be those in force on the date the revenue was earned on the accrual basis, which is the taxable event of those contributions. Under the non-cumulative regime, the credits of those contributions attributable to the operation MUST be deducted from the PIS/Pasep and Cofins due on each receipt only in proportion to the revenue received. The operation MUST be recorded with its accrual date, its regime, the revenue still to be received on 2026-12-31 and, when it has one, the access key of its fiscal document; a receipt without such a record MUST be refused, naming the missing data.","a1x":"[C-EFFECTIVE-DATING ¶3] A calculation whose taxable event date falls before 2027-01-01 MUST be refused, with a message saying that the date is not supported, except the PIS/Pasep and Cofins of [[RFC-0003:C-PIS-COFINS-RECEIPTS]], whose fiscal data valid on that taxable event date MUST be available.","a2":"[C-EFFECTIVE-DATING ¶4] When fiscal data a calculation needs is not available for its date, the calculation MUST be refused and MUST name the missing data. It MUST NOT use fiscal data valid on any other date instead. [C-WORKED-CASES ¶3] Fiscal data for a changed rule or classification MUST NOT be used in a calculation until its worked cases match.","a2x":"[C-EFFECTIVE-DATING ¶4] When fiscal data a calculation needs is not available for its date, the calculation MUST be refused and MUST name the missing data. It MUST NOT use fiscal data valid on any other date instead.","a3":"[C-CLASSIFICATION] Each item of an operation MUST carry, for CBS and IBS, the tax situation code (CST) and the tax classification code (cClassTrib) of the national table valid on its taxable event date, and, when it is subject to IS, the CST and cClassTrib of IS. The classification MUST determine the treatment of the item: its kind of rate, its rate reductions, deferral, presumed credits, and whether the buyer may take credit. A classification whose entry in the national table restricts it to listed NCM or NBS codes MUST be refused for an item whose NCM or NBS is not among them.","a3x":"[C-CLASSIFICATION ¶2] The classification MUST determine the treatment of the item: its kind of rate, its rate reductions, deferral, presumed credits, and whether the buyer may take credit. A classification whose entry in the national table restricts it to listed NCM or NBS codes MUST be refused for an item whose NCM or NBS is not among them.","a4":"[C-CONTESTED-RULES] Where the tax authorities and taxpayers or the courts read a rule differently, the calculation MUST follow, by default, the reading the competent tax authority has published in a regulation, a normative act or a binding ruling, and, where it has published none, the reading that results in the larger amount of tax. A Location MAY record a court decision, an administrative decision or a binding ruling that grants it a different reading, with its reference, the taxes, operations and Locations it covers, and the period in which it applies. The calculation MUST follow the recorded reading for the taxable events within that scope and period, and MUST return to the default once the decision is reversed or its period ends. Every result calculated under a recorded decision MUST identify that decision.","a4x":"[C-CONTESTED-RULES ¶2] A Location MAY record a court decision, an administrative decision or a binding ruling that grants it a different reading, with its reference, the taxes, operations and Locations it covers, and the period in which it applies. The calculation MUST follow the recorded reading for the taxable events within that scope and period, and MUST return to the default once the decision is reversed or its period ends. Every result calculated under a recorded decision MUST identify that decision.","e1":"[C-CBS-IBS-INCIDENCE ¶1] CBS and IBS MUST be calculated on every onerous operation with goods or services, that is, every supply with consideration, including sale, exchange, giving in payment and any other disposal, lease, licensing, concession, assignment, onerous loan, donation with consideration for the donor, onerous creation of rights in rem, leasing and the provision of services. Operations with goods cover movable and immovable, tangible and intangible goods, rights included, and their lease and temporary assignment; energy with economic value counts as a tangible good; every other operation is an operation with services. An operation of a taxpayer MUST be taxed whatever its legal form, its validity or its profit, including operations with non-current assets and operations outside the taxpayer's usual activity. The acquisitions and supplies of an individual taxpayer that are unrelated to the individual's economic activity MUST follow the rules for non-taxpayers.","e2":"[C-CBS-IBS-CREDITS ¶1] A regular-regime taxpayer MUST take CBS and IBS credit on each of its acquisitions once the CBS and IBS debts of the acquisition are extinguished by any of the modalities of [[RFC-0003:C-CBS-IBS-PAYMENT]], except acquisitions for personal use ([[RFC-0003:C-CBS-IBS-PERSONAL-USE]]) and the other cases the law excludes. The credit MUST equal the CBS and the IBS shown on a valid electronic fiscal document of the acquisition and extinguished, or the presumed credit the law grants. CBS and IBS credits MUST be kept apart: a CBS credit MUST NOT offset an IBS debt, nor an IBS credit a CBS debt. Until split payment or payment by the buyer is in operation, the credit MUST depend only on the correct CBS and IBS being shown on the acquisition document, not on the extinction of the debt. In the acquisition of fuels under their specific regime, the credit MUST equal the CBS and IBS on the document, without proof of extinction.","e2x":"[C-CBS-IBS-CREDITS ¶1] A regular-regime taxpayer MUST take CBS and IBS credit on each of its acquisitions once the CBS and IBS debts of the acquisition are extinguished by any of the modalities of [[RFC-0003:C-CBS-IBS-PAYMENT]], except acquisitions for personal use ([[RFC-0003:C-CBS-IBS-PERSONAL-USE]]) and the other cases the law excludes. The credit MUST equal the CBS and the IBS shown on a valid electronic fiscal document of the acquisition and extinguished, or the presumed credit the law grants. CBS and IBS credits MUST be kept apart: a CBS credit MUST NOT offset an IBS debt, nor an IBS credit a CBS debt. Until split payment or payment by the buyer is in operation, the credit MUST depend only on the correct CBS and IBS being shown on the acquisition document, not on the extinction of the debt. In the acquisition of fuels under their specific regime, the credit MUST equal the CBS and IBS on the document, without proof of extinction.","e3":"[C-CBS-IBS-CREDITS ¶5-8] The buyer MUST reverse the credit when the goods acquired perish, deteriorate, or are stolen, robbed or lost; for fixed assets stolen or robbed, in proportion to the remaining useful life by the depreciation rates the regulation sets. The reversal MUST be stated per tax and linked to the acquisition it reverses; when the acquisition of the goods cannot be identified, the reversal MUST take the acquisitions from the most recent backwards, within the quantities on their documents. The reversal of a credit wrongly taken in an earlier period MUST bear the late-payment additions from the date the credit was taken. In the return or cancellation of an operation whose buyer is not a regular-regime taxpayer, the regular-regime supplier MUST take credit, or reverse the debit, for the debits of the original operation. When the buyer is a regular-regime taxpayer, the buyer MUST constitute a debit or reverse the credit and the supplier MUST take credit or reverse the debit, as the regulation sets. An amount collected by split payment and transferred back to the supplier on a return or cancellation MUST NOT give credit … (continua na RFC)","e3x":"[C-CBS-IBS-CREDITS ¶5-8] The buyer MUST reverse the credit when the goods acquired perish, deteriorate, or are stolen, robbed or lost; for fixed assets stolen or robbed, in proportion to the remaining useful life by the depreciation rates the regulation sets. The reversal MUST be stated per tax and linked to the acquisition it reverses; when the acquisition of the goods cannot be identified, the reversal MUST take the acquisitions from the most recent backwards, within the quantities on their documents. The reversal of a credit wrongly taken in an earlier period MUST bear the late-payment additions from the date the credit was taken. In the return or cancellation of an operation whose buyer is not a regular-regime taxpayer, the regular-regime supplier MUST take credit, or reverse the debit, for the debits of the original operation. When the buyer is a regular-regime taxpayer, the buyer MUST constitute a debit or reverse the credit and the supplier MUST take credit or reverse the debit, as the regulation sets. An amount collected by split payment and transferred back to the supplier on a return or cancellation MUST NOT give credit … (continua na RFC)","e4":"[C-CBS-IBS-SETTLEMENT ¶2] The CBS and IBS settlement MUST be monthly and MUST consolidate the operations of all of the taxpayer's establishments, with all of its regular-regime debits and credits, including those of the differentiated and specific regimes, except where the law provides otherwise.","e4x":"[C-SCOPE ¶1] This RFC specifies how Akela's Brazil fiscal module calculates the taxes of a taxpayer from the facts its activity provides: which taxes and contributions apply, and the base, rate and amount of each, for every taxable event on or after 2027-01-01, and for the PIS/Pasep and Cofins due from that date on earlier taxable events ([[RFC-0003:C-PIS-COFINS-RECEIPTS]]).","v1":"[C-SIMPLES-ELIGIBILITY ¶1] A microenterprise or small company whose gross revenue in the calendar year does not exceed the limit the law sets, that is not barred by its activity, its partners or its legal form as the law sets, and that has opted for Simples Nacional for the year MUST pay its taxes under [[RFC-0003:C-SIMPLES-CALCULATION]], the limit being proportional to the months of activity in the year it starts. Gross revenue MUST be the proceeds of sales and services and the result of operations on behalf of others, excluding returns, cancellations and unconditional discounts, as the Simples Nacional law defines it, and revenue from exports MAY count against a separate limit as that law provides. [C-MEI ¶1] An individual entrepreneur whose gross revenue in the calendar year does not exceed the MEI limit the law sets, proportional to the months of activity in the year it starts, who carries on only the activities the CGSN allows, has at most the number of employees the law allows and has opted for MEI, MUST pay a fixed monthly amount made of the social security contribution, at the percentage of the minimum wage the law sets or … (continua na RFC)","v1m":"[C-MEI ¶1] An individual entrepreneur whose gross revenue in the calendar year does not exceed the MEI limit the law sets, proportional to the months of activity in the year it starts, who carries on only the activities the CGSN allows, has at most the number of employees the law allows and has opted for MEI, MUST pay a fixed monthly amount made of the social security contribution, at the percentage of the minimum wage the law sets or the higher percentage it sets for the MEI autonomous cargo carrier, and of the ICMS, ISS, IBS and CBS amounts the law sets for its activities, as effective-dated data. It MUST NOT calculate those taxes per operation, but MUST pay outside the fixed amount the taxes [[RFC-0003:C-SIMPLES-OUTSIDE]] places there, such as on imports. For an employee, it MUST pay the employer contribution at the percentage the law sets on the wage and withhold the employee's contribution.","v1s":"[C-SIMPLES-CALCULATION ¶1] The single monthly payment (DAS) MUST be, for each activity, the month's gross revenue from that activity multiplied by its effective rate: the nominal rate of the bracket of the gross revenue of the twelve months before the month calculated (RBT12) in that activity's annex applied to RBT12, minus that bracket's deduction, divided by RBT12. In the first month of activity, RBT12 MUST be the month's revenue times twelve and, in the following months until twelve months of activity, the average monthly revenue of the months of activity before the month calculated, times twelve. The annex MUST be Annex I for trading, Annex II for industry, and Annex III, IV or V for services as the law classifies them, the services the law lists going to Annex III when the payroll of the last twelve months, with its charges, reaches the share of RBT12 the law sets (factor R), and to Annex V otherwise.","v2":"[C-SPECIFIC-COMMON ¶3] Operations, imports and exports of suppliers under a specific regime that the regime does not cover MUST follow the general rules, and so MUST every matter a specific regime does not expressly govern. Financial services and health plans acquired by the União, the States, the Distrito Federal and the municipalities MUST follow the rules of [[RFC-0003:C-GOVERNMENT-PURCHASES]] for acquisitions by the direct administration, autarchies and public foundations.","v2x":"[C-SPECIFIC-COMMON ¶3] Operations, imports and exports of suppliers under a specific regime that the regime does not cover MUST follow the general rules, and so MUST every matter a specific regime does not expressly govern. Financial services and health plans acquired by the União, the States, the Distrito Federal and the municipalities MUST follow the rules of [[RFC-0003:C-GOVERNMENT-PURCHASES]] for acquisitions by the direct administration, autarchies and public foundations.","v3":"[C-CBS-IBS-IMPORTS ¶1] CBS and IBS MUST be calculated on every import of goods or services, by any person or entity, registered or not, whatever its purpose. Except where this clause or a specific regime provides otherwise, imports MUST follow the rules for onerous operations. [C-CBS-IBS-EXPORTS ¶1] Exports of goods and services MUST be immune, and the exporter MUST keep the credits on its acquisitions, subject to the restrictions of [[RFC-0003:C-CBS-IBS-CREDITS]].","v3x":"[C-CBS-IBS-IMPORTS ¶1] CBS and IBS MUST be calculated on every import of goods or services, by any person or entity, registered or not, whatever its purpose. Except where this clause or a specific regime provides otherwise, imports MUST follow the rules for onerous operations.","v4":"[C-USED-CAPITAL-GOODS ¶1] This clause covers the sale of used machinery, vehicles and equipment acquired up to 2032-12-31 with a proper fiscal document and held in the seller's fixed assets for more than the period the law sets.","v4x":"[C-USED-CAPITAL-GOODS ¶1] This clause covers the sale of used machinery, vehicles and equipment acquired up to 2032-12-31 with a proper fiscal document and held in the seller's fixed assets for more than the period the law sets.","b1":"[C-CBS-IBS-INCIDENCE ¶1] CBS and IBS MUST be calculated on every onerous operation with goods or services, that is, every supply with consideration, including sale, exchange, giving in payment and any other disposal, lease, licensing, concession, assignment, onerous loan, donation with consideration for the donor, onerous creation of rights in rem, leasing and the provision of services. Operations with goods cover movable and immovable, tangible and intangible goods, rights included, and their lease and temporary assignment; energy with economic value counts as a tangible good; every other operation is an operation with services. An operation of a taxpayer MUST be taxed whatever its legal form, its validity or its profit, including operations with non-current assets and operations outside the taxpayer's usual activity. The acquisitions and supplies of an individual taxpayer that are unrelated to the individual's economic activity MUST follow the rules for non-taxpayers.","b2":"[C-DIFFERENTIATED-GENERAL ¶3] The goods and services of a differentiated regime that the law lists by NCM or NBS MUST be identified by those codes, through the classification of [[RFC-0003:C-CLASSIFICATION]]; a condition the law adds to the code, such as a registration with a public body or the kind of buyer, MUST be a fact required for the reduction, and the reduction MUST NOT apply when that fact is missing.","b2x":"[C-CBS-IBS-INCIDENCE ¶5] When more than one of the following applies to the same operation, the first in this order MUST prevail: zero rate; suspension that converts into zero rate; exemption; deferral; any other rate reduction. When more than one rate reduction applies, the largest MUST prevail, unless the law expressly provides that they add up. Immunity and non-incidence MUST prevail over all of them.","b3":"[C-IS-INCIDENCE ¶1] IS MUST be calculated on the production, extraction, trading or import of the goods classified in the NCM codes, mineral coal and the services listed in LC 214/2025 Annex XVII, being vehicles; vessels and aircraft; smoking products; alcoholic beverages; sugary drinks; mineral goods; and prognostic contests and fantasy sports. Smoking products and alcoholic beverages MUST be subject to IS only when in primary packaging, the one in direct contact with the product and intended for the final consumer.","b3x":"[C-IS-INCIDENCE ¶2] IS MUST be levied only once on each good or service, and MUST NOT give or take any credit. Its taxable event date MUST be: the first supply of the good on any account, including through the onerous operations of [[RFC-0003:C-CBS-IBS-INCIDENCE]]; the purchase at a public auction; the transfer free of charge of a good the taxpayer produced; the manufacturer's incorporation of the good into its fixed assets; the extraction of a mineral good; the manufacturer's consumption of the good; the supply or the payment of the service, whichever comes first; or the import of the good or service.","b4":"[C-ISS-INCIDENCE ¶1] Until 2032-12-31, ISS MUST be calculated on the provision of the services in the list annexed to the ISS law, even when they are not the provider's main activity and whatever name is given to them, including services provided with public goods and services exploited under authorization, permission or concession and paid by the end user through a tariff, price or toll, and services coming from abroad or begun abroad. The services in that list MUST NOT be subject to ICMS, even when they involve the supply of goods, except where the list provides otherwise ([[RFC-0003:C-ICMS-INCIDENCE]]); the licensing and assignment of use of software MUST be subject to ISS, as the courts have settled.","b4s":"[C-ISS-INCIDENCE ¶1] Until 2032-12-31, ISS MUST be calculated on the provision of the services in the list annexed to the ISS law, even when they are not the provider's main activity and whatever name is given to them, including services provided with public goods and services exploited under authorization, permission or concession and paid by the end user through a tariff, price or toll, and services coming from abroad or begun abroad. The services in that list MUST NOT be subject to ICMS, even when they involve the supply of goods, except where the list provides otherwise ([[RFC-0003:C-ICMS-INCIDENCE]]); the licensing and assignment of use of software MUST be subject to ISS, as the courts have settled.","b4i":"[C-ICMS-INCIDENCE ¶1] Until 2032-12-31, ICMS MUST be calculated on: operations involving the circulation of goods, including the supply of food and drink by bars, restaurants and similar establishments; interstate and intermunicipal transport services of people, goods or valuables, by any means; onerous communication services by any means; the supply of goods together with services outside the municipalities' taxing power, on the whole amount; the supply of goods together with services subject to ISS, on the goods, when the ISS law expressly subjects those goods to ICMS; the entry of goods or assets imported from abroad by any person, taxpayer or not, whatever their purpose; services provided abroad or begun abroad; and the entry into a UF, from another UF, of petroleum, its lubricants and fuels, and of electricity, when not intended for trading or industrialization. Whether an operation is taxed MUST NOT depend on its legal form.","b5":"[C-IPI-SCOPE ¶1] From 2027-01-01, IPI MUST be calculated only on products whose rate the law keeps above zero: products made outside the Zona Franca de Manaus of the kinds whose industrialization is incentivized there, except those the União lists with a zero rate under [[RFC-0003:C-ZFM]], and the goods without a national similar and the products industrialized in the ZFM with a positive rate, for which [[RFC-0003:C-ZFM]] sets the rate. Every other product MUST have a zero IPI rate, which, with the product's classification in the IPI table (TIPI), MUST still be provided in the result.","b5x":"[C-IPI-CALCULATION] IPI MUST be levied on industrialized products, national or foreign, at the customs clearance of imported products and at the exit from an industrial establishment or from an establishment treated as industrial, industrialization being any operation that changes the nature, working, finish, presentation or purpose of a product or improves it for consumption, such as transformation, processing, assembly, packaging and renovation, except the operations the IPI regulation (RIPI) excludes. The taxpayer MUST be the importer, the industrial establishment, the establishments RIPI treats as industrial, and the buyer at auction of seized or abandoned products. The IPI base MUST be: in imports, the customs value plus import duty and the exchange charges the importer pays; in the exit from the establishment, the value of the operation, including the freight and other charges billed to the buyer that RIPI includes, under [[RFC-0003:C-CONTESTED-RULES]], and excluding unconditional discounts, as the courts have settled; never below the minimum base RIPI sets, by reference to the wholesale or retail price, in exits to related … (continua na RFC)","f1":"[C-CASHBACK ¶1] The personal refund of CBS and IBS to individuals of low-income families (cashback) is calculated and paid by the tax authorities; for the household supply of electricity, water, sewage and piped gas and for telecommunications services, it MUST instead be granted on the bill, as the regulation sets, on only one bill per measurement period for the supply at the family's residence, except for mobile telephony, and so MUST it for other supplies billed at fixed intervals when the regulation provides.","f1x":"[C-CASHBACK ¶1] The personal refund of CBS and IBS to individuals of low-income families (cashback) is calculated and paid by the tax authorities; for the household supply of electricity, water, sewage and piped gas and for telecommunications services, it MUST instead be granted on the bill, as the regulation sets, on only one bill per measurement period for the supply at the family's residence, except for mobile telephony, and so MUST it for other supplies billed at fixed intervals when the regulation provides.","f2":"[C-ROUNDING] Every amount and value base in a result MUST be rounded to 2 decimal places, and every percentage rate to 4, when first calculated, and the rounded number MUST be used thereafter. A quantity base MUST keep the precision of the document's quantity, and a specific rate per unit of measure the precision of its fiscal data. Each tax amount MUST be the base times its rate, rounded to 2 decimal places; the IBS amount of an item MUST be the sum of its UF amount and its municipal amount, each the base times its own rate, rounded, and each total of an operation MUST equal the sum of the corresponding amounts of its items. Ties MUST be rounded to the even digit (ABNT NBR 5891), as the Receita Federal reference calculators do.","f3":"[C-EFFECTIVE-DATING ¶5-7] The same facts with the same fiscal data MUST give the same result. A change to fiscal data MUST NOT change the result stored for an operation already calculated. Fiscal data MUST be available at the Location, so that a calculation needs no internet.","p1":"[C-CONSOLIDATED-RESULTS] A result that consolidates more than one establishment of a taxpayer, such as the CBS and IBS settlement, ICMS offsets between establishments, IRPJ and CSLL, and the Simples Nacional revenue limits, MUST use the operations of every Location of the same taxpayer, identified by its CNPJ root or its CPF. When the operations of any of those Locations for the period are not available, that result MUST be refused, naming the missing Locations. A result for a single operation MUST NOT depend on other Locations.","p1x":"[C-CONSOLIDATED-RESULTS] A result that consolidates more than one establishment of a taxpayer, such as the CBS and IBS settlement, ICMS offsets between establishments, IRPJ and CSLL, and the Simples Nacional revenue limits, MUST use the operations of every Location of the same taxpayer, identified by its CNPJ root or its CPF. When the operations of any of those Locations for the period are not available, that result MUST be refused, naming the missing Locations. A result for a single operation MUST NOT depend on other Locations.","p2":"[C-CBS-IBS-SETTLEMENT] A taxpayer that has not opted for Simples Nacional or MEI MUST be under the regular regime of CBS and IBS, which includes the differentiated and specific regimes. A Simples Nacional taxpayer MAY opt to pay CBS and IBS under the regular regime. A taxpayer that received a refund of CBS or IBS credits in the current or the previous calendar year MUST NOT leave the regular regime, whether by opting for Simples Nacional or MEI or by giving up any other optional entry into the regular regime. The CBS and IBS settlement MUST be monthly and MUST consolidate the operations of all of the taxpayer's establishments, with all of its regular-regime debits and credits, including those of the differentiated and specific regimes, except where the law provides otherwise. For each period, the balance of CBS and the balance of IBS MUST each be: the debits of the taxable events of the period; minus the credits taken in the period, presumed credits included, and the balance to recover carried from earlier periods and not used or refunded; plus or minus the adjustments the regulation allows, including the reversal of credits taken … (continua na RFC)","p3":"[C-IRPJ-CSLL-REGIMES ¶1] A legal entity outside Simples Nacional MUST calculate IRPJ and CSLL under Lucro Real, Lucro Presumido or Lucro Arbitrado. Lucro Real MUST apply to the entities the law obliges, such as those whose revenue exceeds the limit the law sets, financial institutions, those with profits, income or capital gains from abroad and those enjoying benefits the law conditions on it; the others MAY opt for Lucro Presumido by paying the first quota of the tax due for the first quarter, the option holding for the whole calendar year. Lucro Arbitrado MUST apply when the authority arbitrates the profit, and the taxpayer MAY opt for it, knowing its gross revenue, in the cases the law allows. [C-PAYROLL-CONTRIBUTIONS ¶1] An employer MUST calculate, for each month and for the thirteenth salary separately: the employer contribution at the rate the law sets on the remuneration paid or due to employees and casual workers and on the remuneration paid to individual contributors, with the additional rate the law sets for financial institutions; the occupational-risk contribution at the rate the law sets for the risk of its main … (continua na RFC)","p4":"[C-PIS-COFINS-CREDIT-BALANCE ¶1] PIS/Pasep and Cofins credits, presumed ones included, not taken or not used by the extinction of those contributions MUST remain valid, within the period they had for use, when they are recorded in the bookkeeping of those contributions. They MUST be usable to offset CBS, and MAY be refunded or offset against other federal taxes when they meet the requirements those contributions' law set for it on the extinction date, under the conditions and limits for federal taxes in force on the date of the request.","p4x":"[C-PIS-COFINS-CREDIT-BALANCE ¶1] PIS/Pasep and Cofins credits, presumed ones included, not taken or not used by the extinction of those contributions MUST remain valid, within the period they had for use, when they are recorded in the bookkeeping of those contributions. They MUST be usable to offset CBS, and MAY be refunded or offset against other federal taxes when they meet the requirements those contributions' law set for it on the extinction date, under the conditions and limits for federal taxes in force on the date of the request.","p5":"[C-ICMS-TRANSITION ¶1] The ICMS credit balances existing on 2032-12-31 that the UF law then in force admits, that come from operations up to that date, that are regularly recorded in the establishment's bookkeeping, even when recorded later, and that have not been used MUST be calculated per establishment and kept apart, the credits on fixed assets in their remaining monthly fractions and the other credits as one balance, updated by the IPCA from December 2032 as of 2033-02-01. The request for their recognition MUST be filed within the period the law sets from 2033-01-01, and, for credits on fixed assets entered from 2029-01-01, in the same settlement period in which the credit starts to be taken. Once the UF recognizes a balance, expressly, tacitly at the end of the period the law sets for its decision, or through a final administrative or court decision, the balance MUST be used against ICMS debts by agreement with the UF, or against the IBS due, the fixed-asset credits over their remaining fractions and the other credits in the number of equal monthly instalments the law sets, starting in the month after the CGIBS receives it. A … (continua na RFC)","p5x":"[C-ICMS-TRANSITION ¶1] The ICMS credit balances existing on 2032-12-31 that the UF law then in force admits, that come from operations up to that date, that are regularly recorded in the establishment's bookkeeping, even when recorded later, and that have not been used MUST be calculated per establishment and kept apart, the credits on fixed assets in their remaining monthly fractions and the other credits as one balance, updated by the IPCA from December 2032 as of 2033-02-01. The request for their recognition MUST be filed within the period the law sets from 2033-01-01, and, for credits on fixed assets entered from 2029-01-01, in the same settlement period in which the credit starts to be taken. Once the UF recognizes a balance, expressly, tacitly at the end of the period the law sets for its decision, or through a final administrative or court decision, the balance MUST be used against ICMS debts by agreement with the UF, or against the IBS due, the fixed-asset credits over their remaining fractions and the other credits in the number of equal monthly instalments the law sets, starting in the month after the CGIBS receives it. A … (continua na RFC)","p6":"[C-CBS-IBS-SETTLEMENT ¶3] For each period, the balance of CBS and the balance of IBS MUST each be: the debits of the taxable events of the period; minus the credits taken in the period, presumed credits included, and the balance to recover carried from earlier periods and not used or refunded; plus or minus the adjustments the regulation allows, including the reversal of credits taken in earlier periods; minus the debits of the period extinguished by split payment, by payment by the buyer or by payment by a liable party. A positive balance MUST be a balance to pay, due on the date the regulation sets. A negative balance MUST be a balance to recover, which the taxpayer MAY ask to be refunded, in whole or in part; the part not refunded MUST remain a credit for later periods."}</script>
+    <script id="archify-explanations-data" type="application/json">{"s0":"[C-SCOPE ¶1] This RFC specifies how Akela's Brazil fiscal module calculates the taxes of a taxpayer from the facts its activity provides: which taxes and contributions apply, and the base, rate and amount of each, for every taxable event on or after 2027-01-01, and for the PIS/Pasep and Cofins due from that date on earlier taxable events ([[RFC-0003:C-PIS-COFINS-RECEIPTS]]).","d1":"[C-EFFECTIVE-DATING ¶3] A calculation whose taxable event date falls before 2027-01-01 MUST be refused, with a message saying that the date is not supported, except the PIS/Pasep and Cofins of [[RFC-0003:C-PIS-COFINS-RECEIPTS]], whose fiscal data valid on that taxable event date MUST be available.","q1":"[C-MEI ¶1] An individual entrepreneur whose gross revenue in the calendar year does not exceed the MEI limit the law sets, proportional to the months of activity in the year it starts, who carries on only the activities the CGSN allows, has at most the number of employees the law allows and has opted for MEI, MUST pay a fixed monthly amount made of the social security contribution, at the percentage of the minimum wage the law sets or the higher percentage it sets for the MEI autonomous cargo carrier, and of the ICMS, ISS, IBS and CBS amounts the law sets for its activities, as effective-dated data. It MUST NOT calculate those taxes per operation, but MUST pay outside the fixed amount the taxes [[RFC-0003:C-SIMPLES-OUTSIDE]] places there, such as on imports. For an employee, it MUST pay the employer contribution at the percentage the law sets on the wage and withhold the employee's contribution.","q2":"[C-SIMPLES-ELIGIBILITY ¶1] A microenterprise or small company whose gross revenue in the calendar year does not exceed the limit the law sets, that is not barred by its activity, its partners or its legal form as the law sets, and that has opted for Simples Nacional for the year MUST pay its taxes under [[RFC-0003:C-SIMPLES-CALCULATION]], the limit being proportional to the months of activity in the year it starts. Gross revenue MUST be the proceeds of sales and services and the result of operations on behalf of others, excluding returns, cancellations and unconditional discounts, as the Simples Nacional law defines it, and revenue from exports MAY count against a separate limit as that law provides.","r2":"[C-CBS-IBS-INCIDENCE ¶1] CBS and IBS MUST be calculated on every onerous operation with goods or services, that is, every supply with consideration, including sale, exchange, giving in payment and any other disposal, lease, licensing, concession, assignment, onerous loan, donation with consideration for the donor, onerous creation of rights in rem, leasing and the provision of services. Operations with goods cover movable and immovable, tangible and intangible goods, rights included, and their lease and temporary assignment; energy with economic value counts as a tangible good; every other operation is an operation with services. An operation of a taxpayer MUST be taxed whatever its legal form, its validity or its profit, including operations with non-current assets and operations outside the taxpayer's usual activity. The acquisitions and supplies of an individual taxpayer that are unrelated to the individual's economic activity MUST follow the rules for non-taxpayers.","ax":"[C-EFFECTIVE-DATING ¶3] A calculation whose taxable event date falls before 2027-01-01 MUST be refused, with a message saying that the date is not supported, except the PIS/Pasep and Cofins of [[RFC-0003:C-PIS-COFINS-RECEIPTS]], whose fiscal data valid on that taxable event date MUST be available.","m2":"[C-MEI ¶1] An individual entrepreneur whose gross revenue in the calendar year does not exceed the MEI limit the law sets, proportional to the months of activity in the year it starts, who carries on only the activities the CGSN allows, has at most the number of employees the law allows and has opted for MEI, MUST pay a fixed monthly amount made of the social security contribution, at the percentage of the minimum wage the law sets or the higher percentage it sets for the MEI autonomous cargo carrier, and of the ICMS, ISS, IBS and CBS amounts the law sets for its activities, as effective-dated data. It MUST NOT calculate those taxes per operation, but MUST pay outside the fixed amount the taxes [[RFC-0003:C-SIMPLES-OUTSIDE]] places there, such as on imports. For an employee, it MUST pay the employer contribution at the percentage the law sets on the wage and withhold the employee's contribution.","n2":"[C-SIMPLES-ELIGIBILITY ¶1] A microenterprise or small company whose gross revenue in the calendar year does not exceed the limit the law sets, that is not barred by its activity, its partners or its legal form as the law sets, and that has opted for Simples Nacional for the year MUST pay its taxes under [[RFC-0003:C-SIMPLES-CALCULATION]], the limit being proportional to the months of activity in the year it starts. Gross revenue MUST be the proceeds of sales and services and the result of operations on behalf of others, excluding returns, cancellations and unconditional discounts, as the Simples Nacional law defines it, and revenue from exports MAY count against a separate limit as that law provides."}</script>
 
 
     <script id="archify-i18n-data" type="application/json">{"locale":"en","messages":{"viewer.kind.frontend":"Frontend","viewer.kind.backend":"Backend","viewer.kind.database":"Database","viewer.kind.cloud":"Cloud","viewer.kind.security":"Security","viewer.kind.messagebus":"Message bus","viewer.kind.external":"External","viewer.kind.neutral":"Neutral","viewer.kind.node":"Node","viewer.kind.start":"Start","viewer.kind.active":"Active","viewer.kind.waiting":"Waiting","viewer.kind.decision":"Decision","viewer.kind.success":"Success","viewer.kind.failure":"Failure","viewer.toolbar.actions":"Diagram actions","viewer.diagnosis.button":"Code Analysis","viewer.diagnosis.title":"Architecture Diagnosis","viewer.diagnosis.local":"Built into Archify, runs locally","viewer.diagnosis.starMapTitle":"Radial star map","viewer.diagnosis.starMap":"Explore dependencies across files and functions in a radial star map.","viewer.diagnosis.modelTitle":"Rotatable 3D model","viewer.diagnosis.model":"Rotate a 3D model to see how modules connect.","viewer.diagnosis.countsTitle":"Issues per component","viewer.diagnosis.counts":"See issue counts on each component in this diagram, including the most crowded areas, dependency cycles, and dependencies the diagram doesn’t show.","viewer.diagnosis.findingsTitle":"Source and AI fixes","viewer.diagnosis.findings":"Open the source behind each finding and hand it to an AI as a fix task.","viewer.diagnosis.ask":"Ask your AI assistant:","viewer.diagnosis.prompt":"Use Archify to create an architecture diagram for this project and start Architecture Diagnosis.","viewer.diagnosis.copy":"Copy prompt","viewer.theme.toggle.title":"Toggle theme (T)","viewer.theme.toggle":"Toggle color theme","viewer.theme.dark":"Dark","viewer.theme.light":"Light","viewer.preset.choose.title":"Choose visual style (S cycles)","viewer.preset.choose":"Choose visual style","viewer.preset.style":"Style","viewer.preset.menu":"Visual style","viewer.preset.identity":"Visual identity","viewer.preset.cycles":"to cycle","viewer.preset.classic":"Classic","viewer.preset.classic.short":"Classic","viewer.preset.classic.hint":"Stable technical default","viewer.preset.flow":"Signal Flow","viewer.preset.flow.short":"Flow","viewer.preset.flow.hint":"Motion-forward presentation","viewer.preset.blueprint":"Blueprint","viewer.preset.blueprint.hint":"Engineering review","viewer.preset.editorial":"Editorial","viewer.preset.editorial.hint":"Publication and launch notes","viewer.preset.badge.signalFlow":"SIGNAL FLOW","viewer.preset.badge.blueprint":"BLUEPRINT / REV 01","viewer.preset.badge.editorial":"EDITORIAL / FIELD NOTE","viewer.preset.badge.editorialPlate":"ARCHIFY / PLATE 04","viewer.preset.current":"Visual style: {style}. Choose visual style","viewer.motion.live":"Live","viewer.motion.still":"Still","viewer.motion.pause":"Pause motion","viewer.motion.resume":"Resume motion","viewer.motion.reduced":"Motion paused by reduced-motion preference","viewer.motion.hidden":"Motion paused while this page is hidden","viewer.motion.yielding":"Pause motion; currently yielding to {owner}","viewer.motion.yielding.title":"Live preview enabled · yielding to {owner}","viewer.owner.route":"Route Probe","viewer.owner.lens":"Semantic Lens","viewer.owner.relationship":"Relationship Preview","viewer.owner.intent":"Intent Trace","viewer.owner.focus":"semantic focus","viewer.owner.legend":"legend preview","viewer.owner.reader":"reader interaction","viewer.present.enter":"Enter presentation stage","viewer.present.enter.title":"Presentation stage (F)","viewer.present.exit":"Exit presentation stage","viewer.present.exit.title":"Exit presentation stage (F or Escape)","viewer.present.present":"Present","viewer.present.exit.label":"Exit","viewer.export.button":"Export","viewer.export.button.title":"Export diagram (E)","viewer.export.diagram":"Export diagram","viewer.export.menu":"Export","viewer.export.subtitle":"Portable, clean outputs","viewer.export.share":"Share","viewer.export.shareCard":"Share Card","viewer.export.routeShareCard":"Route Share Card","viewer.export.reachShareCard":"Reach Share Card","viewer.export.copyDiagram":"Copy diagram","viewer.export.clipboardPng":"PNG to clipboard","viewer.export.raster":"Raster images","viewer.export.image":"Image","viewer.export.lossless":"Lossless image","viewer.export.compact":"Compact image","viewer.export.modern":"Modern image","viewer.export.vectorMotion":"Vector and motion","viewer.export.vectorMotion.heading":"Vector \u0026 motion","viewer.export.editable":"Editable vector","viewer.export.svg.auto":"SVG · Auto","viewer.export.svg.auto.hint":"Matches host theme","viewer.export.svg.light":"SVG · Light","viewer.export.svg.light.hint":"Always light","viewer.export.svg.dark":"SVG · Dark","viewer.export.svg.dark.hint":"Always dark","viewer.export.motion6s":"6s motion","viewer.export.unsupported":"Not supported by this browser","viewer.export.clipboardUnsupported":"Clipboard image write not supported by this browser","viewer.export.clipboardUnsupported.short":"Clipboard image write not supported in this browser.","viewer.export.motionUnavailable":"Motion capture unavailable in this browser","viewer.export.webmUnavailable":"WebM unavailable in this browser","viewer.export.failed":"Export failed: {message}","viewer.export.unknownVariant":"Unknown Share Card variant: {variant}","viewer.export.routeRequired":"Trace a route before exporting a Route Share Card","viewer.export.reachRequired":"Trace authored reach before exporting a Reach Share Card","viewer.export.unknown":"unknown","viewer.export.routeFailed":"Route Share Card export failed: {message}","viewer.export.reachFailed":"Reach Share Card export failed: {message}","viewer.export.copyFailed":"Copy failed: {message}","viewer.export.copiedPng":"Copied PNG to clipboard","viewer.export.downloadedRoute":"Downloaded Route Share Card","viewer.export.downloadedReach":"Downloaded Reach Share Card","viewer.export.downloadedWebm":"Downloaded WebM","viewer.export.recording":"Recording 6 seconds of motion…","viewer.export.card.routeSummary.one":"Path: {source} → {target} · {count} step","viewer.export.card.routeSummary.other":"Path: {source} → {target} · {count} steps","viewer.export.card.reachSummary":"Authored {direction} from {origin} · {nodes} · {links} · max {hops}","viewer.export.card.node.one":"{count} node","viewer.export.card.node.other":"{count} nodes","viewer.export.card.link.one":"{count} link","viewer.export.card.link.other":"{count} links","viewer.export.card.hop.one":"{count} hop","viewer.export.card.hop.other":"{count} hops","viewer.export.card.routeBadge":"ARCHIFY · ROUTE · {hops}","viewer.export.card.reachBadge":"ARCHIFY · {direction} REACH","viewer.export.direction.upstream":"Upstream","viewer.export.direction.downstream":"Downstream","viewer.export.error.canvasUnavailable":"Canvas unavailable for {label}","viewer.export.error.contextUnavailable":"2D canvas context unavailable for {label}","viewer.export.error.toBlobUnavailable":"canvas.toBlob unavailable for {label}","viewer.export.error.toBlobNull":"canvas.toBlob returned no data for {label}","viewer.export.error.variantsCombined":"Share Card variants cannot be combined","viewer.export.error.viewerState":"Share Card export could not remove temporary viewer state","viewer.export.error.routeState":"Route Card export could not preserve the resolved route safely","viewer.export.error.reachState":"Reach Card export could not preserve authored reach safely","viewer.export.error.webmRequirements":"WebM motion export requires a trace animation and browser MediaRecorder support","viewer.export.error.mediaRecorder":"MediaRecorder failed","viewer.export.error.emptyWebm":"MediaRecorder produced an empty WebM","viewer.export.error.webmBackground":"SVG background could not be loaded for WebM export","viewer.guide.title":"Explore this system","viewer.focus.selectedNodes":"{count} selected nodes","viewer.guide.eyebrow":"Diagram guide","viewer.guide.close":"Close diagram guide","viewer.guide.inspecting":"Inspecting compiled semantics","viewer.guide.actions":"Diagram exploration actions","viewer.guide.find":"Find any node","viewer.guide.find.hint":"Search labels, responsibilities, kinds, and stable IDs.","viewer.guide.route":"Trace a route","viewer.guide.route.aria":"Trace a directed route","viewer.guide.route.hint":"Ask how two semantic nodes connect in authored direction.","viewer.guide.map":"See the whole system","viewer.guide.map.hint":"Open Semantic Radar with a live viewport and stable nodes.","viewer.guide.lens":"Compare semantic kinds","viewer.guide.lens.hint":"Count roles, reveal their traffic, and compare direct authored links.","viewer.guide.present":"Enter Presentation Stage","viewer.guide.present.hint":"Give the live diagram the viewport without changing export.","viewer.guide.shortcuts":"Additional keyboard shortcuts","viewer.guide.shortcut.export":"Export","viewer.guide.shortcut.theme":"Theme","viewer.guide.shortcut.style":"Style","viewer.guide.shortcut.reset":"Reset","viewer.guide.shortcut.zoomIn":"Zoom in","viewer.guide.shortcut.zoomOut":"Zoom out","viewer.guide.shortcut.close":"Close","viewer.guide.credit":"Find Archify useful? A star on GitHub helps","viewer.guide.star":"Star","viewer.feedback.label":"Feedback and support","viewer.feedback.tagline":"Turn anything you want to understand, plan, or share into an interactive visual.","viewer.feedback.trigger":"Feedback","viewer.feedback.issue":"Open an issue","viewer.feedback.issueHint":"Bug report or suggestion","viewer.feedback.email":"Send email","viewer.feedback.copyEmail":"Copy email address","viewer.feedback.starPrompt":"If Archify helped you","viewer.feedback.star":"Star","viewer.feedback.starLabel":"Star Archify on GitHub","viewer.feedback.starTitle":"Support Archify on GitHub","viewer.feedback.starBody":"Every star helps us keep building and sharing it openly.","viewer.guide.facts":"{nodes} · {relationships}","viewer.guide.fact.node.one":"{count} semantic node","viewer.guide.fact.node.other":"{count} semantic nodes","viewer.guide.fact.relationship.one":"{count} relationship","viewer.guide.fact.relationship.other":"{count} relationships","viewer.guide.open":"Open diagram guide","viewer.finder.title":"Find a node","viewer.finder.close":"Close node finder","viewer.finder.placeholder":"Search labels or IDs","viewer.finder.search":"Search diagram nodes","viewer.finder.results":"Diagram nodes","viewer.finder.empty":"No matching nodes","viewer.finder.result.focus":"Focus {label}","viewer.finder.result.routeStart":"Choose {label} as route start","viewer.finder.result.routeTarget":"Choose {label} as route destination, {links}","viewer.finder.status.empty":"No matching nodes","viewer.finder.status.count.one":"{count} matching node","viewer.finder.status.count.other":"{count} matching nodes","viewer.finder.noun.nodes":"nodes","viewer.finder.link.one":"{count} link","viewer.finder.link.other":"{count} links","viewer.finder.result.focus.one":"Focus {label}, {count} related connection","viewer.finder.result.focus.other":"Focus {label}, {count} related connections","viewer.finder.status.filtered":"{visible} of {available} {noun}","viewer.finder.status.all":"{available} {noun}","viewer.passport.eyebrow":"Semantic passport","viewer.passport.metadata":"Node metadata","viewer.passport.evidence":"Verified source evidence","viewer.passport.verified":"Verified source","viewer.passport.verificationScope":"Verified against local Git at the pinned revision. Remote access has not been checked.","viewer.passport.payload":"Payload","viewer.passport.payload.role.request":"Request","viewer.passport.payload.role.response":"Response","viewer.passport.payload.role.flow":"Flow","viewer.passport.payload.diff":"{added} added · {removed} removed · {modified} changed · {unchanged} unchanged","viewer.passport.payload.unchanged":"{count} unchanged fields","viewer.passport.payload.sample":"Sample payload (read-only)","viewer.passport.payload.after":"Payload after this change (read-only)","viewer.passport.payload.before":"Payload before this change (read-only)","viewer.passport.payload.field.added":"Added {path}: {after}","viewer.passport.payload.field.removed":"Removed {path}: {before}","viewer.passport.payload.field.modified":"Changed {path}: {before} → {after}","viewer.passport.payload.field.unchanged":"{path}: {after}","viewer.passport.reach":"Authored reach","viewer.passport.reach.trace":"Trace authored reachability","viewer.passport.upstream":"Upstream","viewer.passport.downstream":"Downstream","viewer.passport.upstream.trace":"Trace upstream authored reachability","viewer.passport.downstream.trace":"Trace downstream authored reachability","viewer.passport.close":"Close semantic passport","viewer.passport.move":"Move semantic passport. Drag, use arrow keys, or press Home to reset.","viewer.passport.copy":"Copy link","viewer.passport.copy.focus":"Copy link to focused node","viewer.passport.relations":"Relations","viewer.passport.relations.show":"Show connected relationships","viewer.passport.relations.hide":"Hide connected relationships","viewer.passport.relations.list":"Connected relationships","viewer.passport.copyRelation":"Copy relation","viewer.passport.copyNode":"Copy node","viewer.passport.copyPinned":"Copy link to pinned relationship","viewer.passport.copySource":"Copy link to source node","viewer.passport.copy.focused.success":"Focused node link copied","viewer.passport.copy.pinned.success":"Pinned relationship link copied","viewer.passport.copy.focused.failed":"Could not copy focused node link","viewer.passport.copy.pinned.failed":"Could not copy pinned relationship link","viewer.passport.relationship.none":"No connected relationships","viewer.passport.relationship.count.one":"{count} relation","viewer.passport.relationship.count.other":"{count} relations","viewer.passport.relationship.show.one":"Show {count} connected relationship","viewer.passport.relationship.show.other":"Show {count} connected relationships","viewer.passport.relationship.summary":"{out} outgoing · {in} incoming{loops}","viewer.passport.relationship.loops":" · {count} loop","viewer.passport.relationship.explorer":"Direct relationship explorer","viewer.passport.relationship.help":"Use arrow keys to explore relationships. Press Enter or Space to pin details; Escape clears.","viewer.passport.relationship.loopsBack":"loops back","viewer.passport.relationship.connectsTo":"connects to","viewer.passport.relationship.connectsFrom":"connects from","viewer.passport.relationship.pinned":"Pinned relationship · {from} → {to} · {label}","viewer.passport.relationship.inspect":"Inspect relationship {index} of {total}: {from} to {to}, {label}. Press Enter for details.","viewer.passport.relationship.group.out":"Outgoing","viewer.passport.relationship.group.in":"Incoming","viewer.passport.relationship.group.loop":"Self loops","viewer.passport.relationship.row":"{group}: {relationship}, {neighbor}","viewer.passport.relationship.direction.out":"OUT →","viewer.passport.relationship.direction.in":"← IN","viewer.passport.relationship.direction.loop":"LOOP","viewer.passport.sourceCount.one":"{count} verified source reference","viewer.passport.sourceCount.other":"{count} verified source references","viewer.passport.repository.open":"Open verified repository revision {revision}","viewer.passport.source.open":"Open verified source {path} at revision {revision}","viewer.passport.source.openLink":"Open ↗","viewer.passport.reach.upstream.one":"Trace {count} upstream authored node","viewer.passport.reach.upstream.other":"Trace {count} upstream authored nodes","viewer.passport.reach.downstream.one":"Trace {count} downstream authored node","viewer.passport.reach.downstream.other":"Trace {count} downstream authored nodes","viewer.passport.reach.noUpstream":"No upstream authored nodes","viewer.passport.reach.noDownstream":"No downstream authored nodes","viewer.passport.reach.status":"{direction} · {nodes} nodes · {links} links · max {hops} hops","viewer.route.eyebrow":"Path","viewer.route.start":"Click where the path starts","viewer.route.start.find":"Find start","viewer.route.start.find.aria":"Find a route start","viewer.route.copy":"Copy link","viewer.route.copy.aria":"Copy link to traced route","viewer.route.clear":"Clear","viewer.route.clear.aria":"Clear route probe","viewer.route.traced":"Path","viewer.route.pickTwo":"Click two nodes on the diagram","viewer.route.pickOne":"Click a node on the diagram","viewer.route.controls":"Route journey controls","viewer.route.previous":"Previous route position","viewer.route.play":"Play route journey","viewer.route.pause":"Pause route journey","viewer.route.replay":"Replay route journey","viewer.route.next":"Next route position","viewer.route.journey":"Journey","viewer.route.pause.label":"Pause","viewer.route.replay.label":"Replay","viewer.route.overview":"Overview","viewer.route.overview.aria":"Show complete route overview","viewer.route.instructions":"Click a start, then an end. Paths follow the arrows.","viewer.route.destination":"Where does the path from {label} end?","viewer.route.destination.find":"Find target","viewer.route.destination.find.aria":"Find a reachable route destination","viewer.route.differentDestination":"Choose a different destination","viewer.route.distinct":"Pick two different nodes.","viewer.route.unreachable":"Cannot reach {label} from here","viewer.route.unreachable.detail":"{target} cannot be reached from {source} along the arrows. Pick a highlighted node.","viewer.route.start.instructions":"Next, pick the end. Only nodes you can reach will light up.","viewer.route.copy.success":"Traced route link copied","viewer.route.copy.failed":"Could not copy traced route link","viewer.route.position":"Route position {index} of {total}: {label}","viewer.route.step":"Step {index} of {total} · {phase} · {label}","viewer.route.motionRequired":"Automatic journey requires Live motion","viewer.route.trigger.clear":"Clear traced route","viewer.route.overview.status":"{nodes} · {hops} · shortest path","viewer.route.overview.node.one":"{count} node","viewer.route.overview.node.other":"{count} nodes","viewer.route.overview.hop.one":"{count} step","viewer.route.overview.hop.other":"{count} steps","viewer.route.phase.playing":"Playing","viewer.route.phase.complete":"Complete","viewer.route.phase.inspecting":"Inspecting","viewer.route.destination.count.one":"{count} reachable node is highlighted. Click it.","viewer.route.destination.count.other":"{count} reachable nodes are highlighted. Click one.","viewer.route.noOutgoing":"No arrows lead out of this node. Clear it and pick another start.","viewer.route.result.title":"{source} to {target}","viewer.route.finder.source.title":"Choose route start","viewer.route.finder.source.placeholder":"Search route sources","viewer.route.finder.source.empty":"No matching route sources","viewer.route.finder.source.results":"Nodes that can start a route","viewer.route.finder.source.noun":"route sources","viewer.route.finder.source.badge":"start","viewer.route.finder.target.title":"Destination from {label}","viewer.route.finder.target.placeholder":"Search reachable destinations","viewer.route.finder.target.empty":"No matching reachable destinations","viewer.route.finder.target.results":"Reachable route destinations","viewer.route.finder.target.noun":"reachable destinations","viewer.route.hop.one":"{count} hop","viewer.route.hop.other":"{count} hops","viewer.lens.eyebrow":"Semantic lens","viewer.lens.title":"Compare system roles","viewer.lens.close":"Close semantic lens","viewer.lens.instruction":"Choose up to two semantic kinds. One reveals its real traffic; two compare only direct authored relationships.","viewer.lens.kinds":"Semantic kinds","viewer.lens.choose":"Choose a kind to inspect its nodes and touching relationships.","viewer.lens.copy":"Copy link to semantic lens","viewer.lens.clear":"Clear semantic lens","viewer.lens.open":"Open semantic lens","viewer.lens.openActive":"Open active semantic lens","viewer.lens.legend":"Semantic legend","viewer.lens.legend.inspect.one":"Inspect {label}, {count} node","viewer.lens.legend.inspect.other":"Inspect {label}, {count} nodes","viewer.lens.kind.count.one":"{label}, {count} node","viewer.lens.kind.count.other":"{label}, {count} nodes","viewer.lens.compare.one":"{first} → {second}: {forward} · {second} → {first}: {reverse} · {count} direct relationship","viewer.lens.compare.other":"{first} → {second}: {forward} · {second} → {first}: {reverse} · {count} direct relationships","viewer.lens.single":"{nodes} · {relationships} · connected peers remain visible","viewer.lens.node.one":"{count} {label} node","viewer.lens.node.other":"{count} {label} nodes","viewer.lens.relationship.one":"{count} touching relationship","viewer.lens.relationship.other":"{count} touching relationships","viewer.radar.title":"Semantic radar","viewer.radar.building":"Building overview","viewer.radar.openFull":"Open full semantic radar","viewer.radar.open":"Open radar","viewer.radar.close":"Close semantic radar","viewer.radar.surface":"Diagram overview. Click a node to focus it, or use arrow keys to pan.","viewer.radar.click":"Click node","viewer.radar.drag":"Drag to pan","viewer.radar.space":"Semantic radar needs more MAP space.","viewer.radar.nodes":"Semantic diagram radar nodes","viewer.radar.focus":"Focus {label} from Semantic Radar","viewer.radar.status":"{count} nodes · {viewport}","viewer.radar.fullMap":"{count} nodes · full map","viewer.radar.compacted":"Radar compacted to avoid covering the Semantic Passport or MAP controls.","viewer.radar.cancelWaiting":"Cancel semantic radar waiting for more MAP space","viewer.radar.needsSpace":"Semantic radar needs more visible MAP space","viewer.radar.viewport.full":"full map","viewer.radar.viewport.width":"{percent}% width","viewer.radar.viewport.scale":"{percent}% viewport","viewer.nav.controls":"Diagram view controls","viewer.nav.route":"Trace a directed route","viewer.nav.route.title":"Trace route (R)","viewer.nav.route.short":"ROUTE","viewer.nav.radar":"Open semantic radar","viewer.nav.radar.title":"Semantic radar (M)","viewer.nav.radar.short":"MAP","viewer.nav.lens":"Open semantic lens","viewer.nav.lens.title":"Semantic lens (L)","viewer.nav.lens.short":"LENS","viewer.nav.find":"Find a node","viewer.nav.find.title":"Find a node (/)","viewer.outline.title":"Node index","viewer.rail.show":"Notes \u0026 index","viewer.rail.controls":"Side panel","viewer.rail.collapse":"Collapse side panel","viewer.rail.bottom":"Move panel below the diagram","viewer.rail.right":"Move panel beside the diagram","viewer.nav.guide":"Open diagram guide","viewer.nav.guide.title":"Diagram guide (?)","viewer.nav.zoomOut":"Zoom out","viewer.nav.zoomOut.title":"Zoom out (-)","viewer.nav.reset":"Reset diagram view","viewer.nav.reset.title":"Reset view (0)","viewer.nav.read":"READ","viewer.nav.zoomIn":"Zoom in","viewer.nav.zoomIn.title":"Zoom in (+)","viewer.nav.camera":"{hint}. Reset diagram view","viewer.nav.camera.title":"{semantic}{hint} · reset view (0)","viewer.nav.camera.semantic":"Semantic camera active · ","viewer.nav.level.map":"MAP","viewer.nav.level.read":"READ","viewer.nav.level.full":"FULL","viewer.nav.level.auto":"AUTO","viewer.nav.detail.map":"Zoom in to reveal relationship labels and node context","viewer.nav.detail.read":"Zoom in again to reveal tags and annotations","viewer.nav.detail.full":"Full diagram detail","viewer.intent.summary":"{label}. {out} outgoing, {in} incoming{loops}. {total} connections. Press Enter for details.","viewer.intent.loops":", {count} self loop","viewer.common.copied":"Copied","viewer.common.copyFailed":"Copy failed","viewer.common.copyLink":"Copy link","viewer.common.clear":"Clear","viewer.common.close":"Close","viewer.passport.explain":"Explain","viewer.passport.explain.show":"Show the explanation for this node","viewer.passport.explanation":"Explanation","viewer.passport.explanation.back":"{label} explanation. Activate to return to the passport","viewer.passport.explanation.backLink":"Back to passport","viewer.passport.drilldowns":"Child diagrams","viewer.passport.drilldowns.list":"Open a child diagram","viewer.passport.drilldowns.hint":"Ctrl+click or double-click opens the first entry","viewer.passport.drilldowns.open":"Open {label}","viewer.passport.back":"Back to parent","viewer.passport.back.aria":"Return to the parent diagram","viewer.nav.back":"Back","viewer.nav.back.title":"Return to the parent diagram"}}</script>
     <!-- Main Diagram -->
     <div class="diagram-container" data-detail-level="read"
          data-preset-badge-editorial-plate="ARCHIFY / PLATE 04">
-      <svg viewBox="0 0 1012 2356" data-reader-fit="width-first" data-layout-contract="readable-v2" role="img" lang="en" aria-labelledby="archify-diagram-title archify-diagram-description" data-animation="trace" data-preset="classic" data-quality-profile="showcase" data-node-ui="">
+      <svg viewBox="0 0 916 586" data-reader-fit="width-first" data-layout-contract="readable-v2" role="img" lang="en" aria-labelledby="archify-diagram-title archify-diagram-description" data-animation="trace" data-preset="classic" data-quality-profile="showcase" data-node-ui="">
         <title id="archify-diagram-title">RFC-0003 · Cálculo dos tributos: visão geral</title>
         <desc id="archify-diagram-description">A workflow diagram generated by Archify.</desc>
         <!-- Definitions -->
@@ -6267,23 +6267,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <rect width="100%" height="100%" fill="url(#grid)" />
 
         <!-- Swimlanes -->
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="lane" data-composition-frame-id="lane-0" x="40" y="52" width="944" height="530" rx="10" class="c-lane" stroke-width="1"/>
-        <text x="54" y="74" class="t-muted" font-size="10" font-weight="600">01 / 1. Regime e data</text>
-
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="lane" data-composition-frame-id="lane-1" x="40" y="602" width="944" height="310" rx="10" class="c-lane" stroke-width="1"/>
-        <text x="54" y="624" class="t-muted" font-size="10" font-weight="600">02 / 2. Decisão e evento</text>
-
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="lane" data-composition-frame-id="lane-2" x="40" y="932" width="944" height="310" rx="10" class="c-lane" stroke-width="1"/>
-        <text x="54" y="954" class="t-muted" font-size="10" font-weight="600">03 / 3. Fechamento do período</text>
-
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="lane" data-composition-frame-id="lane-3" x="40" y="1262" width="944" height="310" rx="10" class="c-lane" stroke-width="1"/>
-        <text x="54" y="1284" class="t-muted" font-size="10" font-weight="600">04 / 4. Regime e tipo da venda</text>
-
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="lane" data-composition-frame-id="lane-4" x="40" y="1592" width="944" height="310" rx="10" class="c-lane" stroke-width="1"/>
-        <text x="54" y="1614" class="t-muted" font-size="10" font-weight="600">05 / 5. Tributos do item</text>
-
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="lane" data-composition-frame-id="lane-5" x="40" y="1922" width="944" height="310" rx="10" class="c-lane" stroke-width="1"/>
-        <text x="54" y="1944" class="t-muted" font-size="10" font-weight="600">06 / 6. Fecha o item</text>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="lane" data-composition-frame-id="lane-0" x="40" y="52" width="860" height="410" rx="10" class="c-lane" stroke-width="1"/>
+        <text x="54" y="74" class="t-muted" font-size="10" font-weight="600">01 / Data e regime</text>
 
         <!-- Phase headers -->
 
@@ -6292,965 +6277,154 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 
         <!-- Edge paths -->
-        <path data-edge-from="s0" data-edge-to="r1" data-edge-key="0" data-edge-id="e0" data-composition-routing="workflow-v2-auto" data-edge-role="main" data-composition-points="180,332;229.60000000000002,332" d="M 180 332 L 229.60000000000002 332" class="a-default" data-animate="edge" style="--step:0" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="r1" data-edge-to="a1" data-edge-key="1" data-edge-id="e1" data-composition-routing="workflow-v2-auto" data-edge-role="main" data-composition-points="341.6,332;421.6,332" d="M 341.6 332 L 421.6 332" class="a-default" data-animate="edge" style="--step:1" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="a4" data-edge-to="a4x" data-edge-label="sim" data-edge-key="2" data-edge-id="e10" data-composition-routing="workflow-v2-auto" data-edge-role="branch" data-composition-points="118,798;118,856" d="M 118 798 L 118 856" class="a-dashed" data-animate="edge" style="--step:7" stroke-width="1.4" marker-end="url(#arrowhead-dashed)"/>
-        <path data-edge-from="a4x" data-edge-to="e1" data-edge-key="3" data-edge-id="e11" data-edge-role="main" data-composition-points="168,882;285.6,882;285.6,798" d="M 168 882 L 277.6 882 Q 285.6 882 285.6 874 L 285.6 798" class="a-default" data-animate="edge" style="--step:8" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="a4" data-edge-to="e1" data-edge-label="não" data-edge-key="4" data-edge-id="e12" data-composition-routing="workflow-v2-auto" data-edge-role="main" data-composition-points="180,772;237.60000000000002,772" d="M 180 772 L 237.60000000000002 772" class="a-default" data-animate="edge" style="--step:9" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="e1" data-edge-to="v1" data-edge-label="sim" data-edge-key="5" data-edge-id="e13" data-composition-routing="workflow-v2-auto" data-edge-role="main" data-composition-points="285.6,746;285.6,730;996,730;996,1390;142,1390;142,1406" d="M 285.6 746 L 285.6 738 Q 285.6 730 293.6 730 L 988 730 Q 996 730 996 738 L 996 1382 Q 996 1390 988 1390 L 150 1390 Q 142 1390 142 1398 L 142 1406" class="a-default" data-animate="edge" style="--step:10" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="e1" data-edge-to="e2" data-edge-label="não" data-edge-key="6" data-edge-id="e14" data-composition-routing="workflow-v2-auto" data-edge-role="main" data-composition-points="333.6,772;419.6,772" d="M 333.6 772 L 419.6 772" class="a-default" data-animate="edge" style="--step:11" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="e2" data-edge-to="e2x" data-edge-label="sim" data-edge-key="7" data-edge-id="e15" data-composition-routing="workflow-v2-auto" data-edge-role="branch" data-composition-points="471.6,798;471.6,856" d="M 471.6 798 L 471.6 856" class="a-dashed" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead-dashed)"/>
-        <path data-edge-from="e2" data-edge-to="e3" data-edge-label="não" data-edge-key="8" data-edge-id="e16" data-composition-routing="workflow-v2-auto" data-edge-role="main" data-composition-points="523.6,772;595.6,772" d="M 523.6 772 L 595.6 772" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="e3" data-edge-to="e3x" data-edge-label="sim" data-edge-key="9" data-edge-id="e17" data-composition-routing="workflow-v2-auto" data-edge-role="branch" data-composition-points="651.6,798;651.6,856" d="M 651.6 798 L 651.6 856" class="a-dashed" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead-dashed)"/>
-        <path data-edge-from="e3" data-edge-to="e4" data-edge-label="não" data-edge-key="10" data-edge-id="e18" data-composition-routing="workflow-v2-auto" data-edge-role="main" data-composition-points="707.6,772;745.6,772" d="M 707.6 772 L 745.6 772" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="e4" data-edge-to="p1" data-edge-label="sim" data-edge-key="11" data-edge-id="e19" data-composition-routing="workflow-v2-auto" data-edge-role="main" data-composition-points="841.6,772;857.6,772;857.6,934;32,934;32,1102;48,1102" d="M 841.6 772 L 849.6 772 Q 857.6 772 857.6 780 L 857.6 926 Q 857.6 934 849.6 934 L 40 934 Q 32 934 32 942 L 32 1094 Q 32 1102 40 1102 L 48 1102" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="a1" data-edge-to="a1q" data-edge-label="não" data-edge-key="12" data-edge-id="e2" data-composition-routing="workflow-v2-auto" data-edge-role="branch" data-composition-points="471.6,358;471.6,416" d="M 471.6 358 L 471.6 416" class="a-dashed" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead-dashed)"/>
-        <path data-edge-from="e4" data-edge-to="e4x" data-edge-label="não" data-edge-key="13" data-edge-id="e20" data-composition-routing="workflow-v2-auto" data-edge-role="branch" data-composition-points="793.6,798;793.6,856" d="M 793.6 798 L 793.6 856" class="a-dashed" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead-dashed)"/>
-        <path data-edge-from="v1" data-edge-to="v1m" data-edge-label="MEI" data-edge-key="14" data-edge-id="e21" data-composition-routing="workflow-v2-auto" data-edge-role="branch" data-composition-points="118,1458;118,1516" d="M 118 1458 L 118 1516" class="a-dashed" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead-dashed)"/>
-        <path data-edge-from="v1" data-edge-to="v1s" data-edge-label="Simples" data-edge-key="15" data-edge-id="e22" data-composition-routing="workflow-v2-auto" data-edge-role="branch" data-composition-points="118,1406;118,1348" d="M 118 1406 L 118 1348" class="a-dashed" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead-dashed)"/>
-        <path data-edge-from="v1" data-edge-to="v2" data-edge-label="regular" data-edge-key="16" data-edge-id="e23" data-composition-routing="workflow-v2-auto" data-edge-role="main" data-composition-points="174,1432;225.60000000000002,1432" d="M 174 1432 L 225.60000000000002 1432" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="v2" data-edge-to="v2x" data-edge-label="sim" data-edge-key="17" data-edge-id="e24" data-composition-routing="workflow-v2-auto" data-edge-role="branch" data-composition-points="285.6,1458;285.6,1516" d="M 285.6 1458 L 285.6 1516" class="a-dashed" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead-dashed)"/>
-        <path data-edge-from="v2" data-edge-to="v3" data-edge-label="não" data-edge-key="18" data-edge-id="e25" data-composition-routing="workflow-v2-auto" data-edge-role="main" data-composition-points="345.6,1432;411.6,1432" d="M 345.6 1432 L 411.6 1432" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="v3" data-edge-to="v3x" data-edge-label="sim" data-edge-key="19" data-edge-id="e26" data-composition-routing="workflow-v2-auto" data-edge-role="branch" data-composition-points="471.6,1458;471.6,1516" d="M 471.6 1458 L 471.6 1516" class="a-dashed" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead-dashed)"/>
-        <path data-edge-from="v3" data-edge-to="v4" data-edge-label="não" data-edge-key="20" data-edge-id="e27" data-composition-routing="workflow-v2-auto" data-edge-role="main" data-composition-points="531.6,1432;577.6,1432" d="M 531.6 1432 L 577.6 1432" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="v4" data-edge-to="v4x" data-edge-label="sim" data-edge-key="21" data-edge-id="e28" data-composition-routing="workflow-v2-auto" data-edge-role="branch" data-composition-points="651.6,1458;651.6,1516" d="M 651.6 1458 L 651.6 1516" class="a-dashed" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead-dashed)"/>
-        <path data-edge-from="v4" data-edge-to="b1" data-edge-label="não" data-edge-key="22" data-edge-id="e29" data-composition-routing="workflow-v2-auto" data-edge-role="main" data-composition-points="725.6,1432;741.6,1432;741.6,1582;34,1582;34,1762;50,1762" d="M 725.6 1432 L 733.6 1432 Q 741.6 1432 741.6 1440 L 741.6 1574 Q 741.6 1582 733.6 1582 L 42 1582 Q 34 1582 34 1590 L 34 1754 Q 34 1762 42 1762 L 50 1762" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="a1q" data-edge-to="a1p" data-edge-label="sim" data-edge-key="23" data-edge-id="e3" data-composition-routing="workflow-v2-auto" data-edge-role="branch" data-composition-points="471.6,468;471.6,526" d="M 471.6 468 L 471.6 526" class="a-dashed" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead-dashed)"/>
-        <path data-edge-from="b1" data-edge-to="b2" data-edge-key="24" data-edge-id="e30" data-composition-routing="workflow-v2-auto" data-edge-role="main" data-composition-points="186,1762;223.60000000000002,1762" d="M 186 1762 L 223.60000000000002 1762" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="b2" data-edge-to="b2x" data-edge-label="sim" data-edge-key="25" data-edge-id="e31" data-composition-routing="workflow-v2-auto" data-edge-role="branch" data-composition-points="285.6,1788;285.6,1846" d="M 285.6 1788 L 285.6 1846" class="a-dashed" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead-dashed)"/>
-        <path data-edge-from="b2x" data-edge-to="b3" data-edge-key="26" data-edge-id="e32" data-edge-role="main" data-composition-points="345.6,1872;471.6,1872;471.6,1788" d="M 345.6 1872 L 463.6 1872 Q 471.6 1872 471.6 1864 L 471.6 1788" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="b2" data-edge-to="b3" data-edge-label="não" data-edge-key="27" data-edge-id="e33" data-composition-routing="workflow-v2-auto" data-edge-role="main" data-composition-points="347.6,1762;385.6,1762" d="M 347.6 1762 L 385.6 1762" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="b3" data-edge-to="b3x" data-edge-label="sim" data-edge-key="28" data-edge-id="e34" data-composition-routing="workflow-v2-auto" data-edge-role="branch" data-composition-points="471.6,1736;471.6,1678" d="M 471.6 1736 L 471.6 1678" class="a-dashed" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead-dashed)"/>
-        <path data-edge-from="b3x" data-edge-to="b4" data-edge-key="29" data-edge-id="e35" data-edge-role="main" data-composition-points="517.6,1652;651.6,1652;651.6,1736" d="M 517.6 1652 L 643.6 1652 Q 651.6 1652 651.6 1660 L 651.6 1736" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="b3" data-edge-to="b4" data-edge-label="não" data-edge-key="30" data-edge-id="e36" data-composition-routing="workflow-v2-auto" data-edge-role="main" data-composition-points="557.6,1762;595.6,1762" d="M 557.6 1762 L 595.6 1762" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="b4" data-edge-to="b4s" data-edge-label="sim" data-edge-key="31" data-edge-id="e37" data-composition-routing="workflow-v2-auto" data-edge-role="branch" data-composition-points="651.6,1788;651.6,1846" d="M 651.6 1788 L 651.6 1846" class="a-dashed" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead-dashed)"/>
-        <path data-edge-from="b4" data-edge-to="b4i" data-edge-label="não" data-edge-key="32" data-edge-id="e38" data-composition-routing="workflow-v2-auto" data-edge-role="main" data-composition-points="707.6,1762;747.6,1762" d="M 707.6 1762 L 747.6 1762" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="b4s" data-edge-to="b5" data-edge-key="33" data-edge-id="e39" data-edge-role="main" data-composition-points="697.6,1872;923.6,1872;923.6,1788" d="M 697.6 1872 L 915.6 1872 Q 923.6 1872 923.6 1864 L 923.6 1788" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="a1q" data-edge-to="a1x" data-edge-label="não" data-edge-key="34" data-edge-id="e4" data-composition-routing="workflow-v2-auto" data-edge-role="branch" data-composition-points="541.6,442;573.6,442;573.6,552;605.6,552" d="M 541.6 442 L 565.6 442 Q 573.6 442 573.6 450 L 573.6 544 Q 573.6 552 581.6 552 L 605.6 552" class="a-dashed" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead-dashed)"/>
-        <path data-edge-from="b4i" data-edge-to="b5" data-edge-key="35" data-edge-id="e40" data-composition-routing="workflow-v2-auto" data-edge-role="main" data-composition-points="839.6,1762;871.6,1762" d="M 839.6 1762 L 871.6 1762" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="b5" data-edge-to="b5x" data-edge-label="sim" data-edge-key="36" data-edge-id="e41" data-composition-routing="workflow-v2-auto" data-edge-role="branch" data-composition-points="923.6,1736;923.6,1678" d="M 923.6 1736 L 923.6 1678" class="a-dashed" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead-dashed)"/>
-        <path data-edge-from="b5" data-edge-to="f1" data-edge-label="não" data-edge-key="37" data-edge-id="e42" data-composition-routing="workflow-v2-auto" data-edge-role="main" data-composition-points="947.6,1788;947.6,2248;118,2248;118,2118" d="M 947.6 1788 L 947.6 2240 Q 947.6 2248 939.6 2248 L 126 2248 Q 118 2248 118 2240 L 118 2118" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="b5x" data-edge-to="f1" data-edge-key="38" data-edge-id="e43" data-composition-routing="workflow-v2-auto" data-edge-role="main" data-composition-points="969.6,1652;985.6,1652;985.6,2264;94,2264;94,2118" d="M 969.6 1652 L 977.6 1652 Q 985.6 1652 985.6 1660 L 985.6 2256 Q 985.6 2264 977.6 2264 L 102 2264 Q 94 2264 94 2256 L 94 2118" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="f1" data-edge-to="f1x" data-edge-label="sim" data-edge-key="39" data-edge-id="e44" data-composition-routing="workflow-v2-auto" data-edge-role="branch" data-composition-points="118,2066;118,2008" d="M 118 2066 L 118 2008" class="a-dashed" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead-dashed)"/>
-        <path data-edge-from="f1x" data-edge-to="f2" data-edge-key="40" data-edge-id="e45" data-edge-role="main" data-composition-points="164,1982;285.6,1982;285.6,2066" d="M 164 1982 L 277.6 1982 Q 285.6 1982 285.6 1990 L 285.6 2066" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="f1" data-edge-to="f2" data-edge-label="não" data-edge-key="41" data-edge-id="e46" data-composition-routing="workflow-v2-auto" data-edge-role="main" data-composition-points="174,2092;237.60000000000002,2092" d="M 174 2092 L 237.60000000000002 2092" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="f2" data-edge-to="f3" data-edge-key="42" data-edge-id="e47" data-composition-routing="workflow-v2-auto" data-edge-role="main" data-composition-points="333.6,2092;415.6,2092" d="M 333.6 2092 L 415.6 2092" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="p1" data-edge-to="p1x" data-edge-label="não" data-edge-key="43" data-edge-id="e48" data-composition-routing="workflow-v2-auto" data-edge-role="branch" data-composition-points="118,1128;118,1186" d="M 118 1128 L 118 1186" class="a-dashed" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead-dashed)"/>
-        <path data-edge-from="p1" data-edge-to="p2" data-edge-label="sim" data-edge-key="44" data-edge-id="e49" data-composition-routing="workflow-v2-auto" data-edge-role="main" data-composition-points="188,1102;239.60000000000002,1102" d="M 188 1102 L 239.60000000000002 1102" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="a1" data-edge-to="a2" data-edge-label="sim" data-edge-key="45" data-edge-id="e5" data-composition-routing="workflow-v2-auto" data-edge-role="main" data-composition-points="521.6,332;605.6,332" d="M 521.6 332 L 605.6 332" class="a-default" data-animate="edge" style="--step:2" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="p2" data-edge-to="p3" data-edge-key="46" data-edge-id="e50" data-composition-routing="workflow-v2-auto" data-edge-role="main" data-composition-points="331.6,1102;423.6,1102" d="M 331.6 1102 L 423.6 1102" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="p3" data-edge-to="p4" data-edge-key="47" data-edge-id="e51" data-composition-routing="workflow-v2-auto" data-edge-role="main" data-composition-points="519.6,1102;595.6,1102" d="M 519.6 1102 L 595.6 1102" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="p4" data-edge-to="p4x" data-edge-label="sim" data-edge-key="48" data-edge-id="e52" data-composition-routing="workflow-v2-auto" data-edge-role="branch" data-composition-points="651.6,1128;651.6,1186" d="M 651.6 1128 L 651.6 1186" class="a-dashed" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead-dashed)"/>
-        <path data-edge-from="p4x" data-edge-to="p5" data-edge-key="49" data-edge-id="e53" data-edge-role="main" data-composition-points="723.6,1212;793.6,1212;793.6,1128" d="M 723.6 1212 L 785.6 1212 Q 793.6 1212 793.6 1204 L 793.6 1128" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="p4" data-edge-to="p5" data-edge-label="não" data-edge-key="50" data-edge-id="e54" data-composition-routing="workflow-v2-auto" data-edge-role="main" data-composition-points="707.6,1102;747.6,1102" d="M 707.6 1102 L 747.6 1102" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="p5" data-edge-to="p5x" data-edge-label="sim" data-edge-key="51" data-edge-id="e55" data-composition-routing="workflow-v2-auto" data-edge-role="branch" data-composition-points="793.6,1076;793.6,1018" d="M 793.6 1076 L 793.6 1018" class="a-dashed" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead-dashed)"/>
-        <path data-edge-from="p5x" data-edge-to="p6" data-edge-key="52" data-edge-id="e56" data-edge-role="main" data-composition-points="849.6,992;923.6,992;923.6,1076" d="M 849.6 992 L 915.6 992 Q 923.6 992 923.6 1000 L 923.6 1076" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="p5" data-edge-to="p6" data-edge-label="não" data-edge-key="53" data-edge-id="e57" data-composition-routing="workflow-v2-auto" data-edge-role="main" data-composition-points="839.6,1102;877.6,1102" d="M 839.6 1102 L 877.6 1102" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="a2" data-edge-to="a2x" data-edge-label="não" data-edge-key="54" data-edge-id="e6" data-composition-routing="workflow-v2-auto" data-edge-role="branch" data-composition-points="651.6,358;651.6,416" d="M 651.6 358 L 651.6 416" class="a-dashed" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead-dashed)"/>
-        <path data-edge-from="a2" data-edge-to="a3" data-edge-label="sim" data-edge-key="55" data-edge-id="e7" data-composition-routing="workflow-v2-auto" data-edge-role="main" data-composition-points="697.6,332;747.6,332" d="M 697.6 332 L 747.6 332" class="a-default" data-animate="edge" style="--step:3" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="a3" data-edge-to="a3x" data-edge-label="não" data-edge-key="56" data-edge-id="e8" data-composition-routing="workflow-v2-auto" data-edge-role="branch" data-composition-points="793.6,358;793.6,416" d="M 793.6 358 L 793.6 416" class="a-dashed" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead-dashed)"/>
-        <path data-edge-from="a3" data-edge-to="a4" data-edge-label="sim" data-edge-key="57" data-edge-id="e9" data-composition-routing="workflow-v2-auto" data-edge-role="main" data-composition-points="793.6,306;793.6,290;20,290;20,772;56,772" d="M 793.6 306 L 793.6 298 Q 793.6 290 785.6 290 L 28 290 Q 20 290 20 298 L 20 764 Q 20 772 28 772 L 56 772" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="s0" data-edge-to="d1" data-edge-key="0" data-edge-id="e0" data-composition-routing="workflow-v2-auto" data-edge-role="main" data-composition-points="172,272;204,272" d="M 172 272 L 204 272" class="a-default" data-animate="edge" style="--step:0" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="d1" data-edge-to="q1" data-edge-label="sim" data-edge-key="1" data-edge-id="e1" data-composition-routing="workflow-v2-auto" data-edge-role="main" data-composition-points="316,272;354,272" d="M 316 272 L 354 272" class="a-default" data-animate="edge" style="--step:1" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="q1" data-edge-to="q2" data-edge-label="não" data-edge-key="2" data-edge-id="e2" data-composition-routing="workflow-v2-auto" data-edge-role="main" data-composition-points="446,272;484,272" d="M 446 272 L 484 272" class="a-default" data-animate="edge" style="--step:2" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="q2" data-edge-to="r2" data-edge-label="não" data-edge-key="3" data-edge-id="e3" data-composition-routing="workflow-v2-auto" data-edge-role="main" data-composition-points="608,272;646,272" d="M 608 272 L 646 272" class="a-default" data-animate="edge" style="--step:3" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="d1" data-edge-to="ax" data-edge-label="não" data-edge-key="4" data-edge-id="e4" data-composition-routing="workflow-v2-auto" data-edge-role="branch" data-composition-points="260,298;260,406" d="M 260 298 L 260 406" class="a-dashed" data-animate="edge" style="--step:9" stroke-width="1.4" marker-end="url(#arrowhead-dashed)"/>
+        <path data-edge-from="q1" data-edge-to="m2" data-edge-label="sim" data-edge-key="5" data-edge-id="e5" data-composition-routing="workflow-v2-auto" data-edge-role="branch" data-composition-points="400,298;400,406" d="M 400 298 L 400 406" class="a-dashed" data-animate="edge" style="--step:10" stroke-width="1.4" marker-end="url(#arrowhead-dashed)"/>
+        <path data-edge-from="q2" data-edge-to="n2" data-edge-label="sim" data-edge-key="6" data-edge-id="e6" data-composition-routing="workflow-v2-auto" data-edge-role="branch" data-composition-points="546,298;546,406" d="M 546 298 L 546 406" class="a-dashed" data-animate="edge" style="--step:11" stroke-width="1.4" marker-end="url(#arrowhead-dashed)"/>
 
         <!-- Nodes -->
-        <g id="node-s0" data-node-id="s0" data-node-label="Início" tabindex="0" role="button" aria-label="Focus Início, operação de uma Location, 1. Regime e data" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="operação de uma Location" data-node-context="1. Regime e data">
-          <title>Início · operação de uma Location · 1. Regime e data</title>
-          <rect x="56" y="306" width="124" height="52" rx="8" class="c-mask"/>
-          <rect x="56" y="306" width="124" height="52" rx="8" class="c-frontend" data-animate="node" style="--step:0" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(62 312) scale(0.6875)">
+        <g id="node-s0" data-node-id="s0" data-node-label="Início" tabindex="0" role="button" aria-label="Focus Início, operação de uma Location, Data e regime" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="operação de uma Location" data-node-context="Data e regime">
+          <title>Início · operação de uma Location · Data e regime</title>
+          <rect x="48" y="246" width="124" height="52" rx="8" class="c-mask"/>
+          <rect x="48" y="246" width="124" height="52" rx="8" class="c-frontend" data-animate="node" style="--step:0" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(54 252) scale(0.6875)">
             <rect x="2" y="3" width="12" height="10" rx="2"/>
             <path d="M2 6.5h12"/>
             <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
             <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="118" y="327" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Início</text>
-          <text data-detail="context" x="118" y="344" class="t-muted" font-size="8" text-anchor="middle">operação de uma Location</text>
+          <text data-node-label="" data-detail-anchor="" x="110" y="267" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Início</text>
+          <text data-detail="context" x="110" y="284" class="t-muted" font-size="8" text-anchor="middle">operação de uma Location</text>
         </g>
 
-        <g id="node-r1" data-node-id="r1" data-node-label="Regime cadastrado" tabindex="0" role="button" aria-label="Focus Regime cadastrado, MEI, Simples ou regular, 1. Regime e data" aria-pressed="false" data-node-kind="backend" data-node-sublabel="MEI, Simples ou regular" data-node-context="1. Regime e data">
-          <title>Regime cadastrado · MEI, Simples ou regular · 1. Regime e data</title>
-          <rect x="229.60000000000002" y="306" width="112" height="52" rx="8" class="c-mask"/>
-          <rect x="229.60000000000002" y="306" width="112" height="52" rx="8" class="c-backend" data-animate="node" style="--step:1" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(235.60000000000002 312) scale(0.6875)">
-            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="285.6" y="337.2" class="t-primary" font-size="10.1" font-weight="600" text-anchor="middle">Regime cadastrado</text>
-          <text data-detail="context" x="285.6" y="351.3" class="t-muted" font-size="7.5" text-anchor="middle">MEI, Simples ou regular</text>
-        </g>
-
-        <g id="node-a1" data-node-id="a1" data-node-label="Data ≥ 2027?" tabindex="0" role="button" aria-label="Focus Data ≥ 2027?, fato gerador ou período, 1. Regime e data" aria-pressed="false" data-node-kind="security" data-node-sublabel="fato gerador ou período" data-node-context="1. Regime e data">
-          <title>Data ≥ 2027? · fato gerador ou período · 1. Regime e data</title>
-          <rect x="421.6" y="306" width="100" height="52" rx="8" class="c-mask"/>
-          <rect x="421.6" y="306" width="100" height="52" rx="8" class="c-security" data-animate="node" style="--step:2" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(427.6 312) scale(0.6875)">
-            <path d="M8 2.2 13 4v3.5c0 3.1-1.8 5.4-5 6.5-3.2-1.1-5-3.4-5-6.5V4Z"/>
-            <path d="m5.8 8 1.5 1.5 3-3"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="471.6" y="338.2" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Data ≥ 2027?</text>
-          <text data-detail="context" x="471.6" y="351.5" class="t-muted" font-size="6.6" text-anchor="middle">fato gerador ou período</text>
-        </g>
-
-<a class="archify-drilldown-link" data-archify-drilldown="1" href="pis-cofins-receipts.html" aria-label="PIS/Cofins em recebimentos">
-                <g id="node-a1p" data-node-id="a1p" data-node-label="PIS/Cofins" tabindex="0" role="button" aria-label="Focus PIS/Cofins, no recebimento, 1. Regime e data" aria-pressed="false" data-node-kind="external" data-node-sublabel="no recebimento" data-node-context="1. Regime e data" data-node-drilldowns="[{&quot;href&quot;:&quot;pis-cofins-receipts.html&quot;,&quot;label&quot;:&quot;PIS/Cofins em recebimentos&quot;}]">
-          <title>PIS/Cofins · no recebimento · 1. Regime e data</title>
-          <rect x="425.6" y="526" width="92" height="52" rx="8" class="c-mask"/>
-          <rect x="425.6" y="526" width="92" height="52" rx="8" class="c-external" data-animate="node" style="--step:8" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(431.6 532) scale(0.6875)">
+        <g id="node-ax" data-node-id="ax" data-node-label="Antes de 2027" tabindex="0" role="button" aria-label="Focus Antes de 2027, fora deste cálculo, Data e regime" aria-pressed="false" data-node-kind="external" data-node-sublabel="fora deste cálculo" data-node-context="Data e regime">
+          <title>Antes de 2027 · fora deste cálculo · Data e regime</title>
+          <rect x="214" y="406" width="92" height="52" rx="8" class="c-mask"/>
+          <rect x="214" y="406" width="92" height="52" rx="8" class="c-external" data-animate="node" style="--step:6" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(220 412) scale(0.6875)">
             <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
             <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="477.6" y="547" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">PIS/Cofins</text>
-          <text data-detail="context" x="471.6" y="564" class="t-muted" font-size="8" text-anchor="middle">no recebimento</text>
-          <g class="archify-drilldown-mark" data-detail="fine" transform="translate(506.6 567)" aria-hidden="true">
-          <circle r="6" class="archify-drilldown-mark-disc"/>
-          <path d="M-1.8 -1.6 L2.4 0 L-1.8 1.6" fill="none" class="archify-drilldown-mark-arrow"/>
+          <text data-node-label="" data-detail-anchor="" x="260" y="437.9" class="t-primary" font-size="10.7" font-weight="600" text-anchor="middle">Antes de 2027</text>
+          <text data-detail="context" x="260" y="452.4" class="t-muted" font-size="7.7" text-anchor="middle">fora deste cálculo</text>
         </g>
-        </g>
-        </a>
 
-        <g id="node-a1q" data-node-id="a1q" data-node-label="Recebimento no caixa?" tabindex="0" role="button" aria-label="Focus Recebimento no caixa?, operação até 2026, 1. Regime e data" aria-pressed="false" data-node-kind="security" data-node-sublabel="operação até 2026" data-node-context="1. Regime e data">
-          <title>Recebimento no caixa? · operação até 2026 · 1. Regime e data</title>
-          <rect x="401.6" y="416" width="140" height="52" rx="8" class="c-mask"/>
-          <rect x="401.6" y="416" width="140" height="52" rx="8" class="c-security" data-animate="node" style="--step:9" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(407.6 422) scale(0.6875)">
+        <g id="node-d1" data-node-id="d1" data-node-label="A partir de 2027?" tabindex="0" role="button" aria-label="Focus A partir de 2027?, data do fato gerador, Data e regime" aria-pressed="false" data-node-kind="security" data-node-sublabel="data do fato gerador" data-node-context="Data e regime">
+          <title>A partir de 2027? · data do fato gerador · Data e regime</title>
+          <rect x="204" y="246" width="112" height="52" rx="8" class="c-mask"/>
+          <rect x="204" y="246" width="112" height="52" rx="8" class="c-security" data-animate="node" style="--step:1" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(210 252) scale(0.6875)">
             <path d="M8 2.2 13 4v3.5c0 3.1-1.8 5.4-5 6.5-3.2-1.1-5-3.4-5-6.5V4Z"/>
             <path d="m5.8 8 1.5 1.5 3-3"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="471.6" y="447.5" class="t-primary" font-size="10.4" font-weight="600" text-anchor="middle">Recebimento no caixa?</text>
-          <text data-detail="context" x="471.6" y="462.3" class="t-muted" font-size="8" text-anchor="middle">operação até 2026</text>
+          <text data-node-label="" data-detail-anchor="" x="260" y="277.2" class="t-primary" font-size="10.1" font-weight="600" text-anchor="middle">A partir de 2027?</text>
+          <text data-detail="context" x="260" y="291.9" class="t-muted" font-size="8" text-anchor="middle">data do fato gerador</text>
         </g>
 
-        <g id="node-a1x" data-node-id="a1x" data-node-label="Recusado" tabindex="0" role="button" aria-label="Focus Recusado, data não suportada, 1. Regime e data" aria-pressed="false" data-node-kind="external" data-node-sublabel="data não suportada" data-node-context="1. Regime e data">
-          <title>Recusado · data não suportada · 1. Regime e data</title>
-          <rect x="605.6" y="526" width="92" height="52" rx="8" class="c-mask"/>
-          <rect x="605.6" y="526" width="92" height="52" rx="8" class="c-external" data-animate="node" style="--step:10" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(611.6 532) scale(0.6875)">
+<a class="archify-drilldown-link" data-archify-drilldown="1" href="mei.html" aria-label="Fluxo do MEI">
+                <g id="node-m2" data-node-id="m2" data-node-label="Fluxo do MEI" tabindex="0" role="button" aria-label="Focus Fluxo do MEI, Data e regime" aria-pressed="false" data-node-kind="external" data-node-context="Data e regime" data-node-drilldowns="[{&quot;href&quot;:&quot;mei.html&quot;,&quot;label&quot;:&quot;Fluxo do MEI&quot;}]">
+          <title>Fluxo do MEI · Data e regime</title>
+          <rect x="354" y="406" width="92" height="52" rx="8" class="c-mask"/>
+          <rect x="354" y="406" width="92" height="52" rx="8" class="c-external" data-animate="node" style="--step:8" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(360 412) scale(0.6875)">
             <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
             <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="651.6" y="547" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Recusado</text>
-          <text data-detail="context" x="651.6" y="564" class="t-muted" font-size="7.7" text-anchor="middle">data não suportada</text>
+          <text data-node-label="" x="400" y="438.2" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Fluxo do MEI</text>
+          <g class="archify-drilldown-mark" data-detail="fine" transform="translate(435 447)" aria-hidden="true">
+          <circle r="6" class="archify-drilldown-mark-disc"/>
+          <path d="M-1.8 -1.6 L2.4 0 L-1.8 1.6" fill="none" class="archify-drilldown-mark-arrow"/>
         </g>
+        </g>
+        </a>
 
-        <g id="node-a2" data-node-id="a2" data-node-label="Dados da data?" tabindex="0" role="button" aria-label="Focus Dados da data?, com caso trabalhado, 1. Regime e data" aria-pressed="false" data-node-kind="security" data-node-sublabel="com caso trabalhado" data-node-context="1. Regime e data">
-          <title>Dados da data? · com caso trabalhado · 1. Regime e data</title>
-          <rect x="605.6" y="306" width="92" height="52" rx="8" class="c-mask"/>
-          <rect x="605.6" y="306" width="92" height="52" rx="8" class="c-security" data-animate="node" style="--step:3" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(611.6 312) scale(0.6875)">
+        <g id="node-q1" data-node-id="q1" data-node-label="É MEI?" tabindex="0" role="button" aria-label="Focus É MEI?, optante pelo MEI, Data e regime" aria-pressed="false" data-node-kind="security" data-node-sublabel="optante pelo MEI" data-node-context="Data e regime">
+          <title>É MEI? · optante pelo MEI · Data e regime</title>
+          <rect x="354" y="246" width="92" height="52" rx="8" class="c-mask"/>
+          <rect x="354" y="246" width="92" height="52" rx="8" class="c-security" data-animate="node" style="--step:2" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(360 252) scale(0.6875)">
             <path d="M8 2.2 13 4v3.5c0 3.1-1.8 5.4-5 6.5-3.2-1.1-5-3.4-5-6.5V4Z"/>
             <path d="m5.8 8 1.5 1.5 3-3"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="651.6" y="337" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">Dados da data?</text>
-          <text data-detail="context" x="651.6" y="350.8" class="t-muted" font-size="7.3" text-anchor="middle">com caso trabalhado</text>
+          <text data-node-label="" data-detail-anchor="" x="400" y="267" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">É MEI?</text>
+          <text data-detail="context" x="400" y="284" class="t-muted" font-size="8" text-anchor="middle">optante pelo MEI</text>
         </g>
 
-        <g id="node-a2x" data-node-id="a2x" data-node-label="Recusado" tabindex="0" role="button" aria-label="Focus Recusado, nomeia o dado faltante, 1. Regime e data" aria-pressed="false" data-node-kind="external" data-node-sublabel="nomeia o dado faltante" data-node-context="1. Regime e data">
-          <title>Recusado · nomeia o dado faltante · 1. Regime e data</title>
-          <rect x="603.6" y="416" width="96" height="52" rx="8" class="c-mask"/>
-          <rect x="603.6" y="416" width="96" height="52" rx="8" class="c-external" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(609.6 422) scale(0.6875)">
+<a class="archify-drilldown-link" data-archify-drilldown="1" href="simples.html" aria-label="Fluxo do Simples">
+                <g id="node-n2" data-node-id="n2" data-node-label="Fluxo do Simples" tabindex="0" role="button" aria-label="Focus Fluxo do Simples, Data e regime" aria-pressed="false" data-node-kind="external" data-node-context="Data e regime" data-node-drilldowns="[{&quot;href&quot;:&quot;simples.html&quot;,&quot;label&quot;:&quot;Fluxo do Simples&quot;}]">
+          <title>Fluxo do Simples · Data e regime</title>
+          <rect x="494" y="406" width="104" height="52" rx="8" class="c-mask"/>
+          <rect x="494" y="406" width="104" height="52" rx="8" class="c-external" data-animate="node" style="--step:10" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(500 412) scale(0.6875)">
             <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
             <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="651.6" y="437" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Recusado</text>
-          <text data-detail="context" x="651.6" y="454" class="t-muted" font-size="6.6" text-anchor="middle">nomeia o dado faltante</text>
+          <text data-node-label="" x="546" y="437" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">Fluxo do Simples</text>
+          <g class="archify-drilldown-mark" data-detail="fine" transform="translate(587 447)" aria-hidden="true">
+          <circle r="6" class="archify-drilldown-mark-disc"/>
+          <path d="M-1.8 -1.6 L2.4 0 L-1.8 1.6" fill="none" class="archify-drilldown-mark-arrow"/>
         </g>
+        </g>
+        </a>
 
-        <g id="node-a3" data-node-id="a3" data-node-label="Código válido?" tabindex="0" role="button" aria-label="Focus Código válido?, CST, cClassTrib, NCM, 1. Regime e data" aria-pressed="false" data-node-kind="security" data-node-sublabel="CST, cClassTrib, NCM" data-node-context="1. Regime e data">
-          <title>Código válido? · CST, cClassTrib, NCM · 1. Regime e data</title>
-          <rect x="747.6" y="306" width="92" height="52" rx="8" class="c-mask"/>
-          <rect x="747.6" y="306" width="92" height="52" rx="8" class="c-security" data-animate="node" style="--step:4" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(753.6 312) scale(0.6875)">
+        <g id="node-q2" data-node-id="q2" data-node-label="Optante do Simples?" tabindex="0" role="button" aria-label="Focus Optante do Simples?, ME ou EPP no Simples Nacional, Data e regime" aria-pressed="false" data-node-kind="security" data-node-sublabel="ME ou EPP no Simples Nacional" data-node-context="Data e regime">
+          <title>Optante do Simples? · ME ou EPP no Simples Nacional · Data e regime</title>
+          <rect x="484" y="246" width="124" height="52" rx="8" class="c-mask"/>
+          <rect x="484" y="246" width="124" height="52" rx="8" class="c-security" data-animate="node" style="--step:3" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(490 252) scale(0.6875)">
             <path d="M8 2.2 13 4v3.5c0 3.1-1.8 5.4-5 6.5-3.2-1.1-5-3.4-5-6.5V4Z"/>
             <path d="m5.8 8 1.5 1.5 3-3"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="793.6" y="337" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">Código válido?</text>
-          <text data-detail="context" x="793.6" y="350.4" class="t-muted" font-size="7" text-anchor="middle">CST, cClassTrib, NCM</text>
+          <text data-node-label="" data-detail-anchor="" x="546" y="277.2" class="t-primary" font-size="10.1" font-weight="600" text-anchor="middle">Optante do Simples?</text>
+          <text data-detail="context" x="546" y="290.2" class="t-muted" font-size="6.6" text-anchor="middle">ME ou EPP no Simples Nacional</text>
         </g>
 
-        <g id="node-a3x" data-node-id="a3x" data-node-label="Recusado" tabindex="0" role="button" aria-label="Focus Recusado, código fora da lista, 1. Regime e data" aria-pressed="false" data-node-kind="external" data-node-sublabel="código fora da lista" data-node-context="1. Regime e data">
-          <title>Recusado · código fora da lista · 1. Regime e data</title>
-          <rect x="747.6" y="416" width="92" height="52" rx="8" class="c-mask"/>
-          <rect x="747.6" y="416" width="92" height="52" rx="8" class="c-external" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(753.6 422) scale(0.6875)">
+<a class="archify-drilldown-link" data-archify-drilldown="1" href="regular.html" aria-label="Fluxo do regime regular">
+                <g id="node-r2" data-node-id="r2" data-node-label="Fluxo do regime regular" tabindex="0" role="button" aria-label="Focus Fluxo do regime regular, Lucro Real ou Presumido, Data e regime" aria-pressed="false" data-node-kind="external" data-node-sublabel="Lucro Real ou Presumido" data-node-context="Data e regime" data-node-drilldowns="[{&quot;href&quot;:&quot;regular.html&quot;,&quot;label&quot;:&quot;Fluxo do regime regular&quot;}]">
+          <title>Fluxo do regime regular · Lucro Real ou Presumido · Data e regime</title>
+          <rect x="646" y="246" width="152" height="52" rx="8" class="c-mask"/>
+          <rect x="646" y="246" width="152" height="52" rx="8" class="c-external" data-animate="node" style="--step:4" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(652 252) scale(0.6875)">
             <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
             <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="793.6" y="437" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Recusado</text>
-          <text data-detail="context" x="793.6" y="454" class="t-muted" font-size="7" text-anchor="middle">código fora da lista</text>
-        </g>
-
-        <g id="node-a4" data-node-id="a4" data-node-label="Decisão registrada?" tabindex="0" role="button" aria-label="Focus Decisão registrada?, judicial ou administrativa, 2. Decisão e evento" aria-pressed="false" data-node-kind="security" data-node-sublabel="judicial ou administrativa" data-node-context="2. Decisão e evento">
-          <title>Decisão registrada? · judicial ou administrativa · 2. Decisão e evento</title>
-          <rect x="56" y="746" width="124" height="52" rx="8" class="c-mask"/>
-          <rect x="56" y="746" width="124" height="52" rx="8" class="c-security" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(62 752) scale(0.6875)">
-            <path d="M8 2.2 13 4v3.5c0 3.1-1.8 5.4-5 6.5-3.2-1.1-5-3.4-5-6.5V4Z"/>
-            <path d="m5.8 8 1.5 1.5 3-3"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="118" y="777.2" class="t-primary" font-size="10.1" font-weight="600" text-anchor="middle">Decisão registrada?</text>
-          <text data-detail="context" x="118" y="791.2" class="t-muted" font-size="7.4" text-anchor="middle">judicial ou administrativa</text>
-        </g>
-
-        <g id="node-a4x" data-node-id="a4x" data-node-label="Usa a decisão" tabindex="0" role="button" aria-label="Focus Usa a decisão, identifica no resultado, 2. Decisão e evento" aria-pressed="false" data-node-kind="backend" data-node-sublabel="identifica no resultado" data-node-context="2. Decisão e evento">
-          <title>Usa a decisão · identifica no resultado · 2. Decisão e evento</title>
-          <rect x="68" y="856" width="100" height="52" rx="8" class="c-mask"/>
-          <rect x="68" y="856" width="100" height="52" rx="8" class="c-backend" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(74 862) scale(0.6875)">
-            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="118" y="888.2" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Usa a decisão</text>
-          <text data-detail="context" x="118" y="901.5" class="t-muted" font-size="6.6" text-anchor="middle">identifica no resultado</text>
-        </g>
-
-        <g id="node-e1" data-node-id="e1" data-node-label="Venda ou saída?" tabindex="0" role="button" aria-label="Focus Venda ou saída?, bem, serviço, locação…, 2. Decisão e evento" aria-pressed="false" data-node-kind="security" data-node-sublabel="bem, serviço, locação…" data-node-context="2. Decisão e evento">
-          <title>Venda ou saída? · bem, serviço, locação… · 2. Decisão e evento</title>
-          <rect x="237.60000000000002" y="746" width="96" height="52" rx="8" class="c-mask"/>
-          <rect x="237.60000000000002" y="746" width="96" height="52" rx="8" class="c-security" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(243.60000000000002 752) scale(0.6875)">
-            <path d="M8 2.2 13 4v3.5c0 3.1-1.8 5.4-5 6.5-3.2-1.1-5-3.4-5-6.5V4Z"/>
-            <path d="m5.8 8 1.5 1.5 3-3"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="285.6" y="776.7" class="t-primary" font-size="9.7" font-weight="600" text-anchor="middle">Venda ou saída?</text>
-          <text data-detail="context" x="285.6" y="789.6" class="t-muted" font-size="6.6" text-anchor="middle">bem, serviço, locação…</text>
-        </g>
-
-        <g id="node-e2" data-node-id="e2" data-node-label="Compra recebida?" tabindex="0" role="button" aria-label="Focus Compra recebida?, Location é adquirente, 2. Decisão e evento" aria-pressed="false" data-node-kind="security" data-node-sublabel="Location é adquirente" data-node-context="2. Decisão e evento">
-          <title>Compra recebida? · Location é adquirente · 2. Decisão e evento</title>
-          <rect x="419.6" y="746" width="104" height="52" rx="8" class="c-mask"/>
-          <rect x="419.6" y="746" width="104" height="52" rx="8" class="c-security" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(425.6 752) scale(0.6875)">
-            <path d="M8 2.2 13 4v3.5c0 3.1-1.8 5.4-5 6.5-3.2-1.1-5-3.4-5-6.5V4Z"/>
-            <path d="m5.8 8 1.5 1.5 3-3"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="471.6" y="777" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">Compra recebida?</text>
-          <text data-detail="context" x="471.6" y="791.2" class="t-muted" font-size="7.6" text-anchor="middle">Location é adquirente</text>
-        </g>
-
-<a class="archify-drilldown-link" data-archify-drilldown="1" href="purchase-credits.html" aria-label="Créditos da compra">
-                <g id="node-e2x" data-node-id="e2x" data-node-label="Créditos da compra" tabindex="0" role="button" aria-label="Focus Créditos da compra, e retenções, 2. Decisão e evento" aria-pressed="false" data-node-kind="external" data-node-sublabel="e retenções" data-node-context="2. Decisão e evento" data-node-drilldowns="[{&quot;href&quot;:&quot;purchase-credits.html&quot;,&quot;label&quot;:&quot;Créditos da compra&quot;}]">
-          <title>Créditos da compra · e retenções · 2. Decisão e evento</title>
-          <rect x="411.6" y="856" width="120" height="52" rx="8" class="c-mask"/>
-          <rect x="411.6" y="856" width="120" height="52" rx="8" class="c-external" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(417.6 862) scale(0.6875)">
-            <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
-            <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="471.6" y="887.4" class="t-primary" font-size="10.3" font-weight="600" text-anchor="middle">Créditos da compra</text>
-          <text data-detail="context" x="471.6" y="902.1" class="t-muted" font-size="8" text-anchor="middle">e retenções</text>
-          <g class="archify-drilldown-mark" data-detail="fine" transform="translate(520.6 897)" aria-hidden="true">
+          <text data-node-label="" data-detail-anchor="" x="722" y="277.5" class="t-primary" font-size="10.4" font-weight="600" text-anchor="middle">Fluxo do regime regular</text>
+          <text data-detail="context" x="722" y="292.3" class="t-muted" font-size="8" text-anchor="middle">Lucro Real ou Presumido</text>
+          <g class="archify-drilldown-mark" data-detail="fine" transform="translate(787 287)" aria-hidden="true">
           <circle r="6" class="archify-drilldown-mark-disc"/>
           <path d="M-1.8 -1.6 L2.4 0 L-1.8 1.6" fill="none" class="archify-drilldown-mark-arrow"/>
         </g>
         </g>
         </a>
-
-        <g id="node-e3" data-node-id="e3" data-node-label="Evento posterior?" tabindex="0" role="button" aria-label="Focus Evento posterior?, devolução, perda, correção, 2. Decisão e evento" aria-pressed="false" data-node-kind="security" data-node-sublabel="devolução, perda, correção" data-node-context="2. Decisão e evento">
-          <title>Evento posterior? · devolução, perda, correção · 2. Decisão e evento</title>
-          <rect x="595.6" y="746" width="112" height="52" rx="8" class="c-mask"/>
-          <rect x="595.6" y="746" width="112" height="52" rx="8" class="c-security" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(601.6 752) scale(0.6875)">
-            <path d="M8 2.2 13 4v3.5c0 3.1-1.8 5.4-5 6.5-3.2-1.1-5-3.4-5-6.5V4Z"/>
-            <path d="m5.8 8 1.5 1.5 3-3"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="651.6" y="777.2" class="t-primary" font-size="10.1" font-weight="600" text-anchor="middle">Evento posterior?</text>
-          <text data-detail="context" x="651.6" y="790.2" class="t-muted" font-size="6.6" text-anchor="middle">devolução, perda, correção</text>
-        </g>
-
-<a class="archify-drilldown-link" data-archify-drilldown="1" href="later-events.html" aria-label="Eventos posteriores">
-                <g id="node-e3x" data-node-id="e3x" data-node-label="Ajustes" tabindex="0" role="button" aria-label="Focus Ajustes, da operação original, 2. Decisão e evento" aria-pressed="false" data-node-kind="external" data-node-sublabel="da operação original" data-node-context="2. Decisão e evento" data-node-drilldowns="[{&quot;href&quot;:&quot;later-events.html&quot;,&quot;label&quot;:&quot;Eventos posteriores&quot;}]">
-          <title>Ajustes · da operação original · 2. Decisão e evento</title>
-          <rect x="605.6" y="856" width="92" height="52" rx="8" class="c-mask"/>
-          <rect x="605.6" y="856" width="92" height="52" rx="8" class="c-external" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(611.6 862) scale(0.6875)">
-            <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
-            <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="651.6" y="877" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Ajustes</text>
-          <text data-detail="context" x="651.6" y="894" class="t-muted" font-size="7" text-anchor="middle">da operação original</text>
-          <g class="archify-drilldown-mark" data-detail="fine" transform="translate(686.6 897)" aria-hidden="true">
-          <circle r="6" class="archify-drilldown-mark-disc"/>
-          <path d="M-1.8 -1.6 L2.4 0 L-1.8 1.6" fill="none" class="archify-drilldown-mark-arrow"/>
-        </g>
-        </g>
-        </a>
-
-        <g id="node-e4" data-node-id="e4" data-node-label="Fim do período?" tabindex="0" role="button" aria-label="Focus Fim do período?, mês ou ano, 2. Decisão e evento" aria-pressed="false" data-node-kind="security" data-node-sublabel="mês ou ano" data-node-context="2. Decisão e evento">
-          <title>Fim do período? · mês ou ano · 2. Decisão e evento</title>
-          <rect x="745.6" y="746" width="96" height="52" rx="8" class="c-mask"/>
-          <rect x="745.6" y="746" width="96" height="52" rx="8" class="c-security" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(751.6 752) scale(0.6875)">
-            <path d="M8 2.2 13 4v3.5c0 3.1-1.8 5.4-5 6.5-3.2-1.1-5-3.4-5-6.5V4Z"/>
-            <path d="m5.8 8 1.5 1.5 3-3"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="793.6" y="776.7" class="t-primary" font-size="9.7" font-weight="600" text-anchor="middle">Fim do período?</text>
-          <text data-detail="context" x="793.6" y="791.3" class="t-muted" font-size="8" text-anchor="middle">mês ou ano</text>
-        </g>
-
-        <g id="node-e4x" data-node-id="e4x" data-node-label="Nada a calcular" tabindex="0" role="button" aria-label="Focus Nada a calcular, outro evento, 2. Decisão e evento" aria-pressed="false" data-node-kind="external" data-node-sublabel="outro evento" data-node-context="2. Decisão e evento">
-          <title>Nada a calcular · outro evento · 2. Decisão e evento</title>
-          <rect x="745.6" y="856" width="96" height="52" rx="8" class="c-mask"/>
-          <rect x="745.6" y="856" width="96" height="52" rx="8" class="c-external" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(751.6 862) scale(0.6875)">
-            <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
-            <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="793.6" y="886.7" class="t-primary" font-size="9.7" font-weight="600" text-anchor="middle">Nada a calcular</text>
-          <text data-detail="context" x="793.6" y="901.3" class="t-muted" font-size="8" text-anchor="middle">outro evento</text>
-        </g>
-
-        <g id="node-p1" data-node-id="p1" data-node-label="Consolidado completo?" tabindex="0" role="button" aria-label="Focus Consolidado completo?, todas as Locations, 3. Fechamento do período" aria-pressed="false" data-node-kind="security" data-node-sublabel="todas as Locations" data-node-context="3. Fechamento do período">
-          <title>Consolidado completo? · todas as Locations · 3. Fechamento do período</title>
-          <rect x="48" y="1076" width="140" height="52" rx="8" class="c-mask"/>
-          <rect x="48" y="1076" width="140" height="52" rx="8" class="c-security" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(54 1082) scale(0.6875)">
-            <path d="M8 2.2 13 4v3.5c0 3.1-1.8 5.4-5 6.5-3.2-1.1-5-3.4-5-6.5V4Z"/>
-            <path d="m5.8 8 1.5 1.5 3-3"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="118" y="1107.5" class="t-primary" font-size="10.4" font-weight="600" text-anchor="middle">Consolidado completo?</text>
-          <text data-detail="context" x="118" y="1122.3" class="t-muted" font-size="8" text-anchor="middle">todas as Locations</text>
-        </g>
-
-        <g id="node-p1x" data-node-id="p1x" data-node-label="Recusado" tabindex="0" role="button" aria-label="Focus Recusado, nomeia Locations faltantes, 3. Fechamento do período" aria-pressed="false" data-node-kind="external" data-node-sublabel="nomeia Locations faltantes" data-node-context="3. Fechamento do período">
-          <title>Recusado · nomeia Locations faltantes · 3. Fechamento do período</title>
-          <rect x="50" y="1186" width="136" height="52" rx="8" class="c-mask"/>
-          <rect x="50" y="1186" width="136" height="52" rx="8" class="c-external" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(56 1192) scale(0.6875)">
-            <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
-            <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="118" y="1207" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Recusado</text>
-          <text data-detail="context" x="118" y="1224" class="t-muted" font-size="8" text-anchor="middle">nomeia Locations faltantes</text>
-        </g>
-
-<a class="archify-drilldown-link" data-archify-drilldown="1" href="settlement.html" aria-label="Apuração do período">
-                <g id="node-p2" data-node-id="p2" data-node-label="Apuração" tabindex="0" role="button" aria-label="Focus Apuração, CBS, IBS, ICMS, ISS, 3. Fechamento do período" aria-pressed="false" data-node-kind="backend" data-node-sublabel="CBS, IBS, ICMS, ISS" data-node-context="3. Fechamento do período" data-node-drilldowns="[{&quot;href&quot;:&quot;settlement.html&quot;,&quot;label&quot;:&quot;Apuração do período&quot;}]">
-          <title>Apuração · CBS, IBS, ICMS, ISS · 3. Fechamento do período</title>
-          <rect x="239.60000000000002" y="1076" width="92" height="52" rx="8" class="c-mask"/>
-          <rect x="239.60000000000002" y="1076" width="92" height="52" rx="8" class="c-backend" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(245.60000000000002 1082) scale(0.6875)">
-            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="285.6" y="1097" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Apuração</text>
-          <text data-detail="context" x="285.6" y="1114" class="t-muted" font-size="7.3" text-anchor="middle">CBS, IBS, ICMS, ISS</text>
-          <g class="archify-drilldown-mark" data-detail="fine" transform="translate(320.6 1117)" aria-hidden="true">
-          <circle r="6" class="archify-drilldown-mark-disc"/>
-          <path d="M-1.8 -1.6 L2.4 0 L-1.8 1.6" fill="none" class="archify-drilldown-mark-arrow"/>
-        </g>
-        </g>
-        </a>
-
-<a class="archify-drilldown-link" data-archify-drilldown="1" href="income-payroll.html" aria-label="Renda e folha">
-                <g id="node-p3" data-node-id="p3" data-node-label="Renda e folha" tabindex="0" role="button" aria-label="Focus Renda e folha, IRPJ, CSLL, INSS, FGTS, 3. Fechamento do período" aria-pressed="false" data-node-kind="backend" data-node-sublabel="IRPJ, CSLL, INSS, FGTS" data-node-context="3. Fechamento do período" data-node-drilldowns="[{&quot;href&quot;:&quot;income-payroll.html&quot;,&quot;label&quot;:&quot;Renda e folha&quot;}]">
-          <title>Renda e folha · IRPJ, CSLL, INSS, FGTS · 3. Fechamento do período</title>
-          <rect x="423.6" y="1076" width="96" height="52" rx="8" class="c-mask"/>
-          <rect x="423.6" y="1076" width="96" height="52" rx="8" class="c-backend" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(429.6 1082) scale(0.6875)">
-            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="471.6" y="1108.2" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Renda e folha</text>
-          <text data-detail="context" x="471.6" y="1121.5" class="t-muted" font-size="6.6" text-anchor="middle">IRPJ, CSLL, INSS, FGTS</text>
-          <g class="archify-drilldown-mark" data-detail="fine" transform="translate(508.6 1117)" aria-hidden="true">
-          <circle r="6" class="archify-drilldown-mark-disc"/>
-          <path d="M-1.8 -1.6 L2.4 0 L-1.8 1.6" fill="none" class="archify-drilldown-mark-arrow"/>
-        </g>
-        </g>
-        </a>
-
-        <g id="node-p4" data-node-id="p4" data-node-label="Primeiro de 2027?" tabindex="0" role="button" aria-label="Focus Primeiro de 2027?, saldos de 2026, 3. Fechamento do período" aria-pressed="false" data-node-kind="security" data-node-sublabel="saldos de 2026" data-node-context="3. Fechamento do período">
-          <title>Primeiro de 2027? · saldos de 2026 · 3. Fechamento do período</title>
-          <rect x="595.6" y="1076" width="112" height="52" rx="8" class="c-mask"/>
-          <rect x="595.6" y="1076" width="112" height="52" rx="8" class="c-security" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(601.6 1082) scale(0.6875)">
-            <path d="M8 2.2 13 4v3.5c0 3.1-1.8 5.4-5 6.5-3.2-1.1-5-3.4-5-6.5V4Z"/>
-            <path d="m5.8 8 1.5 1.5 3-3"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="651.6" y="1107.2" class="t-primary" font-size="10.1" font-weight="600" text-anchor="middle">Primeiro de 2027?</text>
-          <text data-detail="context" x="651.6" y="1121.9" class="t-muted" font-size="8" text-anchor="middle">saldos de 2026</text>
-        </g>
-
-<a class="archify-drilldown-link" data-archify-drilldown="1" href="pis-cofins-credits.html" aria-label="Créditos de PIS/Cofins">
-                <g id="node-p4x" data-node-id="p4x" data-node-label="Créditos de PIS/Cofins" tabindex="0" role="button" aria-label="Focus Créditos de PIS/Cofins, compensa CBS, 3. Fechamento do período" aria-pressed="false" data-node-kind="backend" data-node-sublabel="compensa CBS" data-node-context="3. Fechamento do período" data-node-drilldowns="[{&quot;href&quot;:&quot;pis-cofins-credits.html&quot;,&quot;label&quot;:&quot;Créditos de PIS/Cofins&quot;}]">
-          <title>Créditos de PIS/Cofins · compensa CBS · 3. Fechamento do período</title>
-          <rect x="579.6" y="1186" width="144" height="52" rx="8" class="c-mask"/>
-          <rect x="579.6" y="1186" width="144" height="52" rx="8" class="c-backend" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(585.6 1192) scale(0.6875)">
-            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="651.6" y="1217.4" class="t-primary" font-size="10.3" font-weight="600" text-anchor="middle">Créditos de PIS/Cofins</text>
-          <text data-detail="context" x="651.6" y="1232.1" class="t-muted" font-size="8" text-anchor="middle">compensa CBS</text>
-          <g class="archify-drilldown-mark" data-detail="fine" transform="translate(712.6 1227)" aria-hidden="true">
-          <circle r="6" class="archify-drilldown-mark-disc"/>
-          <path d="M-1.8 -1.6 L2.4 0 L-1.8 1.6" fill="none" class="archify-drilldown-mark-arrow"/>
-        </g>
-        </g>
-        </a>
-
-        <g id="node-p5" data-node-id="p5" data-node-label="Fim de 2032?" tabindex="0" role="button" aria-label="Focus Fim de 2032?, saldos de ICMS, 3. Fechamento do período" aria-pressed="false" data-node-kind="security" data-node-sublabel="saldos de ICMS" data-node-context="3. Fechamento do período">
-          <title>Fim de 2032? · saldos de ICMS · 3. Fechamento do período</title>
-          <rect x="747.6" y="1076" width="92" height="52" rx="8" class="c-mask"/>
-          <rect x="747.6" y="1076" width="92" height="52" rx="8" class="c-security" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(753.6 1082) scale(0.6875)">
-            <path d="M8 2.2 13 4v3.5c0 3.1-1.8 5.4-5 6.5-3.2-1.1-5-3.4-5-6.5V4Z"/>
-            <path d="m5.8 8 1.5 1.5 3-3"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="793.6" y="1108.2" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Fim de 2032?</text>
-          <text data-detail="context" x="793.6" y="1123.1" class="t-muted" font-size="8" text-anchor="middle">saldos de ICMS</text>
-        </g>
-
-<a class="archify-drilldown-link" data-archify-drilldown="1" href="icms-end.html" aria-label="Fim do ICMS">
-                <g id="node-p5x" data-node-id="p5x" data-node-label="Saldos para o IBS" tabindex="0" role="button" aria-label="Focus Saldos para o IBS, em parcelas, 3. Fechamento do período" aria-pressed="false" data-node-kind="backend" data-node-sublabel="em parcelas" data-node-context="3. Fechamento do período" data-node-drilldowns="[{&quot;href&quot;:&quot;icms-end.html&quot;,&quot;label&quot;:&quot;Fim do ICMS&quot;}]">
-          <title>Saldos para o IBS · em parcelas · 3. Fechamento do período</title>
-          <rect x="737.6" y="966" width="112" height="52" rx="8" class="c-mask"/>
-          <rect x="737.6" y="966" width="112" height="52" rx="8" class="c-backend" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(743.6 972) scale(0.6875)">
-            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="793.6" y="997.2" class="t-primary" font-size="10.1" font-weight="600" text-anchor="middle">Saldos para o IBS</text>
-          <text data-detail="context" x="793.6" y="1011.9" class="t-muted" font-size="8" text-anchor="middle">em parcelas</text>
-          <g class="archify-drilldown-mark" data-detail="fine" transform="translate(838.6 1007)" aria-hidden="true">
-          <circle r="6" class="archify-drilldown-mark-disc"/>
-          <path d="M-1.8 -1.6 L2.4 0 L-1.8 1.6" fill="none" class="archify-drilldown-mark-arrow"/>
-        </g>
-        </g>
-        </a>
-
-        <g id="node-p6" data-node-id="p6" data-node-label="Guias a pagar" tabindex="0" role="button" aria-label="Focus Guias a pagar, ou saldo a recuperar, 3. Fechamento do período" aria-pressed="false" data-node-kind="database" data-node-sublabel="ou saldo a recuperar" data-node-context="3. Fechamento do período">
-          <title>Guias a pagar · ou saldo a recuperar · 3. Fechamento do período</title>
-          <rect x="877.6" y="1076" width="92" height="52" rx="8" class="c-mask"/>
-          <rect x="877.6" y="1076" width="92" height="52" rx="8" class="c-database" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(883.6 1082) scale(0.6875)">
-            <ellipse cx="8" cy="4" rx="5" ry="2"/>
-            <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="923.6" y="1107.9" class="t-primary" font-size="10.7" font-weight="600" text-anchor="middle">Guias a pagar</text>
-          <text data-detail="context" x="923.6" y="1121.6" class="t-muted" font-size="7" text-anchor="middle">ou saldo a recuperar</text>
-        </g>
-
-        <g id="node-v1" data-node-id="v1" data-node-label="Regime do passo 1" tabindex="0" role="button" aria-label="Focus Regime do passo 1, já respondido, 4. Regime e tipo da venda" aria-pressed="false" data-node-kind="database" data-node-sublabel="já respondido" data-node-context="4. Regime e tipo da venda">
-          <title>Regime do passo 1 · já respondido · 4. Regime e tipo da venda</title>
-          <rect x="62" y="1406" width="112" height="52" rx="8" class="c-mask"/>
-          <rect x="62" y="1406" width="112" height="52" rx="8" class="c-database" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(68 1412) scale(0.6875)">
-            <ellipse cx="8" cy="4" rx="5" ry="2"/>
-            <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="118" y="1437.2" class="t-primary" font-size="10.1" font-weight="600" text-anchor="middle">Regime do passo 1</text>
-          <text data-detail="context" x="118" y="1451.9" class="t-muted" font-size="8" text-anchor="middle">já respondido</text>
-        </g>
-
-<a class="archify-drilldown-link" data-archify-drilldown="1" href="mei.html" aria-label="MEI">
-                <g id="node-v1m" data-node-id="v1m" data-node-label="Fluxo MEI" tabindex="0" role="button" aria-label="Focus Fluxo MEI, valor fixo mensal, 4. Regime e tipo da venda" aria-pressed="false" data-node-kind="external" data-node-sublabel="valor fixo mensal" data-node-context="4. Regime e tipo da venda" data-node-drilldowns="[{&quot;href&quot;:&quot;mei.html&quot;,&quot;label&quot;:&quot;MEI&quot;}]">
-          <title>Fluxo MEI · valor fixo mensal · 4. Regime e tipo da venda</title>
-          <rect x="72" y="1516" width="92" height="52" rx="8" class="c-mask"/>
-          <rect x="72" y="1516" width="92" height="52" rx="8" class="c-external" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(78 1522) scale(0.6875)">
-            <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
-            <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="120.7" y="1537" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Fluxo MEI</text>
-          <text data-detail="context" x="118" y="1554" class="t-muted" font-size="8" text-anchor="middle">valor fixo mensal</text>
-          <g class="archify-drilldown-mark" data-detail="fine" transform="translate(153 1557)" aria-hidden="true">
-          <circle r="6" class="archify-drilldown-mark-disc"/>
-          <path d="M-1.8 -1.6 L2.4 0 L-1.8 1.6" fill="none" class="archify-drilldown-mark-arrow"/>
-        </g>
-        </g>
-        </a>
-
-<a class="archify-drilldown-link" data-archify-drilldown="1" href="simples.html" aria-label="Simples Nacional">
-                <g id="node-v1s" data-node-id="v1s" data-node-label="Fluxo Simples" tabindex="0" role="button" aria-label="Focus Fluxo Simples, DAS e o que fica fora, 4. Regime e tipo da venda" aria-pressed="false" data-node-kind="external" data-node-sublabel="DAS e o que fica fora" data-node-context="4. Regime e tipo da venda" data-node-drilldowns="[{&quot;href&quot;:&quot;simples.html&quot;,&quot;label&quot;:&quot;Simples Nacional&quot;}]">
-          <title>Fluxo Simples · DAS e o que fica fora · 4. Regime e tipo da venda</title>
-          <rect x="72" y="1296" width="92" height="52" rx="8" class="c-mask"/>
-          <rect x="72" y="1296" width="92" height="52" rx="8" class="c-external" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(78 1302) scale(0.6875)">
-            <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
-            <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="118" y="1327.9" class="t-primary" font-size="10.7" font-weight="600" text-anchor="middle">Fluxo Simples</text>
-          <text data-detail="context" x="118" y="1341.1" class="t-muted" font-size="6.6" text-anchor="middle">DAS e o que fica fora</text>
-          <g class="archify-drilldown-mark" data-detail="fine" transform="translate(153 1337)" aria-hidden="true">
-          <circle r="6" class="archify-drilldown-mark-disc"/>
-          <path d="M-1.8 -1.6 L2.4 0 L-1.8 1.6" fill="none" class="archify-drilldown-mark-arrow"/>
-        </g>
-        </g>
-        </a>
-
-        <g id="node-v2" data-node-id="v2" data-node-label="Regime específico?" tabindex="0" role="button" aria-label="Focus Regime específico?, financeiro, imóvel, ZFM…, 4. Regime e tipo da venda" aria-pressed="false" data-node-kind="security" data-node-sublabel="financeiro, imóvel, ZFM…" data-node-context="4. Regime e tipo da venda">
-          <title>Regime específico? · financeiro, imóvel, ZFM… · 4. Regime e tipo da venda</title>
-          <rect x="225.60000000000002" y="1406" width="120" height="52" rx="8" class="c-mask"/>
-          <rect x="225.60000000000002" y="1406" width="120" height="52" rx="8" class="c-security" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(231.60000000000002 1412) scale(0.6875)">
-            <path d="M8 2.2 13 4v3.5c0 3.1-1.8 5.4-5 6.5-3.2-1.1-5-3.4-5-6.5V4Z"/>
-            <path d="m5.8 8 1.5 1.5 3-3"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="285.6" y="1437.4" class="t-primary" font-size="10.3" font-weight="600" text-anchor="middle">Regime específico?</text>
-          <text data-detail="context" x="285.6" y="1451.8" class="t-muted" font-size="7.7" text-anchor="middle">financeiro, imóvel, ZFM…</text>
-        </g>
-
-        <g id="node-v2x" data-node-id="v2x" data-node-label="Fluxo do regime" tabindex="0" role="button" aria-label="Focus Fluxo do regime, regras próprias, 4. Regime e tipo da venda" aria-pressed="false" data-node-kind="external" data-node-sublabel="regras próprias" data-node-context="4. Regime e tipo da venda" data-node-drilldowns="[{&quot;href&quot;:&quot;financial-services.html&quot;,&quot;label&quot;:&quot;Financeiro e saúde&quot;},{&quot;href&quot;:&quot;real-estate.html&quot;,&quot;label&quot;:&quot;Imóveis&quot;},{&quot;href&quot;:&quot;other-specific-regimes.html&quot;,&quot;label&quot;:&quot;Demais específicos&quot;},{&quot;href&quot;:&quot;zfm.html&quot;,&quot;label&quot;:&quot;ZFM e ALC&quot;}]">
-          <title>Fluxo do regime · regras próprias · 4. Regime e tipo da venda</title>
-          <rect x="237.60000000000002" y="1516" width="96" height="52" rx="8" class="c-mask"/>
-          <rect x="237.60000000000002" y="1516" width="96" height="52" rx="8" class="c-external" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(243.60000000000002 1522) scale(0.6875)">
-            <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
-            <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="285.6" y="1546.7" class="t-primary" font-size="9.7" font-weight="600" text-anchor="middle">Fluxo do regime</text>
-          <text data-detail="context" x="285.6" y="1561.3" class="t-muted" font-size="8" text-anchor="middle">regras próprias</text>
-          <g class="archify-drilldown-mark" data-detail="fine" transform="translate(322.6 1557)" aria-hidden="true">
-          <circle r="6" class="archify-drilldown-mark-disc"/>
-          <path d="M-1.8 -1.6 L2.4 0 L-1.8 1.6" fill="none" class="archify-drilldown-mark-arrow"/>
-        </g>
-        </g>
-
-        <g id="node-v3" data-node-id="v3" data-node-label="Comércio exterior?" tabindex="0" role="button" aria-label="Focus Comércio exterior?, importa ou exporta, 4. Regime e tipo da venda" aria-pressed="false" data-node-kind="security" data-node-sublabel="importa ou exporta" data-node-context="4. Regime e tipo da venda">
-          <title>Comércio exterior? · importa ou exporta · 4. Regime e tipo da venda</title>
-          <rect x="411.6" y="1406" width="120" height="52" rx="8" class="c-mask"/>
-          <rect x="411.6" y="1406" width="120" height="52" rx="8" class="c-security" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(417.6 1412) scale(0.6875)">
-            <path d="M8 2.2 13 4v3.5c0 3.1-1.8 5.4-5 6.5-3.2-1.1-5-3.4-5-6.5V4Z"/>
-            <path d="m5.8 8 1.5 1.5 3-3"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="471.6" y="1437.4" class="t-primary" font-size="10.3" font-weight="600" text-anchor="middle">Comércio exterior?</text>
-          <text data-detail="context" x="471.6" y="1452.1" class="t-muted" font-size="8" text-anchor="middle">importa ou exporta</text>
-        </g>
-
-<a class="archify-drilldown-link" data-archify-drilldown="1" href="foreign-trade.html" aria-label="Comércio exterior">
-                <g id="node-v3x" data-node-id="v3x" data-node-label="Fluxo do exterior" tabindex="0" role="button" aria-label="Focus Fluxo do exterior, todos os tributos aduaneiros, 4. Regime e tipo da venda" aria-pressed="false" data-node-kind="external" data-node-sublabel="todos os tributos aduaneiros" data-node-context="4. Regime e tipo da venda" data-node-drilldowns="[{&quot;href&quot;:&quot;foreign-trade.html&quot;,&quot;label&quot;:&quot;Comércio exterior&quot;}]">
-          <title>Fluxo do exterior · todos os tributos aduaneiros · 4. Regime e tipo da venda</title>
-          <rect x="411.6" y="1516" width="120" height="52" rx="8" class="c-mask"/>
-          <rect x="411.6" y="1516" width="120" height="52" rx="8" class="c-external" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(417.6 1522) scale(0.6875)">
-            <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
-            <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="471.6" y="1548.1" class="t-primary" font-size="10.9" font-weight="600" text-anchor="middle">Fluxo do exterior</text>
-          <text data-detail="context" x="471.6" y="1561.3" class="t-muted" font-size="6.6" text-anchor="middle">todos os tributos aduaneiros</text>
-          <g class="archify-drilldown-mark" data-detail="fine" transform="translate(520.6 1557)" aria-hidden="true">
-          <circle r="6" class="archify-drilldown-mark-disc"/>
-          <path d="M-1.8 -1.6 L2.4 0 L-1.8 1.6" fill="none" class="archify-drilldown-mark-arrow"/>
-        </g>
-        </g>
-        </a>
-
-        <g id="node-v4" data-node-id="v4" data-node-label="Ativo pelo prazo?" tabindex="0" role="button" aria-label="Focus Ativo pelo prazo?, venda de bem de capital usado, 4. Regime e tipo da venda" aria-pressed="false" data-node-kind="security" data-node-sublabel="venda de bem de capital usado" data-node-context="4. Regime e tipo da venda">
-          <title>Ativo pelo prazo? · venda de bem de capital usado · 4. Regime e tipo da venda</title>
-          <rect x="577.6" y="1406" width="148" height="52" rx="8" class="c-mask"/>
-          <rect x="577.6" y="1406" width="148" height="52" rx="8" class="c-security" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(583.6 1412) scale(0.6875)">
-            <path d="M8 2.2 13 4v3.5c0 3.1-1.8 5.4-5 6.5-3.2-1.1-5-3.4-5-6.5V4Z"/>
-            <path d="m5.8 8 1.5 1.5 3-3"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="652.7" y="1427" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Ativo pelo prazo?</text>
-          <text data-detail="context" x="651.6" y="1444" class="t-muted" font-size="8" text-anchor="middle">venda de bem de capital usado</text>
-        </g>
-
-<a class="archify-drilldown-link" data-archify-drilldown="1" href="used-capital-goods.html" aria-label="Bem de capital usado">
-                <g id="node-v4x" data-node-id="v4x" data-node-label="Fluxo do bem usado" tabindex="0" role="button" aria-label="Focus Fluxo do bem usado, redução pelo valor líquido, 4. Regime e tipo da venda" aria-pressed="false" data-node-kind="external" data-node-sublabel="redução pelo valor líquido" data-node-context="4. Regime e tipo da venda" data-node-drilldowns="[{&quot;href&quot;:&quot;used-capital-goods.html&quot;,&quot;label&quot;:&quot;Bem de capital usado&quot;}]">
-          <title>Fluxo do bem usado · redução pelo valor líquido · 4. Regime e tipo da venda</title>
-          <rect x="591.6" y="1516" width="120" height="52" rx="8" class="c-mask"/>
-          <rect x="591.6" y="1516" width="120" height="52" rx="8" class="c-external" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(597.6 1522) scale(0.6875)">
-            <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
-            <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="651.6" y="1547.4" class="t-primary" font-size="10.3" font-weight="600" text-anchor="middle">Fluxo do bem usado</text>
-          <text data-detail="context" x="651.6" y="1561.1" class="t-muted" font-size="7.1" text-anchor="middle">redução pelo valor líquido</text>
-          <g class="archify-drilldown-mark" data-detail="fine" transform="translate(700.6 1557)" aria-hidden="true">
-          <circle r="6" class="archify-drilldown-mark-disc"/>
-          <path d="M-1.8 -1.6 L2.4 0 L-1.8 1.6" fill="none" class="archify-drilldown-mark-arrow"/>
-        </g>
-        </g>
-        </a>
-
-<a class="archify-drilldown-link" data-archify-drilldown="1" href="cbs-ibs-general.html" aria-label="CBS e IBS">
-                <g id="node-b1" data-node-id="b1" data-node-label="CBS e IBS" tabindex="0" role="button" aria-label="Focus CBS e IBS, incidência, base, alíquota, 5. Tributos do item" aria-pressed="false" data-node-kind="backend" data-node-sublabel="incidência, base, alíquota" data-node-context="5. Tributos do item" data-node-drilldowns="[{&quot;href&quot;:&quot;cbs-ibs-general.html&quot;,&quot;label&quot;:&quot;CBS e IBS&quot;}]">
-          <title>CBS e IBS · incidência, base, alíquota · 5. Tributos do item</title>
-          <rect x="50" y="1736" width="136" height="52" rx="8" class="c-mask"/>
-          <rect x="50" y="1736" width="136" height="52" rx="8" class="c-backend" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(56 1742) scale(0.6875)">
-            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="118" y="1757" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">CBS e IBS</text>
-          <text data-detail="context" x="118" y="1774" class="t-muted" font-size="8" text-anchor="middle">incidência, base, alíquota</text>
-          <g class="archify-drilldown-mark" data-detail="fine" transform="translate(175 1777)" aria-hidden="true">
-          <circle r="6" class="archify-drilldown-mark-disc"/>
-          <path d="M-1.8 -1.6 L2.4 0 L-1.8 1.6" fill="none" class="archify-drilldown-mark-arrow"/>
-        </g>
-        </g>
-        </a>
-
-        <g id="node-b2" data-node-id="b2" data-node-label="Benefício na lista?" tabindex="0" role="button" aria-label="Focus Benefício na lista?, zero, 60%, 30%…, 5. Tributos do item" aria-pressed="false" data-node-kind="security" data-node-sublabel="zero, 60%, 30%…" data-node-context="5. Tributos do item">
-          <title>Benefício na lista? · zero, 60%, 30%… · 5. Tributos do item</title>
-          <rect x="223.60000000000002" y="1736" width="124" height="52" rx="8" class="c-mask"/>
-          <rect x="223.60000000000002" y="1736" width="124" height="52" rx="8" class="c-security" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(229.60000000000002 1742) scale(0.6875)">
-            <path d="M8 2.2 13 4v3.5c0 3.1-1.8 5.4-5 6.5-3.2-1.1-5-3.4-5-6.5V4Z"/>
-            <path d="m5.8 8 1.5 1.5 3-3"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="285.6" y="1767.2" class="t-primary" font-size="10.1" font-weight="600" text-anchor="middle">Benefício na lista?</text>
-          <text data-detail="context" x="285.6" y="1781.9" class="t-muted" font-size="8" text-anchor="middle">zero, 60%, 30%…</text>
-        </g>
-
-<a class="archify-drilldown-link" data-archify-drilldown="1" href="differentiated-regimes.html" aria-label="Diferenciados">
-                <g id="node-b2x" data-node-id="b2x" data-node-label="Aplica o benefício" tabindex="0" role="button" aria-label="Focus Aplica o benefício, prevalência, 5. Tributos do item" aria-pressed="false" data-node-kind="backend" data-node-sublabel="prevalência" data-node-context="5. Tributos do item" data-node-drilldowns="[{&quot;href&quot;:&quot;differentiated-regimes.html&quot;,&quot;label&quot;:&quot;Diferenciados&quot;}]">
-          <title>Aplica o benefício · prevalência · 5. Tributos do item</title>
-          <rect x="225.60000000000002" y="1846" width="120" height="52" rx="8" class="c-mask"/>
-          <rect x="225.60000000000002" y="1846" width="120" height="52" rx="8" class="c-backend" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(231.60000000000002 1852) scale(0.6875)">
-            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="285.6" y="1877.4" class="t-primary" font-size="10.3" font-weight="600" text-anchor="middle">Aplica o benefício</text>
-          <text data-detail="context" x="285.6" y="1892.1" class="t-muted" font-size="8" text-anchor="middle">prevalência</text>
-          <g class="archify-drilldown-mark" data-detail="fine" transform="translate(334.6 1887)" aria-hidden="true">
-          <circle r="6" class="archify-drilldown-mark-disc"/>
-          <path d="M-1.8 -1.6 L2.4 0 L-1.8 1.6" fill="none" class="archify-drilldown-mark-arrow"/>
-        </g>
-        </g>
-        </a>
-
-        <g id="node-b3" data-node-id="b3" data-node-label="Bem do IS?" tabindex="0" role="button" aria-label="Focus Bem do IS?, veículos, fumo, bebidas, minérios…, 5. Tributos do item" aria-pressed="false" data-node-kind="security" data-node-sublabel="veículos, fumo, bebidas, minérios…" data-node-context="5. Tributos do item">
-          <title>Bem do IS? · veículos, fumo, bebidas, minérios… · 5. Tributos do item</title>
-          <rect x="385.6" y="1736" width="172" height="52" rx="8" class="c-mask"/>
-          <rect x="385.6" y="1736" width="172" height="52" rx="8" class="c-security" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(391.6 1742) scale(0.6875)">
-            <path d="M8 2.2 13 4v3.5c0 3.1-1.8 5.4-5 6.5-3.2-1.1-5-3.4-5-6.5V4Z"/>
-            <path d="m5.8 8 1.5 1.5 3-3"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="471.6" y="1757" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Bem do IS?</text>
-          <text data-detail="context" x="471.6" y="1774" class="t-muted" font-size="8" text-anchor="middle">veículos, fumo, bebidas, minérios…</text>
-        </g>
-
-<a class="archify-drilldown-link" data-archify-drilldown="1" href="is.html" aria-label="Imposto Seletivo">
-                <g id="node-b3x" data-node-id="b3x" data-node-label="Calcula IS" tabindex="0" role="button" aria-label="Focus Calcula IS, uma vez só, 5. Tributos do item" aria-pressed="false" data-node-kind="backend" data-node-sublabel="uma vez só" data-node-context="5. Tributos do item" data-node-drilldowns="[{&quot;href&quot;:&quot;is.html&quot;,&quot;label&quot;:&quot;Imposto Seletivo&quot;}]">
-          <title>Calcula IS · uma vez só · 5. Tributos do item</title>
-          <rect x="425.6" y="1626" width="92" height="52" rx="8" class="c-mask"/>
-          <rect x="425.6" y="1626" width="92" height="52" rx="8" class="c-backend" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(431.6 1632) scale(0.6875)">
-            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="477.6" y="1647" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Calcula IS</text>
-          <text data-detail="context" x="471.6" y="1664" class="t-muted" font-size="8" text-anchor="middle">uma vez só</text>
-          <g class="archify-drilldown-mark" data-detail="fine" transform="translate(506.6 1667)" aria-hidden="true">
-          <circle r="6" class="archify-drilldown-mark-disc"/>
-          <path d="M-1.8 -1.6 L2.4 0 L-1.8 1.6" fill="none" class="archify-drilldown-mark-arrow"/>
-        </g>
-        </g>
-        </a>
-
-        <g id="node-b4" data-node-id="b4" data-node-label="Serviço da lista?" tabindex="0" role="button" aria-label="Focus Serviço da lista?, LC 116, 5. Tributos do item" aria-pressed="false" data-node-kind="security" data-node-sublabel="LC 116" data-node-context="5. Tributos do item">
-          <title>Serviço da lista? · LC 116 · 5. Tributos do item</title>
-          <rect x="595.6" y="1736" width="112" height="52" rx="8" class="c-mask"/>
-          <rect x="595.6" y="1736" width="112" height="52" rx="8" class="c-security" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(601.6 1742) scale(0.6875)">
-            <path d="M8 2.2 13 4v3.5c0 3.1-1.8 5.4-5 6.5-3.2-1.1-5-3.4-5-6.5V4Z"/>
-            <path d="m5.8 8 1.5 1.5 3-3"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="651.6" y="1767.2" class="t-primary" font-size="10.1" font-weight="600" text-anchor="middle">Serviço da lista?</text>
-          <text data-detail="context" x="651.6" y="1781.9" class="t-muted" font-size="8" text-anchor="middle">LC 116</text>
-        </g>
-
-<a class="archify-drilldown-link" data-archify-drilldown="1" href="iss.html" aria-label="ISS">
-                <g id="node-b4s" data-node-id="b4s" data-node-label="ISS até 2032" tabindex="0" role="button" aria-label="Focus ISS até 2032, convive com IBS, 5. Tributos do item" aria-pressed="false" data-node-kind="backend" data-node-sublabel="convive com IBS" data-node-context="5. Tributos do item" data-node-drilldowns="[{&quot;href&quot;:&quot;iss.html&quot;,&quot;label&quot;:&quot;ISS&quot;}]">
-          <title>ISS até 2032 · convive com IBS · 5. Tributos do item</title>
-          <rect x="605.6" y="1846" width="92" height="52" rx="8" class="c-mask"/>
-          <rect x="605.6" y="1846" width="92" height="52" rx="8" class="c-backend" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(611.6 1852) scale(0.6875)">
-            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="651.6" y="1878.2" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">ISS até 2032</text>
-          <text data-detail="context" x="651.6" y="1893.1" class="t-muted" font-size="8" text-anchor="middle">convive com IBS</text>
-          <g class="archify-drilldown-mark" data-detail="fine" transform="translate(686.6 1887)" aria-hidden="true">
-          <circle r="6" class="archify-drilldown-mark-disc"/>
-          <path d="M-1.8 -1.6 L2.4 0 L-1.8 1.6" fill="none" class="archify-drilldown-mark-arrow"/>
-        </g>
-        </g>
-        </a>
-
-<a class="archify-drilldown-link" data-archify-drilldown="1" href="icms.html" aria-label="ICMS">
-                <g id="node-b4i" data-node-id="b4i" data-node-label="ICMS até 2032" tabindex="0" role="button" aria-label="Focus ICMS até 2032, convive com IBS, 5. Tributos do item" aria-pressed="false" data-node-kind="backend" data-node-sublabel="convive com IBS" data-node-context="5. Tributos do item" data-node-drilldowns="[{&quot;href&quot;:&quot;icms.html&quot;,&quot;label&quot;:&quot;ICMS&quot;}]">
-          <title>ICMS até 2032 · convive com IBS · 5. Tributos do item</title>
-          <rect x="747.6" y="1736" width="92" height="52" rx="8" class="c-mask"/>
-          <rect x="747.6" y="1736" width="92" height="52" rx="8" class="c-backend" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(753.6 1742) scale(0.6875)">
-            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="793.6" y="1767.9" class="t-primary" font-size="10.7" font-weight="600" text-anchor="middle">ICMS até 2032</text>
-          <text data-detail="context" x="793.6" y="1782.8" class="t-muted" font-size="8" text-anchor="middle">convive com IBS</text>
-          <g class="archify-drilldown-mark" data-detail="fine" transform="translate(828.6 1777)" aria-hidden="true">
-          <circle r="6" class="archify-drilldown-mark-disc"/>
-          <path d="M-1.8 -1.6 L2.4 0 L-1.8 1.6" fill="none" class="archify-drilldown-mark-arrow"/>
-        </g>
-        </g>
-        </a>
-
-        <g id="node-b5" data-node-id="b5" data-node-label="Industrializado?" tabindex="0" role="button" aria-label="Focus Industrializado?, IPI mantido, 5. Tributos do item" aria-pressed="false" data-node-kind="security" data-node-sublabel="IPI mantido" data-node-context="5. Tributos do item">
-          <title>Industrializado? · IPI mantido · 5. Tributos do item</title>
-          <rect x="871.6" y="1736" width="104" height="52" rx="8" class="c-mask"/>
-          <rect x="871.6" y="1736" width="104" height="52" rx="8" class="c-security" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(877.6 1742) scale(0.6875)">
-            <path d="M8 2.2 13 4v3.5c0 3.1-1.8 5.4-5 6.5-3.2-1.1-5-3.4-5-6.5V4Z"/>
-            <path d="m5.8 8 1.5 1.5 3-3"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="923.6" y="1767" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">Industrializado?</text>
-          <text data-detail="context" x="923.6" y="1781.6" class="t-muted" font-size="8" text-anchor="middle">IPI mantido</text>
-        </g>
-
-<a class="archify-drilldown-link" data-archify-drilldown="1" href="ipi.html" aria-label="IPI">
-                <g id="node-b5x" data-node-id="b5x" data-node-label="Calcula IPI" tabindex="0" role="button" aria-label="Focus Calcula IPI, ou zero com TIPI, 5. Tributos do item" aria-pressed="false" data-node-kind="backend" data-node-sublabel="ou zero com TIPI" data-node-context="5. Tributos do item" data-node-drilldowns="[{&quot;href&quot;:&quot;ipi.html&quot;,&quot;label&quot;:&quot;IPI&quot;}]">
-          <title>Calcula IPI · ou zero com TIPI · 5. Tributos do item</title>
-          <rect x="877.6" y="1626" width="92" height="52" rx="8" class="c-mask"/>
-          <rect x="877.6" y="1626" width="92" height="52" rx="8" class="c-backend" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(883.6 1632) scale(0.6875)">
-            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="923.6" y="1658.2" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Calcula IPI</text>
-          <text data-detail="context" x="923.6" y="1673.1" class="t-muted" font-size="8" text-anchor="middle">ou zero com TIPI</text>
-          <g class="archify-drilldown-mark" data-detail="fine" transform="translate(958.6 1667)" aria-hidden="true">
-          <circle r="6" class="archify-drilldown-mark-disc"/>
-          <path d="M-1.8 -1.6 L2.4 0 L-1.8 1.6" fill="none" class="archify-drilldown-mark-arrow"/>
-        </g>
-        </g>
-        </a>
-
-        <g id="node-f1" data-node-id="f1" data-node-label="Conta de consumo?" tabindex="0" role="button" aria-label="Focus Conta de consumo?, luz, água, gás, telecom, 6. Fecha o item" aria-pressed="false" data-node-kind="security" data-node-sublabel="luz, água, gás, telecom" data-node-context="6. Fecha o item">
-          <title>Conta de consumo? · luz, água, gás, telecom · 6. Fecha o item</title>
-          <rect x="62" y="2066" width="112" height="52" rx="8" class="c-mask"/>
-          <rect x="62" y="2066" width="112" height="52" rx="8" class="c-security" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(68 2072) scale(0.6875)">
-            <path d="M8 2.2 13 4v3.5c0 3.1-1.8 5.4-5 6.5-3.2-1.1-5-3.4-5-6.5V4Z"/>
-            <path d="m5.8 8 1.5 1.5 3-3"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="118" y="2097.2" class="t-primary" font-size="10.1" font-weight="600" text-anchor="middle">Conta de consumo?</text>
-          <text data-detail="context" x="118" y="2111.3" class="t-muted" font-size="7.5" text-anchor="middle">luz, água, gás, telecom</text>
-        </g>
-
-<a class="archify-drilldown-link" data-archify-drilldown="1" href="cashback.html" aria-label="Cashback">
-                <g id="node-f1x" data-node-id="f1x" data-node-label="Cashback" tabindex="0" role="button" aria-label="Focus Cashback, baixa renda, 6. Fecha o item" aria-pressed="false" data-node-kind="backend" data-node-sublabel="baixa renda" data-node-context="6. Fecha o item" data-node-drilldowns="[{&quot;href&quot;:&quot;cashback.html&quot;,&quot;label&quot;:&quot;Cashback&quot;}]">
-          <title>Cashback · baixa renda · 6. Fecha o item</title>
-          <rect x="72" y="1956" width="92" height="52" rx="8" class="c-mask"/>
-          <rect x="72" y="1956" width="92" height="52" rx="8" class="c-backend" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(78 1962) scale(0.6875)">
-            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="118" y="1977" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Cashback</text>
-          <text data-detail="context" x="118" y="1994" class="t-muted" font-size="8" text-anchor="middle">baixa renda</text>
-          <g class="archify-drilldown-mark" data-detail="fine" transform="translate(153 1997)" aria-hidden="true">
-          <circle r="6" class="archify-drilldown-mark-disc"/>
-          <path d="M-1.8 -1.6 L2.4 0 L-1.8 1.6" fill="none" class="archify-drilldown-mark-arrow"/>
-        </g>
-        </g>
-        </a>
-
-        <g id="node-f2" data-node-id="f2" data-node-label="Arredonda" tabindex="0" role="button" aria-label="Focus Arredonda, 2 casas, meio para par, 6. Fecha o item" aria-pressed="false" data-node-kind="backend" data-node-sublabel="2 casas, meio para par" data-node-context="6. Fecha o item">
-          <title>Arredonda · 2 casas, meio para par · 6. Fecha o item</title>
-          <rect x="237.60000000000002" y="2066" width="96" height="52" rx="8" class="c-mask"/>
-          <rect x="237.60000000000002" y="2066" width="96" height="52" rx="8" class="c-backend" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(243.60000000000002 2072) scale(0.6875)">
-            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="286.3" y="2087" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Arredonda</text>
-          <text data-detail="context" x="285.6" y="2104" class="t-muted" font-size="6.6" text-anchor="middle">2 casas, meio para par</text>
-        </g>
-
-        <g id="node-f3" data-node-id="f3" data-node-label="Resultado do item" tabindex="0" role="button" aria-label="Focus Resultado do item, fixo, repetível, offline, 6. Fecha o item" aria-pressed="false" data-node-kind="database" data-node-sublabel="fixo, repetível, offline" data-node-context="6. Fecha o item">
-          <title>Resultado do item · fixo, repetível, offline · 6. Fecha o item</title>
-          <rect x="415.6" y="2066" width="112" height="52" rx="8" class="c-mask"/>
-          <rect x="415.6" y="2066" width="112" height="52" rx="8" class="c-database" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(421.6 2072) scale(0.6875)">
-            <ellipse cx="8" cy="4" rx="5" ry="2"/>
-            <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="471.6" y="2097.2" class="t-primary" font-size="10.1" font-weight="600" text-anchor="middle">Resultado do item</text>
-          <text data-detail="context" x="471.6" y="2110.9" class="t-muted" font-size="7.2" text-anchor="middle">fixo, repetível, offline</text>
-        </g>
 
         <!-- Edge labels -->
 
-
-        <g data-detail="context" data-edge-from="a4" data-edge-to="a4x" data-edge-label="sim" data-edge-key="2" data-edge-id="e10">
-          <rect x="103" y="817" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="118" y="827" class="t-edge-dashed" font-size="8" text-anchor="middle">sim</text>
+        <g data-detail="context" data-edge-from="d1" data-edge-to="q1" data-edge-label="sim" data-edge-key="1" data-edge-id="e1">
+          <rect x="320" y="252" width="30" height="14" rx="3" class="c-mask"/>
+          <text x="335" y="262" class="t-muted" font-size="8" text-anchor="middle">sim</text>
         </g>
-
-        <g data-detail="context" data-edge-from="a4" data-edge-to="e1" data-edge-label="não" data-edge-key="4" data-edge-id="e12">
-          <rect x="193.8" y="752" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="208.8" y="762" class="t-muted" font-size="8" text-anchor="middle">não</text>
+        <g data-detail="context" data-edge-from="q1" data-edge-to="q2" data-edge-label="não" data-edge-key="2" data-edge-id="e2">
+          <rect x="450" y="252" width="30" height="14" rx="3" class="c-mask"/>
+          <text x="465" y="262" class="t-muted" font-size="8" text-anchor="middle">não</text>
         </g>
-        <g data-detail="context" data-edge-from="e1" data-edge-to="v1" data-edge-label="sim" data-edge-key="5" data-edge-id="e13">
-          <rect x="554" y="1370" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="569" y="1380" class="t-muted" font-size="8" text-anchor="middle">sim</text>
+        <g data-detail="context" data-edge-from="q2" data-edge-to="r2" data-edge-label="não" data-edge-key="3" data-edge-id="e3">
+          <rect x="612" y="252" width="30" height="14" rx="3" class="c-mask"/>
+          <text x="627" y="262" class="t-muted" font-size="8" text-anchor="middle">não</text>
         </g>
-        <g data-detail="context" data-edge-from="e1" data-edge-to="e2" data-edge-label="não" data-edge-key="6" data-edge-id="e14">
-          <rect x="361.6" y="752" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="376.6" y="762" class="t-muted" font-size="8" text-anchor="middle">não</text>
+        <g data-detail="context" data-edge-from="d1" data-edge-to="ax" data-edge-label="não" data-edge-key="4" data-edge-id="e4">
+          <rect x="245" y="342" width="30" height="14" rx="3" class="c-mask"/>
+          <text x="260" y="352" class="t-edge-dashed" font-size="8" text-anchor="middle">não</text>
         </g>
-        <g data-detail="context" data-edge-from="e2" data-edge-to="e2x" data-edge-label="sim" data-edge-key="7" data-edge-id="e15">
-          <rect x="456.6" y="817" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="471.6" y="827" class="t-edge-dashed" font-size="8" text-anchor="middle">sim</text>
+        <g data-detail="context" data-edge-from="q1" data-edge-to="m2" data-edge-label="sim" data-edge-key="5" data-edge-id="e5">
+          <rect x="385" y="342" width="30" height="14" rx="3" class="c-mask"/>
+          <text x="400" y="352" class="t-edge-dashed" font-size="8" text-anchor="middle">sim</text>
         </g>
-        <g data-detail="context" data-edge-from="e2" data-edge-to="e3" data-edge-label="não" data-edge-key="8" data-edge-id="e16">
-          <rect x="544.6" y="752" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="559.6" y="762" class="t-muted" font-size="8" text-anchor="middle">não</text>
-        </g>
-        <g data-detail="context" data-edge-from="e3" data-edge-to="e3x" data-edge-label="sim" data-edge-key="9" data-edge-id="e17">
-          <rect x="636.6" y="817" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="651.6" y="827" class="t-edge-dashed" font-size="8" text-anchor="middle">sim</text>
-        </g>
-        <g data-detail="context" data-edge-from="e3" data-edge-to="e4" data-edge-label="não" data-edge-key="10" data-edge-id="e18">
-          <rect x="711.6" y="752" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="726.6" y="762" class="t-muted" font-size="8" text-anchor="middle">não</text>
-        </g>
-        <g data-detail="context" data-edge-from="e4" data-edge-to="p1" data-edge-label="sim" data-edge-key="11" data-edge-id="e19">
-          <rect x="429.8" y="914" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="444.8" y="924" class="t-muted" font-size="8" text-anchor="middle">sim</text>
-        </g>
-        <g data-detail="context" data-edge-from="a1" data-edge-to="a1q" data-edge-label="não" data-edge-key="12" data-edge-id="e2">
-          <rect x="456.6" y="377" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="471.6" y="387" class="t-edge-dashed" font-size="8" text-anchor="middle">não</text>
-        </g>
-        <g data-detail="context" data-edge-from="e4" data-edge-to="e4x" data-edge-label="não" data-edge-key="13" data-edge-id="e20">
-          <rect x="778.6" y="817" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="793.6" y="827" class="t-edge-dashed" font-size="8" text-anchor="middle">não</text>
-        </g>
-        <g data-detail="context" data-edge-from="v1" data-edge-to="v1m" data-edge-label="MEI" data-edge-key="14" data-edge-id="e21">
-          <rect x="103" y="1477" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="118" y="1487" class="t-edge-dashed" font-size="8" text-anchor="middle">MEI</text>
-        </g>
-        <g data-detail="context" data-edge-from="v1" data-edge-to="v1s" data-edge-label="Simples" data-edge-key="15" data-edge-id="e22">
-          <rect x="96.2" y="1367" width="43.6" height="14" rx="3" class="c-mask"/>
-          <text x="118" y="1377" class="t-edge-dashed" font-size="8" text-anchor="middle">Simples</text>
-        </g>
-        <g data-detail="context" data-edge-from="v1" data-edge-to="v2" data-edge-label="regular" data-edge-key="16" data-edge-id="e23">
-          <rect x="178" y="1412" width="43.6" height="14" rx="3" class="c-mask"/>
-          <text x="199.8" y="1422" class="t-muted" font-size="8" text-anchor="middle">regular</text>
-        </g>
-        <g data-detail="context" data-edge-from="v2" data-edge-to="v2x" data-edge-label="sim" data-edge-key="17" data-edge-id="e24">
-          <rect x="270.6" y="1477" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="285.6" y="1487" class="t-edge-dashed" font-size="8" text-anchor="middle">sim</text>
-        </g>
-        <g data-detail="context" data-edge-from="v2" data-edge-to="v3" data-edge-label="não" data-edge-key="18" data-edge-id="e25">
-          <rect x="363.6" y="1412" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="378.6" y="1422" class="t-muted" font-size="8" text-anchor="middle">não</text>
-        </g>
-        <g data-detail="context" data-edge-from="v3" data-edge-to="v3x" data-edge-label="sim" data-edge-key="19" data-edge-id="e26">
-          <rect x="456.6" y="1477" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="471.6" y="1487" class="t-edge-dashed" font-size="8" text-anchor="middle">sim</text>
-        </g>
-        <g data-detail="context" data-edge-from="v3" data-edge-to="v4" data-edge-label="não" data-edge-key="20" data-edge-id="e27">
-          <rect x="539.6" y="1412" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="554.6" y="1422" class="t-muted" font-size="8" text-anchor="middle">não</text>
-        </g>
-        <g data-detail="context" data-edge-from="v4" data-edge-to="v4x" data-edge-label="sim" data-edge-key="21" data-edge-id="e28">
-          <rect x="636.6" y="1477" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="651.6" y="1487" class="t-edge-dashed" font-size="8" text-anchor="middle">sim</text>
-        </g>
-        <g data-detail="context" data-edge-from="v4" data-edge-to="b1" data-edge-label="não" data-edge-key="22" data-edge-id="e29">
-          <rect x="372.8" y="1562" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="387.8" y="1572" class="t-muted" font-size="8" text-anchor="middle">não</text>
-        </g>
-        <g data-detail="context" data-edge-from="a1q" data-edge-to="a1p" data-edge-label="sim" data-edge-key="23" data-edge-id="e3">
-          <rect x="456.6" y="487" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="471.6" y="497" class="t-edge-dashed" font-size="8" text-anchor="middle">sim</text>
-        </g>
-
-        <g data-detail="context" data-edge-from="b2" data-edge-to="b2x" data-edge-label="sim" data-edge-key="25" data-edge-id="e31">
-          <rect x="270.6" y="1807" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="285.6" y="1817" class="t-edge-dashed" font-size="8" text-anchor="middle">sim</text>
-        </g>
-
-        <g data-detail="context" data-edge-from="b2" data-edge-to="b3" data-edge-label="não" data-edge-key="27" data-edge-id="e33">
-          <rect x="351.6" y="1742" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="366.6" y="1752" class="t-muted" font-size="8" text-anchor="middle">não</text>
-        </g>
-        <g data-detail="context" data-edge-from="b3" data-edge-to="b3x" data-edge-label="sim" data-edge-key="28" data-edge-id="e34">
-          <rect x="456.6" y="1697" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="471.6" y="1707" class="t-edge-dashed" font-size="8" text-anchor="middle">sim</text>
-        </g>
-
-        <g data-detail="context" data-edge-from="b3" data-edge-to="b4" data-edge-label="não" data-edge-key="30" data-edge-id="e36">
-          <rect x="561.6" y="1742" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="576.6" y="1752" class="t-muted" font-size="8" text-anchor="middle">não</text>
-        </g>
-        <g data-detail="context" data-edge-from="b4" data-edge-to="b4s" data-edge-label="sim" data-edge-key="31" data-edge-id="e37">
-          <rect x="636.6" y="1807" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="651.6" y="1817" class="t-edge-dashed" font-size="8" text-anchor="middle">sim</text>
-        </g>
-        <g data-detail="context" data-edge-from="b4" data-edge-to="b4i" data-edge-label="não" data-edge-key="32" data-edge-id="e38">
-          <rect x="712.6" y="1742" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="727.6" y="1752" class="t-muted" font-size="8" text-anchor="middle">não</text>
-        </g>
-
-        <g data-detail="context" data-edge-from="a1q" data-edge-to="a1x" data-edge-label="não" data-edge-key="34" data-edge-id="e4">
-          <rect x="542.6" y="422" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="557.6" y="432" class="t-edge-dashed" font-size="8" text-anchor="middle">não</text>
-        </g>
-
-        <g data-detail="context" data-edge-from="b5" data-edge-to="b5x" data-edge-label="sim" data-edge-key="36" data-edge-id="e41">
-          <rect x="908.6" y="1697" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="923.6" y="1707" class="t-edge-dashed" font-size="8" text-anchor="middle">sim</text>
-        </g>
-        <g data-detail="context" data-edge-from="b5" data-edge-to="f1" data-edge-label="não" data-edge-key="37" data-edge-id="e42">
-          <rect x="517.8" y="2228" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="532.8" y="2238" class="t-muted" font-size="8" text-anchor="middle">não</text>
-        </g>
-
-        <g data-detail="context" data-edge-from="f1" data-edge-to="f1x" data-edge-label="sim" data-edge-key="39" data-edge-id="e44">
-          <rect x="103" y="2027" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="118" y="2037" class="t-edge-dashed" font-size="8" text-anchor="middle">sim</text>
-        </g>
-
-        <g data-detail="context" data-edge-from="f1" data-edge-to="f2" data-edge-label="não" data-edge-key="41" data-edge-id="e46">
-          <rect x="190.8" y="2072" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="205.8" y="2082" class="t-muted" font-size="8" text-anchor="middle">não</text>
-        </g>
-
-        <g data-detail="context" data-edge-from="p1" data-edge-to="p1x" data-edge-label="não" data-edge-key="43" data-edge-id="e48">
-          <rect x="103" y="1147" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="118" y="1157" class="t-edge-dashed" font-size="8" text-anchor="middle">não</text>
-        </g>
-        <g data-detail="context" data-edge-from="p1" data-edge-to="p2" data-edge-label="sim" data-edge-key="44" data-edge-id="e49">
-          <rect x="198.8" y="1082" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="213.8" y="1092" class="t-muted" font-size="8" text-anchor="middle">sim</text>
-        </g>
-        <g data-detail="context" data-edge-from="a1" data-edge-to="a2" data-edge-label="sim" data-edge-key="45" data-edge-id="e5">
-          <rect x="548.6" y="312" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="563.6" y="322" class="t-muted" font-size="8" text-anchor="middle">sim</text>
-        </g>
-
-
-        <g data-detail="context" data-edge-from="p4" data-edge-to="p4x" data-edge-label="sim" data-edge-key="48" data-edge-id="e52">
-          <rect x="636.6" y="1147" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="651.6" y="1157" class="t-edge-dashed" font-size="8" text-anchor="middle">sim</text>
-        </g>
-
-        <g data-detail="context" data-edge-from="p4" data-edge-to="p5" data-edge-label="não" data-edge-key="50" data-edge-id="e54">
-          <rect x="712.6" y="1082" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="727.6" y="1092" class="t-muted" font-size="8" text-anchor="middle">não</text>
-        </g>
-        <g data-detail="context" data-edge-from="p5" data-edge-to="p5x" data-edge-label="sim" data-edge-key="51" data-edge-id="e55">
-          <rect x="778.6" y="1037" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="793.6" y="1047" class="t-edge-dashed" font-size="8" text-anchor="middle">sim</text>
-        </g>
-
-        <g data-detail="context" data-edge-from="p5" data-edge-to="p6" data-edge-label="não" data-edge-key="53" data-edge-id="e57">
-          <rect x="843.6" y="1082" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="858.6" y="1092" class="t-muted" font-size="8" text-anchor="middle">não</text>
-        </g>
-        <g data-detail="context" data-edge-from="a2" data-edge-to="a2x" data-edge-label="não" data-edge-key="54" data-edge-id="e6">
-          <rect x="636.6" y="377" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="651.6" y="387" class="t-edge-dashed" font-size="8" text-anchor="middle">não</text>
-        </g>
-        <g data-detail="context" data-edge-from="a2" data-edge-to="a3" data-edge-label="sim" data-edge-key="55" data-edge-id="e7">
-          <rect x="707.6" y="312" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="722.6" y="322" class="t-muted" font-size="8" text-anchor="middle">sim</text>
-        </g>
-        <g data-detail="context" data-edge-from="a3" data-edge-to="a3x" data-edge-label="não" data-edge-key="56" data-edge-id="e8">
-          <rect x="778.6" y="377" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="793.6" y="387" class="t-edge-dashed" font-size="8" text-anchor="middle">não</text>
-        </g>
-        <g data-detail="context" data-edge-from="a3" data-edge-to="a4" data-edge-label="sim" data-edge-key="57" data-edge-id="e9">
-          <rect x="391.8" y="270" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="406.8" y="280" class="t-muted" font-size="8" text-anchor="middle">sim</text>
+        <g data-detail="context" data-edge-from="q2" data-edge-to="n2" data-edge-label="sim" data-edge-key="6" data-edge-id="e6">
+          <rect x="531" y="342" width="30" height="14" rx="3" class="c-mask"/>
+          <text x="546" y="352" class="t-edge-dashed" font-size="8" text-anchor="middle">sim</text>
         </g>
 
         <!-- Legend -->

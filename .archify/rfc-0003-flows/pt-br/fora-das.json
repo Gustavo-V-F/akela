@@ -1,0 +1,270 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · Fluxo fora do DAS",
+  "locale": "pt-BR",
+  "quality_profile": "showcase",
+  "output": ".archify/rfc-0003-flows/pt-br/fora-das.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "fd",
+   "label": "Tributos do Simples fora do DAS"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "q1",
+  "q2",
+  "q3",
+  "q4",
+  "q5"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "fd",
+   "col": 0,
+   "type": "frontend",
+   "label": "Início",
+   "explanation": "[C-SIMPLES-OUTSIDE ¶1-2] A Simples Nacional company MUST pay, outside the single payment and under their own rules: IOF; import and export duty; ITR; income tax on financial investments and capital gains, and the income tax it must withhold; the contributions withheld from its employees and individual contributors and, for the activities the law lists, such as construction, surveillance, cleaning and law services, the employer contribution and the occupational-risk contribution on payroll; the FGTS deposits; IPI, CBS and IBS on imports; CBS and IBS on operations with goods without a fiscal document; the IBS of the Zona Franca de Manaus rule ([[RFC-0003:C-ZFM]]); IS; and the ICMS and ISS cases the law lists. A Simples Nacional company MUST NOT pay the contributions to third parties. The ICMS cases MUST include: the ICMS it owes as a substitute ([[RFC-0003:C-ICMS-SUBSTITUTION]]); the ICMS on imports and on electricity and fuels from another UF; the ICMS on goods without proper documents; the advance payment a UF requires on interstate acquisitions; and the rate difference on its acquisitions from another UF for use, consumption or … (continua na RFC)",
+   "sublabel": "ME ou EPP no Simples, a partir de 2027",
+   "drilldowns": [
+    {
+     "href": "simples.html",
+     "label": "Fluxo do Simples"
+    }
+   ]
+  },
+  {
+   "id": "q1",
+   "lane": "fd",
+   "col": 1,
+   "type": "security",
+   "label": "Exterior?",
+   "explanation": "[C-SIMPLES-OUTSIDE ¶1-2] A Simples Nacional company MUST pay, outside the single payment and under their own rules: IOF; import and export duty; ITR; income tax on financial investments and capital gains, and the income tax it must withhold; the contributions withheld from its employees and individual contributors and, for the activities the law lists, such as construction, surveillance, cleaning and law services, the employer contribution and the occupational-risk contribution on payroll; the FGTS deposits; IPI, CBS and IBS on imports; CBS and IBS on operations with goods without a fiscal document; the IBS of the Zona Franca de Manaus rule ([[RFC-0003:C-ZFM]]); IS; and the ICMS and ISS cases the law lists. A Simples Nacional company MUST NOT pay the contributions to third parties. The ICMS cases MUST include: the ICMS it owes as a substitute ([[RFC-0003:C-ICMS-SUBSTITUTION]]); the ICMS on imports and on electricity and fuels from another UF; the ICMS on goods without proper documents; the advance payment a UF requires on interstate acquisitions; and the rate difference on its acquisitions from another UF for use, consumption or … (continua na RFC)",
+   "sublabel": "importação, exportação ou serviço de fora"
+  },
+  {
+   "id": "q2",
+   "lane": "fd",
+   "col": 2,
+   "type": "security",
+   "label": "ICMS especial?",
+   "explanation": "[C-SIMPLES-OUTSIDE ¶2] The ICMS cases MUST include: the ICMS it owes as a substitute ([[RFC-0003:C-ICMS-SUBSTITUTION]]); the ICMS on imports and on electricity and fuels from another UF; the ICMS on goods without proper documents; the advance payment a UF requires on interstate acquisitions; and the rate difference on its acquisitions from another UF for use, consumption or fixed assets, calculated with the rates of companies outside Simples Nacional ([[RFC-0003:C-ICMS-DIFAL]]). The ISS cases MUST include services from abroad and the ISS it owes as a substitute or liable party.",
+   "sublabel": "ST, DIFAL, antecipação…"
+  },
+  {
+   "id": "q3",
+   "lane": "fd",
+   "col": 3,
+   "type": "security",
+   "label": "ISS especial?",
+   "explanation": "[C-SIMPLES-OUTSIDE ¶2] The ICMS cases MUST include: the ICMS it owes as a substitute ([[RFC-0003:C-ICMS-SUBSTITUTION]]); the ICMS on imports and on electricity and fuels from another UF; the ICMS on goods without proper documents; the advance payment a UF requires on interstate acquisitions; and the rate difference on its acquisitions from another UF for use, consumption or fixed assets, calculated with the rates of companies outside Simples Nacional ([[RFC-0003:C-ICMS-DIFAL]]). The ISS cases MUST include services from abroad and the ISS it owes as a substitute or liable party.",
+   "sublabel": "substituto ou responsável"
+  },
+  {
+   "id": "q4",
+   "lane": "fd",
+   "col": 4,
+   "type": "security",
+   "label": "Folha?",
+   "explanation": "[C-SIMPLES-OUTSIDE ¶1] A Simples Nacional company MUST pay, outside the single payment and under their own rules: IOF; import and export duty; ITR; income tax on financial investments and capital gains, and the income tax it must withhold; the contributions withheld from its employees and individual contributors and, for the activities the law lists, such as construction, surveillance, cleaning and law services, the employer contribution and the occupational-risk contribution on payroll; the FGTS deposits; IPI, CBS and IBS on imports; CBS and IBS on operations with goods without a fiscal document; the IBS of the Zona Franca de Manaus rule ([[RFC-0003:C-ZFM]]); IS; and the ICMS and ISS cases the law lists. A Simples Nacional company MUST NOT pay the contributions to third parties.",
+   "sublabel": "empregados e autônomos"
+  },
+  {
+   "id": "q5",
+   "lane": "fd",
+   "col": 5,
+   "type": "security",
+   "label": "Demais tributos?",
+   "explanation": "[C-SIMPLES-OUTSIDE ¶1] A Simples Nacional company MUST pay, outside the single payment and under their own rules: IOF; import and export duty; ITR; income tax on financial investments and capital gains, and the income tax it must withhold; the contributions withheld from its employees and individual contributors and, for the activities the law lists, such as construction, surveillance, cleaning and law services, the employer contribution and the occupational-risk contribution on payroll; the FGTS deposits; IPI, CBS and IBS on imports; CBS and IBS on operations with goods without a fiscal document; the IBS of the Zona Franca de Manaus rule ([[RFC-0003:C-ZFM]]); IS; and the ICMS and ISS cases the law lists. A Simples Nacional company MUST NOT pay the contributions to third parties.",
+   "sublabel": "IOF, ITR, IR, IS…"
+  },
+  {
+   "id": "b1",
+   "lane": "fd",
+   "col": 1,
+   "type": "backend",
+   "label": "Tributos do exterior",
+   "explanation": "[C-SIMPLES-OUTSIDE ¶1-2] A Simples Nacional company MUST pay, outside the single payment and under their own rules: IOF; import and export duty; ITR; income tax on financial investments and capital gains, and the income tax it must withhold; the contributions withheld from its employees and individual contributors and, for the activities the law lists, such as construction, surveillance, cleaning and law services, the employer contribution and the occupational-risk contribution on payroll; the FGTS deposits; IPI, CBS and IBS on imports; CBS and IBS on operations with goods without a fiscal document; the IBS of the Zona Franca de Manaus rule ([[RFC-0003:C-ZFM]]); IS; and the ICMS and ISS cases the law lists. A Simples Nacional company MUST NOT pay the contributions to third parties. The ICMS cases MUST include: the ICMS it owes as a substitute ([[RFC-0003:C-ICMS-SUBSTITUTION]]); the ICMS on imports and on electricity and fuels from another UF; the ICMS on goods without proper documents; the advance payment a UF requires on interstate acquisitions; and the rate difference on its acquisitions from another UF for use, consumption or … (continua na RFC)",
+   "sublabel": "II, IE; IPI, CBS, IBS, ICMS e ISS",
+   "yOffset": 110
+  },
+  {
+   "id": "b2",
+   "lane": "fd",
+   "col": 2,
+   "type": "backend",
+   "label": "ICMS fora do DAS",
+   "explanation": "[C-SIMPLES-OUTSIDE ¶2] The ICMS cases MUST include: the ICMS it owes as a substitute ([[RFC-0003:C-ICMS-SUBSTITUTION]]); the ICMS on imports and on electricity and fuels from another UF; the ICMS on goods without proper documents; the advance payment a UF requires on interstate acquisitions; and the rate difference on its acquisitions from another UF for use, consumption or fixed assets, calculated with the rates of companies outside Simples Nacional ([[RFC-0003:C-ICMS-DIFAL]]). The ISS cases MUST include services from abroad and the ISS it owes as a substitute or liable party. [C-ICMS-SUBSTITUTION ¶1] Where the UF law, for the goods, services and operations it lists, makes a taxpayer or a depositary liable for the ICMS on previous, concurrent or later operations or services, including the rate difference owed by a taxpayer recipient in another UF, that substitute MUST calculate and pay that ICMS; in interstate operations, this MUST apply only under an agreement among the UFs concerned. The entry of the goods into the acquirer's establishment, or into another it indicates, MUST also count as a taxable event for the substitution. … (continua na RFC)",
+   "sublabel": "ST, outra UF, sem documento",
+   "yOffset": -110
+  },
+  {
+   "id": "b3",
+   "lane": "fd",
+   "col": 3,
+   "type": "backend",
+   "label": "ISS fora do DAS",
+   "explanation": "[C-SIMPLES-OUTSIDE ¶2] The ICMS cases MUST include: the ICMS it owes as a substitute ([[RFC-0003:C-ICMS-SUBSTITUTION]]); the ICMS on imports and on electricity and fuels from another UF; the ICMS on goods without proper documents; the advance payment a UF requires on interstate acquisitions; and the rate difference on its acquisitions from another UF for use, consumption or fixed assets, calculated with the rates of companies outside Simples Nacional ([[RFC-0003:C-ICMS-DIFAL]]). The ISS cases MUST include services from abroad and the ISS it owes as a substitute or liable party. [C-ISS-TAXPAYERS-WITHHOLDING ¶1] The ISS taxpayer MUST be the service provider. The customer or intermediary MUST withhold and pay the ISS in full, with fines and additions, whether or not it actually retained it: for services from abroad or begun abroad; when it is a legal entity, even immune or exempt, for the services of assignment of temporary structures (3.05), civil construction (7.02), demolition (7.04), repair and renovation works (7.05), waste (7.09), cleaning and upkeep (7.10), effluent control (7.12), forestry (7.16), shoring (7.17), works … (continua na RFC)",
+   "sublabel": "como substituto ou responsável",
+   "yOffset": 110
+  },
+  {
+   "id": "b4",
+   "lane": "fd",
+   "col": 4,
+   "type": "backend",
+   "label": "Encargos da folha",
+   "explanation": "[C-SIMPLES-OUTSIDE ¶1] A Simples Nacional company MUST pay, outside the single payment and under their own rules: IOF; import and export duty; ITR; income tax on financial investments and capital gains, and the income tax it must withhold; the contributions withheld from its employees and individual contributors and, for the activities the law lists, such as construction, surveillance, cleaning and law services, the employer contribution and the occupational-risk contribution on payroll; the FGTS deposits; IPI, CBS and IBS on imports; CBS and IBS on operations with goods without a fiscal document; the IBS of the Zona Franca de Manaus rule ([[RFC-0003:C-ZFM]]); IS; and the ICMS and ISS cases the law lists. A Simples Nacional company MUST NOT pay the contributions to third parties. [C-PAYROLL-CONTRIBUTIONS ¶1] An employer MUST calculate, for each month and for the thirteenth salary separately: the employer contribution at the rate the law sets on the remuneration paid or due to employees and casual workers and on the remuneration paid to individual contributors, with the additional rate the law sets for financial institutions; the … (continua na RFC)",
+   "sublabel": "INSS retido, FGTS; patronal só se listada",
+   "yOffset": -110
+  },
+  {
+   "id": "b5",
+   "lane": "fd",
+   "col": 5,
+   "type": "backend",
+   "label": "Demais tributos",
+   "explanation": "[C-SIMPLES-OUTSIDE ¶1] A Simples Nacional company MUST pay, outside the single payment and under their own rules: IOF; import and export duty; ITR; income tax on financial investments and capital gains, and the income tax it must withhold; the contributions withheld from its employees and individual contributors and, for the activities the law lists, such as construction, surveillance, cleaning and law services, the employer contribution and the occupational-risk contribution on payroll; the FGTS deposits; IPI, CBS and IBS on imports; CBS and IBS on operations with goods without a fiscal document; the IBS of the Zona Franca de Manaus rule ([[RFC-0003:C-ZFM]]); IS; and the ICMS and ISS cases the law lists. A Simples Nacional company MUST NOT pay the contributions to third parties. [C-IOF ¶1] A taxpayer that lends money to another legal entity or to an individual MUST calculate the IOF on that credit operation under the rules for loans by financial institutions, at the daily and additional rates the law sets, on the principal and over the term the law defines, and MUST collect it as the party the law makes liable. A taxpayer that … (continua na RFC)",
+   "sublabel": "IOF, ITR, IR, IS, IBS da ZFM, sem nota",
+   "yOffset": 110
+  },
+  {
+   "id": "e1",
+   "lane": "fd",
+   "col": 5,
+   "type": "database",
+   "label": "Fim",
+   "explanation": "[C-SIMPLES-CALCULATION ¶1] The single monthly payment (DAS) MUST be, for each activity, the month's gross revenue from that activity multiplied by its effective rate: the nominal rate of the bracket of the gross revenue of the twelve months before the month calculated (RBT12) in that activity's annex applied to RBT12, minus that bracket's deduction, divided by RBT12. In the first month of activity, RBT12 MUST be the month's revenue times twelve and, in the following months until twelve months of activity, the average monthly revenue of the months of activity before the month calculated, times twelve. The annex MUST be Annex I for trading, Annex II for industry, and Annex III, IV or V for services as the law classifies them, the services the law lists going to Annex III when the payroll of the last twelve months, with its charges, reaches the share of RBT12 the law sets (factor R), and to Annex V otherwise.",
+   "sublabel": "volta ao DAS do mês",
+   "yOffset": 220
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "q1",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "q1",
+   "to": "q2",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e2",
+   "from": "q2",
+   "to": "q3",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e3",
+   "from": "q3",
+   "to": "q4",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "q4",
+   "to": "q5",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e5",
+   "from": "q1",
+   "to": "b1",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e6",
+   "from": "b1",
+   "to": "q2",
+   "role": "main",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e7",
+   "from": "q2",
+   "to": "b2",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e8",
+   "from": "b2",
+   "to": "q3",
+   "role": "main",
+   "toSide": "top"
+  },
+  {
+   "id": "e9",
+   "from": "q3",
+   "to": "b3",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e10",
+   "from": "b3",
+   "to": "q4",
+   "role": "main",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e11",
+   "from": "q4",
+   "to": "b4",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e12",
+   "from": "b4",
+   "to": "q5",
+   "role": "main",
+   "toSide": "top"
+  },
+  {
+   "id": "e13",
+   "from": "q5",
+   "to": "b5",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e14",
+   "from": "b5",
+   "to": "e1",
+   "role": "main"
+  },
+  {
+   "id": "e15",
+   "from": "q5",
+   "to": "e1",
+   "label": "não",
+   "role": "branch",
+   "variant": "dashed",
+   "fromSide": "right",
+   "toSide": "right"
+  }
+ ]
+}
