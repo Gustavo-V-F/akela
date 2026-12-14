@@ -117,7 +117,7 @@
    "lane": "im",
    "col": 2,
    "type": "external",
-   "label": "Fluxo de turismo e transporte",
+   "label": "Fluxo de hotéis",
    "explanation": "[C-REAL-ESTATE-SCOPE ¶3] CBS and IBS MUST NOT apply to a swap of real estate, except on the cash difference, which also covers a paid-up sale of real estate followed by a debt acknowledgement and a promise to give a unit built or to be built in payment, when both are executed on the same date by public deed; to the creation or transfer of real rights of guarantee; or to these operations when an endowment fund manager performs them to invest the fund. A residential lease of up to the number of uninterrupted days the law sets by a regular-regime taxpayer MUST follow the rules of hotel services and counts toward the individual's lease limit. An individual treated as a regular-regime taxpayer under this regime MUST be taxed on every operation with the individual's own real estate, including a property not related to the individual's economic activity. The consolidation and later sale of a property given as a guarantee to a creditor under the financial services regime MUST follow [[RFC-0003:C-FINANCIAL-CREDIT]]. [C-HOTELS-PARKS ¶1] Hotel services, amusement parks and theme parks MUST be taxed under this specific regime. Hotel services … (continua na RFC)",
    "sublabel": "regras de hotelaria",
    "yOffset": 110
