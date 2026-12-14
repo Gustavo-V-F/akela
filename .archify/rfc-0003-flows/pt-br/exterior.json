@@ -124,7 +124,13 @@
    "type": "external",
    "label": "Fluxo de importação de bens",
    "explanation": "[C-CBS-IBS-IMPORTS ¶3-6] The taxable event of an import of tangible goods MUST be their entry into Brazil, and its date MUST be: the clearance of goods declared for consumption, including goods under a suspensive regime and goods in international parcels or carried by travellers under the common regime; the clearance of goods under temporary admission for economic use; and the assessment of the tax, for: baggage, accompanied or not; goods recorded in a manifest or an equivalent declaration whose loss the customs authority has found, except mail bags and international postal parcels; and goods imported without an import declaration. The following MUST NOT be taxable events: goods returning to Brazil because they were sent on consignment and not sold in time, were returned for a technical defect, repair or replacement, or returned because of changes in the importing country's import system, war, public calamity or other reasons beyond the exporter's control; goods correctly described in the transport documents that arrive by a proven shipping error and are re-sent or returned abroad; identical goods, in the same quantity and … (continua na RFC; cláusulas: C-CBS-IBS-IMPORTS ¶3-6)",
-   "sublabel": "entrada, base e pagamento"
+   "sublabel": "entrada, base e pagamento",
+   "drilldowns": [
+    {
+     "href": "importacao-bens.html",
+     "label": "Fluxo de importação de bens materiais"
+    }
+   ]
   }
  ],
  "edges": [
