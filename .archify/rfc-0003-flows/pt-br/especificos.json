@@ -228,7 +228,13 @@
    "type": "external",
    "label": "Fluxo de hotéis",
    "explanation": "[C-HOTELS-PARKS ¶1] Hotel services, amusement parks and theme parks MUST be taxed under this specific regime. Hotel services MUST be the supply of temporary lodging, with the other services included in the price of the stay, in units for the exclusive use of guests in an establishment intended for it, or in a furnished residential property even if not for the guests' exclusive use; the division of the building into units with different owners MUST NOT change this when their only use is lodging. An amusement park MUST be a permanent or travelling establishment whose essential activity is offering attractions to entertain people enjoyed in person where offered, and a theme park an amusement park inspired by a historical, cultural, ethnographic, recreational or environmental theme.",
-   "yOffset": 220
+   "yOffset": 220,
+   "drilldowns": [
+    {
+     "href": "hoteis.html",
+     "label": "Fluxo de hotéis e parques"
+    }
+   ]
   },
   {
    "id": "q_tra",
