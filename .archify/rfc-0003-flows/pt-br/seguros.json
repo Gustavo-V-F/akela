@@ -1,0 +1,319 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · Fluxo de seguros",
+  "locale": "pt-BR",
+  "quality_profile": "showcase",
+  "output": ".archify/rfc-0003-flows/pt-br/seguros.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "sg",
+   "label": "Seguros, resseguros, previdência e capitalização"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "q1",
+  "q2",
+  "q3",
+  "q4",
+  "b5"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "sg",
+   "col": 0,
+   "type": "frontend",
+   "label": "Início",
+   "explanation": "[C-FINANCIAL-INSURANCE ¶2] In insurance and reinsurance, the base MUST be, on a cash basis: the premiums of insurance, coinsurance accepted, reinsurance and retrocession; the financial revenue of the assets backing technical provisions, in the proportion of the premiums of operations that give the buyer no credit to all premiums; and the part of the reversal of technical provisions the entity retains as its own revenue. It MUST be reduced by: the claims actually paid in property and casualty insurance and in personal insurance without survival coverage, only for insured parties that are not regular-regime taxpayers, net of salvage and other reimbursements; refunds of premiums counted as revenue, cancellations included; the intermediation paid; the premiums of coinsurance ceded; and the parts of premiums for the technical provisions of redeemable insurance. The financial revenue of assets registered as backing technical provisions MUST be taxed in full in the period in which the asset is settled or redeemed, periodic income counting as a partial redemption, and only on revenue earned from 2027-01-01. Only claims actually paid … (continua na RFC; cláusulas: C-FINANCIAL-INSURANCE ¶2)",
+   "sublabel": "regime de caixa",
+   "drilldowns": [
+    {
+     "href": "base-financeira.html",
+     "label": "Fluxo da base financeira"
+    }
+   ]
+  },
+  {
+   "id": "q1",
+   "lane": "sg",
+   "col": 1,
+   "type": "security",
+   "label": "Intermediação?",
+   "explanation": "[C-FINANCIAL-INSURANCE ¶5] Intermediation of insurance, reinsurance, private pension and capitalization MUST be taxed on the value of the operation at the rate of the service intermediated, or under Simples Nacional when the intermediary is in it and has not opted for the regular regime. Regular-regime insured parties and buyers of capitalization bonds that the intermediary identifies MUST be able to take credit at the CBS and IBS the intermediary paid, except on the intermediation of personal insurance with survival coverage, private pension plans, and insurance or capitalization for personal use. The services of insurance, reinsurance, pension and capitalization stipulants MUST follow the general rules.",
+   "sublabel": "corretagem ou estipulação"
+  },
+  {
+   "id": "q2",
+   "lane": "sg",
+   "col": 2,
+   "type": "security",
+   "label": "Resseguro?",
+   "explanation": "[C-FINANCIAL-INSURANCE ¶2] In insurance and reinsurance, the base MUST be, on a cash basis: the premiums of insurance, coinsurance accepted, reinsurance and retrocession; the financial revenue of the assets backing technical provisions, in the proportion of the premiums of operations that give the buyer no credit to all premiums; and the part of the reversal of technical provisions the entity retains as its own revenue. It MUST be reduced by: the claims actually paid in property and casualty insurance and in personal insurance without survival coverage, only for insured parties that are not regular-regime taxpayers, net of salvage and other reimbursements; refunds of premiums counted as revenue, cancellations included; the intermediation paid; the premiums of coinsurance ceded; and the parts of premiums for the technical provisions of redeemable insurance. The financial revenue of assets registered as backing technical provisions MUST be taxed in full in the period in which the asset is settled or redeemed, periodic income counting as a partial redemption, and only on revenue earned from 2027-01-01. Only claims actually paid … (continua na RFC; cláusulas: C-FINANCIAL-INSURANCE ¶2)",
+   "sublabel": "ou retrocessão"
+  },
+  {
+   "id": "q3",
+   "lane": "sg",
+   "col": 3,
+   "type": "security",
+   "label": "Previdência?",
+   "explanation": "[C-FINANCIAL-INSURANCE ¶3] In open and closed private pension plans and in personal insurance with survival coverage, the base MUST be, on a cash basis, the contributions, the premiums and the fund charge for structuring and keeping the plans, plus the part of the reversal of technical provisions the entity retains as its own revenue, minus the parts of contributions and premiums for technical provisions, the refunds counted as revenue, cancellations included, the intermediation paid and the benefits actually paid for risk coverage. The yield of the entity's investments MUST NOT be part of the base. Private pension services MUST NOT give credit.",
+   "sublabel": "ou seguro com sobrevivência"
+  },
+  {
+   "id": "q4",
+   "lane": "sg",
+   "col": 4,
+   "type": "security",
+   "label": "Capitalização?",
+   "explanation": "[C-FINANCIAL-INSURANCE ¶4] In capitalization, the base MUST be, on a cash basis, the amounts collected with capitalization bonds and the revenue from prescription and penalties, plus the part of the reversal of technical provisions retained as own revenue, minus the parts for technical provisions, prize draw provisions included, the cancellations and refunds counted as revenue and the intermediation paid. The yield of the entity's investments MUST NOT be part of the base. A regular-regime buyer of capitalization bonds MUST be able to take credit at the CBS and IBS paid on them.",
+   "sublabel": "títulos de capitalização"
+  },
+  {
+   "id": "b5",
+   "lane": "sg",
+   "col": 5,
+   "type": "backend",
+   "label": "Prêmios − sinistros",
+   "explanation": "[C-FINANCIAL-INSURANCE ¶2] In insurance and reinsurance, the base MUST be, on a cash basis: the premiums of insurance, coinsurance accepted, reinsurance and retrocession; the financial revenue of the assets backing technical provisions, in the proportion of the premiums of operations that give the buyer no credit to all premiums; and the part of the reversal of technical provisions the entity retains as its own revenue. It MUST be reduced by: the claims actually paid in property and casualty insurance and in personal insurance without survival coverage, only for insured parties that are not regular-regime taxpayers, net of salvage and other reimbursements; refunds of premiums counted as revenue, cancellations included; the intermediation paid; the premiums of coinsurance ceded; and the parts of premiums for the technical provisions of redeemable insurance. The financial revenue of assets registered as backing technical provisions MUST be taxed in full in the period in which the asset is settled or redeemed, periodic income counting as a partial redemption, and only on revenue earned from 2027-01-01. Only claims actually paid … (continua na RFC; cláusulas: C-FINANCIAL-INSURANCE ¶2)",
+   "sublabel": "sinistros de quem não credita"
+  },
+  {
+   "id": "q1b",
+   "lane": "sg",
+   "col": 1,
+   "type": "security",
+   "label": "Estipulante?",
+   "explanation": "[C-FINANCIAL-INSURANCE ¶5] Intermediation of insurance, reinsurance, private pension and capitalization MUST be taxed on the value of the operation at the rate of the service intermediated, or under Simples Nacional when the intermediary is in it and has not opted for the regular regime. Regular-regime insured parties and buyers of capitalization bonds that the intermediary identifies MUST be able to take credit at the CBS and IBS the intermediary paid, except on the intermediation of personal insurance with survival coverage, private pension plans, and insurance or capitalization for personal use. The services of insurance, reinsurance, pension and capitalization stipulants MUST follow the general rules.",
+   "sublabel": "não corretor",
+   "yOffset": 110
+  },
+  {
+   "id": "x1",
+   "lane": "sg",
+   "col": 0,
+   "type": "external",
+   "label": "Fluxo do cálculo geral",
+   "explanation": "[C-FINANCIAL-INSURANCE ¶5] Intermediation of insurance, reinsurance, private pension and capitalization MUST be taxed on the value of the operation at the rate of the service intermediated, or under Simples Nacional when the intermediary is in it and has not opted for the regular regime. Regular-regime insured parties and buyers of capitalization bonds that the intermediary identifies MUST be able to take credit at the CBS and IBS the intermediary paid, except on the intermediation of personal insurance with survival coverage, private pension plans, and insurance or capitalization for personal use. The services of insurance, reinsurance, pension and capitalization stipulants MUST follow the general rules.",
+   "sublabel": "regras gerais",
+   "yOffset": 220,
+   "drilldowns": [
+    {
+     "href": "calculo.html",
+     "label": "Fluxo do cálculo geral"
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "lane": "sg",
+   "col": 1,
+   "type": "backend",
+   "label": "Valor da intermediação",
+   "explanation": "[C-FINANCIAL-INSURANCE ¶5] Intermediation of insurance, reinsurance, private pension and capitalization MUST be taxed on the value of the operation at the rate of the service intermediated, or under Simples Nacional when the intermediary is in it and has not opted for the regular regime. Regular-regime insured parties and buyers of capitalization bonds that the intermediary identifies MUST be able to take credit at the CBS and IBS the intermediary paid, except on the intermediation of personal insurance with survival coverage, private pension plans, and insurance or capitalization for personal use. The services of insurance, reinsurance, pension and capitalization stipulants MUST follow the general rules.",
+   "sublabel": "alíquota do serviço intermediado",
+   "yOffset": 220
+  },
+  {
+   "id": "c1",
+   "lane": "sg",
+   "col": 1,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-FINANCIAL-SCOPE ¶5] Unless this regime provides otherwise, the CBS and IBS rates MUST be nationally uniform, their sum MUST be the one the law sets for each year from 2027 to 2033 and the 2033 one from 2034, and it MUST be split between CBS and the State, district and municipal IBS in proportion to their reference rates, as the authorities publish. The rates MUST apply to the value of the services excluding CBS, IBS and ISS; for financial services on which ISS is levied, their sum MUST be reduced, from 2027 to 2032, by the percentage points the law sets for each year. The buyer's credits on financial services, where this regime allows them, MUST be taken on the information the suppliers report to the tax authorities.",
+   "sublabel": "Fluxo financeiro",
+   "yOffset": 330,
+   "drilldowns": [
+    {
+     "href": "financeiro.html",
+     "label": "Fluxo financeiro"
+    }
+   ]
+  },
+  {
+   "id": "z2",
+   "lane": "sg",
+   "col": 2,
+   "type": "backend",
+   "label": "Alíquota zero",
+   "explanation": "[C-FINANCIAL-INSURANCE ¶2] In insurance and reinsurance, the base MUST be, on a cash basis: the premiums of insurance, coinsurance accepted, reinsurance and retrocession; the financial revenue of the assets backing technical provisions, in the proportion of the premiums of operations that give the buyer no credit to all premiums; and the part of the reversal of technical provisions the entity retains as its own revenue. It MUST be reduced by: the claims actually paid in property and casualty insurance and in personal insurance without survival coverage, only for insured parties that are not regular-regime taxpayers, net of salvage and other reimbursements; refunds of premiums counted as revenue, cancellations included; the intermediation paid; the premiums of coinsurance ceded; and the parts of premiums for the technical provisions of redeemable insurance. The financial revenue of assets registered as backing technical provisions MUST be taxed in full in the period in which the asset is settled or redeemed, periodic income counting as a partial redemption, and only on revenue earned from 2027-01-01. Only claims actually paid … (continua na RFC; cláusulas: C-FINANCIAL-INSURANCE ¶2)",
+   "sublabel": "também cedido ao exterior",
+   "yOffset": 110
+  },
+  {
+   "id": "cr",
+   "lane": "sg",
+   "col": 2,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-FINANCIAL-INSURANCE ¶2] In insurance and reinsurance, the base MUST be, on a cash basis: the premiums of insurance, coinsurance accepted, reinsurance and retrocession; the financial revenue of the assets backing technical provisions, in the proportion of the premiums of operations that give the buyer no credit to all premiums; and the part of the reversal of technical provisions the entity retains as its own revenue. It MUST be reduced by: the claims actually paid in property and casualty insurance and in personal insurance without survival coverage, only for insured parties that are not regular-regime taxpayers, net of salvage and other reimbursements; refunds of premiums counted as revenue, cancellations included; the intermediation paid; the premiums of coinsurance ceded; and the parts of premiums for the technical provisions of redeemable insurance. The financial revenue of assets registered as backing technical provisions MUST be taxed in full in the period in which the asset is settled or redeemed, periodic income counting as a partial redemption, and only on revenue earned from 2027-01-01. Only claims actually paid … (continua na RFC; cláusulas: C-FINANCIAL-INSURANCE ¶2)",
+   "sublabel": "Fluxo do regime regular",
+   "yOffset": 220,
+   "drilldowns": [
+    {
+     "href": "regular.html",
+     "label": "Fluxo do regime regular"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "lane": "sg",
+   "col": 3,
+   "type": "backend",
+   "label": "Contribuições − provisões",
+   "explanation": "[C-FINANCIAL-INSURANCE ¶3] In open and closed private pension plans and in personal insurance with survival coverage, the base MUST be, on a cash basis, the contributions, the premiums and the fund charge for structuring and keeping the plans, plus the part of the reversal of technical provisions the entity retains as its own revenue, minus the parts of contributions and premiums for technical provisions, the refunds counted as revenue, cancellations included, the intermediation paid and the benefits actually paid for risk coverage. The yield of the entity's investments MUST NOT be part of the base. Private pension services MUST NOT give credit.",
+   "sublabel": "comprador sem crédito",
+   "yOffset": 110
+  },
+  {
+   "id": "b4",
+   "lane": "sg",
+   "col": 4,
+   "type": "backend",
+   "label": "Títulos − provisões",
+   "explanation": "[C-FINANCIAL-INSURANCE ¶4] In capitalization, the base MUST be, on a cash basis, the amounts collected with capitalization bonds and the revenue from prescription and penalties, plus the part of the reversal of technical provisions retained as own revenue, minus the parts for technical provisions, prize draw provisions included, the cancellations and refunds counted as revenue and the intermediation paid. The yield of the entity's investments MUST NOT be part of the base. A regular-regime buyer of capitalization bonds MUST be able to take credit at the CBS and IBS paid on them.",
+   "sublabel": "inclui provisão de sorteio",
+   "yOffset": 110
+  },
+  {
+   "id": "cf",
+   "lane": "sg",
+   "col": 5,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-FINANCIAL-SCOPE ¶5] Unless this regime provides otherwise, the CBS and IBS rates MUST be nationally uniform, their sum MUST be the one the law sets for each year from 2027 to 2033 and the 2033 one from 2034, and it MUST be split between CBS and the State, district and municipal IBS in proportion to their reference rates, as the authorities publish. The rates MUST apply to the value of the services excluding CBS, IBS and ISS; for financial services on which ISS is levied, their sum MUST be reduced, from 2027 to 2032, by the percentage points the law sets for each year. The buyer's credits on financial services, where this regime allows them, MUST be taken on the information the suppliers report to the tax authorities.",
+   "sublabel": "Fluxo financeiro",
+   "yOffset": 220,
+   "drilldowns": [
+    {
+     "href": "financeiro.html",
+     "label": "Fluxo financeiro"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "q1",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "q1",
+   "to": "q2",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e2",
+   "from": "q2",
+   "to": "q3",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e3",
+   "from": "q3",
+   "to": "q4",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "q4",
+   "to": "b5",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e5",
+   "from": "q1",
+   "to": "q1b",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e6",
+   "from": "q1b",
+   "to": "x1",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e7",
+   "from": "q1b",
+   "to": "b1",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e8",
+   "from": "b1",
+   "to": "c1",
+   "role": "main"
+  },
+  {
+   "id": "e9",
+   "from": "q2",
+   "to": "z2",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e10",
+   "from": "z2",
+   "to": "cr",
+   "role": "main"
+  },
+  {
+   "id": "e11",
+   "from": "q3",
+   "to": "b3",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e12",
+   "from": "b3",
+   "to": "cf",
+   "role": "main"
+  },
+  {
+   "id": "e13",
+   "from": "q4",
+   "to": "b4",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e14",
+   "from": "b4",
+   "to": "cf",
+   "role": "main"
+  },
+  {
+   "id": "e15",
+   "from": "b5",
+   "to": "cf",
+   "role": "main",
+   "fromSide": "right",
+   "toSide": "right"
+  }
+ ]
+}

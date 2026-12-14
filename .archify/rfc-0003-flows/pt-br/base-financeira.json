@@ -138,7 +138,13 @@
    "type": "external",
    "label": "Fluxo de seguros",
    "explanation": "[C-FINANCIAL-INSURANCE ¶2-5] In insurance and reinsurance, the base MUST be, on a cash basis: the premiums of insurance, coinsurance accepted, reinsurance and retrocession; the financial revenue of the assets backing technical provisions, in the proportion of the premiums of operations that give the buyer no credit to all premiums; and the part of the reversal of technical provisions the entity retains as its own revenue. It MUST be reduced by: the claims actually paid in property and casualty insurance and in personal insurance without survival coverage, only for insured parties that are not regular-regime taxpayers, net of salvage and other reimbursements; refunds of premiums counted as revenue, cancellations included; the intermediation paid; the premiums of coinsurance ceded; and the parts of premiums for the technical provisions of redeemable insurance. The financial revenue of assets registered as backing technical provisions MUST be taxed in full in the period in which the asset is settled or redeemed, periodic income counting as a partial redemption, and only on revenue earned from 2027-01-01. Only claims actually … (continua na RFC; cláusulas: C-FINANCIAL-INSURANCE ¶2-5)",
-   "yOffset": 110
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "seguros.html",
+     "label": "Fluxo de seguros"
+    }
+   ]
   }
  ],
  "edges": [
