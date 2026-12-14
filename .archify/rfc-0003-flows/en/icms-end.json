@@ -1,0 +1,186 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · End of ICMS in 2032",
+  "locale": "en",
+  "quality_profile": "showcase",
+  "output": ".archify/rfc-0003-flows/en/icms-end.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "icms",
+   "label": "1. End of ICMS"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "i1",
+  "i2",
+  "i3",
+  "i4",
+  "i5"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "icms",
+   "col": 0,
+   "type": "frontend",
+   "label": "Start",
+   "explanation": "[C-ICMS-TRANSITION ¶1] The ICMS credit balances existing on 2032-12-31 that the UF law then in force admits, that come from operations up to that date, that are regularly recorded in the establishment's bookkeeping, even when recorded later, and that have not been used MUST be calculated per establishment and kept apart, the credits on fixed assets in their remaining monthly fractions and the other credits as one balance, updated by the IPCA from December 2032 as of 2033-02-01. The request for their recognition MUST be filed within the period the law sets from 2033-01-01, and, for credits on fixed assets entered from 2029-01-01, in the same settlement period in which the credit starts to be taken. Once the UF recognizes a balance, expressly, tacitly at the end of the period the law sets for its decision, or through a final administrative or court decision, the balance MUST be used against ICMS debts by agreement with the UF, or against the IBS due, the fixed-asset credits over their remaining fractions and the other credits in the number of equal monthly instalments the law sets, starting in the month after the CGIBS receives it. A … (continued in the RFC)",
+   "sublabel": "end of 2032",
+   "drilldowns": [
+    {
+     "href": "rfc-0003.html",
+     "label": "Overview"
+    }
+   ]
+  },
+  {
+   "id": "i1",
+   "lane": "icms",
+   "col": 1,
+   "type": "security",
+   "label": "Balance recognized?",
+   "explanation": "[C-ICMS-TRANSITION ¶1] The ICMS credit balances existing on 2032-12-31 that the UF law then in force admits, that come from operations up to that date, that are regularly recorded in the establishment's bookkeeping, even when recorded later, and that have not been used MUST be calculated per establishment and kept apart, the credits on fixed assets in their remaining monthly fractions and the other credits as one balance, updated by the IPCA from December 2032 as of 2033-02-01. The request for their recognition MUST be filed within the period the law sets from 2033-01-01, and, for credits on fixed assets entered from 2029-01-01, in the same settlement period in which the credit starts to be taken. Once the UF recognizes a balance, expressly, tacitly at the end of the period the law sets for its decision, or through a final administrative or court decision, the balance MUST be used against ICMS debts by agreement with the UF, or against the IBS due, the fixed-asset credits over their remaining fractions and the other credits in the number of equal monthly instalments the law sets, starting in the month after the CGIBS receives it. A … (continued in the RFC)",
+   "sublabel": "request in time"
+  },
+  {
+   "id": "i1x",
+   "lane": "icms",
+   "col": 1,
+   "type": "external",
+   "label": "Not used",
+   "explanation": "[C-ICMS-TRANSITION ¶1] The ICMS credit balances existing on 2032-12-31 that the UF law then in force admits, that come from operations up to that date, that are regularly recorded in the establishment's bookkeeping, even when recorded later, and that have not been used MUST be calculated per establishment and kept apart, the credits on fixed assets in their remaining monthly fractions and the other credits as one balance, updated by the IPCA from December 2032 as of 2033-02-01. The request for their recognition MUST be filed within the period the law sets from 2033-01-01, and, for credits on fixed assets entered from 2029-01-01, in the same settlement period in which the credit starts to be taken. Once the UF recognizes a balance, expressly, tacitly at the end of the period the law sets for its decision, or through a final administrative or court decision, the balance MUST be used against ICMS debts by agreement with the UF, or against the IBS due, the fixed-asset credits over their remaining fractions and the other credits in the number of equal monthly instalments the law sets, starting in the month after the CGIBS receives it. A … (continued in the RFC)",
+   "sublabel": "not recognized",
+   "yOffset": 110
+  },
+  {
+   "id": "i2",
+   "lane": "icms",
+   "col": 2,
+   "type": "backend",
+   "label": "Offsets IBS in installments",
+   "explanation": "[C-ICMS-TRANSITION ¶1] The ICMS credit balances existing on 2032-12-31 that the UF law then in force admits, that come from operations up to that date, that are regularly recorded in the establishment's bookkeeping, even when recorded later, and that have not been used MUST be calculated per establishment and kept apart, the credits on fixed assets in their remaining monthly fractions and the other credits as one balance, updated by the IPCA from December 2032 as of 2033-02-01. The request for their recognition MUST be filed within the period the law sets from 2033-01-01, and, for credits on fixed assets entered from 2029-01-01, in the same settlement period in which the credit starts to be taken. Once the UF recognizes a balance, expressly, tacitly at the end of the period the law sets for its decision, or through a final administrative or court decision, the balance MUST be used against ICMS debts by agreement with the UF, or against the IBS due, the fixed-asset credits over their remaining fractions and the other credits in the number of equal monthly instalments the law sets, starting in the month after the CGIBS receives it. A … (continued in the RFC)",
+   "sublabel": "transferable, refundable"
+  },
+  {
+   "id": "i3",
+   "lane": "icms",
+   "col": 3,
+   "type": "security",
+   "label": "Stock with ST?",
+   "explanation": "[C-ICMS-TRANSITION ¶2] A taxpayer holding, at the end of 2032-12-31, goods subject to ICMS tax substitution, including goods shipped by that date and received after it, MUST inventory them per establishment and calculate the ICMS retained by substitution when it bought them from the substitute, the ICMS it paid by substitution at their entry, or the ICMS stated in the documents of a supplier that was substituted or paid at entry, or, where the stock cannot be matched to its receipts, the average ICMS retained on the entries of the period the law sets before that date, up to the inventoried quantity; that amount MUST be offset against its IBS in the number of equal monthly instalments the law sets. A Simples Nacional taxpayer MUST instead inventory those goods and request their refund from the UF under its law.",
+   "sublabel": "on 2032-12-31"
+  },
+  {
+   "id": "i3x",
+   "lane": "icms",
+   "col": 3,
+   "type": "backend",
+   "label": "ICMS-ST offsets IBS",
+   "explanation": "[C-ICMS-TRANSITION ¶2] A taxpayer holding, at the end of 2032-12-31, goods subject to ICMS tax substitution, including goods shipped by that date and received after it, MUST inventory them per establishment and calculate the ICMS retained by substitution when it bought them from the substitute, the ICMS it paid by substitution at their entry, or the ICMS stated in the documents of a supplier that was substituted or paid at entry, or, where the stock cannot be matched to its receipts, the average ICMS retained on the entries of the period the law sets before that date, up to the inventoried quantity; that amount MUST be offset against its IBS in the number of equal monthly instalments the law sets. A Simples Nacional taxpayer MUST instead inventory those goods and request their refund from the UF under its law.",
+   "sublabel": "Simples: refund",
+   "yOffset": 110
+  },
+  {
+   "id": "i4",
+   "lane": "icms",
+   "col": 4,
+   "type": "security",
+   "label": "Different years?",
+   "explanation": "[C-ICMS-TRANSITION ¶3] From 2029 to 2032, when the same operation is a taxable event of ICMS or ISS and of IBS in different calendar years, the legislation in force in the calendar year of the first of them MUST govern those taxes. When the temporal element of the ICMS or ISS taxable event has not been completed by 2032-12-31, ICMS and ISS MUST NOT be levied on the operation and only IBS MUST be due, the remaining IBS being calculated under the legislation in force on 2033-01-01.",
+   "sublabel": "ICMS/ISS and IBS"
+  },
+  {
+   "id": "i4x",
+   "lane": "icms",
+   "col": 4,
+   "type": "database",
+   "label": "Law of 1st event",
+   "explanation": "[C-ICMS-TRANSITION ¶3] From 2029 to 2032, when the same operation is a taxable event of ICMS or ISS and of IBS in different calendar years, the legislation in force in the calendar year of the first of them MUST govern those taxes. When the temporal element of the ICMS or ISS taxable event has not been completed by 2032-12-31, ICMS and ISS MUST NOT be levied on the operation and only IBS MUST be due, the remaining IBS being calculated under the legislation in force on 2033-01-01.",
+   "sublabel": "2033: IBS only",
+   "yOffset": -110
+  },
+  {
+   "id": "i5",
+   "lane": "icms",
+   "col": 5,
+   "type": "database",
+   "label": "Each year's rule",
+   "explanation": "[C-ICMS-TRANSITION ¶3] From 2029 to 2032, when the same operation is a taxable event of ICMS or ISS and of IBS in different calendar years, the legislation in force in the calendar year of the first of them MUST govern those taxes. When the temporal element of the ICMS or ISS taxable event has not been completed by 2032-12-31, ICMS and ISS MUST NOT be levied on the operation and only IBS MUST be due, the remaining IBS being calculated under the legislation in force on 2033-01-01.",
+   "sublabel": "no conflict"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "i1",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "i1",
+   "to": "i1x",
+   "label": "no",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e2",
+   "from": "i1",
+   "to": "i2",
+   "label": "yes",
+   "role": "main"
+  },
+  {
+   "id": "e3",
+   "from": "i2",
+   "to": "i3",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "i3",
+   "to": "i3x",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e5",
+   "from": "i3x",
+   "to": "i4",
+   "role": "main",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e6",
+   "from": "i3",
+   "to": "i4",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e7",
+   "from": "i4",
+   "to": "i4x",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e8",
+   "from": "i4",
+   "to": "i5",
+   "label": "no",
+   "role": "main"
+  }
+ ]
+}

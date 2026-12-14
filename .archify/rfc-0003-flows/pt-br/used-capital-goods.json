@@ -1,0 +1,200 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · Venda de bem de capital usado",
+  "locale": "pt-BR",
+  "quality_profile": "showcase",
+  "output": ".archify/rfc-0003-flows/pt-br/used-capital-goods.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "us",
+   "label": "1. Bem de capital usado"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "u2",
+  "u3",
+  "u4",
+  "u5",
+  "u6"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "us",
+   "col": 0,
+   "type": "frontend",
+   "label": "Início",
+   "explanation": "[C-USED-CAPITAL-GOODS ¶1] This clause covers the sale of used machinery, vehicles and equipment acquired up to 2032-12-31 with a proper fiscal document and held in the seller's fixed assets for more than the period the law sets.",
+   "sublabel": "ativo usado pelo prazo",
+   "drilldowns": [
+    {
+     "href": "rfc-0003.html",
+     "label": "Visão geral"
+    }
+   ]
+  },
+  {
+   "id": "u2",
+   "lane": "us",
+   "col": 1,
+   "type": "backend",
+   "label": "Valor líquido",
+   "explanation": "[C-USED-CAPITAL-GOODS ¶4] The net acquisition value MUST be, for goods acquired up to 2026-12-31, the total value on the acquisition document minus the ICMS, PIS and Cofins on it that allowed credit, with PIS and Cofins taken at the rates the law sets for this case when the document does not show them; and, for goods acquired from 2027-01-01 to 2032-12-31, the CBS and IBS base on the acquisition document plus the ICMS on the acquisition that did not allow credit.",
+   "sublabel": "documento − créditos"
+  },
+  {
+   "id": "u3",
+   "lane": "us",
+   "col": 2,
+   "type": "security",
+   "label": "Compra até 2026?",
+   "explanation": "[C-USED-CAPITAL-GOODS ¶2] When the goods were acquired up to 2026-12-31 and the acquisition was subject to PIS and Cofins at a positive nominal rate, the CBS rate MUST be zero on the part of the base up to the net acquisition value, and the rate of the operation on the rest.",
+   "sublabel": "com PIS/Cofins"
+  },
+  {
+   "id": "u3x",
+   "lane": "us",
+   "col": 2,
+   "type": "backend",
+   "label": "CBS zero",
+   "explanation": "[C-USED-CAPITAL-GOODS ¶2] When the goods were acquired up to 2026-12-31 and the acquisition was subject to PIS and Cofins at a positive nominal rate, the CBS rate MUST be zero on the part of the base up to the net acquisition value, and the rate of the operation on the rest.",
+   "sublabel": "até o valor líquido",
+   "yOffset": 110
+  },
+  {
+   "id": "u4",
+   "lane": "us",
+   "col": 3,
+   "type": "security",
+   "label": "ICMS na compra?",
+   "explanation": "[C-USED-CAPITAL-GOODS ¶3] From 2029-01-01, when the acquisition was subject to ICMS at a positive nominal rate, the IBS rate MUST be zero on the part of the base up to the net acquisition value multiplied by the factor the law sets for the year of acquisition, and the rate of the operation on the rest.",
+   "sublabel": "venda desde 2029"
+  },
+  {
+   "id": "u4x",
+   "lane": "us",
+   "col": 3,
+   "type": "backend",
+   "label": "IBS zero",
+   "explanation": "[C-USED-CAPITAL-GOODS ¶3] From 2029-01-01, when the acquisition was subject to ICMS at a positive nominal rate, the IBS rate MUST be zero on the part of the base up to the net acquisition value multiplied by the factor the law sets for the year of acquisition, and the rate of the operation on the rest.",
+   "sublabel": "até valor × fator",
+   "yOffset": -110
+  },
+  {
+   "id": "u5",
+   "lane": "us",
+   "col": 4,
+   "type": "security",
+   "label": "Revenda de usado?",
+   "explanation": "[C-USED-CAPITAL-GOODS ¶5] In the resale by a regular-regime taxpayer of machinery, vehicles and equipment it acquired used, with a proper fiscal document on both the acquisition and the resale: when they were acquired up to 2026-12-31 from a seller other than an individual and gave no PIS and Cofins credit, the CBS rate MUST be zero on the part of the base up to the net acquisition value, and the rate of the operation on the rest; when they were acquired from 2027-01-01 in a sale that had the zero rates of this clause, the CBS rate and the IBS rate MUST each be zero on the part of the base that had the zero rate of that tax in that acquisition, and the rate of the operation on the rest.",
+   "sublabel": "comprado usado"
+  },
+  {
+   "id": "u5x",
+   "lane": "us",
+   "col": 4,
+   "type": "backend",
+   "label": "Zero na mesma parte",
+   "explanation": "[C-USED-CAPITAL-GOODS ¶5] In the resale by a regular-regime taxpayer of machinery, vehicles and equipment it acquired used, with a proper fiscal document on both the acquisition and the resale: when they were acquired up to 2026-12-31 from a seller other than an individual and gave no PIS and Cofins credit, the CBS rate MUST be zero on the part of the base up to the net acquisition value, and the rate of the operation on the rest; when they were acquired from 2027-01-01 in a sale that had the zero rates of this clause, the CBS rate and the IBS rate MUST each be zero on the part of the base that had the zero rate of that tax in that acquisition, and the rate of the operation on the rest.",
+   "sublabel": "da compra",
+   "yOffset": 110
+  },
+  {
+   "id": "u6",
+   "lane": "us",
+   "col": 5,
+   "type": "database",
+   "label": "Resto tributado",
+   "explanation": "[C-USED-CAPITAL-GOODS ¶2-3] When the goods were acquired up to 2026-12-31 and the acquisition was subject to PIS and Cofins at a positive nominal rate, the CBS rate MUST be zero on the part of the base up to the net acquisition value, and the rate of the operation on the rest. From 2029-01-01, when the acquisition was subject to ICMS at a positive nominal rate, the IBS rate MUST be zero on the part of the base up to the net acquisition value multiplied by the factor the law sets for the year of acquisition, and the rate of the operation on the rest. [C-USED-CAPITAL-GOODS ¶6] The sale of goods whose PIS and Cofins credits were still being taken in instalments MUST end those instalments as [[RFC-0003:C-PIS-COFINS-CREDIT-BALANCE]] specifies.",
+   "sublabel": "alíquota da operação"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "u2",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "u2",
+   "to": "u3",
+   "role": "main"
+  },
+  {
+   "id": "e2",
+   "from": "u3",
+   "to": "u3x",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e3",
+   "from": "u3x",
+   "to": "u4",
+   "role": "main",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e4",
+   "from": "u3",
+   "to": "u4",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e5",
+   "from": "u4",
+   "to": "u4x",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e6",
+   "from": "u4x",
+   "to": "u5",
+   "role": "main",
+   "toSide": "top"
+  },
+  {
+   "id": "e7",
+   "from": "u4",
+   "to": "u5",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e8",
+   "from": "u5",
+   "to": "u5x",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e9",
+   "from": "u5x",
+   "to": "u6",
+   "role": "main",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e10",
+   "from": "u5",
+   "to": "u6",
+   "label": "não",
+   "role": "main"
+  }
+ ]
+}

@@ -2,10 +2,10 @@
  "schema_version": 2,
  "diagram_type": "workflow",
  "meta": {
-  "title": "RFC-0003 · Simples Nacional and MEI",
+  "title": "RFC-0003 · Simples Nacional",
   "locale": "en",
   "quality_profile": "showcase",
-  "output": ".archify/rfc-0003-flows/en/simples-mei.html",
+  "output": ".archify/rfc-0003-flows/en/simples.html",
   "parentHref": "rfc-0003.html",
   "legend": {
    "mode": "hidden"
@@ -14,7 +14,7 @@
  "lanes": [
   {
    "id": "t",
-   "label": "1. Which regime?"
+   "label": "1. Still in Simples?"
   },
   {
    "id": "das",
@@ -23,16 +23,10 @@
   {
    "id": "fora",
    "label": "3. Outside the DAS"
-  },
-  {
-   "id": "mei",
-   "label": "4. MEI"
   }
  ],
  "mainPath": [
   "s0",
-  "a1",
-  "a2",
   "a3",
   "a4",
   "a5"
@@ -45,50 +39,27 @@
    "type": "frontend",
    "label": "Start",
    "explanation": "[C-SIMPLES-ELIGIBILITY ¶1] A microenterprise or small company whose gross revenue in the calendar year does not exceed the limit the law sets, that is not barred by its activity, its partners or its legal form as the law sets, and that has opted for Simples Nacional for the year MUST pay its taxes under [[RFC-0003:C-SIMPLES-CALCULATION]], the limit being proportional to the months of activity in the year it starts. Gross revenue MUST be the proceeds of sales and services and the result of operations on behalf of others, excluding returns, cancellations and unconditional discounts, as the Simples Nacional law defines it, and revenue from exports MAY count against a separate limit as that law provides.",
-   "sublabel": "taxpayer that month"
-  },
-  {
-   "id": "a1",
-   "lane": "t",
-   "col": 1,
-   "type": "security",
-   "label": "Opted for MEI?",
-   "explanation": "[C-MEI ¶1] An individual entrepreneur whose gross revenue in the calendar year does not exceed the MEI limit the law sets, proportional to the months of activity in the year it starts, who carries on only the activities the CGSN allows, has at most the number of employees the law allows and has opted for MEI, MUST pay a fixed monthly amount made of the social security contribution, at the percentage of the minimum wage the law sets or the higher percentage it sets for the MEI autonomous cargo carrier, and of the ICMS, ISS, IBS and CBS amounts the law sets for its activities, as effective-dated data. It MUST NOT calculate those taxes per operation, but MUST pay outside the fixed amount the taxes [[RFC-0003:C-SIMPLES-OUTSIDE]] places there, such as on imports. For an employee, it MUST pay the employer contribution at the percentage the law sets on the wage and withhold the employee's contribution.",
-   "sublabel": "individual entrepreneur"
-  },
-  {
-   "id": "a2",
-   "lane": "t",
-   "col": 2,
-   "type": "security",
-   "label": "Opted for Simples?",
-   "explanation": "[C-SIMPLES-ELIGIBILITY ¶1] A microenterprise or small company whose gross revenue in the calendar year does not exceed the limit the law sets, that is not barred by its activity, its partners or its legal form as the law sets, and that has opted for Simples Nacional for the year MUST pay its taxes under [[RFC-0003:C-SIMPLES-CALCULATION]], the limit being proportional to the months of activity in the year it starts. Gross revenue MUST be the proceeds of sales and services and the result of operations on behalf of others, excluding returns, cancellations and unconditional discounts, as the Simples Nacional law defines it, and revenue from exports MAY count against a separate limit as that law provides.",
-   "sublabel": "ME or EPP"
-  },
-  {
-   "id": "a2x",
-   "lane": "t",
-   "col": 2,
-   "type": "external",
-   "label": "Regular regime",
-   "explanation": "[C-CBS-IBS-SETTLEMENT ¶1] A taxpayer that has not opted for Simples Nacional or MEI MUST be under the regular regime of CBS and IBS, which includes the differentiated and specific regimes. A Simples Nacional taxpayer MAY opt to pay CBS and IBS under the regular regime. A taxpayer that received a refund of CBS or IBS credits in the current or the previous calendar year MUST NOT leave the regular regime, whether by opting for Simples Nacional or MEI or by giving up any other optional entry into the regular regime.",
-   "sublabel": "general flows",
-   "yOffset": 110,
+   "sublabel": "Simples (step 1), sale",
    "drilldowns": [
     {
-     "href": "cbs-ibs-general.html",
-     "label": "CBS and IBS"
-    },
-    {
-     "href": "income-payroll.html",
-     "label": "IRPJ and CSLL"
+     "href": "rfc-0003.html",
+     "label": "Overview"
     }
    ]
   },
   {
-   "id": "a3",
+   "id": "a5",
    "lane": "t",
    "col": 3,
+   "type": "database",
+   "label": "Step 1 option",
+   "explanation": "[C-SIMPLES-CALCULATION ¶3] From 2027-01-01, the single payment MUST include CBS in place of PIS and Cofins, and IBS alongside ICMS and ISS, the share of each tax being the one the law sets for each year of the transition. The company MAY opt, for each semester as the law sets, to pay CBS and IBS under the regular regime, their shares then not being charged in the single payment and [[RFC-0003:C-CBS-IBS-CREDITS]] applying to them. While it pays them within the single payment, the result of each operation MUST provide, for the buyer's credit and for the document of [[RFC-0002]], the ICMS, IBS and CBS percentages of its bracket in the month, or the lowest percentages of the annexes in the company's first month of activity. The CBS and IBS of the single payment MAY be paid through split payment or by the buyer as [[RFC-0003:C-CBS-IBS-PAYMENT]] specifies, and CBS or IBS paid in error MUST be refunded only when the operation gave no credit to the buyer or in the other cases the law sets.",
+   "sublabel": "CBS/IBS outside?"
+  },
+  {
+   "id": "a3",
+   "lane": "t",
+   "col": 1,
    "type": "security",
    "label": "Above the limit?",
    "explanation": "[C-SIMPLES-ELIGIBILITY ¶2] When its revenue exceeds the sublimit the law sets for ICMS, ISS and IBS, the company MUST pay those taxes outside the single payment under their own rules: from the month after the excess when the excess is larger than the percentage the law sets, from the next calendar year otherwise, and, in the year it starts, retroactively to its start when the revenue exceeds the proportional sublimit by more than that percentage. When its revenue exceeds the limit itself, it MUST be excluded from Simples Nacional with the same timing.",
@@ -97,7 +68,7 @@
   {
    "id": "a3x",
    "lane": "t",
-   "col": 3,
+   "col": 1,
    "type": "external",
    "label": "Excluded",
    "explanation": "[C-SIMPLES-ELIGIBILITY ¶2] When its revenue exceeds the sublimit the law sets for ICMS, ISS and IBS, the company MUST pay those taxes outside the single payment under their own rules: from the month after the excess when the excess is larger than the percentage the law sets, from the next calendar year otherwise, and, in the year it starts, retroactively to its start when the revenue exceeds the proportional sublimit by more than that percentage. When its revenue exceeds the limit itself, it MUST be excluded from Simples Nacional with the same timing.",
@@ -107,7 +78,7 @@
   {
    "id": "a4",
    "lane": "t",
-   "col": 4,
+   "col": 2,
    "type": "security",
    "label": "Above the sublimit?",
    "explanation": "[C-SIMPLES-ELIGIBILITY ¶2] When its revenue exceeds the sublimit the law sets for ICMS, ISS and IBS, the company MUST pay those taxes outside the single payment under their own rules: from the month after the excess when the excess is larger than the percentage the law sets, from the next calendar year otherwise, and, in the year it starts, retroactively to its start when the revenue exceeds the proportional sublimit by more than that percentage. When its revenue exceeds the limit itself, it MUST be excluded from Simples Nacional with the same timing.",
@@ -116,7 +87,7 @@
   {
    "id": "a4x",
    "lane": "t",
-   "col": 4,
+   "col": 2,
    "type": "backend",
    "label": "Outside the DAS",
    "explanation": "[C-SIMPLES-ELIGIBILITY ¶2] When its revenue exceeds the sublimit the law sets for ICMS, ISS and IBS, the company MUST pay those taxes outside the single payment under their own rules: from the month after the excess when the excess is larger than the percentage the law sets, from the next calendar year otherwise, and, in the year it starts, retroactively to its start when the revenue exceeds the proportional sublimit by more than that percentage. When its revenue exceeds the limit itself, it MUST be excluded from Simples Nacional with the same timing. [C-SIMPLES-CALCULATION ¶2] The revenue MUST be segregated as the law requires: resale; industrialization; each kind of service; exports, which MUST exclude the shares of ICMS, ISS, IPI, IBS and CBS; revenues under single-phase taxation or whose ICMS, IBS or CBS a substitute or an advance payment ending the taxation already paid, which MUST exclude the shares of those taxes; ISS withheld or due to another municipality; and revenues with the benefits a UF or a municipality grants within Simples Nacional, whose shares MUST be reduced as they set. The effective rate MUST be apportioned … (continued in the RFC)",
@@ -128,25 +99,16 @@
      "label": "ICMS"
     },
     {
-     "href": "iss-ipi.html",
+     "href": "iss.html",
      "label": "ISS"
     }
    ]
   },
   {
-   "id": "a5",
-   "lane": "t",
-   "col": 5,
-   "type": "security",
-   "label": "CBS/IBS outside?",
-   "explanation": "[C-SIMPLES-CALCULATION ¶3] From 2027-01-01, the single payment MUST include CBS in place of PIS and Cofins, and IBS alongside ICMS and ISS, the share of each tax being the one the law sets for each year of the transition. The company MAY opt, for each semester as the law sets, to pay CBS and IBS under the regular regime, their shares then not being charged in the single payment and [[RFC-0003:C-CBS-IBS-CREDITS]] applying to them. While it pays them within the single payment, the result of each operation MUST provide, for the buyer's credit and for the document of [[RFC-0002]], the ICMS, IBS and CBS percentages of its bracket in the month, or the lowest percentages of the annexes in the company's first month of activity. The CBS and IBS of the single payment MAY be paid through split payment or by the buyer as [[RFC-0003:C-CBS-IBS-PAYMENT]] specifies, and CBS or IBS paid in error MUST be refunded only when the operation gave no credit to the buyer or in the other cases the law sets.",
-   "sublabel": "half-yearly option"
-  },
-  {
    "id": "a5x",
    "lane": "t",
-   "col": 5,
-   "type": "external",
+   "col": 3,
+   "type": "backend",
    "label": "Regular CBS/IBS",
    "explanation": "[C-SIMPLES-CALCULATION ¶3] From 2027-01-01, the single payment MUST include CBS in place of PIS and Cofins, and IBS alongside ICMS and ISS, the share of each tax being the one the law sets for each year of the transition. The company MAY opt, for each semester as the law sets, to pay CBS and IBS under the regular regime, their shares then not being charged in the single payment and [[RFC-0003:C-CBS-IBS-CREDITS]] applying to them. While it pays them within the single payment, the result of each operation MUST provide, for the buyer's credit and for the document of [[RFC-0002]], the ICMS, IBS and CBS percentages of its bracket in the month, or the lowest percentages of the annexes in the company's first month of activity. The CBS and IBS of the single payment MAY be paid through split payment or by the buyer as [[RFC-0003:C-CBS-IBS-PAYMENT]] specifies, and CBS or IBS paid in error MUST be refunded only when the operation gave no credit to the buyer or in the other cases the law sets.",
    "sublabel": "with credits",
@@ -221,15 +183,6 @@
    "label": "DAS per tax",
    "explanation": "[C-SIMPLES-CALCULATION ¶2-3] The revenue MUST be segregated as the law requires: resale; industrialization; each kind of service; exports, which MUST exclude the shares of ICMS, ISS, IPI, IBS and CBS; revenues under single-phase taxation or whose ICMS, IBS or CBS a substitute or an advance payment ending the taxation already paid, which MUST exclude the shares of those taxes; ISS withheld or due to another municipality; and revenues with the benefits a UF or a municipality grants within Simples Nacional, whose shares MUST be reduced as they set. The effective rate MUST be apportioned among the taxes by the shares the law sets for each bracket and annex, the ISS effective share being capped at the maximum the law sets, with the excess transferred proportionally to the federal taxes and the IBS of the same bracket. Above the sublimit of [[RFC-0003:C-SIMPLES-ELIGIBILITY]], the ICMS, ISS and IBS shares MUST NOT be charged in the single payment. From 2027-01-01, the single payment MUST include CBS in place of PIS and Cofins, and IBS alongside ICMS and ISS, the share of each tax being the one the law sets for each year of the transition. … (continued in the RFC)",
    "sublabel": "CBS/IBS % on document"
-  },
-  {
-   "id": "f0",
-   "lane": "fora",
-   "col": 0,
-   "type": "frontend",
-   "label": "Even in Simples",
-   "explanation": "[C-SIMPLES-OUTSIDE ¶1] A Simples Nacional company MUST pay, outside the single payment and under their own rules: IOF; import and export duty; ITR; income tax on financial investments and capital gains, and the income tax it must withhold; the contributions withheld from its employees and individual contributors and, for the activities the law lists, such as construction, surveillance, cleaning and law services, the employer contribution and the occupational-risk contribution on payroll; the FGTS deposits; IPI, CBS and IBS on imports; CBS and IBS on operations with goods without a fiscal document; the IBS of the Zona Franca de Manaus rule ([[RFC-0003:C-ZFM]]); IS; and the ICMS and ISS cases the law lists. A Simples Nacional company MUST NOT pay the contributions to third parties.",
-   "sublabel": "taxes outside"
   },
   {
    "id": "f1",
@@ -337,141 +290,17 @@
    "label": "Always outside",
    "explanation": "[C-SIMPLES-OUTSIDE ¶1] A Simples Nacional company MUST pay, outside the single payment and under their own rules: IOF; import and export duty; ITR; income tax on financial investments and capital gains, and the income tax it must withhold; the contributions withheld from its employees and individual contributors and, for the activities the law lists, such as construction, surveillance, cleaning and law services, the employer contribution and the occupational-risk contribution on payroll; the FGTS deposits; IPI, CBS and IBS on imports; CBS and IBS on operations with goods without a fiscal document; the IBS of the Zona Franca de Manaus rule ([[RFC-0003:C-ZFM]]); IS; and the ICMS and ISS cases the law lists. A Simples Nacional company MUST NOT pay the contributions to third parties.",
    "sublabel": "IOF, FGTS, investment IR"
-  },
-  {
-   "id": "m1",
-   "lane": "mei",
-   "col": 0,
-   "type": "security",
-   "label": "Within the limit?",
-   "explanation": "[C-MEI ¶1] An individual entrepreneur whose gross revenue in the calendar year does not exceed the MEI limit the law sets, proportional to the months of activity in the year it starts, who carries on only the activities the CGSN allows, has at most the number of employees the law allows and has opted for MEI, MUST pay a fixed monthly amount made of the social security contribution, at the percentage of the minimum wage the law sets or the higher percentage it sets for the MEI autonomous cargo carrier, and of the ICMS, ISS, IBS and CBS amounts the law sets for its activities, as effective-dated data. It MUST NOT calculate those taxes per operation, but MUST pay outside the fixed amount the taxes [[RFC-0003:C-SIMPLES-OUTSIDE]] places there, such as on imports. For an employee, it MUST pay the employer contribution at the percentage the law sets on the wage and withhold the employee's contribution.",
-   "sublabel": "revenue of the year"
-  },
-  {
-   "id": "m1q",
-   "lane": "mei",
-   "col": 0,
-   "type": "security",
-   "label": "Small excess?",
-   "explanation": "[C-MEI ¶2] When its revenue exceeds the MEI limit by no more than the percentage the law sets, it MUST pay the single payment of [[RFC-0003:C-SIMPLES-CALCULATION]] on the excess and leave MEI from the next calendar year; when the excess is larger, it MUST pay that single payment on its whole revenue, retroactively to the start of the year or of its activities.",
-   "sublabel": "up to statutory %",
-   "yOffset": 110
-  },
-  {
-   "id": "m1a",
-   "lane": "mei",
-   "col": 0,
-   "type": "database",
-   "label": "DAS on the excess",
-   "explanation": "[C-MEI ¶2] When its revenue exceeds the MEI limit by no more than the percentage the law sets, it MUST pay the single payment of [[RFC-0003:C-SIMPLES-CALCULATION]] on the excess and leave MEI from the next calendar year; when the excess is larger, it MUST pay that single payment on its whole revenue, retroactively to the start of the year or of its activities.",
-   "sublabel": "leaves next year",
-   "yOffset": 220
-  },
-  {
-   "id": "m1b",
-   "lane": "mei",
-   "col": 1,
-   "type": "database",
-   "label": "DAS on everything",
-   "explanation": "[C-MEI ¶2] When its revenue exceeds the MEI limit by no more than the percentage the law sets, it MUST pay the single payment of [[RFC-0003:C-SIMPLES-CALCULATION]] on the excess and leave MEI from the next calendar year; when the excess is larger, it MUST pay that single payment on its whole revenue, retroactively to the start of the year or of its activities.",
-   "sublabel": "retroactive",
-   "yOffset": 220
-  },
-  {
-   "id": "m2",
-   "lane": "mei",
-   "col": 1,
-   "type": "backend",
-   "label": "Fixed monthly amount",
-   "explanation": "[C-MEI ¶1] An individual entrepreneur whose gross revenue in the calendar year does not exceed the MEI limit the law sets, proportional to the months of activity in the year it starts, who carries on only the activities the CGSN allows, has at most the number of employees the law allows and has opted for MEI, MUST pay a fixed monthly amount made of the social security contribution, at the percentage of the minimum wage the law sets or the higher percentage it sets for the MEI autonomous cargo carrier, and of the ICMS, ISS, IBS and CBS amounts the law sets for its activities, as effective-dated data. It MUST NOT calculate those taxes per operation, but MUST pay outside the fixed amount the taxes [[RFC-0003:C-SIMPLES-OUTSIDE]] places there, such as on imports. For an employee, it MUST pay the employer contribution at the percentage the law sets on the wage and withhold the employee's contribution.",
-   "sublabel": "INSS + ICMS/ISS/IBS/CBS"
-  },
-  {
-   "id": "m3",
-   "lane": "mei",
-   "col": 2,
-   "type": "security",
-   "label": "Has an employee?",
-   "explanation": "[C-MEI ¶1] An individual entrepreneur whose gross revenue in the calendar year does not exceed the MEI limit the law sets, proportional to the months of activity in the year it starts, who carries on only the activities the CGSN allows, has at most the number of employees the law allows and has opted for MEI, MUST pay a fixed monthly amount made of the social security contribution, at the percentage of the minimum wage the law sets or the higher percentage it sets for the MEI autonomous cargo carrier, and of the ICMS, ISS, IBS and CBS amounts the law sets for its activities, as effective-dated data. It MUST NOT calculate those taxes per operation, but MUST pay outside the fixed amount the taxes [[RFC-0003:C-SIMPLES-OUTSIDE]] places there, such as on imports. For an employee, it MUST pay the employer contribution at the percentage the law sets on the wage and withhold the employee's contribution.",
-   "sublabel": "at most the statutory"
-  },
-  {
-   "id": "m3x",
-   "lane": "mei",
-   "col": 2,
-   "type": "backend",
-   "label": "Employer and withholding",
-   "explanation": "[C-MEI ¶1] An individual entrepreneur whose gross revenue in the calendar year does not exceed the MEI limit the law sets, proportional to the months of activity in the year it starts, who carries on only the activities the CGSN allows, has at most the number of employees the law allows and has opted for MEI, MUST pay a fixed monthly amount made of the social security contribution, at the percentage of the minimum wage the law sets or the higher percentage it sets for the MEI autonomous cargo carrier, and of the ICMS, ISS, IBS and CBS amounts the law sets for its activities, as effective-dated data. It MUST NOT calculate those taxes per operation, but MUST pay outside the fixed amount the taxes [[RFC-0003:C-SIMPLES-OUTSIDE]] places there, such as on imports. For an employee, it MUST pay the employer contribution at the percentage the law sets on the wage and withhold the employee's contribution.",
-   "sublabel": "on the salary",
-   "yOffset": 110
-  },
-  {
-   "id": "m4",
-   "lane": "mei",
-   "col": 3,
-   "type": "security",
-   "label": "Import?",
-   "explanation": "[C-MEI ¶1] An individual entrepreneur whose gross revenue in the calendar year does not exceed the MEI limit the law sets, proportional to the months of activity in the year it starts, who carries on only the activities the CGSN allows, has at most the number of employees the law allows and has opted for MEI, MUST pay a fixed monthly amount made of the social security contribution, at the percentage of the minimum wage the law sets or the higher percentage it sets for the MEI autonomous cargo carrier, and of the ICMS, ISS, IBS and CBS amounts the law sets for its activities, as effective-dated data. It MUST NOT calculate those taxes per operation, but MUST pay outside the fixed amount the taxes [[RFC-0003:C-SIMPLES-OUTSIDE]] places there, such as on imports. For an employee, it MUST pay the employer contribution at the percentage the law sets on the wage and withhold the employee's contribution.",
-   "sublabel": "taxes outside"
-  },
-  {
-   "id": "m4x",
-   "lane": "mei",
-   "col": 3,
-   "type": "database",
-   "label": "Outside",
-   "explanation": "[C-MEI ¶1] An individual entrepreneur whose gross revenue in the calendar year does not exceed the MEI limit the law sets, proportional to the months of activity in the year it starts, who carries on only the activities the CGSN allows, has at most the number of employees the law allows and has opted for MEI, MUST pay a fixed monthly amount made of the social security contribution, at the percentage of the minimum wage the law sets or the higher percentage it sets for the MEI autonomous cargo carrier, and of the ICMS, ISS, IBS and CBS amounts the law sets for its activities, as effective-dated data. It MUST NOT calculate those taxes per operation, but MUST pay outside the fixed amount the taxes [[RFC-0003:C-SIMPLES-OUTSIDE]] places there, such as on imports. For an employee, it MUST pay the employer contribution at the percentage the law sets on the wage and withhold the employee's contribution. [C-SIMPLES-OUTSIDE ¶1] A Simples Nacional company MUST pay, outside the single payment and under their own rules: IOF; import and export duty; ITR; income tax on financial investments and capital gains, and the income tax it must withhold; … (continued in the RFC)",
-   "sublabel": "own rules",
-   "yOffset": -110
-  },
-  {
-   "id": "m5",
-   "lane": "mei",
-   "col": 4,
-   "type": "database",
-   "label": "Nothing per invoice",
-   "explanation": "[C-MEI ¶1] An individual entrepreneur whose gross revenue in the calendar year does not exceed the MEI limit the law sets, proportional to the months of activity in the year it starts, who carries on only the activities the CGSN allows, has at most the number of employees the law allows and has opted for MEI, MUST pay a fixed monthly amount made of the social security contribution, at the percentage of the minimum wage the law sets or the higher percentage it sets for the MEI autonomous cargo carrier, and of the ICMS, ISS, IBS and CBS amounts the law sets for its activities, as effective-dated data. It MUST NOT calculate those taxes per operation, but MUST pay outside the fixed amount the taxes [[RFC-0003:C-SIMPLES-OUTSIDE]] places there, such as on imports. For an employee, it MUST pay the employer contribution at the percentage the law sets on the wage and withhold the employee's contribution. [C-CBS-IBS-CREDITS ¶2] In an acquisition from a micro or small company that pays CBS and IBS within Simples Nacional, the buyer MUST take credit equal to the CBS and IBS charged within that regime, at the percentages stated on the document … (continued in the RFC)",
-   "sublabel": "buyer gets no credit"
   }
  ],
  "edges": [
   {
    "id": "e0",
    "from": "s0",
-   "to": "a1",
+   "to": "a3",
    "role": "main"
   },
   {
    "id": "e1",
-   "from": "a1",
-   "to": "m1",
-   "label": "yes",
-   "role": "main"
-  },
-  {
-   "id": "e2",
-   "from": "a1",
-   "to": "a2",
-   "label": "no",
-   "role": "main"
-  },
-  {
-   "id": "e3",
-   "from": "a2",
-   "to": "a2x",
-   "label": "no",
-   "role": "branch",
-   "variant": "dashed"
-  },
-  {
-   "id": "e4",
-   "from": "a2",
-   "to": "a3",
-   "label": "yes",
-   "role": "main"
-  },
-  {
-   "id": "e5",
    "from": "a3",
    "to": "a3x",
    "label": "yes",
@@ -479,14 +308,14 @@
    "variant": "dashed"
   },
   {
-   "id": "e6",
+   "id": "e2",
    "from": "a3",
    "to": "a4",
    "label": "no",
    "role": "main"
   },
   {
-   "id": "e7",
+   "id": "e3",
    "from": "a4",
    "to": "a4x",
    "label": "yes",
@@ -494,42 +323,54 @@
    "variant": "dashed"
   },
   {
-   "id": "e8",
+   "id": "e4",
    "from": "a4x",
    "to": "a5",
    "role": "main",
    "toSide": "top"
   },
   {
-   "id": "e9",
+   "id": "e5",
    "from": "a4",
    "to": "a5",
    "label": "no",
    "role": "main"
   },
   {
-   "id": "e10",
+   "id": "e6",
    "from": "a5",
    "to": "a5x",
-   "label": "yes",
+   "label": "outside DAS",
    "role": "branch",
    "variant": "dashed"
   },
   {
-   "id": "e11",
-   "from": "a5",
+   "id": "e7",
+   "from": "a5x",
    "to": "d1",
-   "label": "no",
    "role": "main"
   },
   {
-   "id": "e12",
+   "id": "e8",
+   "from": "a5",
+   "to": "d1",
+   "label": "in the DAS",
+   "role": "main"
+  },
+  {
+   "id": "e9",
+   "from": "d6",
+   "to": "f1",
+   "role": "main"
+  },
+  {
+   "id": "e10",
    "from": "d1",
    "to": "d2",
    "role": "main"
   },
   {
-   "id": "e13",
+   "id": "e11",
    "from": "d2",
    "to": "d2x",
    "label": "yes",
@@ -537,45 +378,39 @@
    "variant": "dashed"
   },
   {
-   "id": "e14",
+   "id": "e12",
    "from": "d2x",
    "to": "d3",
    "role": "main",
    "toSide": "bottom"
   },
   {
-   "id": "e15",
+   "id": "e13",
    "from": "d2",
    "to": "d3",
    "label": "no",
    "role": "main"
   },
   {
-   "id": "e16",
+   "id": "e14",
    "from": "d3",
    "to": "d4",
    "role": "main"
   },
   {
-   "id": "e17",
+   "id": "e15",
    "from": "d4",
    "to": "d5",
    "role": "main"
   },
   {
-   "id": "e18",
+   "id": "e16",
    "from": "d5",
    "to": "d6",
    "role": "main"
   },
   {
-   "id": "e19",
-   "from": "f0",
-   "to": "f1",
-   "role": "main"
-  },
-  {
-   "id": "e20",
+   "id": "e17",
    "from": "f1",
    "to": "f1x",
    "label": "yes",
@@ -583,14 +418,14 @@
    "variant": "dashed"
   },
   {
-   "id": "e21",
+   "id": "e18",
    "from": "f1",
    "to": "f2",
    "label": "no",
    "role": "main"
   },
   {
-   "id": "e22",
+   "id": "e19",
    "from": "f2",
    "to": "f2x",
    "label": "yes",
@@ -598,14 +433,14 @@
    "variant": "dashed"
   },
   {
-   "id": "e23",
+   "id": "e20",
    "from": "f2",
    "to": "f3",
    "label": "no",
    "role": "main"
   },
   {
-   "id": "e24",
+   "id": "e21",
    "from": "f3",
    "to": "f3x",
    "label": "yes",
@@ -613,14 +448,14 @@
    "variant": "dashed"
   },
   {
-   "id": "e25",
+   "id": "e22",
    "from": "f3",
    "to": "f4",
    "label": "no",
    "role": "main"
   },
   {
-   "id": "e26",
+   "id": "e23",
    "from": "f4",
    "to": "f4x",
    "label": "yes",
@@ -628,83 +463,9 @@
    "variant": "dashed"
   },
   {
-   "id": "e27",
+   "id": "e24",
    "from": "f4",
    "to": "f5",
-   "label": "no",
-   "role": "main"
-  },
-  {
-   "id": "e28",
-   "from": "m1",
-   "to": "m1q",
-   "label": "no",
-   "role": "branch",
-   "variant": "dashed"
-  },
-  {
-   "id": "e29",
-   "from": "m1q",
-   "to": "m1a",
-   "label": "yes",
-   "role": "branch",
-   "variant": "dashed"
-  },
-  {
-   "id": "e30",
-   "from": "m1q",
-   "to": "m1b",
-   "label": "no",
-   "role": "branch",
-   "variant": "dashed"
-  },
-  {
-   "id": "e31",
-   "from": "m1",
-   "to": "m2",
-   "label": "yes",
-   "role": "main"
-  },
-  {
-   "id": "e32",
-   "from": "m2",
-   "to": "m3",
-   "role": "main"
-  },
-  {
-   "id": "e33",
-   "from": "m3",
-   "to": "m3x",
-   "label": "yes",
-   "role": "branch",
-   "variant": "dashed"
-  },
-  {
-   "id": "e34",
-   "from": "m3x",
-   "to": "m4",
-   "role": "main",
-   "toSide": "bottom"
-  },
-  {
-   "id": "e35",
-   "from": "m3",
-   "to": "m4",
-   "label": "no",
-   "role": "main"
-  },
-  {
-   "id": "e36",
-   "from": "m4",
-   "to": "m4x",
-   "label": "yes",
-   "role": "branch",
-   "variant": "dashed"
-  },
-  {
-   "id": "e37",
-   "from": "m4",
-   "to": "m5",
    "label": "no",
    "role": "main"
   }

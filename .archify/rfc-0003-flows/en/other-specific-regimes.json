@@ -49,7 +49,13 @@
    "type": "frontend",
    "label": "Start",
    "explanation": "[C-SPECIFIC-COMMON ¶3] Operations, imports and exports of suppliers under a specific regime that the regime does not cover MUST follow the general rules, and so MUST every matter a specific regime does not expressly govern. Financial services and health plans acquired by the União, the States, the Distrito Federal and the municipalities MUST follow the rules of [[RFC-0003:C-GOVERNMENT-PURCHASES]] for acquisitions by the direct administration, autarchies and public foundations.",
-   "sublabel": "supplier's item"
+   "sublabel": "supplier's item",
+   "drilldowns": [
+    {
+     "href": "rfc-0003.html",
+     "label": "Overview"
+    }
+   ]
   },
   {
    "id": "r1",

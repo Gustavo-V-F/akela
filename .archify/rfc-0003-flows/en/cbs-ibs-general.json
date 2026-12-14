@@ -2,9 +2,9 @@
  "schema_version": 2,
  "diagram_type": "workflow",
  "meta": {
-  "title": "RFC-0003 · CBS and IBS: general rule for an item",
+  "title": "RFC-0003 · CBS and IBS: general rule for selling an item",
   "locale": "en",
-  "quality_profile": "standard",
+  "quality_profile": "showcase",
   "output": ".archify/rfc-0003-flows/en/cbs-ibs-general.html",
   "parentHref": "rfc-0003.html",
   "legend": {
@@ -35,15 +35,6 @@
   {
    "id": "pag",
    "label": "6. Payment and settlement"
-  },
-  {
-   "id": "cred",
-   "label": "7. Credit on purchase"
-  },
-  {
-   "id": "aj",
-   "label": "8. Later events",
-   "variant": "exception"
   }
  ],
  "mainPath": [
@@ -51,8 +42,7 @@
   "i1",
   "i2",
   "i3",
-  "i4",
-  "i5"
+  "i4"
  ],
  "nodes": [
   {
@@ -62,7 +52,17 @@
    "type": "frontend",
    "label": "Start",
    "explanation": "[C-CBS-IBS-INCIDENCE ¶1] CBS and IBS MUST be calculated on every onerous operation with goods or services, that is, every supply with consideration, including sale, exchange, giving in payment and any other disposal, lease, licensing, concession, assignment, onerous loan, donation with consideration for the donor, onerous creation of rights in rem, leasing and the provision of services. Operations with goods cover movable and immovable, tangible and intangible goods, rights included, and their lease and temporary assignment; energy with economic value counts as a tangible good; every other operation is an operation with services. An operation of a taxpayer MUST be taxed whatever its legal form, its validity or its profit, including operations with non-current assets and operations outside the taxpayer's usual activity. The acquisitions and supplies of an individual taxpayer that are unrelated to the individual's economic activity MUST follow the rules for non-taxpayers.",
-   "sublabel": "item of an operation"
+   "sublabel": "sale: regular or Simples outside",
+   "drilldowns": [
+    {
+     "href": "rfc-0003.html",
+     "label": "Overview"
+    },
+    {
+     "href": "simples.html",
+     "label": "Simples Nacional"
+    }
+   ]
   },
   {
    "id": "i1",
@@ -129,13 +129,7 @@
    "label": "Immune",
    "explanation": "[C-CBS-IBS-IMMUNITIES] The immunity of exports is specified in [[RFC-0003:C-CBS-IBS-EXPORTS]]. Supplies MUST also be immune when made by: the União, the States, the Distrito Federal and the municipalities, their autarchies and the foundations they set up and maintain, and the public company that provides postal services, only in operations related to their essential purposes or arising from them, and never in operations of economic activities under the rules for private enterprises or in which the user pays a price or tariff; religious entities and temples of any cult, being nonprofit private legal entities whose purpose is to profess and practise a religion, and the nonprofit welfare organizations they maintain that supply goods and services in social assistance without discrimination or requirement of any kind; and political parties with their institutes and foundations, workers' unions, and nonprofit education and social welfare institutions, when they meet all the requirements of the Código Tributário Nacional, art. 14. Supplies MUST also be immune when they are of: books, newspapers, periodicals and the paper for printing … (continued in the RFC)",
    "sublabel": "no debit; classifies",
-   "yOffset": -110,
-   "drilldowns": [
-    {
-     "href": "foreign-trade.html",
-     "label": "Export"
-    }
-   ]
+   "yOffset": -110
   },
   {
    "id": "i4",
@@ -154,38 +148,7 @@
    "label": "Non-taxpayer",
    "explanation": "[C-CBS-IBS-TAXPAYERS ¶2-3] The following MUST NOT be taxpayers unless they opt for the regular regime where the law allows: building condominiums; consortia of companies (Lei 6.404/1976, art. 278); silent partnerships (sociedade em conta de participação); the nanoentrepreneur, an individual who has not joined MEI and whose gross revenue is below the share of the MEI revenue limit the law sets, counting as revenue, for individuals who drive passengers or deliver goods, even through a digital platform, the share of the gross monthly amount received the law sets; the investment funds the law excludes (LC 214/2025, art. 26, §§5-A to 8-A); the rural producer and the autonomous cargo carrier under their own rules; nonprofit self-managed health plans and closed supplementary pension entities, while they meet the requirements of the Código Tributário Nacional, art. 14; and endowment funds (Lei 13.800/2019). A building condominium that opts for the regular regime MUST be taxed on all fees and other amounts it charges its co-owners and third parties. One that does not opt MUST, when the fees and other amounts it charges its co-owners are … (continued in the RFC)",
    "sublabel": "condo, SCP, nano…",
-   "yOffset": 110,
-   "drilldowns": [
-    {
-     "href": "differentiated-regimes.html",
-     "label": "Rural producer and TAC"
-    }
-   ]
-  },
-  {
-   "id": "i5",
-   "lane": "inc",
-   "col": 5,
-   "type": "security",
-   "label": "Simples or MEI?",
-   "explanation": "[C-CBS-IBS-RATES ¶5] Issuers under Simples Nacional that pay CBS and IBS within it, and MEI issuers, MUST follow the rules of their regime instead of this clause. [C-CBS-IBS-SETTLEMENT ¶1] A taxpayer that has not opted for Simples Nacional or MEI MUST be under the regular regime of CBS and IBS, which includes the differentiated and specific regimes. A Simples Nacional taxpayer MAY opt to pay CBS and IBS under the regular regime. A taxpayer that received a refund of CBS or IBS credits in the current or the previous calendar year MUST NOT leave the regular regime, whether by opting for Simples Nacional or MEI or by giving up any other optional entry into the regular regime.",
-   "sublabel": "CBS/IBS in the DAS"
-  },
-  {
-   "id": "i5x",
-   "lane": "inc",
-   "col": 5,
-   "type": "external",
-   "label": "DAS rules",
-   "explanation": "[C-CBS-IBS-RATES ¶5] Issuers under Simples Nacional that pay CBS and IBS within it, and MEI issuers, MUST follow the rules of their regime instead of this clause.",
-   "sublabel": "Simples and MEI flow",
-   "yOffset": 110,
-   "drilldowns": [
-    {
-     "href": "simples-mei.html",
-     "label": "Simples and MEI"
-    }
-   ]
+   "yOffset": -110
   },
   {
    "id": "r1",
@@ -207,28 +170,9 @@
    "yOffset": 110
   },
   {
-   "id": "r2",
-   "lane": "resp",
-   "col": 1,
-   "type": "security",
-   "label": "Abroad, unregistered?",
-   "explanation": "[C-CBS-IBS-TAXPAYERS ¶5] When a supplier or platform resident abroad is not registered for CBS and IBS, the institution that makes the exchange transaction collects them at the reference rates on the remittance; the buyer or importer MUST pay any difference when the applicable rates are higher, and MUST receive it back when they are lower.",
-   "sublabel": "supplier or platform"
-  },
-  {
-   "id": "r2x",
-   "lane": "resp",
-   "col": 1,
-   "type": "backend",
-   "label": "FX dealer pays",
-   "explanation": "[C-CBS-IBS-TAXPAYERS ¶5] When a supplier or platform resident abroad is not registered for CBS and IBS, the institution that makes the exchange transaction collects them at the reference rates on the remittance; the buyer or importer MUST pay any difference when the applicable rates are higher, and MUST receive it back when they are lower.",
-   "sublabel": "reference rate",
-   "yOffset": -110
-  },
-  {
    "id": "r3",
    "lane": "resp",
-   "col": 2,
+   "col": 1,
    "type": "security",
    "label": "Electricity?",
    "explanation": "[C-CBS-IBS-ELECTRICITY ¶1] In operations with electricity or rights related to it, the CBS and IBS on import, generation, trading, distribution and transmission MUST be collected only on the supply for consumption or to a taxpayer not under the regular regime, and only by: the distributor, on the supply to buyers in the regulated contracting environment and on the charges for the use of the distribution system by consumers in the free contracting environment; the seller, on purchases in the free contracting environment for the buyer's consumption or when the buyer is not under the regular regime; in multilateral purchases for consumption, the retail trader, for the consumer units it represents, or otherwise the consuming establishment; and the transmitter, on transmission and connection services to consumers connected directly to the basic transmission grid. The other operations of the chain MUST have no CBS and IBS collected.",
@@ -237,17 +181,17 @@
   {
    "id": "r3x",
    "lane": "resp",
-   "col": 2,
+   "col": 1,
    "type": "backend",
    "label": "Only at consumption",
    "explanation": "[C-CBS-IBS-ELECTRICITY] In operations with electricity or rights related to it, the CBS and IBS on import, generation, trading, distribution and transmission MUST be collected only on the supply for consumption or to a taxpayer not under the regular regime, and only by: the distributor, on the supply to buyers in the regulated contracting environment and on the charges for the use of the distribution system by consumers in the free contracting environment; the seller, on purchases in the free contracting environment for the buyer's consumption or when the buyer is not under the regular regime; in multilateral purchases for consumption, the retail trader, for the consumer units it represents, or otherwise the consuming establishment; and the transmitter, on transmission and connection services to consumers connected directly to the basic transmission grid. The other operations of the chain MUST have no CBS and IBS collected. The base of the electricity a distributor supplies to a consumer unit MUST exclude the quantity the same unit injected into the distribution grid, plus the electricity credits from that unit in the same or … (continued in the RFC)",
    "sublabel": "distributor, seller…",
-   "yOffset": 110
+   "yOffset": -110
   },
   {
    "id": "r4",
    "lane": "resp",
-   "col": 3,
+   "col": 2,
    "type": "security",
    "label": "Used lubricant oil?",
    "explanation": "[C-CBS-IBS-TAXPAYERS ¶6] In the acquisition of used or contaminated lubricating oil from a regular-regime taxpayer, the re-refiner or collector authorized by the ANP MUST issue the document and calculate the CBS and IBS of the operation, and MAY do so once per period for all of the period's operations.",
@@ -256,42 +200,36 @@
   {
    "id": "r4x",
    "lane": "resp",
-   "col": 3,
+   "col": 2,
    "type": "backend",
    "label": "Collector issues",
    "explanation": "[C-CBS-IBS-TAXPAYERS ¶6] In the acquisition of used or contaminated lubricating oil from a regular-regime taxpayer, the re-refiner or collector authorized by the ANP MUST issue the document and calculate the CBS and IBS of the operation, and MAY do so once per period for all of the period's operations.",
    "sublabel": "re-refiner pays",
-   "yOffset": -110
+   "yOffset": 110
   },
   {
    "id": "r5",
    "lane": "resp",
-   "col": 4,
+   "col": 3,
    "type": "security",
-   "label": "Auction or import?",
+   "label": "Auction?",
    "explanation": "[C-CBS-IBS-TAXPAYERS ¶1] The taxpayer of CBS and IBS MUST be: the supplier that carries out operations in an economic activity, habitually or in a volume that characterizes an economic activity, or professionally, even in an unregulated profession; the buyer, even when not a taxpayer otherwise, of seized or abandoned goods in a public tender or of goods in a judicial auction; the importer; and anyone else the law names.",
-   "sublabel": "buyer is a taxpayer"
+   "sublabel": "auction buyer pays"
   },
   {
    "id": "r5x",
    "lane": "resp",
-   "col": 4,
+   "col": 3,
    "type": "backend",
    "label": "Buyer pays",
    "explanation": "[C-CBS-IBS-TAXPAYERS ¶1] The taxpayer of CBS and IBS MUST be: the supplier that carries out operations in an economic activity, habitually or in a volume that characterizes an economic activity, or professionally, even in an unregulated profession; the buyer, even when not a taxpayer otherwise, of seized or abandoned goods in a public tender or of goods in a judicial auction; the importer; and anyone else the law names.",
-   "sublabel": "importer, auction buyer",
-   "yOffset": 110,
-   "drilldowns": [
-    {
-     "href": "foreign-trade.html",
-     "label": "Import"
-    }
-   ]
+   "sublabel": "auction buyer",
+   "yOffset": -110
   },
   {
    "id": "r6",
    "lane": "resp",
-   "col": 5,
+   "col": 4,
    "type": "backend",
    "label": "Liable party set",
    "explanation": "[C-CBS-IBS-TAXPAYERS ¶1] The taxpayer of CBS and IBS MUST be: the supplier that carries out operations in an economic activity, habitually or in a volume that characterizes an economic activity, or professionally, even in an unregulated profession; the buyer, even when not a taxpayer otherwise, of seized or abandoned goods in a public tender or of goods in a judicial auction; the importer; and anyone else the law names.",
@@ -448,66 +386,6 @@
    "yOffset": 110
   },
   {
-   "id": "b5",
-   "lane": "base",
-   "col": 4,
-   "type": "security",
-   "label": "Several benefits?",
-   "explanation": "[C-CBS-IBS-INCIDENCE ¶5] When more than one of the following applies to the same operation, the first in this order MUST prevail: zero rate; suspension that converts into zero rate; exemption; deferral; any other rate reduction. When more than one rate reduction applies, the largest MUST prevail, unless the law expressly provides that they add up. Immunity and non-incidence MUST prevail over all of them.",
-   "sublabel": "on the same item"
-  },
-  {
-   "id": "b5x",
-   "lane": "base",
-   "col": 4,
-   "type": "backend",
-   "label": "Precedence",
-   "explanation": "[C-CBS-IBS-INCIDENCE ¶5] When more than one of the following applies to the same operation, the first in this order MUST prevail: zero rate; suspension that converts into zero rate; exemption; deferral; any other rate reduction. When more than one rate reduction applies, the largest MUST prevail, unless the law expressly provides that they add up. Immunity and non-incidence MUST prevail over all of them.",
-   "sublabel": "zero › suspend › exempt…",
-   "yOffset": -110
-  },
-  {
-   "id": "b6",
-   "lane": "base",
-   "col": 5,
-   "type": "security",
-   "label": "Special regime?",
-   "explanation": "[C-CBS-IBS-RATES ¶4] A rate reduction from a regime MUST apply to each entity's rate as defined above, transition rates and reduction included, except where the law sets a single national rate for the classification. The rates of a return or cancellation MUST be those charged in the original operation. [C-CBS-IBS-SETTLEMENT ¶1] A taxpayer that has not opted for Simples Nacional or MEI MUST be under the regular regime of CBS and IBS, which includes the differentiated and specific regimes. A Simples Nacional taxpayer MAY opt to pay CBS and IBS under the regular regime. A taxpayer that received a refund of CBS or IBS credits in the current or the previous calendar year MUST NOT leave the regular regime, whether by opting for Simples Nacional or MEI or by giving up any other optional entry into the regular regime.",
-   "sublabel": "differentiated, specific"
-  },
-  {
-   "id": "b6x",
-   "lane": "base",
-   "col": 5,
-   "type": "external",
-   "label": "Regime rules",
-   "explanation": "[C-CBS-IBS-RATES ¶4] A rate reduction from a regime MUST apply to each entity's rate as defined above, transition rates and reduction included, except where the law sets a single national rate for the classification. The rates of a return or cancellation MUST be those charged in the original operation.",
-   "sublabel": "regime flows",
-   "yOffset": 110,
-   "drilldowns": [
-    {
-     "href": "differentiated-regimes.html",
-     "label": "Differentiated regimes"
-    },
-    {
-     "href": "financial-services.html",
-     "label": "Financial and health"
-    },
-    {
-     "href": "real-estate.html",
-     "label": "Real estate"
-    },
-    {
-     "href": "other-specific-regimes.html",
-     "label": "Other specific regimes"
-    },
-    {
-     "href": "zfm.html",
-     "label": "ZFM and ALC"
-    }
-   ]
-  },
-  {
    "id": "a1",
    "lane": "aliq",
    "col": 0,
@@ -621,255 +499,37 @@
    "yOffset": -110
   },
   {
-   "id": "p4",
-   "lane": "pag",
-   "col": 2,
+   "id": "ik",
+   "lane": "inc",
+   "col": 5,
    "type": "backend",
-   "label": "Monthly settlement",
-   "explanation": "[C-CBS-IBS-SETTLEMENT ¶2-3] The CBS and IBS settlement MUST be monthly and MUST consolidate the operations of all of the taxpayer's establishments, with all of its regular-regime debits and credits, including those of the differentiated and specific regimes, except where the law provides otherwise. For each period, the balance of CBS and the balance of IBS MUST each be: the debits of the taxable events of the period; minus the credits taken in the period, presumed credits included, and the balance to recover carried from earlier periods and not used or refunded; plus or minus the adjustments the regulation allows, including the reversal of credits taken in earlier periods; minus the debits of the period extinguished by split payment, by payment by the buyer or by payment by a liable party. A positive balance MUST be a balance to pay, due on the date the regulation sets. A negative balance MUST be a balance to recover, which the taxpayer MAY ask to be refunded, in whole or in part; the part not refunded MUST remain a credit for later periods. [C-CBS-IBS-PAYMENT ¶1] The CBS and IBS debts of an operation MUST be extinguished only by: … (continued in the RFC)",
-   "sublabel": "all establishments"
+   "label": "Regular taxpayer",
+   "explanation": "[C-CBS-IBS-TAXPAYERS ¶1] The taxpayer of CBS and IBS MUST be: the supplier that carries out operations in an economic activity, habitually or in a volume that characterizes an economic activity, or professionally, even in an unregulated profession; the buyer, even when not a taxpayer otherwise, of seized or abandoned goods in a public tender or of goods in a judicial auction; the importer; and anyone else the law names.",
+   "sublabel": "or Simples outside DAS"
   },
   {
-   "id": "p5",
+   "id": "bk",
+   "lane": "base",
+   "col": 5,
+   "type": "backend",
+   "label": "Item base",
+   "explanation": "[C-CBS-IBS-BASE ¶1-2] The CBS and IBS base MUST be the value of the operation: the whole amount the supplier charges on any account, including adjustment surcharges, interest, fines and charges, conditional discounts, freight charged as part of the value when the supplier carries the goods or has them carried on its behalf, taxes, public prices and tariffs levied on the operation or borne by the supplier (IS included), and any other amount charged or received as part of the value, such as insurance and fees. The base MUST exclude the CBS and IBS of the operation, IPI, unconditional discounts (shown on the document and not depending on a later event, including those given through a loyalty programme the supplier itself grants free of charge), reimbursements of amounts paid in operations on behalf of another (conta e ordem) or in another's name when their documents are issued in that other party's name, the public-lighting contribution (COSIP), and, until 2032-12-31, the ISS of the operation and the ICMS of the operation in every form it is charged: the supplier's own ICMS, the ICMS it charges by tax substitution, the single-phase … (continued in the RFC)",
+   "sublabel": "value − exclusions"
+  },
+  {
+   "id": "p3",
    "lane": "pag",
-   "col": 3,
-   "type": "security",
-   "label": "Positive balance?",
-   "explanation": "[C-CBS-IBS-SETTLEMENT ¶3] For each period, the balance of CBS and the balance of IBS MUST each be: the debits of the taxable events of the period; minus the credits taken in the period, presumed credits included, and the balance to recover carried from earlier periods and not used or refunded; plus or minus the adjustments the regulation allows, including the reversal of credits taken in earlier periods; minus the debits of the period extinguished by split payment, by payment by the buyer or by payment by a liable party. A positive balance MUST be a balance to pay, due on the date the regulation sets. A negative balance MUST be a balance to recover, which the taxpayer MAY ask to be refunded, in whole or in part; the part not refunded MUST remain a credit for later periods. [C-CBS-IBS-CREDITS ¶9] The credits of a period MUST be used in this order: to offset the balance to pay of earlier periods that is overdue, not extinguished and not entered in the public debt roll, with its additions; to offset the debits of the same period, in the chronological order of the documents; and then to offset the debits of later periods, unless the … (continued in the RFC)",
-   "sublabel": "debits − credits"
-  },
-  {
-   "id": "p5x",
-   "lane": "pag",
-   "col": 3,
-   "type": "database",
-   "label": "Balance to recover",
-   "explanation": "[C-CBS-IBS-SETTLEMENT ¶3] For each period, the balance of CBS and the balance of IBS MUST each be: the debits of the taxable events of the period; minus the credits taken in the period, presumed credits included, and the balance to recover carried from earlier periods and not used or refunded; plus or minus the adjustments the regulation allows, including the reversal of credits taken in earlier periods; minus the debits of the period extinguished by split payment, by payment by the buyer or by payment by a liable party. A positive balance MUST be a balance to pay, due on the date the regulation sets. A negative balance MUST be a balance to recover, which the taxpayer MAY ask to be refunded, in whole or in part; the part not refunded MUST remain a credit for later periods.",
-   "sublabel": "refund or carry forward",
-   "yOffset": 110
-  },
-  {
-   "id": "p6",
-   "lane": "pag",
-   "col": 4,
-   "type": "database",
-   "label": "Pay on due date",
-   "explanation": "[C-CBS-IBS-SETTLEMENT ¶3] For each period, the balance of CBS and the balance of IBS MUST each be: the debits of the taxable events of the period; minus the credits taken in the period, presumed credits included, and the balance to recover carried from earlier periods and not used or refunded; plus or minus the adjustments the regulation allows, including the reversal of credits taken in earlier periods; minus the debits of the period extinguished by split payment, by payment by the buyer or by payment by a liable party. A positive balance MUST be a balance to pay, due on the date the regulation sets. A negative balance MUST be a balance to recover, which the taxpayer MAY ask to be refunded, in whole or in part; the part not refunded MUST remain a credit for later periods. [C-CBS-IBS-PAYMENT ¶7] A payment after the due date, by the taxpayer or by a liable party, MUST add a late-payment fine at the daily rate the law sets, from the day after the due date to the day of payment and up to the cap the law sets, and late-payment interest at the Selic rate from the first day of the month after the due date to the month before payment, … (continued in the RFC)",
-   "sublabel": "late: fine and Selic"
-  },
-  {
-   "id": "c0",
-   "lane": "cred",
-   "col": 0,
-   "type": "frontend",
-   "label": "Purchase received",
-   "explanation": "[C-CBS-IBS-CREDITS ¶1] A regular-regime taxpayer MUST take CBS and IBS credit on each of its acquisitions once the CBS and IBS debts of the acquisition are extinguished by any of the modalities of [[RFC-0003:C-CBS-IBS-PAYMENT]], except acquisitions for personal use ([[RFC-0003:C-CBS-IBS-PERSONAL-USE]]) and the other cases the law excludes. The credit MUST equal the CBS and the IBS shown on a valid electronic fiscal document of the acquisition and extinguished, or the presumed credit the law grants. CBS and IBS credits MUST be kept apart: a CBS credit MUST NOT offset an IBS debt, nor an IBS credit a CBS debt. Until split payment or payment by the buyer is in operation, the credit MUST depend only on the correct CBS and IBS being shown on the acquisition document, not on the extinction of the debt. In the acquisition of fuels under their specific regime, the credit MUST equal the CBS and IBS on the document, without proof of extinction.",
-   "sublabel": "Location is the buyer"
-  },
-  {
-   "id": "c1",
-   "lane": "cred",
-   "col": 1,
-   "type": "security",
-   "label": "Regular buyer?",
-   "explanation": "[C-CBS-IBS-CREDITS ¶2] In an acquisition from a micro or small company that pays CBS and IBS within Simples Nacional, the buyer MUST take credit equal to the CBS and IBS charged within that regime, at the percentages stated on the document as [[RFC-0003:C-SIMPLES-CALCULATION]] specifies. An acquisition from a MEI MUST NOT give credit, except the presumed credits the law grants for it, such as those of [[RFC-0003:C-AUTONOMOUS-CARRIER]] and [[RFC-0003:C-USED-GOODS-RESALE]]. A Simples Nacional or MEI taxpayer that pays CBS and IBS within its regime MUST NOT take credits.",
-   "sublabel": "outside the DAS"
-  },
-  {
-   "id": "c1x",
-   "lane": "cred",
-   "col": 1,
-   "type": "external",
-   "label": "No credit",
-   "explanation": "[C-CBS-IBS-CREDITS ¶2] In an acquisition from a micro or small company that pays CBS and IBS within Simples Nacional, the buyer MUST take credit equal to the CBS and IBS charged within that regime, at the percentages stated on the document as [[RFC-0003:C-SIMPLES-CALCULATION]] specifies. An acquisition from a MEI MUST NOT give credit, except the presumed credits the law grants for it, such as those of [[RFC-0003:C-AUTONOMOUS-CARRIER]] and [[RFC-0003:C-USED-GOODS-RESALE]]. A Simples Nacional or MEI taxpayer that pays CBS and IBS within its regime MUST NOT take credits.",
-   "sublabel": "Simples/MEI in DAS",
-   "yOffset": 110
-  },
-  {
-   "id": "c2",
-   "lane": "cred",
    "col": 2,
-   "type": "security",
-   "label": "Personal use?",
-   "explanation": "[C-CBS-IBS-PERSONAL-USE ¶1-2] Goods and services for personal use MUST NOT give CBS and IBS credit. Personal use MUST cover: jewels and precious stones and metals; works of art and antiques of historical or archaeological value; alcoholic beverages; tobacco products; arms and ammunition; recreational, sports and aesthetic goods and services; the goods and services for acquiring or maintaining any of these; and goods and services supplied free of charge or below market value to the taxpayer itself, when the taxpayer is an individual, to its partners, shareholders, directors and members of its boards and of their advisory committees, to its employees, or to the spouses, partners and relatives up to the third degree of any of them, including residential real estate and vehicles, with the goods and services for their acquisition and upkeep, insurance and fuel included. In a company whose main activity is managing the goods and financial assets of those individuals (family office), the goods and services related to that management MUST be personal use. Goods and services used mainly in the taxpayer's economic activity MUST NOT be … (continued in the RFC)",
-   "sublabel": "jewelry, drinks, leisure…"
-  },
-  {
-   "id": "c2x",
-   "lane": "cred",
-   "col": 2,
-   "type": "external",
-   "label": "No credit",
-   "explanation": "[C-CBS-IBS-PERSONAL-USE ¶1] Goods and services for personal use MUST NOT give CBS and IBS credit. Personal use MUST cover: jewels and precious stones and metals; works of art and antiques of historical or archaeological value; alcoholic beverages; tobacco products; arms and ammunition; recreational, sports and aesthetic goods and services; the goods and services for acquiring or maintaining any of these; and goods and services supplied free of charge or below market value to the taxpayer itself, when the taxpayer is an individual, to its partners, shareholders, directors and members of its boards and of their advisory committees, to its employees, or to the spouses, partners and relatives up to the third degree of any of them, including residential real estate and vehicles, with the goods and services for their acquisition and upkeep, insurance and fuel included. In a company whose main activity is managing the goods and financial assets of those individuals (family office), the goods and services related to that management MUST be personal use. [C-CBS-IBS-PERSONAL-USE ¶3-4] A credit taken on goods or services that turn out to be … (continued in the RFC)",
-   "sublabel": "reverse if taken",
-   "yOffset": 110
-  },
-  {
-   "id": "c3",
-   "lane": "cred",
-   "col": 3,
-   "type": "security",
-   "label": "Tax-free purchase?",
-   "explanation": "[C-CBS-IBS-CREDITS ¶2-3] In an acquisition from a micro or small company that pays CBS and IBS within Simples Nacional, the buyer MUST take credit equal to the CBS and IBS charged within that regime, at the percentages stated on the document as [[RFC-0003:C-SIMPLES-CALCULATION]] specifies. An acquisition from a MEI MUST NOT give credit, except the presumed credits the law grants for it, such as those of [[RFC-0003:C-AUTONOMOUS-CARRIER]] and [[RFC-0003:C-USED-GOODS-RESALE]]. A Simples Nacional or MEI taxpayer that pays CBS and IBS within its regime MUST NOT take credits. Immune, exempt, zero-rated, deferred and suspended acquisitions MUST NOT give credit, except the presumed credits the law expressly grants. When a suspended tax becomes due, the credit MUST be taken only once that tax is extinguished, and never on its late-payment additions.",
-   "sublabel": "immune, exempt, zero, MEI"
-  },
-  {
-   "id": "c3x",
-   "lane": "cred",
-   "col": 3,
-   "type": "external",
-   "label": "No credit",
-   "explanation": "[C-CBS-IBS-CREDITS ¶3] Immune, exempt, zero-rated, deferred and suspended acquisitions MUST NOT give credit, except the presumed credits the law expressly grants. When a suspended tax becomes due, the credit MUST be taken only once that tax is extinguished, and never on its late-payment additions.",
-   "sublabel": "unless presumed credit",
-   "yOffset": 110,
+   "type": "database",
+   "label": "Goes to settlement",
+   "explanation": "[C-CBS-IBS-SETTLEMENT ¶2] The CBS and IBS settlement MUST be monthly and MUST consolidate the operations of all of the taxpayer's establishments, with all of its regular-regime debits and credits, including those of the differentiated and specific regimes, except where the law provides otherwise.",
+   "sublabel": "item debit",
    "drilldowns": [
     {
-     "href": "differentiated-regimes.html",
-     "label": "Presumed credits"
+     "href": "settlement.html",
+     "label": "Period settlement"
     }
    ]
-  },
-  {
-   "id": "c4",
-   "lane": "cred",
-   "col": 4,
-   "type": "security",
-   "label": "Debt extinguished?",
-   "explanation": "[C-CBS-IBS-CREDITS ¶1] A regular-regime taxpayer MUST take CBS and IBS credit on each of its acquisitions once the CBS and IBS debts of the acquisition are extinguished by any of the modalities of [[RFC-0003:C-CBS-IBS-PAYMENT]], except acquisitions for personal use ([[RFC-0003:C-CBS-IBS-PERSONAL-USE]]) and the other cases the law excludes. The credit MUST equal the CBS and the IBS shown on a valid electronic fiscal document of the acquisition and extinguished, or the presumed credit the law grants. CBS and IBS credits MUST be kept apart: a CBS credit MUST NOT offset an IBS debt, nor an IBS credit a CBS debt. Until split payment or payment by the buyer is in operation, the credit MUST depend only on the correct CBS and IBS being shown on the acquisition document, not on the extinction of the debt. In the acquisition of fuels under their specific regime, the credit MUST equal the CBS and IBS on the document, without proof of extinction.",
-   "sublabel": "pre-split: document only"
-  },
-  {
-   "id": "c4x",
-   "lane": "cred",
-   "col": 4,
-   "type": "external",
-   "label": "Awaits extinction",
-   "explanation": "[C-CBS-IBS-CREDITS ¶1] A regular-regime taxpayer MUST take CBS and IBS credit on each of its acquisitions once the CBS and IBS debts of the acquisition are extinguished by any of the modalities of [[RFC-0003:C-CBS-IBS-PAYMENT]], except acquisitions for personal use ([[RFC-0003:C-CBS-IBS-PERSONAL-USE]]) and the other cases the law excludes. The credit MUST equal the CBS and the IBS shown on a valid electronic fiscal document of the acquisition and extinguished, or the presumed credit the law grants. CBS and IBS credits MUST be kept apart: a CBS credit MUST NOT offset an IBS debt, nor an IBS credit a CBS debt. Until split payment or payment by the buyer is in operation, the credit MUST depend only on the correct CBS and IBS being shown on the acquisition document, not on the extinction of the debt. In the acquisition of fuels under their specific regime, the credit MUST equal the CBS and IBS on the document, without proof of extinction.",
-   "sublabel": "credit later",
-   "yOffset": 110
-  },
-  {
-   "id": "c5",
-   "lane": "cred",
-   "col": 5,
-   "type": "database",
-   "label": "Credit",
-   "explanation": "[C-CBS-IBS-CREDITS ¶1-2] A regular-regime taxpayer MUST take CBS and IBS credit on each of its acquisitions once the CBS and IBS debts of the acquisition are extinguished by any of the modalities of [[RFC-0003:C-CBS-IBS-PAYMENT]], except acquisitions for personal use ([[RFC-0003:C-CBS-IBS-PERSONAL-USE]]) and the other cases the law excludes. The credit MUST equal the CBS and the IBS shown on a valid electronic fiscal document of the acquisition and extinguished, or the presumed credit the law grants. CBS and IBS credits MUST be kept apart: a CBS credit MUST NOT offset an IBS debt, nor an IBS credit a CBS debt. Until split payment or payment by the buyer is in operation, the credit MUST depend only on the correct CBS and IBS being shown on the acquisition document, not on the extinction of the debt. In the acquisition of fuels under their specific regime, the credit MUST equal the CBS and IBS on the document, without proof of extinction. In an acquisition from a micro or small company that pays CBS and IBS within Simples Nacional, the buyer MUST take credit equal to the CBS and IBS charged within that regime, at the percentages … (continued in the RFC)",
-   "sublabel": "Simples: document %"
-  },
-  {
-   "id": "e0",
-   "lane": "aj",
-   "col": 0,
-   "type": "frontend",
-   "label": "Later event",
-   "explanation": "[C-CBS-IBS-CREDITS ¶5-8] The buyer MUST reverse the credit when the goods acquired perish, deteriorate, or are stolen, robbed or lost; for fixed assets stolen or robbed, in proportion to the remaining useful life by the depreciation rates the regulation sets. The reversal MUST be stated per tax and linked to the acquisition it reverses; when the acquisition of the goods cannot be identified, the reversal MUST take the acquisitions from the most recent backwards, within the quantities on their documents. The reversal of a credit wrongly taken in an earlier period MUST bear the late-payment additions from the date the credit was taken. In the return or cancellation of an operation whose buyer is not a regular-regime taxpayer, the regular-regime supplier MUST take credit, or reverse the debit, for the debits of the original operation. When the buyer is a regular-regime taxpayer, the buyer MUST constitute a debit or reverse the credit and the supplier MUST take credit or reverse the debit, as the regulation sets. An amount collected by split payment and transferred back to the supplier on a return or cancellation MUST NOT give credit … (continued in the RFC)",
-   "sublabel": "after the operation"
-  },
-  {
-   "id": "e1",
-   "lane": "aj",
-   "col": 1,
-   "type": "security",
-   "label": "Return or cancel?",
-   "explanation": "[C-CBS-IBS-CREDITS ¶6] In the return or cancellation of an operation whose buyer is not a regular-regime taxpayer, the regular-regime supplier MUST take credit, or reverse the debit, for the debits of the original operation. When the buyer is a regular-regime taxpayer, the buyer MUST constitute a debit or reverse the credit and the supplier MUST take credit or reverse the debit, as the regulation sets. An amount collected by split payment and transferred back to the supplier on a return or cancellation MUST NOT give credit to the supplier. The documents of returns and cancellations are specified in [[RFC-0002:C-TAX-DOCUMENTS]], and the limits on cancellation in [[RFC-0002:C-DOCUMENT-INTEGRITY]]. When a regular-regime buyer returns an operation that gave it no credit, the CBS and IBS stated on the return document MUST NOT be a debit for that buyer. A credit restored to the supplier MUST keep its original date of appropriation and other characteristics.",
-   "sublabel": "full or partial"
-  },
-  {
-   "id": "e1x",
-   "lane": "aj",
-   "col": 1,
-   "type": "database",
-   "label": "Supplier credits",
-   "explanation": "[C-CBS-IBS-CREDITS ¶6] In the return or cancellation of an operation whose buyer is not a regular-regime taxpayer, the regular-regime supplier MUST take credit, or reverse the debit, for the debits of the original operation. When the buyer is a regular-regime taxpayer, the buyer MUST constitute a debit or reverse the credit and the supplier MUST take credit or reverse the debit, as the regulation sets. An amount collected by split payment and transferred back to the supplier on a return or cancellation MUST NOT give credit to the supplier. The documents of returns and cancellations are specified in [[RFC-0002:C-TAX-DOCUMENTS]], and the limits on cancellation in [[RFC-0002:C-DOCUMENT-INTEGRITY]]. When a regular-regime buyer returns an operation that gave it no credit, the CBS and IBS stated on the return document MUST NOT be a debit for that buyer. A credit restored to the supplier MUST keep its original date of appropriation and other characteristics.",
-   "sublabel": "regular buyer reverses",
-   "yOffset": 110
-  },
-  {
-   "id": "e2",
-   "lane": "aj",
-   "col": 2,
-   "type": "security",
-   "label": "Loss or theft?",
-   "explanation": "[C-CBS-IBS-CREDITS ¶5] The buyer MUST reverse the credit when the goods acquired perish, deteriorate, or are stolen, robbed or lost; for fixed assets stolen or robbed, in proportion to the remaining useful life by the depreciation rates the regulation sets. The reversal MUST be stated per tax and linked to the acquisition it reverses; when the acquisition of the goods cannot be identified, the reversal MUST take the acquisitions from the most recent backwards, within the quantities on their documents. The reversal of a credit wrongly taken in an earlier period MUST bear the late-payment additions from the date the credit was taken.",
-   "sublabel": "spoilage, theft"
-  },
-  {
-   "id": "e2x",
-   "lane": "aj",
-   "col": 2,
-   "type": "database",
-   "label": "Credit reversal",
-   "explanation": "[C-CBS-IBS-CREDITS ¶5] The buyer MUST reverse the credit when the goods acquired perish, deteriorate, or are stolen, robbed or lost; for fixed assets stolen or robbed, in proportion to the remaining useful life by the depreciation rates the regulation sets. The reversal MUST be stated per tax and linked to the acquisition it reverses; when the acquisition of the goods cannot be identified, the reversal MUST take the acquisitions from the most recent backwards, within the quantities on their documents. The reversal of a credit wrongly taken in an earlier period MUST bear the late-payment additions from the date the credit was taken.",
-   "sublabel": "asset: remaining life",
-   "yOffset": 110
-  },
-  {
-   "id": "e3",
-   "lane": "aj",
-   "col": 3,
-   "type": "security",
-   "label": "Immune or exempt sale?",
-   "explanation": "[C-CBS-IBS-CREDITS ¶4] Immune and exempt supplies MUST annul the credits on the earlier acquisitions in the proportion of the value of the immune and exempt supplies to the value of all of the supplier's supplies, except exports and supplies of books, newspapers, periodicals and the paper for printing them, and of free-to-air broadcasting. Zero-rated supplies MUST keep those credits, and supplies at a reduced rate MUST NOT reverse them, unless the law expressly requires it.",
-   "sublabel": "reverses credits"
-  },
-  {
-   "id": "e3x",
-   "lane": "aj",
-   "col": 3,
-   "type": "database",
-   "label": "Proportional reversal",
-   "explanation": "[C-CBS-IBS-CREDITS ¶4] Immune and exempt supplies MUST annul the credits on the earlier acquisitions in the proportion of the value of the immune and exempt supplies to the value of all of the supplier's supplies, except exports and supplies of books, newspapers, periodicals and the paper for printing them, and of free-to-air broadcasting. Zero-rated supplies MUST keep those credits, and supplies at a reduced rate MUST NOT reverse them, unless the law expressly requires it.",
-   "sublabel": "except export, books",
-   "yOffset": 110
-  },
-  {
-   "id": "e4",
-   "lane": "aj",
-   "col": 4,
-   "type": "security",
-   "label": "Document corrected?",
-   "explanation": "[C-CBS-IBS-CREDITS ¶7] When a fiscal document issued after the supply overstates the CBS or IBS, the correction of the amount to reduce ([[RFC-0002:C-TAX-DOCUMENTS]]) MUST have the same effects on the buyer and the supplier as a return of that amount; when the operation gave the buyer credit, those effects MUST depend on the buyer's acceptance. Where the joint act allows a fiscal document to be replaced after the supply for an error, the replacement MUST undo the effects of the replaced document: by the cancellation rules when the buyer changes; otherwise the tax already extinguished on the replaced document MUST extinguish the tax on the replacement up to its amount, keeping the original date and modality, and the buyer's credit MUST be kept and linked to the replacement, a reduction of the supplier's debit requiring the buyer's acceptance when the operation gave credit.",
-   "sublabel": "excess amount"
-  },
-  {
-   "id": "e4x",
-   "lane": "aj",
-   "col": 4,
-   "type": "database",
-   "label": "Return effect",
-   "explanation": "[C-CBS-IBS-CREDITS ¶7] When a fiscal document issued after the supply overstates the CBS or IBS, the correction of the amount to reduce ([[RFC-0002:C-TAX-DOCUMENTS]]) MUST have the same effects on the buyer and the supplier as a return of that amount; when the operation gave the buyer credit, those effects MUST depend on the buyer's acceptance. Where the joint act allows a fiscal document to be replaced after the supply for an error, the replacement MUST undo the effects of the replaced document: by the cancellation rules when the buyer changes; otherwise the tax already extinguished on the replaced document MUST extinguish the tax on the replacement up to its amount, keeping the original date and modality, and the buyer's credit MUST be kept and linked to the replacement, a reduction of the supplier's debit requiring the buyer's acceptance when the operation gave credit.",
-   "sublabel": "buyer's acceptance",
-   "yOffset": 110
-  },
-  {
-   "id": "e5",
-   "lane": "aj",
-   "col": 5,
-   "type": "security",
-   "label": "Buyer bankrupt?",
-   "explanation": "[C-CBS-IBS-CREDITS ¶8] A regular-regime supplier MUST take credit for the extinguished debits of supplies not paid by a buyer declared bankrupt, when the acquisition gave the buyer no credit, the supplier booked the operation from the period of its taxable event, and the payment of the bankrupt buyer's creditors has ended for good.",
-   "sublabel": "no credit to buyer"
-  },
-  {
-   "id": "e5x",
-   "lane": "aj",
-   "col": 5,
-   "type": "database",
-   "label": "Supplier credits",
-   "explanation": "[C-CBS-IBS-CREDITS ¶8] A regular-regime supplier MUST take credit for the extinguished debits of supplies not paid by a buyer declared bankrupt, when the acquisition gave the buyer no credit, the supplier booked the operation from the period of its taxable event, and the payment of the bankrupt buyer's creditors has ended for good.",
-   "sublabel": "debt ended unpaid",
-   "yOffset": 110
-  },
-  {
-   "id": "e5n",
-   "lane": "aj",
-   "col": 5,
-   "type": "database",
-   "label": "No adjustment",
-   "explanation": "[C-EFFECTIVE-DATING ¶6] A change to fiscal data MUST NOT change the result stored for an operation already calculated.",
-   "sublabel": "result kept",
-   "yOffset": 220
   }
  ],
  "edges": [
@@ -950,28 +610,6 @@
   },
   {
    "id": "e10",
-   "from": "i4",
-   "to": "i5",
-   "label": "yes",
-   "role": "main"
-  },
-  {
-   "id": "e11",
-   "from": "i5",
-   "to": "i5x",
-   "label": "yes",
-   "role": "branch",
-   "variant": "dashed"
-  },
-  {
-   "id": "e12",
-   "from": "i5",
-   "to": "r1",
-   "label": "no, regular",
-   "role": "main"
-  },
-  {
-   "id": "e13",
    "from": "r1",
    "to": "r1x",
    "label": "yes",
@@ -979,43 +617,7 @@
    "variant": "dashed"
   },
   {
-   "id": "e14",
-   "from": "r1x",
-   "to": "r2",
-   "role": "main",
-   "toSide": "bottom"
-  },
-  {
-   "id": "e15",
-   "from": "r1",
-   "to": "r2",
-   "label": "no",
-   "role": "main"
-  },
-  {
-   "id": "e16",
-   "from": "r2",
-   "to": "r2x",
-   "label": "yes",
-   "role": "branch",
-   "variant": "dashed"
-  },
-  {
-   "id": "e17",
-   "from": "r2x",
-   "to": "r3",
-   "role": "main",
-   "toSide": "top"
-  },
-  {
-   "id": "e18",
-   "from": "r2",
-   "to": "r3",
-   "label": "no",
-   "role": "main"
-  },
-  {
-   "id": "e19",
+   "id": "e11",
    "from": "r3",
    "to": "r3x",
    "label": "yes",
@@ -1023,21 +625,21 @@
    "variant": "dashed"
   },
   {
-   "id": "e20",
+   "id": "e12",
    "from": "r3x",
    "to": "r4",
    "role": "main",
-   "toSide": "bottom"
+   "toSide": "top"
   },
   {
-   "id": "e21",
+   "id": "e13",
    "from": "r3",
    "to": "r4",
    "label": "no",
    "role": "main"
   },
   {
-   "id": "e22",
+   "id": "e14",
    "from": "r4",
    "to": "r4x",
    "label": "yes",
@@ -1045,21 +647,21 @@
    "variant": "dashed"
   },
   {
-   "id": "e23",
+   "id": "e15",
    "from": "r4x",
    "to": "r5",
    "role": "main",
-   "toSide": "top"
+   "toSide": "bottom"
   },
   {
-   "id": "e24",
+   "id": "e16",
    "from": "r4",
    "to": "r5",
    "label": "no",
    "role": "main"
   },
   {
-   "id": "e25",
+   "id": "e17",
    "from": "r5",
    "to": "r5x",
    "label": "yes",
@@ -1067,27 +669,27 @@
    "variant": "dashed"
   },
   {
-   "id": "e26",
+   "id": "e18",
    "from": "r5x",
    "to": "r6",
    "role": "main",
-   "toSide": "bottom"
+   "toSide": "top"
   },
   {
-   "id": "e27",
+   "id": "e19",
    "from": "r5",
    "to": "r6",
    "label": "no",
    "role": "main"
   },
   {
-   "id": "e28",
+   "id": "e20",
    "from": "r6",
    "to": "t1",
    "role": "main"
   },
   {
-   "id": "e29",
+   "id": "e21",
    "from": "t1",
    "to": "t1x",
    "label": "yes",
@@ -1095,21 +697,21 @@
    "variant": "dashed"
   },
   {
-   "id": "e30",
+   "id": "e22",
    "from": "t1x",
    "to": "t2",
    "role": "main",
    "toSide": "bottom"
   },
   {
-   "id": "e31",
+   "id": "e23",
    "from": "t1",
    "to": "t2",
    "label": "no",
    "role": "main"
   },
   {
-   "id": "e32",
+   "id": "e24",
    "from": "t2",
    "to": "t2x",
    "label": "yes",
@@ -1117,21 +719,21 @@
    "variant": "dashed"
   },
   {
-   "id": "e33",
+   "id": "e25",
    "from": "t2x",
    "to": "t3",
    "role": "main",
    "toSide": "top"
   },
   {
-   "id": "e34",
+   "id": "e26",
    "from": "t2",
    "to": "t3",
    "label": "no",
    "role": "main"
   },
   {
-   "id": "e35",
+   "id": "e27",
    "from": "t3",
    "to": "t3x",
    "label": "yes",
@@ -1139,27 +741,27 @@
    "variant": "dashed"
   },
   {
-   "id": "e36",
+   "id": "e28",
    "from": "t3x",
    "to": "t4",
    "role": "main",
    "toSide": "bottom"
   },
   {
-   "id": "e37",
+   "id": "e29",
    "from": "t3",
    "to": "t4",
    "label": "no",
    "role": "main"
   },
   {
-   "id": "e38",
+   "id": "e30",
    "from": "t4",
    "to": "t5",
    "role": "main"
   },
   {
-   "id": "e39",
+   "id": "e31",
    "from": "t5",
    "to": "t5x",
    "label": "no",
@@ -1167,27 +769,27 @@
    "variant": "dashed"
   },
   {
-   "id": "e40",
+   "id": "e32",
    "from": "t5x",
    "to": "t6",
    "role": "main",
    "toSide": "bottom"
   },
   {
-   "id": "e41",
+   "id": "e33",
    "from": "t5",
    "to": "t6",
    "label": "yes",
    "role": "main"
   },
   {
-   "id": "e42",
+   "id": "e34",
    "from": "t6",
    "to": "b1",
    "role": "main"
   },
   {
-   "id": "e43",
+   "id": "e35",
    "from": "b1",
    "to": "b1x",
    "label": "no",
@@ -1195,33 +797,33 @@
    "variant": "dashed"
   },
   {
-   "id": "e44",
+   "id": "e36",
    "from": "b1x",
    "to": "b2",
    "role": "main",
    "toSide": "bottom"
   },
   {
-   "id": "e45",
+   "id": "e37",
    "from": "b1",
    "to": "b2",
    "label": "yes",
    "role": "main"
   },
   {
-   "id": "e46",
+   "id": "e38",
    "from": "b2",
    "to": "b3",
    "role": "main"
   },
   {
-   "id": "e47",
+   "id": "e39",
    "from": "b3",
    "to": "b4",
    "role": "main"
   },
   {
-   "id": "e48",
+   "id": "e40",
    "from": "b4",
    "to": "b4x",
    "label": "yes",
@@ -1229,58 +831,7 @@
    "variant": "dashed"
   },
   {
-   "id": "e49",
-   "from": "b4x",
-   "to": "b5",
-   "role": "main",
-   "toSide": "bottom"
-  },
-  {
-   "id": "e50",
-   "from": "b4",
-   "to": "b5",
-   "label": "no",
-   "role": "main"
-  },
-  {
-   "id": "e51",
-   "from": "b5",
-   "to": "b5x",
-   "label": "yes",
-   "role": "branch",
-   "variant": "dashed"
-  },
-  {
-   "id": "e52",
-   "from": "b5x",
-   "to": "b6",
-   "role": "main",
-   "toSide": "top"
-  },
-  {
-   "id": "e53",
-   "from": "b5",
-   "to": "b6",
-   "label": "no",
-   "role": "main"
-  },
-  {
-   "id": "e54",
-   "from": "b6",
-   "to": "b6x",
-   "label": "yes",
-   "role": "branch",
-   "variant": "dashed"
-  },
-  {
-   "id": "e55",
-   "from": "b6",
-   "to": "a1",
-   "label": "no",
-   "role": "main"
-  },
-  {
-   "id": "e56",
+   "id": "e41",
    "from": "a1",
    "to": "a1x",
    "label": "yes",
@@ -1288,27 +839,26 @@
    "variant": "dashed"
   },
   {
-   "id": "e57",
+   "id": "e42",
    "from": "a1x",
    "to": "a4",
-   "role": "main",
-   "toSide": "bottom"
+   "role": "main"
   },
   {
-   "id": "e58",
+   "id": "e43",
    "from": "a1",
    "to": "a2",
    "label": "no",
    "role": "main"
   },
   {
-   "id": "e59",
+   "id": "e44",
    "from": "a2",
    "to": "a3",
    "role": "main"
   },
   {
-   "id": "e60",
+   "id": "e45",
    "from": "a3",
    "to": "a3x",
    "label": "yes",
@@ -1316,21 +866,21 @@
    "variant": "dashed"
   },
   {
-   "id": "e61",
+   "id": "e46",
    "from": "a3x",
    "to": "a4",
    "role": "main",
    "toSide": "bottom"
   },
   {
-   "id": "e62",
+   "id": "e47",
    "from": "a3",
    "to": "a4",
    "label": "no",
    "role": "main"
   },
   {
-   "id": "e63",
+   "id": "e48",
    "from": "a4",
    "to": "a4x",
    "label": "yes",
@@ -1338,27 +888,27 @@
    "variant": "dashed"
   },
   {
-   "id": "e64",
+   "id": "e49",
    "from": "a4x",
    "to": "a5",
    "role": "main",
    "toSide": "top"
   },
   {
-   "id": "e65",
+   "id": "e50",
    "from": "a4",
    "to": "a5",
    "label": "no",
    "role": "main"
   },
   {
-   "id": "e66",
+   "id": "e51",
    "from": "a5",
    "to": "p1",
    "role": "main"
   },
   {
-   "id": "e67",
+   "id": "e52",
    "from": "p1",
    "to": "p1x",
    "label": "yes",
@@ -1366,21 +916,21 @@
    "variant": "dashed"
   },
   {
-   "id": "e68",
+   "id": "e53",
    "from": "p1x",
    "to": "p2",
    "role": "main",
    "toSide": "bottom"
   },
   {
-   "id": "e69",
+   "id": "e54",
    "from": "p1",
    "to": "p2",
    "label": "no",
    "role": "main"
   },
   {
-   "id": "e70",
+   "id": "e55",
    "from": "p2",
    "to": "p2x",
    "label": "yes",
@@ -1388,187 +938,64 @@
    "variant": "dashed"
   },
   {
-   "id": "e71",
+   "id": "e56",
+   "from": "i4",
+   "to": "ik",
+   "label": "yes",
+   "role": "main"
+  },
+  {
+   "id": "e57",
+   "from": "r1x",
+   "to": "r3",
+   "role": "main",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e58",
+   "from": "r1",
+   "to": "r3",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e59",
+   "from": "b4x",
+   "to": "bk",
+   "role": "main"
+  },
+  {
+   "id": "e60",
+   "from": "b4",
+   "to": "bk",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e61",
    "from": "p2x",
-   "to": "p4",
+   "to": "p3",
    "role": "main",
    "toSide": "top"
   },
   {
-   "id": "e72",
+   "id": "e62",
    "from": "p2",
-   "to": "p4",
+   "to": "p3",
    "label": "no",
    "role": "main"
   },
   {
-   "id": "e73",
-   "from": "p4",
-   "to": "p5",
+   "id": "e63",
+   "from": "ik",
+   "to": "r1",
    "role": "main"
   },
   {
-   "id": "e74",
-   "from": "p5",
-   "to": "p5x",
-   "label": "no",
-   "role": "branch",
-   "variant": "dashed"
-  },
-  {
-   "id": "e75",
-   "from": "p5",
-   "to": "p6",
-   "label": "yes",
+   "id": "e64",
+   "from": "bk",
+   "to": "a1",
    "role": "main"
-  },
-  {
-   "id": "e76",
-   "from": "c0",
-   "to": "c1",
-   "role": "main"
-  },
-  {
-   "id": "e77",
-   "from": "c1",
-   "to": "c1x",
-   "label": "no",
-   "role": "branch",
-   "variant": "dashed"
-  },
-  {
-   "id": "e78",
-   "from": "c1",
-   "to": "c2",
-   "label": "yes",
-   "role": "main"
-  },
-  {
-   "id": "e79",
-   "from": "c2",
-   "to": "c2x",
-   "label": "yes",
-   "role": "branch",
-   "variant": "dashed"
-  },
-  {
-   "id": "e80",
-   "from": "c2",
-   "to": "c3",
-   "label": "no",
-   "role": "main"
-  },
-  {
-   "id": "e81",
-   "from": "c3",
-   "to": "c3x",
-   "label": "yes",
-   "role": "branch",
-   "variant": "dashed"
-  },
-  {
-   "id": "e82",
-   "from": "c3",
-   "to": "c4",
-   "label": "no",
-   "role": "main"
-  },
-  {
-   "id": "e83",
-   "from": "c4",
-   "to": "c4x",
-   "label": "no",
-   "role": "branch",
-   "variant": "dashed"
-  },
-  {
-   "id": "e84",
-   "from": "c4",
-   "to": "c5",
-   "label": "yes",
-   "role": "main"
-  },
-  {
-   "id": "e85",
-   "from": "e0",
-   "to": "e1",
-   "role": "main"
-  },
-  {
-   "id": "e86",
-   "from": "e1",
-   "to": "e1x",
-   "label": "yes",
-   "role": "branch",
-   "variant": "dashed"
-  },
-  {
-   "id": "e87",
-   "from": "e1",
-   "to": "e2",
-   "label": "no",
-   "role": "main"
-  },
-  {
-   "id": "e88",
-   "from": "e2",
-   "to": "e2x",
-   "label": "yes",
-   "role": "branch",
-   "variant": "dashed"
-  },
-  {
-   "id": "e89",
-   "from": "e2",
-   "to": "e3",
-   "label": "no",
-   "role": "main"
-  },
-  {
-   "id": "e90",
-   "from": "e3",
-   "to": "e3x",
-   "label": "yes",
-   "role": "branch",
-   "variant": "dashed"
-  },
-  {
-   "id": "e91",
-   "from": "e3",
-   "to": "e4",
-   "label": "no",
-   "role": "main"
-  },
-  {
-   "id": "e92",
-   "from": "e4",
-   "to": "e4x",
-   "label": "yes",
-   "role": "branch",
-   "variant": "dashed"
-  },
-  {
-   "id": "e93",
-   "from": "e4",
-   "to": "e5",
-   "label": "no",
-   "role": "main"
-  },
-  {
-   "id": "e94",
-   "from": "e5",
-   "to": "e5x",
-   "label": "yes",
-   "role": "branch",
-   "variant": "dashed"
-  },
-  {
-   "id": "e95",
-   "from": "e5",
-   "to": "e5n",
-   "label": "no",
-   "role": "branch",
-   "variant": "dashed"
   }
  ]
 }

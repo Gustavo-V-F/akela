@@ -53,7 +53,13 @@
    "type": "frontend",
    "label": "Start",
    "explanation": "[C-ZFM ¶1] The rules of this clause MUST apply only until the end date the Constitution sets for the Zona Franca de Manaus (ZFM), and only to taxpayers authorized by Suframa: by specific registration, or, for an incentivized industry, by specific registration and an approved technical-economic project. They MUST NOT apply to arms and ammunition, tobacco and its products, alcoholic beverages, passenger cars, oil, lubricants and fuels derived from oil (except the internal sales to the ZFM of the refinery located there that meets its basic production process), or perfumery and cosmetics of NCM positions 3303 to 3307 (except those intended only for consumption in the ZFM or made from regional fauna and flora under a basic production process). Operations between related parties MUST use the market value. The incentives MUST NOT apply while the taxpayer's Suframa registration is blocked or its incentive suspended, nor after it is cancelled. The internal sales of the refinery located in the ZFM MUST be a separate item of the result, and excluded oil products entering that refinery, imports included, MUST NOT get the treatment of this clause.",
-   "sublabel": "operation with ZFM or ALC"
+   "sublabel": "operation with ZFM or ALC",
+   "drilldowns": [
+    {
+     "href": "rfc-0003.html",
+     "label": "Overview"
+    }
+   ]
   },
   {
    "id": "a1",
@@ -410,7 +416,7 @@
    "sublabel": "federal list",
    "drilldowns": [
     {
-     "href": "iss-ipi.html",
+     "href": "ipi.html",
      "label": "IPI"
     }
    ]

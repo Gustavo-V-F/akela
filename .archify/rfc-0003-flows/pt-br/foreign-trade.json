@@ -32,6 +32,10 @@
   {
    "id": "ex",
    "label": "5. Exportação"
+  },
+  {
+   "id": "pos",
+   "label": "6. Depois da exportação"
   }
  ],
  "mainPath": [
@@ -49,7 +53,13 @@
    "type": "frontend",
    "label": "Início",
    "explanation": "[C-CBS-IBS-IMPORTS ¶1] CBS and IBS MUST be calculated on every import of goods or services, by any person or entity, registered or not, whatever its purpose. Except where this clause or a specific regime provides otherwise, imports MUST follow the rules for onerous operations. [C-CBS-IBS-EXPORTS ¶1] Exports of goods and services MUST be immune, and the exporter MUST keep the credits on its acquisitions, subject to the restrictions of [[RFC-0003:C-CBS-IBS-CREDITS]].",
-   "sublabel": "operação com o exterior"
+   "sublabel": "operação com o exterior",
+   "drilldowns": [
+    {
+     "href": "rfc-0003.html",
+     "label": "Visão geral"
+    }
+   ]
   },
   {
    "id": "t1",
@@ -224,48 +234,6 @@
    "label": "AFRMM, Siscomex, IOF",
    "explanation": "[C-CUSTOMS-CHARGES ¶1] An import MUST also carry: the merchant marine renewal charge (AFRMM), at the percentage of the freight the law sets for each kind of navigation, on cargo unloaded in Brazilian ports, with the exemptions and suspensions the law sets; the Siscomex use fee, per import declaration and per addition, in the amounts the act in force sets; the IOF on the exchange operation, as the financial institution charged it; and the other customs fees and charges the import incurs.",
    "sublabel": "encargos aduaneiros"
-  },
-  {
-   "id": "e4",
-   "lane": "enc",
-   "col": 3,
-   "type": "backend",
-   "label": "IPI, IS e ICMS",
-   "explanation": "[C-ICMS-IMPORTS-EXPORTS ¶1] On imports, the ICMS MUST be calculated on the base of [[RFC-0003:C-ICMS-BASE]], with the ICMS itself in the base, at the internal rate of the UF entitled to it under [[RFC-0003:C-ICMS-PLACE-TIMING]], for any importer, taxpayer or not, and MUST be paid at customs clearance, the release of the goods depending on proof of its payment or exemption, unless the UF law defers it or provides otherwise. Imports under special customs regimes, international parcels under the simplified taxation regime and travellers' baggage MUST be taxed, suspended or exempt as the UFs' agreements provide, international parcels at the uniform rate those agreements set. [C-IS-IMPORTS ¶1] On the import of tangible goods, IS MUST follow the taxable event, the taxable event date, the non-incidence cases and the taxpayers of the CBS and IBS on imports ([[RFC-0003:C-CBS-IBS-IMPORTS]]), with the rates the ordinary law sets for imports. Under an ad valorem rate, the base MUST be the customs value plus import duty, and, for smoking products, the larger of that and their reference value. IS on imports MUST be paid at the registration of the import declaration.",
-   "sublabel": "fluxos próprios",
-   "yOffset": 110,
-   "drilldowns": [
-    {
-     "href": "iss-ipi.html",
-     "label": "IPI"
-    },
-    {
-     "href": "is.html",
-     "label": "IS"
-    },
-    {
-     "href": "icms.html",
-     "label": "ICMS"
-    }
-   ]
-  },
-  {
-   "id": "e5",
-   "lane": "enc",
-   "col": 4,
-   "type": "backend",
-   "label": "CBS e IBS",
-   "explanation": "[C-CBS-IBS-IMPORTS ¶5-6] The place of an import of tangible goods MUST be where the goods are delivered to the final recipient, including in international parcels, that is, where they are used as fixed assets, resold, used in industrialization or used or consumed, and, for goods for resale stored after clearance, where the own or third-party warehouse lies; the main domicile of the buyer of goods in a customs warehouse; or where the loss was established. The place MUST be the one stated in the import declaration. The base MUST be the customs value plus import duty, IS, the Siscomex fee, AFRMM, Cide-Combustíveis, antidumping duties, countervailing duties, safeguard measures and any other tax, fee, contribution or duty on the goods up to their clearance, and MUST exclude IPI, ICMS and ISS. When those added amounts are not individualized per item of the import declaration, they MUST be apportioned among all items, taxed or not, by net weight for AFRMM and by customs value for the others. When the goods cannot be identified because they were lost or consumed and the documents describe them only generically, the base MUST be the value … (continua na RFC)",
-   "sublabel": "valor aduaneiro + tributos"
-  },
-  {
-   "id": "e6",
-   "lane": "enc",
-   "col": 5,
-   "type": "database",
-   "label": "Confere com a DI",
-   "explanation": "[C-CUSTOMS-CHARGES ¶2] The import duty, IPI, IS, CBS, IBS, AFRMM and Siscomex fee the calculation produces MUST equal those assessed in the import declaration, and any difference MUST be shown as an error. Those amounts and the ICMS of [[RFC-0003:C-ICMS-IMPORTS-EXPORTS]] MUST be provided in the result for the import NF-e that the importer issues under [[RFC-0002]].",
-   "sublabel": "diferença é erro"
   },
   {
    "id": "g1",
@@ -477,9 +445,87 @@
    "sublabel": "mantém créditos"
   },
   {
-   "id": "x6",
-   "lane": "ex",
+   "id": "e4q",
+   "lane": "enc",
+   "col": 3,
+   "type": "security",
+   "label": "Bem do IS?",
+   "explanation": "[C-IS-IMPORTS ¶1] On the import of tangible goods, IS MUST follow the taxable event, the taxable event date, the non-incidence cases and the taxpayers of the CBS and IBS on imports ([[RFC-0003:C-CBS-IBS-IMPORTS]]), with the rates the ordinary law sets for imports. Under an ad valorem rate, the base MUST be the customs value plus import duty, and, for smoking products, the larger of that and their reference value. IS on imports MUST be paid at the registration of the import declaration.",
+   "sublabel": "lista do IS"
+  },
+  {
+   "id": "e4s",
+   "lane": "enc",
+   "col": 3,
+   "type": "backend",
+   "label": "IS na importação",
+   "explanation": "[C-IS-IMPORTS ¶1] On the import of tangible goods, IS MUST follow the taxable event, the taxable event date, the non-incidence cases and the taxpayers of the CBS and IBS on imports ([[RFC-0003:C-CBS-IBS-IMPORTS]]), with the rates the ordinary law sets for imports. Under an ad valorem rate, the base MUST be the customs value plus import duty, and, for smoking products, the larger of that and their reference value. IS on imports MUST be paid at the registration of the import declaration.",
+   "sublabel": "pago no registro",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "is.html",
+     "label": "Imposto Seletivo"
+    }
+   ]
+  },
+  {
+   "id": "e4",
+   "lane": "enc",
+   "col": 4,
+   "type": "backend",
+   "label": "ICMS e IPI",
+   "explanation": "[C-ICMS-IMPORTS-EXPORTS ¶1] On imports, the ICMS MUST be calculated on the base of [[RFC-0003:C-ICMS-BASE]], with the ICMS itself in the base, at the internal rate of the UF entitled to it under [[RFC-0003:C-ICMS-PLACE-TIMING]], for any importer, taxpayer or not, and MUST be paid at customs clearance, the release of the goods depending on proof of its payment or exemption, unless the UF law defers it or provides otherwise. Imports under special customs regimes, international parcels under the simplified taxation regime and travellers' baggage MUST be taxed, suspended or exempt as the UFs' agreements provide, international parcels at the uniform rate those agreements set. [C-IPI-CALCULATION ¶2] The IPI base MUST be: in imports, the customs value plus import duty and the exchange charges the importer pays; in the exit from the establishment, the value of the operation, including the freight and other charges billed to the buyer that RIPI includes, under [[RFC-0003:C-CONTESTED-RULES]], and excluding unconditional discounts, as the courts have settled; never below the minimum base RIPI sets, by reference to the wholesale or retail … (continua na RFC)",
+   "sublabel": "IPI se industrializado",
+   "drilldowns": [
+    {
+     "href": "icms.html",
+     "label": "ICMS"
+    },
+    {
+     "href": "ipi.html",
+     "label": "IPI"
+    }
+   ]
+  },
+  {
+   "id": "e5",
+   "lane": "enc",
    "col": 5,
+   "type": "database",
+   "label": "CBS e IBS",
+   "explanation": "[C-CBS-IBS-IMPORTS ¶5-6] The place of an import of tangible goods MUST be where the goods are delivered to the final recipient, including in international parcels, that is, where they are used as fixed assets, resold, used in industrialization or used or consumed, and, for goods for resale stored after clearance, where the own or third-party warehouse lies; the main domicile of the buyer of goods in a customs warehouse; or where the loss was established. The place MUST be the one stated in the import declaration. The base MUST be the customs value plus import duty, IS, the Siscomex fee, AFRMM, Cide-Combustíveis, antidumping duties, countervailing duties, safeguard measures and any other tax, fee, contribution or duty on the goods up to their clearance, and MUST exclude IPI, ICMS and ISS. When those added amounts are not individualized per item of the import declaration, they MUST be apportioned among all items, taxed or not, by net weight for AFRMM and by customs value for the others. When the goods cannot be identified because they were lost or consumed and the documents describe them only generically, the base MUST be the value … (continua na RFC)",
+   "sublabel": "valor aduaneiro + tributos"
+  },
+  {
+   "id": "xm",
+   "lane": "pos",
+   "col": 0,
+   "type": "security",
+   "label": "Mineral extraído?",
+   "explanation": "[C-IS-INCIDENCE ¶3] IS MUST NOT be levied on operations with electricity and telecommunications, on the goods and services whose CBS and IBS rates are reduced under the differentiated regimes the Constitution allows, or on exports; but IS on the extraction of mineral goods MUST be levied whatever their destination. Exports MUST include the supply of goods for use or consumption on board vessels or aircraft in international traffic paid in convertible currency, for sale by duty-free shops under their regime, to a qualified trading company with the specific purpose of export when shipped directly from the manufacturer to boarding or to a customs area on its behalf, and to customs areas or other places where export clearance takes place.",
+   "sublabel": "IS na extração"
+  },
+  {
+   "id": "xms",
+   "lane": "pos",
+   "col": 0,
+   "type": "backend",
+   "label": "IS na extração",
+   "explanation": "[C-IS-INCIDENCE ¶3] IS MUST NOT be levied on operations with electricity and telecommunications, on the goods and services whose CBS and IBS rates are reduced under the differentiated regimes the Constitution allows, or on exports; but IS on the extraction of mineral goods MUST be levied whatever their destination. Exports MUST include the supply of goods for use or consumption on board vessels or aircraft in international traffic paid in convertible currency, for sale by duty-free shops under their regime, to a qualified trading company with the specific purpose of export when shipped directly from the manufacturer to boarding or to a customs area on its behalf, and to customs areas or other places where export clearance takes place.",
+   "sublabel": "em qualquer destino",
+   "yOffset": -110,
+   "drilldowns": [
+    {
+     "href": "is.html",
+     "label": "Imposto Seletivo"
+    }
+   ]
+  },
+  {
+   "id": "x6",
+   "lane": "pos",
+   "col": 1,
    "type": "database",
    "label": "IE se listado",
    "explanation": "[C-EXPORT-DUTY] Export duty MUST be calculated on the export of the goods the executive's act lists, with the exporter as taxpayer and the registration of the export declaration as taxable event, on the export price the law defines converted into reais at the exchange rate of that date, at the rate the act sets for the goods' classification and, where it sets one, their destination.",
@@ -490,7 +536,7 @@
      "label": "ICMS na exportação"
     },
     {
-     "href": "iss-ipi.html",
+     "href": "ipi.html",
      "label": "IPI na exportação"
     }
    ]
@@ -647,25 +693,12 @@
   },
   {
    "id": "e21",
-   "from": "e3",
-   "to": "e4",
+   "from": "e4",
+   "to": "e5",
    "role": "main"
   },
   {
    "id": "e22",
-   "from": "e4",
-   "to": "e5",
-   "role": "main",
-   "toSide": "bottom"
-  },
-  {
-   "id": "e23",
-   "from": "e5",
-   "to": "e6",
-   "role": "main"
-  },
-  {
-   "id": "e24",
    "from": "g1",
    "to": "g1x",
    "label": "sim",
@@ -673,14 +706,14 @@
    "variant": "dashed"
   },
   {
-   "id": "e25",
+   "id": "e23",
    "from": "g1",
    "to": "g2",
    "label": "não",
    "role": "main"
   },
   {
-   "id": "e26",
+   "id": "e24",
    "from": "g2",
    "to": "g2x",
    "label": "sim",
@@ -688,14 +721,14 @@
    "variant": "dashed"
   },
   {
-   "id": "e27",
+   "id": "e25",
    "from": "g2",
    "to": "g3",
    "label": "não",
    "role": "main"
   },
   {
-   "id": "e28",
+   "id": "e26",
    "from": "g3",
    "to": "g3x",
    "label": "sim",
@@ -703,14 +736,14 @@
    "variant": "dashed"
   },
   {
-   "id": "e29",
+   "id": "e27",
    "from": "g3",
    "to": "g4",
    "label": "não",
    "role": "main"
   },
   {
-   "id": "e30",
+   "id": "e28",
    "from": "g4",
    "to": "g4x",
    "label": "sim",
@@ -718,14 +751,14 @@
    "variant": "dashed"
   },
   {
-   "id": "e31",
+   "id": "e29",
    "from": "g4",
    "to": "g5",
    "label": "não",
    "role": "main"
   },
   {
-   "id": "e32",
+   "id": "e30",
    "from": "g5",
    "to": "g5x",
    "label": "não",
@@ -733,14 +766,14 @@
    "variant": "dashed"
   },
   {
-   "id": "e33",
+   "id": "e31",
    "from": "g5",
    "to": "g6",
    "label": "sim",
    "role": "main"
   },
   {
-   "id": "e34",
+   "id": "e32",
    "from": "x1",
    "to": "x1q",
    "label": "não",
@@ -748,7 +781,7 @@
    "variant": "dashed"
   },
   {
-   "id": "e35",
+   "id": "e33",
    "from": "x1q",
    "to": "x1a",
    "label": "sim",
@@ -756,7 +789,7 @@
    "variant": "dashed"
   },
   {
-   "id": "e36",
+   "id": "e34",
    "from": "x1q",
    "to": "x1b",
    "label": "não",
@@ -764,14 +797,14 @@
    "variant": "dashed"
   },
   {
-   "id": "e37",
+   "id": "e35",
    "from": "x1",
    "to": "x2",
    "label": "sim",
    "role": "main"
   },
   {
-   "id": "e38",
+   "id": "e36",
    "from": "x2",
    "to": "x2x",
    "label": "sim",
@@ -779,14 +812,14 @@
    "variant": "dashed"
   },
   {
-   "id": "e39",
+   "id": "e37",
    "from": "x2",
    "to": "x3",
    "label": "não",
    "role": "main"
   },
   {
-   "id": "e40",
+   "id": "e38",
    "from": "x3",
    "to": "x3x",
    "label": "sim",
@@ -794,14 +827,14 @@
    "variant": "dashed"
   },
   {
-   "id": "e41",
+   "id": "e39",
    "from": "x3",
    "to": "x4",
    "label": "não",
    "role": "main"
   },
   {
-   "id": "e42",
+   "id": "e40",
    "from": "x4",
    "to": "x4x",
    "label": "não",
@@ -809,16 +842,72 @@
    "variant": "dashed"
   },
   {
-   "id": "e43",
+   "id": "e41",
    "from": "x4",
    "to": "x5",
    "label": "sim",
    "role": "main"
   },
   {
-   "id": "e44",
+   "id": "e42",
    "from": "x5",
    "to": "x6",
+   "role": "main"
+  },
+  {
+   "id": "e43",
+   "from": "e3",
+   "to": "e4q",
+   "role": "main"
+  },
+  {
+   "id": "e44",
+   "from": "e4q",
+   "to": "e4s",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e45",
+   "from": "e4s",
+   "to": "e4",
+   "role": "main",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e46",
+   "from": "e4q",
+   "to": "e4",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e47",
+   "from": "x5",
+   "to": "xm",
+   "role": "main"
+  },
+  {
+   "id": "e48",
+   "from": "xm",
+   "to": "xms",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e49",
+   "from": "xms",
+   "to": "x6",
+   "role": "main",
+   "toSide": "top"
+  },
+  {
+   "id": "e50",
+   "from": "xm",
+   "to": "x6",
+   "label": "não",
    "role": "main"
   }
  ]

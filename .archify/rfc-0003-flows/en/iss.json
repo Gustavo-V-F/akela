@@ -2,10 +2,10 @@
  "schema_version": 2,
  "diagram_type": "workflow",
  "meta": {
-  "title": "RFC-0003 · ISS and IPI",
+  "title": "RFC-0003 · ISS until 2032",
   "locale": "en",
   "quality_profile": "showcase",
-  "output": ".archify/rfc-0003-flows/en/iss-ipi.html",
+  "output": ".archify/rfc-0003-flows/en/iss.html",
   "parentHref": "rfc-0003.html",
   "legend": {
    "mode": "hidden"
@@ -13,93 +13,54 @@
  },
  "lanes": [
   {
-   "id": "t",
-   "label": "1. Which tax?"
+   "id": "ini",
+   "label": "1. In force"
   },
   {
    "id": "iss",
-   "label": "2. ISS (to 2032)"
-  },
-  {
-   "id": "ipi",
-   "label": "3. IPI"
+   "label": "2. ISS"
   }
  ],
  "mainPath": [
   "s0",
-  "a1",
-  "a2",
-  "a3"
+  "d1"
  ],
  "nodes": [
   {
+   "id": "d1",
+   "lane": "ini",
+   "col": 1,
+   "type": "security",
+   "label": "Until 2032?",
+   "explanation": "[C-ICMS-TRANSITION ¶3] From 2029 to 2032, when the same operation is a taxable event of ICMS or ISS and of IBS in different calendar years, the legislation in force in the calendar year of the first of them MUST govern those taxes. When the temporal element of the ICMS or ISS taxable event has not been completed by 2032-12-31, ICMS and ISS MUST NOT be levied on the operation and only IBS MUST be due, the remaining IBS being calculated under the legislation in force on 2033-01-01.",
+   "sublabel": "ISS extinct in 2033"
+  },
+  {
+   "id": "d1x",
+   "lane": "ini",
+   "col": 1,
+   "type": "external",
+   "label": "No ISS",
+   "explanation": "[C-ICMS-TRANSITION ¶3] From 2029 to 2032, when the same operation is a taxable event of ICMS or ISS and of IBS in different calendar years, the legislation in force in the calendar year of the first of them MUST govern those taxes. When the temporal element of the ICMS or ISS taxable event has not been completed by 2032-12-31, ICMS and ISS MUST NOT be levied on the operation and only IBS MUST be due, the remaining IBS being calculated under the legislation in force on 2033-01-01.",
+   "sublabel": "IBS only",
+   "yOffset": 110
+  },
+  {
    "id": "s0",
-   "lane": "t",
+   "lane": "ini",
    "col": 0,
    "type": "frontend",
    "label": "Start",
-   "explanation": "[C-ISS-INCIDENCE ¶1] Until 2032-12-31, ISS MUST be calculated on the provision of the services in the list annexed to the ISS law, even when they are not the provider's main activity and whatever name is given to them, including services provided with public goods and services exploited under authorization, permission or concession and paid by the end user through a tariff, price or toll, and services coming from abroad or begun abroad. The services in that list MUST NOT be subject to ICMS, even when they involve the supply of goods, except where the list provides otherwise ([[RFC-0003:C-ICMS-INCIDENCE]]); the licensing and assignment of use of software MUST be subject to ISS, as the courts have settled. [C-IPI-CALCULATION ¶1] IPI MUST be levied on industrialized products, national or foreign, at the customs clearance of imported products and at the exit from an industrial establishment or from an establishment treated as industrial, industrialization being any operation that changes the nature, working, finish, presentation or purpose of a product or improves it for consumption, such as transformation, processing, assembly, … (continued in the RFC)",
-   "sublabel": "operation item"
-  },
-  {
-   "id": "a1",
-   "lane": "t",
-   "col": 1,
-   "type": "security",
-   "label": "Listed service?",
    "explanation": "[C-ISS-INCIDENCE ¶1] Until 2032-12-31, ISS MUST be calculated on the provision of the services in the list annexed to the ISS law, even when they are not the provider's main activity and whatever name is given to them, including services provided with public goods and services exploited under authorization, permission or concession and paid by the end user through a tariff, price or toll, and services coming from abroad or begun abroad. The services in that list MUST NOT be subject to ICMS, even when they involve the supply of goods, except where the list provides otherwise ([[RFC-0003:C-ICMS-INCIDENCE]]); the licensing and assignment of use of software MUST be subject to ISS, as the courts have settled.",
-   "sublabel": "LC 116, until 2032"
-  },
-  {
-   "id": "a2",
-   "lane": "t",
-   "col": 2,
-   "type": "security",
-   "label": "Manufactured?",
-   "explanation": "[C-IPI-CALCULATION ¶1] IPI MUST be levied on industrialized products, national or foreign, at the customs clearance of imported products and at the exit from an industrial establishment or from an establishment treated as industrial, industrialization being any operation that changes the nature, working, finish, presentation or purpose of a product or improves it for consumption, such as transformation, processing, assembly, packaging and renovation, except the operations the IPI regulation (RIPI) excludes. The taxpayer MUST be the importer, the industrial establishment, the establishments RIPI treats as industrial, and the buyer at auction of seized or abandoned products.",
-   "sublabel": "industry sale or import"
-  },
-  {
-   "id": "a3",
-   "lane": "t",
-   "col": 3,
-   "type": "external",
-   "label": "No ISS or IPI",
-   "explanation": "[C-ISS-INCIDENCE ¶1] Until 2032-12-31, ISS MUST be calculated on the provision of the services in the list annexed to the ISS law, even when they are not the provider's main activity and whatever name is given to them, including services provided with public goods and services exploited under authorization, permission or concession and paid by the end user through a tariff, price or toll, and services coming from abroad or begun abroad. The services in that list MUST NOT be subject to ICMS, even when they involve the supply of goods, except where the list provides otherwise ([[RFC-0003:C-ICMS-INCIDENCE]]); the licensing and assignment of use of software MUST be subject to ISS, as the courts have settled.",
-   "sublabel": "CBS, IBS, ICMS only",
+   "sublabel": "listed service",
    "drilldowns": [
     {
-     "href": "icms.html",
-     "label": "ICMS"
+     "href": "rfc-0003.html",
+     "label": "Overview"
     },
     {
-     "href": "cbs-ibs-general.html",
-     "label": "CBS and IBS"
-    }
-   ]
-  },
-  {
-   "id": "s1",
-   "lane": "iss",
-   "col": 0,
-   "type": "security",
-   "label": "Simples or MEI?",
-   "explanation": "[C-ISS-INCIDENCE ¶3] A Simples Nacional or MEI taxpayer MUST pay ISS under [[RFC-0003:C-SIMPLES-CALCULATION]] and [[RFC-0003:C-MEI]], the rules of this section applying to it only where [[RFC-0003:C-SIMPLES-OUTSIDE]] places the ISS outside the single payment.",
-   "sublabel": "ISS in the DAS"
-  },
-  {
-   "id": "s1x",
-   "lane": "iss",
-   "col": 0,
-   "type": "external",
-   "label": "In the DAS",
-   "explanation": "[C-ISS-INCIDENCE ¶3] A Simples Nacional or MEI taxpayer MUST pay ISS under [[RFC-0003:C-SIMPLES-CALCULATION]] and [[RFC-0003:C-MEI]], the rules of this section applying to it only where [[RFC-0003:C-SIMPLES-OUTSIDE]] places the ISS outside the single payment.",
-   "sublabel": "withholding: effective rate",
-   "yOffset": 110,
-   "drilldowns": [
-    {
-     "href": "simples-mei.html",
-     "label": "Simples and MEI"
+     "href": "simples.html",
+     "label": "Simples Nacional"
     }
    ]
   },
@@ -197,150 +158,32 @@
    "explanation": "[C-ISS-SETTLEMENT] ISS MUST be settled for each municipality entitled to it, for the period and by the deadline that municipality's law sets, through the national NFS-e environment where the municipality uses it. The ISS withheld by customers MUST be shown on the documents and MUST be deducted from the ISS the provider owes to the same municipality. The result MUST identify ISS paid under a municipal law void for breaching the minimum rate, which the provider can claim back from the municipality that granted the lower burden.",
    "sublabel": "National NFS-e",
    "yOffset": 220
-  },
-  {
-   "id": "p1",
-   "lane": "ipi",
-   "col": 0,
-   "type": "security",
-   "label": "Invoice before 2027?",
-   "explanation": "[C-IPI-SCOPE ¶2] Operations that refer to documents issued before 2027-01-01, such as returns, MUST use the IPI values stated in the original document, as [[RFC-0003:C-PRE-2027-DOCUMENTS]] specifies.",
-   "sublabel": "return"
-  },
-  {
-   "id": "p1x",
-   "lane": "ipi",
-   "col": 0,
-   "type": "database",
-   "label": "Invoice values",
-   "explanation": "[C-IPI-SCOPE ¶2] Operations that refer to documents issued before 2027-01-01, such as returns, MUST use the IPI values stated in the original document, as [[RFC-0003:C-PRE-2027-DOCUMENTS]] specifies. [C-PRE-2027-DOCUMENTS] For an operation that refers to a document issued before 2027-01-01, by others or by the issuer itself, such as a return, the return of goods sent for repair or demonstration, or the resale of goods bought with tax substitution, the values this RFC takes from the original operation MUST be the values stated in that document, identified by its access key, and the calculation MUST NOT require fiscal data valid before 2027-01-01, except as [[RFC-0003:C-PIS-COFINS-RECEIPTS]] requires. The CBS credit on a return from 2027-01-01 of a sale made before that date MUST be calculated as [[RFC-0003:C-PIS-COFINS-CREDIT-BALANCE]] specifies.",
-   "sublabel": "original",
-   "yOffset": 110
-  },
-  {
-   "id": "p2",
-   "lane": "ipi",
-   "col": 1,
-   "type": "security",
-   "label": "Rate kept?",
-   "explanation": "[C-IPI-SCOPE ¶1] From 2027-01-01, IPI MUST be calculated only on products whose rate the law keeps above zero: products made outside the Zona Franca de Manaus of the kinds whose industrialization is incentivized there, except those the União lists with a zero rate under [[RFC-0003:C-ZFM]], and the goods without a national similar and the products industrialized in the ZFM with a positive rate, for which [[RFC-0003:C-ZFM]] sets the rate. Every other product MUST have a zero IPI rate, which, with the product's classification in the IPI table (TIPI), MUST still be provided in the result.",
-   "sublabel": "ZFM goods outside it"
-  },
-  {
-   "id": "p2x",
-   "lane": "ipi",
-   "col": 1,
-   "type": "database",
-   "label": "IPI zero",
-   "explanation": "[C-IPI-SCOPE ¶1] From 2027-01-01, IPI MUST be calculated only on products whose rate the law keeps above zero: products made outside the Zona Franca de Manaus of the kinds whose industrialization is incentivized there, except those the União lists with a zero rate under [[RFC-0003:C-ZFM]], and the goods without a national similar and the products industrialized in the ZFM with a positive rate, for which [[RFC-0003:C-ZFM]] sets the rate. Every other product MUST have a zero IPI rate, which, with the product's classification in the IPI table (TIPI), MUST still be provided in the result.",
-   "sublabel": "TIPI in the result",
-   "yOffset": 110,
-   "drilldowns": [
-    {
-     "href": "zfm.html",
-     "label": "ZFM"
-    }
-   ]
-  },
-  {
-   "id": "p3",
-   "lane": "ipi",
-   "col": 2,
-   "type": "security",
-   "label": "Export?",
-   "explanation": "[C-IPI-CALCULATION ¶4] IPI MUST NOT be charged on exports, which the Constitution makes immune, nor on products under the Zona Franca de Manaus and free-trade-area regimes ([[RFC-0003:C-ZFM]], [[RFC-0003:C-FREE-TRADE-AREAS]]), and MUST be suspended, exempt or zero-rated as RIPI and the special regimes it covers, such as drawback, the customs regimes and the export processing zones, set, as effective-dated data, each with its conditions as required facts.",
-   "sublabel": "shipment abroad"
-  },
-  {
-   "id": "p3x",
-   "lane": "ipi",
-   "col": 2,
-   "type": "database",
-   "label": "Immune",
-   "explanation": "[C-IPI-CALCULATION ¶4] IPI MUST NOT be charged on exports, which the Constitution makes immune, nor on products under the Zona Franca de Manaus and free-trade-area regimes ([[RFC-0003:C-ZFM]], [[RFC-0003:C-FREE-TRADE-AREAS]]), and MUST be suspended, exempt or zero-rated as RIPI and the special regimes it covers, such as drawback, the customs regimes and the export processing zones, set, as effective-dated data, each with its conditions as required facts.",
-   "sublabel": "keeps credits",
-   "yOffset": 110
-  },
-  {
-   "id": "p4",
-   "lane": "ipi",
-   "col": 3,
-   "type": "backend",
-   "label": "Base",
-   "explanation": "[C-IPI-CALCULATION ¶2] The IPI base MUST be: in imports, the customs value plus import duty and the exchange charges the importer pays; in the exit from the establishment, the value of the operation, including the freight and other charges billed to the buyer that RIPI includes, under [[RFC-0003:C-CONTESTED-RULES]], and excluding unconditional discounts, as the courts have settled; never below the minimum base RIPI sets, by reference to the wholesale or retail price, in exits to related or interdependent parties and in its other cases; and, for products under a specific rate, the quantity in the unit of measure. The rate MUST be the TIPI rate of the product's classification, ad valorem or specific, as effective-dated data. IPI MUST NOT be part of its own base.",
-   "sublabel": "value; import: customs"
-  },
-  {
-   "id": "p5",
-   "lane": "ipi",
-   "col": 4,
-   "type": "backend",
-   "label": "TIPI rate",
-   "explanation": "[C-IPI-CALCULATION ¶2] The IPI base MUST be: in imports, the customs value plus import duty and the exchange charges the importer pays; in the exit from the establishment, the value of the operation, including the freight and other charges billed to the buyer that RIPI includes, under [[RFC-0003:C-CONTESTED-RULES]], and excluding unconditional discounts, as the courts have settled; never below the minimum base RIPI sets, by reference to the wholesale or retail price, in exits to related or interdependent parties and in its other cases; and, for products under a specific rate, the quantity in the unit of measure. The rate MUST be the TIPI rate of the product's classification, ad valorem or specific, as effective-dated data. IPI MUST NOT be part of its own base.",
-   "sublabel": "ad valorem or specific"
-  },
-  {
-   "id": "p6",
-   "lane": "ipi",
-   "col": 5,
-   "type": "database",
-   "label": "IPI due",
-   "explanation": "[C-IPI-CALCULATION ¶3] IPI MUST be non-cumulative: the taxpayer MUST take credit for the IPI charged on the raw materials, intermediate products and packaging it acquires for industrialization and on products returned to it, and MUST NOT take credit on fixed assets or on inputs for products that are untaxed, the credits on inputs for exempt or zero-rated products being kept, used or refunded only as the law allows. IPI MUST be settled monthly per establishment, a debit balance paid by the deadline the law sets and a credit balance carried forward or refunded as the law allows.",
-   "sublabel": "credit on inputs"
   }
  ],
  "edges": [
   {
    "id": "e0",
    "from": "s0",
-   "to": "a1",
+   "to": "d1",
    "role": "main"
   },
   {
    "id": "e1",
-   "from": "a1",
-   "to": "s1",
-   "label": "yes",
-   "role": "main"
-  },
-  {
-   "id": "e2",
-   "from": "a1",
-   "to": "a2",
+   "from": "d1",
+   "to": "d1x",
    "label": "no",
-   "role": "main"
-  },
-  {
-   "id": "e3",
-   "from": "a2",
-   "to": "p1",
-   "label": "yes",
-   "role": "main"
-  },
-  {
-   "id": "e4",
-   "from": "a2",
-   "to": "a3",
-   "label": "no",
-   "role": "main"
-  },
-  {
-   "id": "e5",
-   "from": "s1",
-   "to": "s1x",
-   "label": "yes",
    "role": "branch",
    "variant": "dashed"
   },
   {
-   "id": "e6",
-   "from": "s1",
+   "id": "e2",
+   "from": "d1",
    "to": "s2",
-   "label": "no",
+   "label": "yes",
    "role": "main"
   },
   {
-   "id": "e7",
+   "id": "e3",
    "from": "s2",
    "to": "s2x",
    "label": "yes",
@@ -348,14 +191,14 @@
    "variant": "dashed"
   },
   {
-   "id": "e8",
+   "id": "e4",
    "from": "s2",
    "to": "s3",
    "label": "no",
    "role": "main"
   },
   {
-   "id": "e9",
+   "id": "e5",
    "from": "s3",
    "to": "s3x",
    "label": "yes",
@@ -363,21 +206,21 @@
    "variant": "dashed"
   },
   {
-   "id": "e10",
+   "id": "e6",
    "from": "s3x",
    "to": "s4",
    "role": "main",
    "toSide": "bottom"
   },
   {
-   "id": "e11",
+   "id": "e7",
    "from": "s3",
    "to": "s4",
    "label": "no",
    "role": "main"
   },
   {
-   "id": "e12",
+   "id": "e8",
    "from": "s4",
    "to": "s4x",
    "label": "yes",
@@ -385,20 +228,20 @@
    "variant": "dashed"
   },
   {
-   "id": "e13",
+   "id": "e9",
    "from": "s4",
    "to": "s5",
    "label": "no",
    "role": "main"
   },
   {
-   "id": "e14",
+   "id": "e10",
    "from": "s5",
    "to": "s6",
    "role": "main"
   },
   {
-   "id": "e15",
+   "id": "e11",
    "from": "s6",
    "to": "s6x",
    "label": "yes",
@@ -406,69 +249,12 @@
    "variant": "dashed"
   },
   {
-   "id": "e16",
+   "id": "e12",
    "from": "s6",
    "to": "s6n",
    "label": "no",
    "role": "branch",
    "variant": "dashed"
-  },
-  {
-   "id": "e17",
-   "from": "p1",
-   "to": "p1x",
-   "label": "yes",
-   "role": "branch",
-   "variant": "dashed"
-  },
-  {
-   "id": "e18",
-   "from": "p1",
-   "to": "p2",
-   "label": "no",
-   "role": "main"
-  },
-  {
-   "id": "e19",
-   "from": "p2",
-   "to": "p2x",
-   "label": "no",
-   "role": "branch",
-   "variant": "dashed"
-  },
-  {
-   "id": "e20",
-   "from": "p2",
-   "to": "p3",
-   "label": "yes",
-   "role": "main"
-  },
-  {
-   "id": "e21",
-   "from": "p3",
-   "to": "p3x",
-   "label": "yes",
-   "role": "branch",
-   "variant": "dashed"
-  },
-  {
-   "id": "e22",
-   "from": "p3",
-   "to": "p4",
-   "label": "no",
-   "role": "main"
-  },
-  {
-   "id": "e23",
-   "from": "p4",
-   "to": "p5",
-   "role": "main"
-  },
-  {
-   "id": "e24",
-   "from": "p5",
-   "to": "p6",
-   "role": "main"
   }
  ]
 }

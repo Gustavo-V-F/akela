@@ -14,28 +14,31 @@
  "lanes": [
   {
    "id": "t",
-   "label": "1. O que calcular?"
+   "label": "1. Fim do período"
+  },
+  {
+   "id": "pag",
+   "label": "2. Pagamento"
   },
   {
    "id": "ret",
-   "label": "2. Retenções na fonte"
+   "label": "3. Retenções na fonte"
   },
   {
    "id": "ir",
-   "label": "3. IRPJ e CSLL"
+   "label": "4. IRPJ e CSLL"
   },
   {
    "id": "fo",
-   "label": "4. Folha de pagamento"
+   "label": "5. Folha de pagamento"
   },
   {
    "id": "ou",
-   "label": "5. Outros tributos"
+   "label": "6. Outros tributos"
   }
  ],
  "mainPath": [
   "s0",
-  "a1",
   "a2",
   "a3"
  ],
@@ -45,23 +48,35 @@
    "lane": "t",
    "col": 0,
    "type": "frontend",
-   "label": "Início",
-   "explanation": "[C-IRRF-DOMESTIC ¶1] A Location that pays or credits income MUST withhold income tax where the law makes the payer liable, at the rate or table the law sets as effective-dated data, including on: payments to legal entities for the professional services the law lists, for cleaning, conservation, security, surveillance and labour supply, and for commissions, brokerage, representation and advertising-agency fees; payments to labour cooperatives and professional associations for the personal services their members provide; payments to individuals for work with or without employment, on the monthly progressive table after the deductions the law allows, such as the social security contribution, dependants and alimony, or after the simplified discount, with the monthly reduction the law grants up to the income limit it sets; rents and royalties paid to individuals; prizes and draws; interest on equity; and profits and dividends paid by the same legal entity to the same resident individual within a month, on the whole amount when it exceeds the monthly threshold the law sets, excluding the profits of periods up to 2025 that meet the conditions the law sets.",
-   "sublabel": "pagamento ou período"
+   "label": "Início: fim do período",
+   "explanation": "[C-PAYROLL-CONTRIBUTIONS ¶1] An employer MUST calculate, for each month and for the thirteenth salary separately: the employer contribution at the rate the law sets on the remuneration paid or due to employees and casual workers and on the remuneration paid to individual contributors, with the additional rate the law sets for financial institutions; the occupational-risk contribution at the rate the law sets for the risk of its main activity, multiplied by its accident prevention factor (FAP); the additional rates the law sets on the remuneration of employees exposed to agents that give right to special retirement; and the contributions to third parties the law sets for its activity code (FPAS), such as the education salary, INCRA and the social and learning services of its sector. It MUST withhold its employees' and casual workers' contribution at the progressive rates the law sets, up to the contribution ceiling. [C-IRPJ-CSLL-REGIMES ¶1] A legal entity outside Simples Nacional MUST calculate IRPJ and CSLL under Lucro Real, Lucro Presumido or Lucro Arbitrado. Lucro Real MUST apply to the entities the law obliges, such as those … (continua na RFC)",
+   "sublabel": "folha e resultado",
+   "drilldowns": [
+    {
+     "href": "rfc-0003.html",
+     "label": "Visão geral"
+    }
+   ]
   },
   {
-   "id": "a1",
-   "lane": "t",
-   "col": 1,
-   "type": "security",
-   "label": "Pagamento a terceiro?",
+   "id": "sP",
+   "lane": "pag",
+   "col": 0,
+   "type": "frontend",
+   "label": "Início: pagamento",
    "explanation": "[C-IRRF-DOMESTIC ¶1] A Location that pays or credits income MUST withhold income tax where the law makes the payer liable, at the rate or table the law sets as effective-dated data, including on: payments to legal entities for the professional services the law lists, for cleaning, conservation, security, surveillance and labour supply, and for commissions, brokerage, representation and advertising-agency fees; payments to labour cooperatives and professional associations for the personal services their members provide; payments to individuals for work with or without employment, on the monthly progressive table after the deductions the law allows, such as the social security contribution, dependants and alimony, or after the simplified discount, with the monthly reduction the law grants up to the income limit it sets; rents and royalties paid to individuals; prizes and draws; interest on equity; and profits and dividends paid by the same legal entity to the same resident individual within a month, on the whole amount when it exceeds the monthly threshold the law sets, excluding the profits of periods up to 2025 that meet the conditions the law sets.",
-   "sublabel": "serviço, renda, compra"
+   "sublabel": "vem da compra recebida",
+   "drilldowns": [
+    {
+     "href": "purchase-credits.html",
+     "label": "Créditos da compra"
+    }
+   ]
   },
   {
    "id": "a2",
    "lane": "t",
-   "col": 2,
+   "col": 1,
    "type": "security",
    "label": "Folha de salários?",
    "explanation": "[C-PAYROLL-CONTRIBUTIONS ¶1] An employer MUST calculate, for each month and for the thirteenth salary separately: the employer contribution at the rate the law sets on the remuneration paid or due to employees and casual workers and on the remuneration paid to individual contributors, with the additional rate the law sets for financial institutions; the occupational-risk contribution at the rate the law sets for the risk of its main activity, multiplied by its accident prevention factor (FAP); the additional rates the law sets on the remuneration of employees exposed to agents that give right to special retirement; and the contributions to third parties the law sets for its activity code (FPAS), such as the education salary, INCRA and the social and learning services of its sector. It MUST withhold its employees' and casual workers' contribution at the progressive rates the law sets, up to the contribution ceiling.",
@@ -70,7 +85,7 @@
   {
    "id": "a3",
    "lane": "t",
-   "col": 3,
+   "col": 2,
    "type": "security",
    "label": "Resultado do período?",
    "explanation": "[C-IRPJ-CSLL-REGIMES ¶1] A legal entity outside Simples Nacional MUST calculate IRPJ and CSLL under Lucro Real, Lucro Presumido or Lucro Arbitrado. Lucro Real MUST apply to the entities the law obliges, such as those whose revenue exceeds the limit the law sets, financial institutions, those with profits, income or capital gains from abroad and those enjoying benefits the law conditions on it; the others MAY opt for Lucro Presumido by paying the first quota of the tax due for the first quarter, the option holding for the whole calendar year. Lucro Arbitrado MUST apply when the authority arbitrates the profit, and the taxpayer MAY opt for it, knowing its gross revenue, in the cases the law allows.",
@@ -203,10 +218,10 @@
    "id": "i2",
    "lane": "ir",
    "col": 1,
-   "type": "security",
-   "label": "Simples ou SAF?",
+   "type": "database",
+   "label": "Regime do passo 1",
    "explanation": "[C-IRPJ-CSLL-REGIMES ¶1] A legal entity outside Simples Nacional MUST calculate IRPJ and CSLL under Lucro Real, Lucro Presumido or Lucro Arbitrado. Lucro Real MUST apply to the entities the law obliges, such as those whose revenue exceeds the limit the law sets, financial institutions, those with profits, income or capital gains from abroad and those enjoying benefits the law conditions on it; the others MAY opt for Lucro Presumido by paying the first quota of the tax due for the first quarter, the option holding for the whole calendar year. Lucro Arbitrado MUST apply when the authority arbitrates the profit, and the taxpayer MAY opt for it, knowing its gross revenue, in the cases the law allows. [C-FOOTBALL-TEF ¶1] A football corporation (Sociedade Anônima do Futebol, SAF), a company whose main activity is professional women's and men's football, MUST be under the specific football regime (Tributação Específica do Futebol, TEF). Under the TEF, CBS and IBS MUST be paid monthly in a unified payment, on a cash basis, on all receipts of the month, including prizes, fan-membership programs, the assignment of athletes' sports rights and … (continua na RFC)",
-   "sublabel": "pagamento unificado"
+   "sublabel": "Simples ou SAF?"
   },
   {
    "id": "i2x",
@@ -219,7 +234,7 @@
    "yOffset": 110,
    "drilldowns": [
     {
-     "href": "simples-mei.html",
+     "href": "simples.html",
      "label": "Simples e MEI"
     },
     {
@@ -308,10 +323,10 @@
    "id": "f1",
    "lane": "fo",
    "col": 0,
-   "type": "security",
-   "label": "SAF?",
+   "type": "database",
+   "label": "Regime do passo 1",
    "explanation": "[C-FOOTBALL-TEF ¶1] A football corporation (Sociedade Anônima do Futebol, SAF), a company whose main activity is professional women's and men's football, MUST be under the specific football regime (Tributação Específica do Futebol, TEF). Under the TEF, CBS and IBS MUST be paid monthly in a unified payment, on a cash basis, on all receipts of the month, including prizes, fan-membership programs, the assignment of athletes' sports rights and image rights, and athlete transfers, at the TEF rates valid in that month, the IBS rate being split between the state and municipal shares as the law sets. From 2027-01-01 to 2032-12-31, the TEF CBS and IBS rates MUST be the transition rates the law sets for the TEF. The unified payment MUST also cover IRPJ, CSLL and the employer social security contributions the law lists, at the federal TEF rate the law sets on the same base, apportioned among those taxes in the shares the law sets; the SAF MUST NOT calculate them under [[RFC-0003:C-LUCRO-REAL]], [[RFC-0003:C-LUCRO-PRESUMIDO]], [[RFC-0003:C-LUCRO-ARBITRADO]] or [[RFC-0003:C-PAYROLL-CONTRIBUTIONS]]. Every other tax MUST apply to the SAF as to any other company.",
-   "sublabel": "futebol"
+   "sublabel": "SAF?"
   },
   {
    "id": "f1x",
@@ -522,54 +537,34 @@
  "edges": [
   {
    "id": "e0",
-   "from": "s0",
-   "to": "a1",
-   "role": "main"
-  },
-  {
-   "id": "e1",
-   "from": "a1",
-   "to": "r1",
-   "label": "sim",
-   "role": "main"
-  },
-  {
-   "id": "e2",
-   "from": "a1",
-   "to": "a2",
-   "label": "não",
-   "role": "main"
-  },
-  {
-   "id": "e3",
    "from": "a2",
    "to": "f1",
    "label": "sim",
    "role": "main"
   },
   {
-   "id": "e4",
+   "id": "e1",
    "from": "a2",
    "to": "a3",
    "label": "não",
    "role": "main"
   },
   {
-   "id": "e5",
+   "id": "e2",
    "from": "a3",
    "to": "i1",
    "label": "sim",
    "role": "main"
   },
   {
-   "id": "e6",
+   "id": "e3",
    "from": "a3",
    "to": "o1",
    "label": "não",
    "role": "main"
   },
   {
-   "id": "e7",
+   "id": "e4",
    "from": "r1",
    "to": "r1x",
    "label": "sim",
@@ -577,14 +572,14 @@
    "variant": "dashed"
   },
   {
-   "id": "e8",
+   "id": "e5",
    "from": "r1",
    "to": "r2",
    "label": "não",
    "role": "main"
   },
   {
-   "id": "e9",
+   "id": "e6",
    "from": "r2",
    "to": "r2x",
    "label": "sim",
@@ -592,14 +587,14 @@
    "variant": "dashed"
   },
   {
-   "id": "e10",
+   "id": "e7",
    "from": "r2",
    "to": "r3",
    "label": "não",
    "role": "main"
   },
   {
-   "id": "e11",
+   "id": "e8",
    "from": "r3",
    "to": "r3x",
    "label": "sim",
@@ -607,21 +602,21 @@
    "variant": "dashed"
   },
   {
-   "id": "e12",
+   "id": "e9",
    "from": "r3x",
    "to": "r4",
    "role": "main",
    "toSide": "bottom"
   },
   {
-   "id": "e13",
+   "id": "e10",
    "from": "r3",
    "to": "r4",
    "label": "não",
    "role": "main"
   },
   {
-   "id": "e14",
+   "id": "e11",
    "from": "r4",
    "to": "r4x",
    "label": "sim",
@@ -629,21 +624,21 @@
    "variant": "dashed"
   },
   {
-   "id": "e15",
+   "id": "e12",
    "from": "r4x",
    "to": "r5",
    "role": "main",
    "toSide": "top"
   },
   {
-   "id": "e16",
+   "id": "e13",
    "from": "r4",
    "to": "r5",
    "label": "não",
    "role": "main"
   },
   {
-   "id": "e17",
+   "id": "e14",
    "from": "r5",
    "to": "r5x",
    "label": "sim",
@@ -651,21 +646,21 @@
    "variant": "dashed"
   },
   {
-   "id": "e18",
+   "id": "e15",
    "from": "r5x",
    "to": "r6",
    "role": "main",
    "toSide": "bottom"
   },
   {
-   "id": "e19",
+   "id": "e16",
    "from": "r5",
    "to": "r6",
    "label": "não",
    "role": "main"
   },
   {
-   "id": "e20",
+   "id": "e17",
    "from": "i1",
    "to": "i1x",
    "label": "sim",
@@ -673,29 +668,29 @@
    "variant": "dashed"
   },
   {
-   "id": "e21",
+   "id": "e18",
    "from": "i1",
    "to": "i2",
    "label": "não",
    "role": "main"
   },
   {
-   "id": "e22",
+   "id": "e19",
    "from": "i2",
    "to": "i2x",
-   "label": "sim",
+   "label": "Simples ou SAF",
    "role": "branch",
    "variant": "dashed"
   },
   {
-   "id": "e23",
+   "id": "e20",
    "from": "i2",
    "to": "i3",
-   "label": "não",
+   "label": "outro",
    "role": "main"
   },
   {
-   "id": "e24",
+   "id": "e21",
    "from": "i3",
    "to": "i3q",
    "label": "não",
@@ -703,7 +698,7 @@
    "variant": "dashed"
   },
   {
-   "id": "e25",
+   "id": "e22",
    "from": "i3q",
    "to": "i3a",
    "label": "sim",
@@ -711,7 +706,7 @@
    "variant": "dashed"
   },
   {
-   "id": "e26",
+   "id": "e23",
    "from": "i3q",
    "to": "i3b",
    "label": "não",
@@ -719,20 +714,20 @@
    "variant": "dashed"
   },
   {
-   "id": "e27",
+   "id": "e24",
    "from": "i3",
    "to": "i4",
    "label": "sim",
    "role": "main"
   },
   {
-   "id": "e28",
+   "id": "e25",
    "from": "i4",
    "to": "i5",
    "role": "main"
   },
   {
-   "id": "e29",
+   "id": "e26",
    "from": "i5",
    "to": "i5x",
    "label": "sim",
@@ -740,36 +735,36 @@
    "variant": "dashed"
   },
   {
-   "id": "e30",
+   "id": "e27",
    "from": "i5x",
    "to": "i6",
    "role": "main",
    "toSide": "bottom"
   },
   {
-   "id": "e31",
+   "id": "e28",
    "from": "i5",
    "to": "i6",
    "label": "não",
    "role": "main"
   },
   {
-   "id": "e32",
+   "id": "e29",
    "from": "f1",
    "to": "f1x",
-   "label": "sim",
+   "label": "SAF",
    "role": "branch",
    "variant": "dashed"
   },
   {
-   "id": "e33",
+   "id": "e30",
    "from": "f1",
    "to": "f2",
-   "label": "não",
+   "label": "outro",
    "role": "main"
   },
   {
-   "id": "e34",
+   "id": "e31",
    "from": "f2",
    "to": "f2x",
    "label": "sim",
@@ -777,21 +772,21 @@
    "variant": "dashed"
   },
   {
-   "id": "e35",
+   "id": "e32",
    "from": "f2x",
    "to": "f3",
    "role": "main",
    "toSide": "bottom"
   },
   {
-   "id": "e36",
+   "id": "e33",
    "from": "f2",
    "to": "f3",
    "label": "não",
    "role": "main"
   },
   {
-   "id": "e37",
+   "id": "e34",
    "from": "f3",
    "to": "f3x",
    "label": "sim",
@@ -799,33 +794,33 @@
    "variant": "dashed"
   },
   {
-   "id": "e38",
+   "id": "e35",
    "from": "f3x",
    "to": "f4",
    "role": "main",
    "toSide": "top"
   },
   {
-   "id": "e39",
+   "id": "e36",
    "from": "f3",
    "to": "f4",
    "label": "não",
    "role": "main"
   },
   {
-   "id": "e40",
+   "id": "e37",
    "from": "f4",
    "to": "f5",
    "role": "main"
   },
   {
-   "id": "e41",
+   "id": "e38",
    "from": "f5",
    "to": "f6",
    "role": "main"
   },
   {
-   "id": "e42",
+   "id": "e39",
    "from": "o1",
    "to": "o1x",
    "label": "sim",
@@ -833,14 +828,14 @@
    "variant": "dashed"
   },
   {
-   "id": "e43",
+   "id": "e40",
    "from": "o1",
    "to": "o2",
    "label": "não",
    "role": "main"
   },
   {
-   "id": "e44",
+   "id": "e41",
    "from": "o2",
    "to": "o2x",
    "label": "sim",
@@ -848,14 +843,14 @@
    "variant": "dashed"
   },
   {
-   "id": "e45",
+   "id": "e42",
    "from": "o2",
    "to": "o3",
    "label": "não",
    "role": "main"
   },
   {
-   "id": "e46",
+   "id": "e43",
    "from": "o3",
    "to": "o3x",
    "label": "sim",
@@ -863,14 +858,14 @@
    "variant": "dashed"
   },
   {
-   "id": "e47",
+   "id": "e44",
    "from": "o3",
    "to": "o4",
    "label": "não",
    "role": "main"
   },
   {
-   "id": "e48",
+   "id": "e45",
    "from": "o4",
    "to": "o4x",
    "label": "sim",
@@ -878,14 +873,14 @@
    "variant": "dashed"
   },
   {
-   "id": "e49",
+   "id": "e46",
    "from": "o4",
    "to": "o5",
    "label": "não",
    "role": "main"
   },
   {
-   "id": "e50",
+   "id": "e47",
    "from": "o5",
    "to": "o5x",
    "label": "sim",
@@ -893,14 +888,14 @@
    "variant": "dashed"
   },
   {
-   "id": "e51",
+   "id": "e48",
    "from": "o5",
    "to": "o6",
    "label": "não",
    "role": "main"
   },
   {
-   "id": "e52",
+   "id": "e49",
    "from": "o6",
    "to": "o6x",
    "label": "sim",
@@ -908,12 +903,24 @@
    "variant": "dashed"
   },
   {
-   "id": "e53",
+   "id": "e50",
    "from": "o6",
    "to": "o6n",
    "label": "não",
    "role": "branch",
    "variant": "dashed"
+  },
+  {
+   "id": "e51",
+   "from": "s0",
+   "to": "a2",
+   "role": "main"
+  },
+  {
+   "id": "e52",
+   "from": "sP",
+   "to": "r1",
+   "role": "main"
   }
  ]
 }

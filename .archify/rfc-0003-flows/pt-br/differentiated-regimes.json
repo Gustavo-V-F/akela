@@ -2,7 +2,7 @@
  "schema_version": 2,
  "diagram_type": "workflow",
  "meta": {
-  "title": "RFC-0003 · Regimes diferenciados: zero, reduções, diferimento e créditos presumidos",
+  "title": "RFC-0003 · Regimes diferenciados: zero, reduções, diferimento e só CBS",
   "locale": "pt-BR",
   "quality_profile": "showcase",
   "output": ".archify/rfc-0003-flows/pt-br/differentiated-regimes.html",
@@ -39,19 +39,10 @@
   {
    "id": "cbs",
    "label": "7. Só CBS"
-  },
-  {
-   "id": "cp",
-   "label": "8. Créditos presumidos na compra"
-  },
-  {
-   "id": "cash",
-   "label": "9. Cashback na conta"
   }
  ],
  "mainPath": [
   "s0",
-  "b1",
   "b2",
   "b3"
  ],
@@ -63,37 +54,18 @@
    "type": "frontend",
    "label": "Início",
    "explanation": "[C-DIFFERENTIATED-GENERAL ¶1] The rate reductions and presumed credits of the differentiated regimes MUST be uniform across Brazil and MUST apply to each entity's standard rate, as [[RFC-0003:C-CBS-IBS-RATES]] specifies. They MUST apply to imports of the same goods and services when their own requirements are met, except as [[RFC-0003:C-CBS-IBS-IMPORTS]] provides for international parcels under the simplified taxation regime.",
-   "sublabel": "item vendido"
-  },
-  {
-   "id": "b1",
-   "lane": "ben",
-   "col": 1,
-   "type": "security",
-   "label": "Código na lista?",
-   "explanation": "[C-DIFFERENTIATED-GENERAL ¶3] The goods and services of a differentiated regime that the law lists by NCM or NBS MUST be identified by those codes, through the classification of [[RFC-0003:C-CLASSIFICATION]]; a condition the law adds to the code, such as a registration with a public body or the kind of buyer, MUST be a fact required for the reduction, and the reduction MUST NOT apply when that fact is missing. [C-CLASSIFICATION] Each item of an operation MUST carry, for CBS and IBS, the tax situation code (CST) and the tax classification code (cClassTrib) of the national table valid on its taxable event date, and, when it is subject to IS, the CST and cClassTrib of IS. The classification MUST determine the treatment of the item: its kind of rate, its rate reductions, deferral, presumed credits, and whether the buyer may take credit. A classification whose entry in the national table restricts it to listed NCM or NBS codes MUST be refused for an item whose NCM or NBS is not among them.",
-   "sublabel": "NCM/NBS e condição"
-  },
-  {
-   "id": "b1x",
-   "lane": "ben",
-   "col": 1,
-   "type": "external",
-   "label": "Alíquota padrão",
-   "explanation": "[C-DIFFERENTIATED-GENERAL ¶3] The goods and services of a differentiated regime that the law lists by NCM or NBS MUST be identified by those codes, through the classification of [[RFC-0003:C-CLASSIFICATION]]; a condition the law adds to the code, such as a registration with a public body or the kind of buyer, MUST be a fact required for the reduction, and the reduction MUST NOT apply when that fact is missing.",
-   "sublabel": "sem código ou condição",
-   "yOffset": 110,
+   "sublabel": "item com benefício da lista",
    "drilldowns": [
     {
-     "href": "cbs-ibs-general.html",
-     "label": "CBS e IBS"
+     "href": "rfc-0003.html",
+     "label": "Visão geral"
     }
    ]
   },
   {
    "id": "b2",
    "lane": "ben",
-   "col": 2,
+   "col": 1,
    "type": "security",
    "label": "Transporte público?",
    "explanation": "[C-PUBLIC-TRANSPORT] The supply of public collective passenger transport by road or by rail (urban trains, metro, light rail and monorail), of urban, semi-urban or metropolitan character, under a public authorization, permission or concession, MUST be exempt from CBS and IBS. Public collective transport MUST be transport open to the whole population with individual fares and with routes and prices set by the public authority; urban, within one municipality; semi-urban, between nearby localities of urban or metropolitan character, even in different municipalities, States or countries; and metropolitan, between municipalities of the same metropolitan region.",
@@ -102,7 +74,7 @@
   {
    "id": "b2x",
    "lane": "ben",
-   "col": 2,
+   "col": 1,
    "type": "database",
    "label": "Isento",
    "explanation": "[C-PUBLIC-TRANSPORT] The supply of public collective passenger transport by road or by rail (urban trains, metro, light rail and monorail), of urban, semi-urban or metropolitan character, under a public authorization, permission or concession, MUST be exempt from CBS and IBS. Public collective transport MUST be transport open to the whole population with individual fares and with routes and prices set by the public authority; urban, within one municipality; semi-urban, between nearby localities of urban or metropolitan character, even in different municipalities, States or countries; and metropolitan, between municipalities of the same metropolitan region.",
@@ -112,7 +84,7 @@
   {
    "id": "b3",
    "lane": "ben",
-   "col": 3,
+   "col": 2,
    "type": "security",
    "label": "Mais de um benefício?",
    "explanation": "[C-CBS-IBS-INCIDENCE ¶5] When more than one of the following applies to the same operation, the first in this order MUST prevail: zero rate; suspension that converts into zero rate; exemption; deferral; any other rate reduction. When more than one rate reduction applies, the largest MUST prevail, unless the law expressly provides that they add up. Immunity and non-incidence MUST prevail over all of them.",
@@ -121,7 +93,7 @@
   {
    "id": "b3x",
    "lane": "ben",
-   "col": 3,
+   "col": 2,
    "type": "backend",
    "label": "Prevalência",
    "explanation": "[C-CBS-IBS-INCIDENCE ¶5] When more than one of the following applies to the same operation, the first in this order MUST prevail: zero rate; suspension that converts into zero rate; exemption; deferral; any other rate reduction. When more than one rate reduction applies, the largest MUST prevail, unless the law expressly provides that they add up. Immunity and non-incidence MUST prevail over all of them.",
@@ -190,9 +162,9 @@
    "lane": "zero",
    "col": 3,
    "type": "security",
-   "label": "Comprador público?",
+   "label": "Público ou CEBAS?",
    "explanation": "[C-ZERO-RATE ¶2] 1. medical devices listed in LC 214/2025 Annex XII; and those listed in Annex IV when acquired by the direct public administration, autarchies or public foundations, or by health entities immune from CBS and IBS that hold the CEBAS certification for serving the public health system (SUS); in both cases only devices that meet Anvisa's norms, plus the devices an act adds during a recognized public health emergency, for its period and place;\n2. accessibility devices for people with disabilities listed in Annex XIII; and those listed in Annex V when acquired by the same public bodies and entities; in both cases only devices that meet the competent public body's norms;\n3. medicines registered with Anvisa intended, under their registration, for rare diseases, neglected diseases, oncology, diabetes, HIV/AIDS and other sexually transmitted infections, cardiovascular diseases, or the Farmácia Popular programme or its equivalent, as listed in the act the tax authorities publish periodically; medicines registered with Anvisa acquired by the same public bodies and entities; sera and vaccines; the nutrition compositions and … (continua na RFC)",
-   "sublabel": "ou entidade CEBAS",
+   "sublabel": "quem compra",
    "yOffset": 220
   },
   {
@@ -352,7 +324,7 @@
    "id": "s4x",
    "lane": "r60",
    "col": 4,
-   "type": "database",
+   "type": "backend",
    "label": "60% e diferimento",
    "explanation": "[C-REDUCTION-60 ¶2] 1. education services listed in LC 214/2025 Annex II, only on the consideration for those services and not on other operations at the supplier's schools or establishments;\n2. health services listed in Annex III, whose base MUST exclude the amounts a health plan's medical audit disallowed and did not pay;\n3. medical devices listed in Annex IV, regularized with Anvisa;\n4. accessibility devices for people with disabilities listed in Annex V that meet the competent public body's norms;\n5. medicines registered with Anvisa or made by compounding pharmacies, other than the zero-rated ones, only when industrialized or imported by companies that signed a conduct adjustment commitment with the União and the IBS managing committee or follow the system of the medicines market regulation chamber (CMED); and the enteral and parenteral nutrition compositions, special compositions and nutritional formulas for people with inborn errors of metabolism listed in Annex VI;\n6. foods for human consumption listed in Annex VII;\n7. personal hygiene and cleaning products listed in Annex VIII;\n8. agricultural, aquaculture, fishing, … (continua na RFC)",
    "sublabel": "faixa 6",
@@ -689,15 +661,6 @@
    "sublabel": "projeto aprovado"
   },
   {
-   "id": "h4",
-   "lane": "dif",
-   "col": 0,
-   "type": "security",
-   "label": "Insumo agropecuário?",
-   "explanation": "[C-AGRICULTURAL-INPUTS-DEFERRAL ¶1] The payment of the CBS and IBS on the agricultural and aquaculture inputs of item 9 of [[RFC-0003:C-REDUCTION-60]] MUST be deferred on: their supply by a regular-regime taxpayer to a regular-regime taxpayer; their import by a regular-regime taxpayer; and their supply by a regular-regime taxpayer to, or their import by, a rural producer that is not a taxpayer, only on the share of the inputs the producer uses to produce goods sold to buyers entitled to the presumed credit of [[RFC-0003:C-RURAL-PRODUCER]].",
-   "sublabel": "item 9 dos 60%"
-  },
-  {
    "id": "h5",
    "lane": "cbs",
    "col": 0,
@@ -721,182 +684,11 @@
      "label": "CBS e IBS"
     }
    ]
-  },
-  {
-   "id": "p0",
-   "lane": "cp",
-   "col": 0,
-   "type": "frontend",
-   "label": "Compra",
-   "explanation": "[C-DIFFERENTIATED-GENERAL ¶2] A presumed credit of a differentiated regime MUST be taken only when the buyer has issued the electronic document of the acquisition identifying the supplier, and has actually paid the supplier.",
-   "sublabel": "de não contribuinte ou MEI"
-  },
-  {
-   "id": "p1",
-   "lane": "cp",
-   "col": 1,
-   "type": "security",
-   "label": "Produtor rural?",
-   "explanation": "[C-RURAL-PRODUCER ¶1] A rural producer, individual or company, whose revenue in the calendar year is below the threshold the law sets, and an integrated rural producer (one bound to an integrator by a vertical integration contract), MUST NOT be CBS and IBS taxpayers. The revenue for this threshold MUST be the total sales of its rural activities in the year, excluding revenue from integration contracts, from the sale of goods used in production and from the sale of bare land; advances received under contracts for the future delivery of rural products MUST count in the month of actual delivery, and adjustment surcharges, interest and fines in the month received. An integrated producer MUST be a non-taxpayer for the supplies under its integration contract, even when it also makes other supplies as a non-taxpayer rural producer or other operations as a taxpayer. A rural producer or integrated producer company under Simples Nacional MUST be a non-taxpayer only when it opted to pay CBS and IBS outside Simples Nacional under [[RFC-0003:C-SIMPLES-OUTSIDE]] and its revenue, or for an integrated producer its integration revenue, is below the … (continua na RFC)",
-   "sublabel": "ou integrado"
-  },
-  {
-   "id": "p1x",
-   "lane": "cp",
-   "col": 1,
-   "type": "database",
-   "label": "CP = VO×C/(1+C)",
-   "explanation": "[C-RURAL-PRODUCER ¶3] A regular-regime taxpayer that acquires goods or services from a rural producer or integrated producer that is not a taxpayer MUST be able to take presumed CBS and IBS credits on the acquisition. The result of the acquisition MUST carry the value of the operation, which is the amount paid to the supplier, or for an integrated producer the remuneration set under the integration contract; the presumed credit; and the net value for tax purposes, which is the value of the operation minus the presumed credit. The presumed credit MUST be the value of the operation times the year's percentage divided by one plus that percentage (CP = VO × C / (1 + C)), which equals the percentage applied to the net value. The presumed credit MUST be taken only when the supply is covered by the fiscal document the producer issues, and the acquisition result MUST refer to that document. The percentages MUST be the ones the União and the IBS managing committee publish each year for the next, which can differ by goods or service, revenue level and type of producer. The presumed credits MUST be usable to deduct the CBS and IBS the … (continua na RFC)",
-   "sublabel": "ressarcível",
-   "yOffset": 110
-  },
-  {
-   "id": "p2",
-   "lane": "cp",
-   "col": 2,
-   "type": "security",
-   "label": "Transportador autônomo?",
-   "explanation": "[C-AUTONOMOUS-CARRIER] A regular-regime taxpayer that acquires a cargo transport service from an individual autonomous carrier who is not a CBS and IBS taxpayer, or who is a MEI, MUST be able to take presumed CBS and IBS credits on it, only when the taxpayer bears the charge for the transport service itself and not when the transport is charged as part of the value of an acquisition, even if shown separately on its documents. The result of the acquisition MUST carry the value of the operation, which is the amount paid to the carrier; the presumed credit; and the net value for tax purposes, which is the value of the operation minus the presumed credit. The presumed credit MUST be the value of the operation times the year's percentage divided by one plus that percentage (CP = VO × C / (1 + C)), which equals the percentage applied to the net value, with the percentages the União and the IBS managing committee publish each year for the next. The presumed credits MUST be usable only to deduct the CBS and IBS the taxpayer owes. A cooperative MUST take the same presumed credits on cargo transport services received from members who are … (continua na RFC)",
-   "sublabel": "frete pago pelo comprador"
-  },
-  {
-   "id": "p2x",
-   "lane": "cp",
-   "col": 2,
-   "type": "database",
-   "label": "CP = VO×C/(1+C)",
-   "explanation": "[C-AUTONOMOUS-CARRIER] A regular-regime taxpayer that acquires a cargo transport service from an individual autonomous carrier who is not a CBS and IBS taxpayer, or who is a MEI, MUST be able to take presumed CBS and IBS credits on it, only when the taxpayer bears the charge for the transport service itself and not when the transport is charged as part of the value of an acquisition, even if shown separately on its documents. The result of the acquisition MUST carry the value of the operation, which is the amount paid to the carrier; the presumed credit; and the net value for tax purposes, which is the value of the operation minus the presumed credit. The presumed credit MUST be the value of the operation times the year's percentage divided by one plus that percentage (CP = VO × C / (1 + C)), which equals the percentage applied to the net value, with the percentages the União and the IBS managing committee publish each year for the next. The presumed credits MUST be usable only to deduct the CBS and IBS the taxpayer owes. A cooperative MUST take the same presumed credits on cargo transport services received from members who are … (continua na RFC)",
-   "sublabel": "só abate débitos",
-   "yOffset": 110
-  },
-  {
-   "id": "p3",
-   "lane": "cp",
-   "col": 3,
-   "type": "security",
-   "label": "Catador de recicláveis?",
-   "explanation": "[C-RECYCLING ¶1] A regular-regime taxpayer that acquires solid waste from incentivized collectors for environmentally adequate final destination (reuse, recycling, composting, recovery and the other destinations the regulation admits, final disposal included) MUST be able to take presumed CBS and IBS credits on it. Incentivized collectors MUST be: individuals who collect or sort solid waste and sell it to a taxpayer that gives it that destination; associations or cooperatives of such individuals that carry out only that activity; and associations or cooperatives made up only of the latter.",
-   "sublabel": "destinação adequada"
-  },
-  {
-   "id": "p3x",
-   "lane": "cp",
-   "col": 3,
-   "type": "database",
-   "label": "% da lei",
-   "explanation": "[C-RECYCLING ¶2] The presumed credits MUST be the percentages the law sets for each tax and each year applied to the acquisition value recorded in a document the tax administration admits, and MUST be usable only to deduct the CBS and IBS the taxpayer owes. They MUST NOT apply to acquisitions of pesticides and their residues and packaging; household medicines for human use, industrialized or compounded, and their packaging under the criteria the regulation sets; batteries; tyres; household electrical and electronic products and their components; lubricating oils and their residues and packaging, except used or contaminated lubricating oil acquired by a re-refiner or collector authorized by the ANP; fluorescent, sodium vapour, mercury vapour and mixed light lamps; and copper scrap.",
-   "sublabel": "pilhas, pneus… fora",
-   "yOffset": 110
-  },
-  {
-   "id": "p4",
-   "lane": "cp",
-   "col": 4,
-   "type": "security",
-   "label": "Usado p/ revenda?",
-   "explanation": "[C-USED-GOODS-RESALE ¶1-2] A regular-regime taxpayer that acquires for resale a used movable good, one that was supplied for an individual's final consumption and returned to trade, from an individual who is not a CBS and IBS taxpayer, or who is a MEI, MUST be able to take presumed CBS and IBS credits on it, calculated on the acquisition value recorded in a document the tax administration admits: 1. the presumed IBS credit at the sum of the IBS rates of the State and the municipality of the acquiring establishment for operations with that good, valid on the date of the resale for acquisitions up to 2032-12-31, and on the date of the acquisition for acquisitions from 2033-01-01;\n2. the presumed CBS credit at the CBS rate for operations with that good, valid on the date of the resale for acquisitions up to 2026-12-31, and on the date of the acquisition for acquisitions from 2027-01-01.",
-   "sublabel": "de pessoa física"
-  },
-  {
-   "id": "p4x",
-   "lane": "cp",
-   "col": 4,
-   "type": "database",
-   "label": "Alíquota da revenda",
-   "explanation": "[C-USED-GOODS-RESALE] A regular-regime taxpayer that acquires for resale a used movable good, one that was supplied for an individual's final consumption and returned to trade, from an individual who is not a CBS and IBS taxpayer, or who is a MEI, MUST be able to take presumed CBS and IBS credits on it, calculated on the acquisition value recorded in a document the tax administration admits: 1. the presumed IBS credit at the sum of the IBS rates of the State and the municipality of the acquiring establishment for operations with that good, valid on the date of the resale for acquisitions up to 2032-12-31, and on the date of the acquisition for acquisitions from 2033-01-01;\n2. the presumed CBS credit at the CBS rate for operations with that good, valid on the date of the resale for acquisitions up to 2026-12-31, and on the date of the acquisition for acquisitions from 2027-01-01. These presumed credits MUST be usable only to deduct the CBS and IBS due on the resale of the good on which they were calculated, or as the regulation sets when the credit cannot be linked to the good resold. Each acquisition MUST be linked to its resale: … (continua na RFC)",
-   "sublabel": "vinculado ao bem",
-   "yOffset": 110
-  },
-  {
-   "id": "p5",
-   "lane": "cp",
-   "col": 5,
-   "type": "external",
-   "label": "Sem crédito",
-   "explanation": "[C-CBS-IBS-CREDITS ¶2] In an acquisition from a micro or small company that pays CBS and IBS within Simples Nacional, the buyer MUST take credit equal to the CBS and IBS charged within that regime, at the percentages stated on the document as [[RFC-0003:C-SIMPLES-CALCULATION]] specifies. An acquisition from a MEI MUST NOT give credit, except the presumed credits the law grants for it, such as those of [[RFC-0003:C-AUTONOMOUS-CARRIER]] and [[RFC-0003:C-USED-GOODS-RESALE]]. A Simples Nacional or MEI taxpayer that pays CBS and IBS within its regime MUST NOT take credits.",
-   "sublabel": "fornecedor sem regra"
-  },
-  {
-   "id": "k0",
-   "lane": "cash",
-   "col": 0,
-   "type": "frontend",
-   "label": "Fatura recorrente",
-   "explanation": "[C-CASHBACK ¶1] The personal refund of CBS and IBS to individuals of low-income families (cashback) is calculated and paid by the tax authorities; for the household supply of electricity, water, sewage and piped gas and for telecommunications services, it MUST instead be granted on the bill, as the regulation sets, on only one bill per measurement period for the supply at the family's residence, except for mobile telephony, and so MUST it for other supplies billed at fixed intervals when the regulation provides.",
-   "sublabel": "conta de consumo"
-  },
-  {
-   "id": "k1",
-   "lane": "cash",
-   "col": 1,
-   "type": "security",
-   "label": "Luz, água, gás, telecom?",
-   "explanation": "[C-CASHBACK ¶1] The personal refund of CBS and IBS to individuals of low-income families (cashback) is calculated and paid by the tax authorities; for the household supply of electricity, water, sewage and piped gas and for telecommunications services, it MUST instead be granted on the bill, as the regulation sets, on only one bill per measurement period for the supply at the family's residence, except for mobile telephony, and so MUST it for other supplies billed at fixed intervals when the regulation provides.",
-   "sublabel": "na residência"
-  },
-  {
-   "id": "k1x",
-   "lane": "cash",
-   "col": 1,
-   "type": "external",
-   "label": "Fisco devolve",
-   "explanation": "[C-CASHBACK ¶1] The personal refund of CBS and IBS to individuals of low-income families (cashback) is calculated and paid by the tax authorities; for the household supply of electricity, water, sewage and piped gas and for telecommunications services, it MUST instead be granted on the bill, as the regulation sets, on only one bill per measurement period for the supply at the family's residence, except for mobile telephony, and so MUST it for other supplies billed at fixed intervals when the regulation provides.",
-   "sublabel": "fornecedor não muda",
-   "yOffset": 110
-  },
-  {
-   "id": "k2",
-   "lane": "cash",
-   "col": 2,
-   "type": "security",
-   "label": "Família de baixa renda?",
-   "explanation": "[C-CASHBACK ¶2] The refund granted on a bill MUST be, for each tax, the refund percentage the law sets for those supplies applied to that tax on the supply, or the higher percentage an entity sets by its own law for its share, except where the law fixes the CBS percentage. The refund MUST be granted only to a family the tax authorities identify as entitled, through the CPF of the person responsible for it, and MUST NOT exceed the tax on the supply. The refund of CBS MUST apply to consumption from 2027-01-01, and that of IBS to consumption from 2029-01-01.",
-   "sublabel": "CPF identificado"
-  },
-  {
-   "id": "k2x",
-   "lane": "cash",
-   "col": 2,
-   "type": "external",
-   "label": "Sem devolução",
-   "explanation": "[C-CASHBACK ¶2] The refund granted on a bill MUST be, for each tax, the refund percentage the law sets for those supplies applied to that tax on the supply, or the higher percentage an entity sets by its own law for its share, except where the law fixes the CBS percentage. The refund MUST be granted only to a family the tax authorities identify as entitled, through the CPF of the person responsible for it, and MUST NOT exceed the tax on the supply. The refund of CBS MUST apply to consumption from 2027-01-01, and that of IBS to consumption from 2029-01-01.",
-   "sublabel": "conta normal",
-   "yOffset": 110
-  },
-  {
-   "id": "k3",
-   "lane": "cash",
-   "col": 3,
-   "type": "database",
-   "label": "Devolução na conta",
-   "explanation": "[C-CASHBACK ¶2] The refund granted on a bill MUST be, for each tax, the refund percentage the law sets for those supplies applied to that tax on the supply, or the higher percentage an entity sets by its own law for its share, except where the law fixes the CBS percentage. The refund MUST be granted only to a family the tax authorities identify as entitled, through the CPF of the person responsible for it, and MUST NOT exceed the tax on the supply. The refund of CBS MUST apply to consumption from 2027-01-01, and that of IBS to consumption from 2029-01-01.",
-   "sublabel": "CBS 2027+, IBS 2029+"
   }
  ],
  "edges": [
   {
    "id": "e0",
-   "from": "s0",
-   "to": "b1",
-   "role": "main"
-  },
-  {
-   "id": "e1",
-   "from": "b1",
-   "to": "b1x",
-   "label": "não",
-   "role": "branch",
-   "variant": "dashed"
-  },
-  {
-   "id": "e2",
-   "from": "b1",
-   "to": "b2",
-   "label": "sim",
-   "role": "main"
-  },
-  {
-   "id": "e3",
    "from": "b2",
    "to": "b2x",
    "label": "sim",
@@ -904,14 +696,14 @@
    "variant": "dashed"
   },
   {
-   "id": "e4",
+   "id": "e1",
    "from": "b2",
    "to": "b3",
    "label": "não",
    "role": "main"
   },
   {
-   "id": "e5",
+   "id": "e2",
    "from": "b3",
    "to": "b3x",
    "label": "sim",
@@ -919,97 +711,76 @@
    "variant": "dashed"
   },
   {
-   "id": "e6",
+   "id": "e3",
    "from": "b3x",
    "to": "h0",
    "role": "main"
   },
   {
-   "id": "e7",
+   "id": "e4",
    "from": "b3",
    "to": "h0",
    "label": "não",
    "role": "main"
   },
   {
-   "id": "e8",
+   "id": "e5",
    "from": "h0",
    "to": "z1",
    "label": "sim",
    "role": "main"
   },
   {
-   "id": "e9",
+   "id": "e6",
    "from": "h0",
    "to": "h1",
    "label": "não",
    "role": "main"
   },
   {
-   "id": "e10",
+   "id": "e7",
    "from": "h1",
    "to": "s1",
    "label": "sim",
    "role": "main"
   },
   {
-   "id": "e11",
+   "id": "e8",
    "from": "h1",
    "to": "h2",
    "label": "não",
    "role": "main"
   },
   {
-   "id": "e12",
+   "id": "e9",
    "from": "h2",
    "to": "t1",
    "label": "sim",
    "role": "main"
   },
   {
-   "id": "e13",
+   "id": "e10",
    "from": "h2",
    "to": "h3",
    "label": "não",
    "role": "main"
   },
   {
-   "id": "e14",
+   "id": "e11",
    "from": "h3",
    "to": "u1",
    "label": "sim",
    "role": "main"
   },
   {
-   "id": "e15",
-   "from": "h3",
-   "to": "h4",
-   "label": "não",
-   "role": "main"
-  },
-  {
-   "id": "e16",
-   "from": "h4",
-   "to": "d1",
-   "label": "sim",
-   "role": "main"
-  },
-  {
-   "id": "e17",
-   "from": "h4",
-   "to": "h5",
-   "label": "não",
-   "role": "main"
-  },
-  {
-   "id": "e18",
+   "id": "e12",
    "from": "h5",
    "to": "c1",
    "label": "sim",
    "role": "main"
   },
   {
-   "id": "e19",
+   "id": "e13",
    "from": "h5",
    "to": "h5x",
    "label": "não",
@@ -1017,7 +788,7 @@
    "variant": "dashed"
   },
   {
-   "id": "e20",
+   "id": "e14",
    "from": "z1",
    "to": "z1x",
    "label": "sim",
@@ -1025,14 +796,14 @@
    "variant": "dashed"
   },
   {
-   "id": "e21",
+   "id": "e15",
    "from": "z1",
    "to": "z3",
    "label": "não",
    "role": "main"
   },
   {
-   "id": "e22",
+   "id": "e16",
    "from": "z3",
    "to": "z3q",
    "label": "sim",
@@ -1040,7 +811,7 @@
    "variant": "dashed"
   },
   {
-   "id": "e23",
+   "id": "e17",
    "from": "z3q",
    "to": "z3a",
    "label": "sim",
@@ -1048,7 +819,7 @@
    "variant": "dashed"
   },
   {
-   "id": "e24",
+   "id": "e18",
    "from": "z3q",
    "to": "z3p",
    "label": "não",
@@ -1056,7 +827,7 @@
    "variant": "dashed"
   },
   {
-   "id": "e25",
+   "id": "e19",
    "from": "z3p",
    "to": "z3b",
    "label": "sim",
@@ -1064,7 +835,7 @@
    "variant": "dashed"
   },
   {
-   "id": "e26",
+   "id": "e20",
    "from": "z3p",
    "to": "z3c",
    "label": "não",
@@ -1072,14 +843,14 @@
    "variant": "dashed"
   },
   {
-   "id": "e27",
+   "id": "e21",
    "from": "z3",
    "to": "z4",
    "label": "não",
    "role": "main"
   },
   {
-   "id": "e28",
+   "id": "e22",
    "from": "z4",
    "to": "z4x",
    "label": "sim",
@@ -1087,14 +858,14 @@
    "variant": "dashed"
   },
   {
-   "id": "e29",
+   "id": "e23",
    "from": "z4",
    "to": "z5",
    "label": "não",
    "role": "main"
   },
   {
-   "id": "e30",
+   "id": "e24",
    "from": "z5",
    "to": "z5x",
    "label": "sim",
@@ -1102,14 +873,14 @@
    "variant": "dashed"
   },
   {
-   "id": "e31",
+   "id": "e25",
    "from": "z5",
    "to": "z6",
    "label": "não",
    "role": "main"
   },
   {
-   "id": "e32",
+   "id": "e26",
    "from": "z6",
    "to": "z6x",
    "label": "sim",
@@ -1117,7 +888,7 @@
    "variant": "dashed"
   },
   {
-   "id": "e33",
+   "id": "e27",
    "from": "z6",
    "to": "z6n",
    "label": "não",
@@ -1125,7 +896,7 @@
    "variant": "dashed"
   },
   {
-   "id": "e34",
+   "id": "e28",
    "from": "s1",
    "to": "s1x",
    "label": "sim",
@@ -1133,14 +904,14 @@
    "variant": "dashed"
   },
   {
-   "id": "e35",
+   "id": "e29",
    "from": "s1",
    "to": "s2",
    "label": "não",
    "role": "main"
   },
   {
-   "id": "e36",
+   "id": "e30",
    "from": "s2",
    "to": "s2x",
    "label": "sim",
@@ -1148,14 +919,14 @@
    "variant": "dashed"
   },
   {
-   "id": "e37",
+   "id": "e31",
    "from": "s2",
    "to": "s3",
    "label": "não",
    "role": "main"
   },
   {
-   "id": "e38",
+   "id": "e32",
    "from": "s3",
    "to": "s3x",
    "label": "sim",
@@ -1163,14 +934,14 @@
    "variant": "dashed"
   },
   {
-   "id": "e39",
+   "id": "e33",
    "from": "s3",
    "to": "s4",
    "label": "não",
    "role": "main"
   },
   {
-   "id": "e40",
+   "id": "e34",
    "from": "s4",
    "to": "s4x",
    "label": "sim",
@@ -1178,14 +949,14 @@
    "variant": "dashed"
   },
   {
-   "id": "e41",
+   "id": "e35",
    "from": "s4",
    "to": "s5",
    "label": "não",
    "role": "main"
   },
   {
-   "id": "e42",
+   "id": "e36",
    "from": "s5",
    "to": "s5x",
    "label": "sim",
@@ -1193,7 +964,7 @@
    "variant": "dashed"
   },
   {
-   "id": "e43",
+   "id": "e37",
    "from": "s5",
    "to": "s5n",
    "label": "não",
@@ -1201,7 +972,7 @@
    "variant": "dashed"
   },
   {
-   "id": "e44",
+   "id": "e38",
    "from": "t1",
    "to": "t1x",
    "label": "não",
@@ -1209,14 +980,14 @@
    "variant": "dashed"
   },
   {
-   "id": "e45",
+   "id": "e39",
    "from": "t1",
    "to": "t2",
    "label": "sim",
    "role": "main"
   },
   {
-   "id": "e46",
+   "id": "e40",
    "from": "t2",
    "to": "t2x",
    "label": "sim",
@@ -1224,14 +995,14 @@
    "variant": "dashed"
   },
   {
-   "id": "e47",
+   "id": "e41",
    "from": "t2",
    "to": "t3",
    "label": "não",
    "role": "main"
   },
   {
-   "id": "e48",
+   "id": "e42",
    "from": "t3",
    "to": "t3x",
    "label": "sim",
@@ -1239,14 +1010,14 @@
    "variant": "dashed"
   },
   {
-   "id": "e49",
+   "id": "e43",
    "from": "t3",
    "to": "t4",
    "label": "não",
    "role": "main"
   },
   {
-   "id": "e50",
+   "id": "e44",
    "from": "u1",
    "to": "u1x",
    "label": "não",
@@ -1254,14 +1025,14 @@
    "variant": "dashed"
   },
   {
-   "id": "e51",
+   "id": "e45",
    "from": "u1",
    "to": "u2",
    "label": "sim",
    "role": "main"
   },
   {
-   "id": "e52",
+   "id": "e46",
    "from": "u2",
    "to": "u2x",
    "label": "sim",
@@ -1269,14 +1040,14 @@
    "variant": "dashed"
   },
   {
-   "id": "e53",
+   "id": "e47",
    "from": "u2",
    "to": "u3",
    "label": "não",
    "role": "main"
   },
   {
-   "id": "e54",
+   "id": "e48",
    "from": "u3",
    "to": "u3x",
    "label": "sim",
@@ -1284,14 +1055,14 @@
    "variant": "dashed"
   },
   {
-   "id": "e55",
+   "id": "e49",
    "from": "u3",
    "to": "u4",
    "label": "não",
    "role": "main"
   },
   {
-   "id": "e56",
+   "id": "e50",
    "from": "u4",
    "to": "u4x",
    "label": "sim",
@@ -1299,14 +1070,14 @@
    "variant": "dashed"
   },
   {
-   "id": "e57",
+   "id": "e51",
    "from": "u4",
    "to": "u5",
    "label": "não",
    "role": "main"
   },
   {
-   "id": "e58",
+   "id": "e52",
    "from": "d1",
    "to": "d1q",
    "label": "não",
@@ -1314,7 +1085,7 @@
    "variant": "dashed"
   },
   {
-   "id": "e59",
+   "id": "e53",
    "from": "d1q",
    "to": "d1a",
    "label": "sim",
@@ -1322,7 +1093,7 @@
    "variant": "dashed"
   },
   {
-   "id": "e60",
+   "id": "e54",
    "from": "d1q",
    "to": "d1b",
    "label": "não",
@@ -1330,20 +1101,20 @@
    "variant": "dashed"
   },
   {
-   "id": "e61",
+   "id": "e55",
    "from": "d1",
    "to": "d2",
    "label": "sim",
    "role": "main"
   },
   {
-   "id": "e62",
+   "id": "e56",
    "from": "d2",
    "to": "d3",
    "role": "main"
   },
   {
-   "id": "e63",
+   "id": "e57",
    "from": "d3",
    "to": "d3x",
    "label": "sim",
@@ -1351,14 +1122,14 @@
    "variant": "dashed"
   },
   {
-   "id": "e64",
+   "id": "e58",
    "from": "d3",
    "to": "d4",
    "label": "não",
    "role": "main"
   },
   {
-   "id": "e65",
+   "id": "e59",
    "from": "c1",
    "to": "c1x",
    "label": "sim",
@@ -1366,14 +1137,14 @@
    "variant": "dashed"
   },
   {
-   "id": "e66",
+   "id": "e60",
    "from": "c1",
    "to": "c2",
    "label": "não",
    "role": "main"
   },
   {
-   "id": "e67",
+   "id": "e61",
    "from": "c2",
    "to": "c2x",
    "label": "sim",
@@ -1381,112 +1152,29 @@
    "variant": "dashed"
   },
   {
-   "id": "e68",
+   "id": "e62",
    "from": "c2",
    "to": "c3",
    "label": "não",
    "role": "main"
   },
   {
-   "id": "e69",
-   "from": "p0",
-   "to": "p1",
+   "id": "e63",
+   "from": "s0",
+   "to": "b2",
    "role": "main"
   },
   {
-   "id": "e70",
-   "from": "p1",
-   "to": "p1x",
-   "label": "sim",
-   "role": "branch",
-   "variant": "dashed"
-  },
-  {
-   "id": "e71",
-   "from": "p1",
-   "to": "p2",
+   "id": "e64",
+   "from": "h3",
+   "to": "h5",
    "label": "não",
    "role": "main"
   },
   {
-   "id": "e72",
-   "from": "p2",
-   "to": "p2x",
-   "label": "sim",
-   "role": "branch",
-   "variant": "dashed"
-  },
-  {
-   "id": "e73",
-   "from": "p2",
-   "to": "p3",
-   "label": "não",
-   "role": "main"
-  },
-  {
-   "id": "e74",
-   "from": "p3",
-   "to": "p3x",
-   "label": "sim",
-   "role": "branch",
-   "variant": "dashed"
-  },
-  {
-   "id": "e75",
-   "from": "p3",
-   "to": "p4",
-   "label": "não",
-   "role": "main"
-  },
-  {
-   "id": "e76",
-   "from": "p4",
-   "to": "p4x",
-   "label": "sim",
-   "role": "branch",
-   "variant": "dashed"
-  },
-  {
-   "id": "e77",
-   "from": "p4",
-   "to": "p5",
-   "label": "não",
-   "role": "main"
-  },
-  {
-   "id": "e78",
-   "from": "k0",
-   "to": "k1",
-   "role": "main"
-  },
-  {
-   "id": "e79",
-   "from": "k1",
-   "to": "k1x",
-   "label": "não",
-   "role": "branch",
-   "variant": "dashed"
-  },
-  {
-   "id": "e80",
-   "from": "k1",
-   "to": "k2",
-   "label": "sim",
-   "role": "main"
-  },
-  {
-   "id": "e81",
-   "from": "k2",
-   "to": "k2x",
-   "label": "não",
-   "role": "branch",
-   "variant": "dashed"
-  },
-  {
-   "id": "e82",
-   "from": "k2",
-   "to": "k3",
-   "label": "sim",
+   "id": "e65",
+   "from": "s4x",
+   "to": "d1",
    "role": "main"
   }
  ]

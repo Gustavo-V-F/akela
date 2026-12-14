@@ -1,0 +1,222 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · MEI",
+  "locale": "en",
+  "quality_profile": "showcase",
+  "output": ".archify/rfc-0003-flows/en/mei.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "mei",
+   "label": "1. MEI"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "m1",
+  "m2",
+  "m3",
+  "m4",
+  "m5"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "mei",
+   "col": 0,
+   "type": "frontend",
+   "label": "Start",
+   "explanation": "[C-MEI ¶1] An individual entrepreneur whose gross revenue in the calendar year does not exceed the MEI limit the law sets, proportional to the months of activity in the year it starts, who carries on only the activities the CGSN allows, has at most the number of employees the law allows and has opted for MEI, MUST pay a fixed monthly amount made of the social security contribution, at the percentage of the minimum wage the law sets or the higher percentage it sets for the MEI autonomous cargo carrier, and of the ICMS, ISS, IBS and CBS amounts the law sets for its activities, as effective-dated data. It MUST NOT calculate those taxes per operation, but MUST pay outside the fixed amount the taxes [[RFC-0003:C-SIMPLES-OUTSIDE]] places there, such as on imports. For an employee, it MUST pay the employer contribution at the percentage the law sets on the wage and withhold the employee's contribution.",
+   "sublabel": "MEI (step 1), sale",
+   "drilldowns": [
+    {
+     "href": "rfc-0003.html",
+     "label": "Overview"
+    }
+   ]
+  },
+  {
+   "id": "m1",
+   "lane": "mei",
+   "col": 1,
+   "type": "security",
+   "label": "Within the limit?",
+   "explanation": "[C-MEI ¶1] An individual entrepreneur whose gross revenue in the calendar year does not exceed the MEI limit the law sets, proportional to the months of activity in the year it starts, who carries on only the activities the CGSN allows, has at most the number of employees the law allows and has opted for MEI, MUST pay a fixed monthly amount made of the social security contribution, at the percentage of the minimum wage the law sets or the higher percentage it sets for the MEI autonomous cargo carrier, and of the ICMS, ISS, IBS and CBS amounts the law sets for its activities, as effective-dated data. It MUST NOT calculate those taxes per operation, but MUST pay outside the fixed amount the taxes [[RFC-0003:C-SIMPLES-OUTSIDE]] places there, such as on imports. For an employee, it MUST pay the employer contribution at the percentage the law sets on the wage and withhold the employee's contribution.",
+   "sublabel": "revenue of the year"
+  },
+  {
+   "id": "m1q",
+   "lane": "mei",
+   "col": 1,
+   "type": "security",
+   "label": "Small excess?",
+   "explanation": "[C-MEI ¶2] When its revenue exceeds the MEI limit by no more than the percentage the law sets, it MUST pay the single payment of [[RFC-0003:C-SIMPLES-CALCULATION]] on the excess and leave MEI from the next calendar year; when the excess is larger, it MUST pay that single payment on its whole revenue, retroactively to the start of the year or of its activities.",
+   "sublabel": "up to statutory %",
+   "yOffset": 110
+  },
+  {
+   "id": "m1a",
+   "lane": "mei",
+   "col": 1,
+   "type": "database",
+   "label": "DAS on the excess",
+   "explanation": "[C-MEI ¶2] When its revenue exceeds the MEI limit by no more than the percentage the law sets, it MUST pay the single payment of [[RFC-0003:C-SIMPLES-CALCULATION]] on the excess and leave MEI from the next calendar year; when the excess is larger, it MUST pay that single payment on its whole revenue, retroactively to the start of the year or of its activities.",
+   "sublabel": "leaves next year",
+   "yOffset": 220
+  },
+  {
+   "id": "m1b",
+   "lane": "mei",
+   "col": 2,
+   "type": "database",
+   "label": "DAS on everything",
+   "explanation": "[C-MEI ¶2] When its revenue exceeds the MEI limit by no more than the percentage the law sets, it MUST pay the single payment of [[RFC-0003:C-SIMPLES-CALCULATION]] on the excess and leave MEI from the next calendar year; when the excess is larger, it MUST pay that single payment on its whole revenue, retroactively to the start of the year or of its activities.",
+   "sublabel": "retroactive",
+   "yOffset": 220
+  },
+  {
+   "id": "m2",
+   "lane": "mei",
+   "col": 2,
+   "type": "backend",
+   "label": "Fixed monthly amount",
+   "explanation": "[C-MEI ¶1] An individual entrepreneur whose gross revenue in the calendar year does not exceed the MEI limit the law sets, proportional to the months of activity in the year it starts, who carries on only the activities the CGSN allows, has at most the number of employees the law allows and has opted for MEI, MUST pay a fixed monthly amount made of the social security contribution, at the percentage of the minimum wage the law sets or the higher percentage it sets for the MEI autonomous cargo carrier, and of the ICMS, ISS, IBS and CBS amounts the law sets for its activities, as effective-dated data. It MUST NOT calculate those taxes per operation, but MUST pay outside the fixed amount the taxes [[RFC-0003:C-SIMPLES-OUTSIDE]] places there, such as on imports. For an employee, it MUST pay the employer contribution at the percentage the law sets on the wage and withhold the employee's contribution.",
+   "sublabel": "INSS + ICMS/ISS/IBS/CBS"
+  },
+  {
+   "id": "m3",
+   "lane": "mei",
+   "col": 3,
+   "type": "security",
+   "label": "Has an employee?",
+   "explanation": "[C-MEI ¶1] An individual entrepreneur whose gross revenue in the calendar year does not exceed the MEI limit the law sets, proportional to the months of activity in the year it starts, who carries on only the activities the CGSN allows, has at most the number of employees the law allows and has opted for MEI, MUST pay a fixed monthly amount made of the social security contribution, at the percentage of the minimum wage the law sets or the higher percentage it sets for the MEI autonomous cargo carrier, and of the ICMS, ISS, IBS and CBS amounts the law sets for its activities, as effective-dated data. It MUST NOT calculate those taxes per operation, but MUST pay outside the fixed amount the taxes [[RFC-0003:C-SIMPLES-OUTSIDE]] places there, such as on imports. For an employee, it MUST pay the employer contribution at the percentage the law sets on the wage and withhold the employee's contribution.",
+   "sublabel": "at most the statutory"
+  },
+  {
+   "id": "m3x",
+   "lane": "mei",
+   "col": 3,
+   "type": "backend",
+   "label": "Employer and withholding",
+   "explanation": "[C-MEI ¶1] An individual entrepreneur whose gross revenue in the calendar year does not exceed the MEI limit the law sets, proportional to the months of activity in the year it starts, who carries on only the activities the CGSN allows, has at most the number of employees the law allows and has opted for MEI, MUST pay a fixed monthly amount made of the social security contribution, at the percentage of the minimum wage the law sets or the higher percentage it sets for the MEI autonomous cargo carrier, and of the ICMS, ISS, IBS and CBS amounts the law sets for its activities, as effective-dated data. It MUST NOT calculate those taxes per operation, but MUST pay outside the fixed amount the taxes [[RFC-0003:C-SIMPLES-OUTSIDE]] places there, such as on imports. For an employee, it MUST pay the employer contribution at the percentage the law sets on the wage and withhold the employee's contribution.",
+   "sublabel": "on the salary",
+   "yOffset": 110
+  },
+  {
+   "id": "m4",
+   "lane": "mei",
+   "col": 4,
+   "type": "security",
+   "label": "Import?",
+   "explanation": "[C-MEI ¶1] An individual entrepreneur whose gross revenue in the calendar year does not exceed the MEI limit the law sets, proportional to the months of activity in the year it starts, who carries on only the activities the CGSN allows, has at most the number of employees the law allows and has opted for MEI, MUST pay a fixed monthly amount made of the social security contribution, at the percentage of the minimum wage the law sets or the higher percentage it sets for the MEI autonomous cargo carrier, and of the ICMS, ISS, IBS and CBS amounts the law sets for its activities, as effective-dated data. It MUST NOT calculate those taxes per operation, but MUST pay outside the fixed amount the taxes [[RFC-0003:C-SIMPLES-OUTSIDE]] places there, such as on imports. For an employee, it MUST pay the employer contribution at the percentage the law sets on the wage and withhold the employee's contribution.",
+   "sublabel": "taxes outside"
+  },
+  {
+   "id": "m4x",
+   "lane": "mei",
+   "col": 4,
+   "type": "database",
+   "label": "Outside",
+   "explanation": "[C-MEI ¶1] An individual entrepreneur whose gross revenue in the calendar year does not exceed the MEI limit the law sets, proportional to the months of activity in the year it starts, who carries on only the activities the CGSN allows, has at most the number of employees the law allows and has opted for MEI, MUST pay a fixed monthly amount made of the social security contribution, at the percentage of the minimum wage the law sets or the higher percentage it sets for the MEI autonomous cargo carrier, and of the ICMS, ISS, IBS and CBS amounts the law sets for its activities, as effective-dated data. It MUST NOT calculate those taxes per operation, but MUST pay outside the fixed amount the taxes [[RFC-0003:C-SIMPLES-OUTSIDE]] places there, such as on imports. For an employee, it MUST pay the employer contribution at the percentage the law sets on the wage and withhold the employee's contribution. [C-SIMPLES-OUTSIDE ¶1] A Simples Nacional company MUST pay, outside the single payment and under their own rules: IOF; import and export duty; ITR; income tax on financial investments and capital gains, and the income tax it must withhold; … (continued in the RFC)",
+   "sublabel": "own rules",
+   "yOffset": -110
+  },
+  {
+   "id": "m5",
+   "lane": "mei",
+   "col": 5,
+   "type": "database",
+   "label": "Nothing per invoice",
+   "explanation": "[C-MEI ¶1] An individual entrepreneur whose gross revenue in the calendar year does not exceed the MEI limit the law sets, proportional to the months of activity in the year it starts, who carries on only the activities the CGSN allows, has at most the number of employees the law allows and has opted for MEI, MUST pay a fixed monthly amount made of the social security contribution, at the percentage of the minimum wage the law sets or the higher percentage it sets for the MEI autonomous cargo carrier, and of the ICMS, ISS, IBS and CBS amounts the law sets for its activities, as effective-dated data. It MUST NOT calculate those taxes per operation, but MUST pay outside the fixed amount the taxes [[RFC-0003:C-SIMPLES-OUTSIDE]] places there, such as on imports. For an employee, it MUST pay the employer contribution at the percentage the law sets on the wage and withhold the employee's contribution. [C-CBS-IBS-CREDITS ¶2] In an acquisition from a micro or small company that pays CBS and IBS within Simples Nacional, the buyer MUST take credit equal to the CBS and IBS charged within that regime, at the percentages stated on the document … (continued in the RFC)",
+   "sublabel": "buyer gets no credit"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "m1",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "m1",
+   "to": "m1q",
+   "label": "no",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e2",
+   "from": "m1q",
+   "to": "m1a",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e3",
+   "from": "m1q",
+   "to": "m1b",
+   "label": "no",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e4",
+   "from": "m1",
+   "to": "m2",
+   "label": "yes",
+   "role": "main"
+  },
+  {
+   "id": "e5",
+   "from": "m2",
+   "to": "m3",
+   "role": "main"
+  },
+  {
+   "id": "e6",
+   "from": "m3",
+   "to": "m3x",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e7",
+   "from": "m3x",
+   "to": "m4",
+   "role": "main",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e8",
+   "from": "m3",
+   "to": "m4",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e9",
+   "from": "m4",
+   "to": "m4x",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e10",
+   "from": "m4",
+   "to": "m5",
+   "label": "no",
+   "role": "main"
+  }
+ ]
+}

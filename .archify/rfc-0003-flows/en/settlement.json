@@ -1,0 +1,261 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · Period settlement",
+  "locale": "en",
+  "quality_profile": "showcase",
+  "output": ".archify/rfc-0003-flows/en/settlement.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "cbs",
+   "label": "1. CBS and IBS"
+  },
+  {
+   "id": "icm",
+   "label": "2. ICMS and ISS to 2032"
+  },
+  {
+   "id": "comp",
+   "label": "3. Benefit compensation",
+   "variant": "exception"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "p4",
+  "p5",
+  "p6"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "cbs",
+   "col": 0,
+   "type": "frontend",
+   "label": "Start",
+   "explanation": "[C-CBS-IBS-SETTLEMENT ¶2] The CBS and IBS settlement MUST be monthly and MUST consolidate the operations of all of the taxpayer's establishments, with all of its regular-regime debits and credits, including those of the differentiated and specific regimes, except where the law provides otherwise.",
+   "sublabel": "period end",
+   "drilldowns": [
+    {
+     "href": "rfc-0003.html",
+     "label": "Overview"
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "lane": "cbs",
+   "col": 1,
+   "type": "backend",
+   "label": "Monthly settlement",
+   "explanation": "[C-CBS-IBS-SETTLEMENT ¶2-3] The CBS and IBS settlement MUST be monthly and MUST consolidate the operations of all of the taxpayer's establishments, with all of its regular-regime debits and credits, including those of the differentiated and specific regimes, except where the law provides otherwise. For each period, the balance of CBS and the balance of IBS MUST each be: the debits of the taxable events of the period; minus the credits taken in the period, presumed credits included, and the balance to recover carried from earlier periods and not used or refunded; plus or minus the adjustments the regulation allows, including the reversal of credits taken in earlier periods; minus the debits of the period extinguished by split payment, by payment by the buyer or by payment by a liable party. A positive balance MUST be a balance to pay, due on the date the regulation sets. A negative balance MUST be a balance to recover, which the taxpayer MAY ask to be refunded, in whole or in part; the part not refunded MUST remain a credit for later periods. [C-CBS-IBS-PAYMENT ¶1] The CBS and IBS debts of an operation MUST be extinguished only by: … (continued in the RFC)",
+   "sublabel": "all establishments"
+  },
+  {
+   "id": "p5",
+   "lane": "cbs",
+   "col": 2,
+   "type": "security",
+   "label": "Positive balance?",
+   "explanation": "[C-CBS-IBS-SETTLEMENT ¶3] For each period, the balance of CBS and the balance of IBS MUST each be: the debits of the taxable events of the period; minus the credits taken in the period, presumed credits included, and the balance to recover carried from earlier periods and not used or refunded; plus or minus the adjustments the regulation allows, including the reversal of credits taken in earlier periods; minus the debits of the period extinguished by split payment, by payment by the buyer or by payment by a liable party. A positive balance MUST be a balance to pay, due on the date the regulation sets. A negative balance MUST be a balance to recover, which the taxpayer MAY ask to be refunded, in whole or in part; the part not refunded MUST remain a credit for later periods. [C-CBS-IBS-CREDITS ¶9] The credits of a period MUST be used in this order: to offset the balance to pay of earlier periods that is overdue, not extinguished and not entered in the public debt roll, with its additions; to offset the debits of the same period, in the chronological order of the documents; and then to offset the debits of later periods, unless the … (continued in the RFC)",
+   "sublabel": "debits − credits"
+  },
+  {
+   "id": "p5x",
+   "lane": "cbs",
+   "col": 2,
+   "type": "database",
+   "label": "Balance to recover",
+   "explanation": "[C-CBS-IBS-SETTLEMENT ¶3] For each period, the balance of CBS and the balance of IBS MUST each be: the debits of the taxable events of the period; minus the credits taken in the period, presumed credits included, and the balance to recover carried from earlier periods and not used or refunded; plus or minus the adjustments the regulation allows, including the reversal of credits taken in earlier periods; minus the debits of the period extinguished by split payment, by payment by the buyer or by payment by a liable party. A positive balance MUST be a balance to pay, due on the date the regulation sets. A negative balance MUST be a balance to recover, which the taxpayer MAY ask to be refunded, in whole or in part; the part not refunded MUST remain a credit for later periods.",
+   "sublabel": "refund or carry forward",
+   "yOffset": 110
+  },
+  {
+   "id": "p6",
+   "lane": "cbs",
+   "col": 3,
+   "type": "database",
+   "label": "Pay on due date",
+   "explanation": "[C-CBS-IBS-SETTLEMENT ¶3] For each period, the balance of CBS and the balance of IBS MUST each be: the debits of the taxable events of the period; minus the credits taken in the period, presumed credits included, and the balance to recover carried from earlier periods and not used or refunded; plus or minus the adjustments the regulation allows, including the reversal of credits taken in earlier periods; minus the debits of the period extinguished by split payment, by payment by the buyer or by payment by a liable party. A positive balance MUST be a balance to pay, due on the date the regulation sets. A negative balance MUST be a balance to recover, which the taxpayer MAY ask to be refunded, in whole or in part; the part not refunded MUST remain a credit for later periods. [C-CBS-IBS-PAYMENT ¶7] A payment after the due date, by the taxpayer or by a liable party, MUST add a late-payment fine at the daily rate the law sets, from the day after the due date to the day of payment and up to the cap the law sets, and late-payment interest at the Selic rate from the first day of the month after the due date to the month before payment, … (continued in the RFC)",
+   "sublabel": "late: fine and Selic"
+  },
+  {
+   "id": "i1",
+   "lane": "icm",
+   "col": 0,
+   "type": "security",
+   "label": "Period until 2032?",
+   "explanation": "[C-ICMS-SETTLEMENT] ICMS MUST be settled per establishment for the period the UF law sets: the debits of the period MUST be offset by its credits plus the credit balance of earlier periods, a debit balance MUST be paid by the deadline the UF sets, a credit balance MUST be carried to the next period, and the debit and credit balances of the taxpayer's establishments in the same UF MUST be offset against each other. Where the UF law provides, settlement MUST instead compare credits and debits per good or service within a period or in each operation, or the ICMS MUST be paid in periodic instalments estimated by the establishment's size or activity, the difference found at the end of the period against its regular bookkeeping being paid when positive or offset against the next instalments when negative. The ICMS due to another UF, including the rate difference of [[RFC-0003:C-ICMS-DIFAL]] and the substitution by a supplier not registered there, MUST be paid by the means and at the time that UF and the UFs' agreements set, for each operation where they require it. Advance payments the UF law requires on interstate acquisitions, with or … (continued in the RFC)",
+   "sublabel": "ICMS and ISS"
+  },
+  {
+   "id": "i1x",
+   "lane": "icm",
+   "col": 0,
+   "type": "external",
+   "label": "CBS and IBS only",
+   "explanation": "[C-ICMS-TRANSITION ¶3] From 2029 to 2032, when the same operation is a taxable event of ICMS or ISS and of IBS in different calendar years, the legislation in force in the calendar year of the first of them MUST govern those taxes. When the temporal element of the ICMS or ISS taxable event has not been completed by 2032-12-31, ICMS and ISS MUST NOT be levied on the operation and only IBS MUST be due, the remaining IBS being calculated under the legislation in force on 2033-01-01.",
+   "sublabel": "ICMS and ISS extinct",
+   "yOffset": 110
+  },
+  {
+   "id": "i2",
+   "lane": "icm",
+   "col": 1,
+   "type": "database",
+   "label": "ICMS settlement",
+   "explanation": "[C-ICMS-SETTLEMENT] ICMS MUST be settled per establishment for the period the UF law sets: the debits of the period MUST be offset by its credits plus the credit balance of earlier periods, a debit balance MUST be paid by the deadline the UF sets, a credit balance MUST be carried to the next period, and the debit and credit balances of the taxpayer's establishments in the same UF MUST be offset against each other. Where the UF law provides, settlement MUST instead compare credits and debits per good or service within a period or in each operation, or the ICMS MUST be paid in periodic instalments estimated by the establishment's size or activity, the difference found at the end of the period against its regular bookkeeping being paid when positive or offset against the next instalments when negative. The ICMS due to another UF, including the rate difference of [[RFC-0003:C-ICMS-DIFAL]] and the substitution by a supplier not registered there, MUST be paid by the means and at the time that UF and the UFs' agreements set, for each operation where they require it. Advance payments the UF law requires on interstate acquisitions, with or … (continued in the RFC)",
+   "sublabel": "per establishment"
+  },
+  {
+   "id": "i3",
+   "lane": "icm",
+   "col": 2,
+   "type": "database",
+   "label": "ISS settlement",
+   "explanation": "[C-ISS-SETTLEMENT] ISS MUST be settled for each municipality entitled to it, for the period and by the deadline that municipality's law sets, through the national NFS-e environment where the municipality uses it. The ISS withheld by customers MUST be shown on the documents and MUST be deducted from the ISS the provider owes to the same municipality. The result MUST identify ISS paid under a municipal law void for breaching the minimum rate, which the provider can claim back from the municipality that granted the lower burden.",
+   "sublabel": "in the municipality"
+  },
+  {
+   "id": "k0",
+   "lane": "comp",
+   "col": 0,
+   "type": "database",
+   "label": "ICMS benefit",
+   "explanation": "[C-ICMS-BENEFIT-COMPENSATION ¶1] A taxpayer holding an onerous ICMS benefit, one a UF granted for a fixed term and under conditions that burden or restrict its activity, granted by 2023-05-31 or migrated in the cases the law allows, with its conditions met, and qualified by the Receita Federal for compensation on a request filed from 2026-01-01 to 2028-12-31, MUST have calculated, for each month from 2029-01-01 to 2032-12-31, per grant act and type of benefit, the credit owed to it for the reduction of the benefit's level under [[RFC-0003:C-ICMS-BENEFITS]], from the benefit's economic effect and that reduction, using as parameter the law in force on 2023-05-31 or at the start of a migrated benefit, recorded in its fiscal bookkeeping as the Receita Federal's rules require. Benefits that the law excludes, including those compensated in another way under the Constitution, MUST NOT be included.",
+   "sublabel": "2029 to 2032"
+  },
+  {
+   "id": "k1",
+   "lane": "comp",
+   "col": 1,
+   "type": "security",
+   "label": "Onerous benefit?",
+   "explanation": "[C-ICMS-BENEFIT-COMPENSATION ¶1] A taxpayer holding an onerous ICMS benefit, one a UF granted for a fixed term and under conditions that burden or restrict its activity, granted by 2023-05-31 or migrated in the cases the law allows, with its conditions met, and qualified by the Receita Federal for compensation on a request filed from 2026-01-01 to 2028-12-31, MUST have calculated, for each month from 2029-01-01 to 2032-12-31, per grant act and type of benefit, the credit owed to it for the reduction of the benefit's level under [[RFC-0003:C-ICMS-BENEFITS]], from the benefit's economic effect and that reduction, using as parameter the law in force on 2023-05-31 or at the start of a migrated benefit, recorded in its fiscal bookkeeping as the Receita Federal's rules require. Benefits that the law excludes, including those compensated in another way under the Constitution, MUST NOT be included.",
+   "sublabel": "enabled at Receita"
+  },
+  {
+   "id": "k1x",
+   "lane": "comp",
+   "col": 1,
+   "type": "external",
+   "label": "No compensation",
+   "explanation": "[C-ICMS-BENEFIT-COMPENSATION ¶1] A taxpayer holding an onerous ICMS benefit, one a UF granted for a fixed term and under conditions that burden or restrict its activity, granted by 2023-05-31 or migrated in the cases the law allows, with its conditions met, and qualified by the Receita Federal for compensation on a request filed from 2026-01-01 to 2028-12-31, MUST have calculated, for each month from 2029-01-01 to 2032-12-31, per grant act and type of benefit, the credit owed to it for the reduction of the benefit's level under [[RFC-0003:C-ICMS-BENEFITS]], from the benefit's economic effect and that reduction, using as parameter the law in force on 2023-05-31 or at the start of a migrated benefit, recorded in its fiscal bookkeeping as the Receita Federal's rules require. Benefits that the law excludes, including those compensated in another way under the Constitution, MUST NOT be included.",
+   "sublabel": "common benefit",
+   "yOffset": 110
+  },
+  {
+   "id": "k2",
+   "lane": "comp",
+   "col": 2,
+   "type": "backend",
+   "label": "Economic effect",
+   "explanation": "[C-ICMS-BENEFIT-COMPENSATION ¶2] The economic effect MUST be: the share of the ICMS on the operation that the taxpayer keeps through the benefit, such as a presumed or granted credit; the discount on the ICMS payable for paying early ICMS whose deadline had been extended; for an extended payment deadline, the financial gain lost through the rate reduction, measured with the accumulated Selic rate from the month after the normal due date to the month to which payment was deferred, up to December 2032; or another effect the Receita Federal lists as equivalent. It MUST be net of every tax amount the benefit made the taxpayer give up or assume, such as ICMS credits not taken and fund contributions made to enjoy it, and MUST NOT be reduced by the costs, expenses and investments made as its conditions.",
+   "sublabel": "loss from reduction"
+  },
+  {
+   "id": "k3",
+   "lane": "comp",
+   "col": 3,
+   "type": "database",
+   "label": "Monthly credit",
+   "explanation": "[C-ICMS-BENEFIT-COMPENSATION ¶3] The right to claim each month's credit MUST end the period the law sets after the deadline for filing the bookkeeping that contains it, and amounts received in excess MUST be returned with Selic interest plus the additional interest the law sets. The IRPJ and CSLL treatment of the amounts received is in [[RFC-0003:C-LUCRO-REAL]].",
+   "sublabel": "2029 to 2032"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "p4",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "p4",
+   "to": "p5",
+   "role": "main"
+  },
+  {
+   "id": "e2",
+   "from": "p5",
+   "to": "p5x",
+   "label": "no",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e3",
+   "from": "p5",
+   "to": "p6",
+   "label": "yes",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "p6",
+   "to": "i1",
+   "role": "main"
+  },
+  {
+   "id": "e5",
+   "from": "i1",
+   "to": "i1x",
+   "label": "no",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e6",
+   "from": "i1",
+   "to": "i2",
+   "label": "yes",
+   "role": "main"
+  },
+  {
+   "id": "e7",
+   "from": "i2",
+   "to": "i3",
+   "role": "main"
+  },
+  {
+   "id": "e8",
+   "from": "i3",
+   "to": "k0",
+   "role": "main"
+  },
+  {
+   "id": "e9",
+   "from": "k0",
+   "to": "k1",
+   "role": "main"
+  },
+  {
+   "id": "e10",
+   "from": "k1",
+   "to": "k1x",
+   "label": "no",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e11",
+   "from": "k1",
+   "to": "k2",
+   "label": "yes",
+   "role": "main"
+  },
+  {
+   "id": "e12",
+   "from": "k2",
+   "to": "k3",
+   "role": "main"
+  }
+ ]
+}
