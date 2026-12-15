@@ -121,11 +121,17 @@
    "id": "e1",
    "lane": "reg",
    "col": 5,
-   "type": "database",
+   "type": "backend",
    "label": "IRPJ e CSLL do período",
    "explanation": "[C-IRPJ-CSLL-REGIMES ¶1] A legal entity outside Simples Nacional MUST calculate IRPJ and CSLL under Lucro Real, Lucro Presumido or Lucro Arbitrado. Lucro Real MUST apply to the entities the law obliges, such as those whose revenue exceeds the limit the law sets, financial institutions, those with profits, income or capital gains from abroad and those enjoying benefits the law conditions on it; the others MAY opt for Lucro Presumido by paying the first quota of the tax due for the first quarter, the option holding for the whole calendar year. Lucro Arbitrado MUST apply when the authority arbitrates the profit, and the taxpayer MAY opt for it, knowing its gross revenue, in the cases the law allows.",
    "sublabel": "Lucro Real, Presumido ou Arbitrado",
-   "yOffset": -440
+   "yOffset": -440,
+   "drilldowns": [
+    {
+     "href": "irpj-csll.html",
+     "label": "Fluxo do IRPJ e da CSLL"
+    }
+   ]
   },
   {
    "id": "ap",

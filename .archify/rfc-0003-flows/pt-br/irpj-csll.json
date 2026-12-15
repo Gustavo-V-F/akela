@@ -1,0 +1,173 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · Fluxo do IRPJ e da CSLL",
+  "locale": "pt-BR",
+  "quality_profile": "showcase",
+  "output": ".archify/rfc-0003-flows/pt-br/irpj-csll.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "ir",
+   "label": "IRPJ e CSLL de quem está fora do Simples"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "q_arb",
+  "q_obr",
+  "q_pres",
+  "x_pres"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "ir",
+   "col": 0,
+   "type": "frontend",
+   "label": "Início",
+   "explanation": "[C-IRPJ-CSLL-REGIMES ¶1-2] A legal entity outside Simples Nacional MUST calculate IRPJ and CSLL under Lucro Real, Lucro Presumido or Lucro Arbitrado. Lucro Real MUST apply to the entities the law obliges, such as those whose revenue exceeds the limit the law sets, financial institutions, those with profits, income or capital gains from abroad and those enjoying benefits the law conditions on it; the others MAY opt for Lucro Presumido by paying the first quota of the tax due for the first quarter, the option holding for the whole calendar year. Lucro Arbitrado MUST apply when the authority arbitrates the profit, and the taxpayer MAY opt for it, knowing its gross revenue, in the cases the law allows. Gross revenue, for every regime, MUST be the income tax law's: the proceeds of sales and services and the other revenues from the entity's main activity, excluding returns, cancellations and unconditional discounts and the non-cumulative taxes charged separately to the buyer, of which the seller is a mere depositary, such as CBS, IBS, IPI and the ICMS by tax substitution.",
+   "sublabel": "IRPJ e CSLL do período",
+   "drilldowns": [
+    {
+     "href": "regular.html",
+     "label": "Fluxo do regime regular"
+    }
+   ]
+  },
+  {
+   "id": "q_arb",
+   "lane": "ir",
+   "col": 1,
+   "type": "security",
+   "label": "Lucro arbitrado?",
+   "explanation": "[C-IRPJ-CSLL-REGIMES ¶1] A legal entity outside Simples Nacional MUST calculate IRPJ and CSLL under Lucro Real, Lucro Presumido or Lucro Arbitrado. Lucro Real MUST apply to the entities the law obliges, such as those whose revenue exceeds the limit the law sets, financial institutions, those with profits, income or capital gains from abroad and those enjoying benefits the law conditions on it; the others MAY opt for Lucro Presumido by paying the first quota of the tax due for the first quarter, the option holding for the whole calendar year. Lucro Arbitrado MUST apply when the authority arbitrates the profit, and the taxpayer MAY opt for it, knowing its gross revenue, in the cases the law allows.",
+   "sublabel": "pelo fisco ou por opção"
+  },
+  {
+   "id": "x_arb",
+   "lane": "ir",
+   "col": 1,
+   "type": "external",
+   "label": "Fluxo do Lucro Arbitrado",
+   "explanation": "[C-LUCRO-ARBITRADO ¶1] Under Lucro Arbitrado, IRPJ and CSLL MUST be calculated per quarter: when the gross revenue is known, the IRPJ on the presumption percentages of [[RFC-0003:C-LUCRO-PRESUMIDO]] increased by the percentage the law sets for arbitration, and the CSLL on the Lucro Presumido percentages, plus, for both, the other revenues and results in full; when the gross revenue is not known, on the alternative bases the law sets, such as multiples of the last profit declared, of assets or of payroll. The rates MUST be those of [[RFC-0003:C-LUCRO-REAL]].",
+   "sublabel": "receita conhecida ou não",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "lucro-arbitrado.html",
+     "label": "Fluxo do Lucro Arbitrado"
+    }
+   ]
+  },
+  {
+   "id": "q_obr",
+   "lane": "ir",
+   "col": 2,
+   "type": "security",
+   "label": "Obrigada ao Lucro Real?",
+   "explanation": "[C-IRPJ-CSLL-REGIMES ¶1] A legal entity outside Simples Nacional MUST calculate IRPJ and CSLL under Lucro Real, Lucro Presumido or Lucro Arbitrado. Lucro Real MUST apply to the entities the law obliges, such as those whose revenue exceeds the limit the law sets, financial institutions, those with profits, income or capital gains from abroad and those enjoying benefits the law conditions on it; the others MAY opt for Lucro Presumido by paying the first quota of the tax due for the first quarter, the option holding for the whole calendar year. Lucro Arbitrado MUST apply when the authority arbitrates the profit, and the taxpayer MAY opt for it, knowing its gross revenue, in the cases the law allows.",
+   "sublabel": "receita, financeira, exterior…"
+  },
+  {
+   "id": "x_real",
+   "lane": "ir",
+   "col": 2,
+   "type": "external",
+   "label": "Fluxo do Lucro Real",
+   "explanation": "[C-LUCRO-REAL ¶1-4] Under Lucro Real, IRPJ and CSLL MUST be calculated per quarter, or yearly with monthly estimated payments when the taxpayer opts for that for the calendar year, on the accounting profit adjusted by the additions, exclusions and offsets the law sets and recorded in the taxable-income records (Lalur and Lacs), the tax losses of earlier periods being offset up to the share of the adjusted profit the law sets. The monthly estimate MUST be the presumption percentages of [[RFC-0003:C-LUCRO-PRESUMIDO]] applied to the month's gross revenue, plus the other revenues in full, or, where the taxpayer shows through suspension or reduction balance sheets that the tax due up to that month is lower, that lower amount. IRPJ MUST be the rate the law sets plus the additional rate on the part of the profit above the monthly threshold the law sets multiplied by the months of the period, and CSLL the rate the law sets for the taxpayer's activity. The IRPJ due MUST be reduced by the incentives the law allows within its limits, and both taxes by the amounts withheld from the taxpayer and the estimates paid. Interest on equity MUST be … (continua na RFC; cláusulas: C-LUCRO-REAL ¶1-4)",
+   "sublabel": "lucro ajustado",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "lucro-real.html",
+     "label": "Fluxo do Lucro Real"
+    }
+   ]
+  },
+  {
+   "id": "q_pres",
+   "lane": "ir",
+   "col": 3,
+   "type": "security",
+   "label": "Optou pelo Presumido?",
+   "explanation": "[C-IRPJ-CSLL-REGIMES ¶1] A legal entity outside Simples Nacional MUST calculate IRPJ and CSLL under Lucro Real, Lucro Presumido or Lucro Arbitrado. Lucro Real MUST apply to the entities the law obliges, such as those whose revenue exceeds the limit the law sets, financial institutions, those with profits, income or capital gains from abroad and those enjoying benefits the law conditions on it; the others MAY opt for Lucro Presumido by paying the first quota of the tax due for the first quarter, the option holding for the whole calendar year. Lucro Arbitrado MUST apply when the authority arbitrates the profit, and the taxpayer MAY opt for it, knowing its gross revenue, in the cases the law allows.",
+   "sublabel": "1ª quota do 1º trimestre"
+  },
+  {
+   "id": "x_pres",
+   "lane": "ir",
+   "col": 4,
+   "type": "external",
+   "label": "Fluxo do Lucro Presumido",
+   "explanation": "[C-LUCRO-PRESUMIDO ¶1] Under Lucro Presumido, IRPJ and CSLL MUST be calculated per quarter on the sum of: the presumption percentage the law sets for each activity, separately for IRPJ and for CSLL, applied to the quarter's gross revenue from that activity, increased by the percentage the law sets on the part of the year's gross revenue above the annual threshold the law sets, as its regulation apportions that part among the quarters and activities; and, in full, capital gains, financial income and the other revenues and results the law adds. The rates MUST be those of [[RFC-0003:C-LUCRO-REAL]], with the IRPJ additional on the part above the quarterly threshold. Revenue MUST be recognized on the accrual basis or, when the taxpayer opts for it for the year, on the cash basis, and the IRPJ and CSLL withheld from the taxpayer MUST be deducted from the amounts due.",
+   "sublabel": "percentuais por atividade",
+   "drilldowns": [
+    {
+     "href": "lucro-presumido.html",
+     "label": "Fluxo do Lucro Presumido"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "q_arb",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "q_arb",
+   "to": "q_obr",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e2",
+   "from": "q_obr",
+   "to": "q_pres",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e3",
+   "from": "q_pres",
+   "to": "x_pres",
+   "label": "sim",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "q_arb",
+   "to": "x_arb",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e5",
+   "from": "q_obr",
+   "to": "x_real",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e6",
+   "from": "q_pres",
+   "to": "x_real",
+   "label": "não",
+   "role": "branch",
+   "variant": "dashed",
+   "fromSide": "bottom",
+   "toSide": "right"
+  }
+ ]
+}
