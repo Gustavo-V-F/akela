@@ -1,0 +1,428 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · Fluxo dos regimes diferenciados (CBS e IBS)",
+  "locale": "pt-BR",
+  "quality_profile": "showcase",
+  "output": ".archify/rfc-0003-flows/pt-br/diferenciados.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "di",
+   "label": "Regimes diferenciados na venda do item"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "q_ces",
+  "q_r30",
+  "q_r60",
+  "q_zer",
+  "q_car",
+  "q_reb"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "di",
+   "col": 0,
+   "type": "frontend",
+   "label": "Início",
+   "explanation": "[C-DIFFERENTIATED-GENERAL ¶1-3] The rate reductions and presumed credits of the differentiated regimes MUST be uniform across Brazil and MUST apply to each entity's standard rate, as [[RFC-0003:C-CBS-IBS-RATES]] specifies. They MUST apply to imports of the same goods and services when their own requirements are met, except as [[RFC-0003:C-CBS-IBS-IMPORTS]] provides for international parcels under the simplified taxation regime. A presumed credit of a differentiated regime MUST be taken only when the buyer has issued the electronic document of the acquisition identifying the supplier, and has actually paid the supplier. The goods and services of a differentiated regime that the law lists by NCM or NBS MUST be identified by those codes, through the classification of [[RFC-0003:C-CLASSIFICATION]]; a condition the law adds to the code, such as a registration with a public body or the kind of buyer, MUST be a fact required for the reduction, and the reduction MUST NOT apply when that fact is missing.",
+   "sublabel": "item com regime diferenciado",
+   "drilldowns": [
+    {
+     "href": "tratamento.html",
+     "label": "Fluxo do tratamento do item"
+    }
+   ]
+  },
+  {
+   "id": "q_ces",
+   "lane": "di",
+   "col": 1,
+   "type": "security",
+   "label": "Cesta básica?",
+   "explanation": "[C-BASIC-FOOD-BASKET ¶1] The sale of the foods for human consumption that make up the national basic food basket, listed in LC 214/2025 Annex I with their NCM codes, MUST have zero CBS and IBS rates.",
+   "sublabel": "alimento do Anexo I"
+  },
+  {
+   "id": "x_ces",
+   "lane": "di",
+   "col": 1,
+   "type": "external",
+   "label": "Fluxo do cálculo geral",
+   "explanation": "[C-BASIC-FOOD-BASKET ¶1-2] The sale of the foods for human consumption that make up the national basic food basket, listed in LC 214/2025 Annex I with their NCM codes, MUST have zero CBS and IBS rates. The zero rates MUST also apply to the import of those foods. A listed food sold together with other products, keeping its nature, MUST keep its zero rates when the value of each item is specified.",
+   "sublabel": "alíquota zero",
+   "yOffset": -110,
+   "drilldowns": [
+    {
+     "href": "calculo.html",
+     "label": "Fluxo do cálculo geral"
+    }
+   ]
+  },
+  {
+   "id": "q_r30",
+   "lane": "di",
+   "col": 2,
+   "type": "security",
+   "label": "Profissão regulamentada?",
+   "explanation": "[C-REDUCTION-30 ¶1] The CBS and IBS rates MUST be reduced by the percentage the law sets for the services of the following professionals, who carry out intellectual activities of a scientific, literary or artistic nature supervised by a professional council: administrators; lawyers; architects and urban planners; social workers; librarians; biologists; accountants; economists; home economists; physical education professionals; engineers and agronomists; statisticians; veterinarians and animal scientists; museologists; chemists; public relations professionals; industrial technicians; and agricultural technicians.",
+   "sublabel": "serviço intelectual"
+  },
+  {
+   "id": "x_r30",
+   "lane": "di",
+   "col": 2,
+   "type": "external",
+   "label": "Fluxo do cálculo geral",
+   "explanation": "[C-REDUCTION-30 ¶1-2] The CBS and IBS rates MUST be reduced by the percentage the law sets for the services of the following professionals, who carry out intellectual activities of a scientific, literary or artistic nature supervised by a professional council: administrators; lawyers; architects and urban planners; social workers; librarians; biologists; accountants; economists; home economists; physical education professionals; engineers and agronomists; statisticians; veterinarians and animal scientists; museologists; chemists; public relations professionals; industrial technicians; and agricultural technicians. The reduction MUST apply to an individual only for services within the individual's professional qualification. It MUST apply to a company only when all of the following hold: its partners hold qualifications directly related to its purpose and are supervised by a professional council; it has no company as partner; it is not a partner of another company; it carries out no activity outside its partners' qualifications; and the services of its core activity are provided directly by the partners, with or without … (continua na RFC; cláusulas: C-REDUCTION-30 ¶1-2)",
+   "sublabel": "redução das profissões",
+   "yOffset": -110,
+   "drilldowns": [
+    {
+     "href": "calculo.html",
+     "label": "Fluxo do cálculo geral"
+    }
+   ]
+  },
+  {
+   "id": "q_r60",
+   "lane": "di",
+   "col": 3,
+   "type": "security",
+   "label": "Lista de redução?",
+   "explanation": "[C-REDUCTION-60 ¶1] The CBS and IBS rates MUST be reduced by the percentage the law sets for the supply of the following, under the conditions stated:",
+   "sublabel": "educação, saúde, insumos…"
+  },
+  {
+   "id": "x_r60",
+   "lane": "di",
+   "col": 3,
+   "type": "external",
+   "label": "Fluxo do cálculo geral",
+   "explanation": "[C-REDUCTION-60 ¶1-2] The CBS and IBS rates MUST be reduced by the percentage the law sets for the supply of the following, under the conditions stated: 1. education services listed in LC 214/2025 Annex II, only on the consideration for those services and not on other operations at the supplier's schools or establishments;\n2. health services listed in Annex III, whose base MUST exclude the amounts a health plan's medical audit disallowed and did not pay;\n3. medical devices listed in Annex IV, regularized with Anvisa;\n4. accessibility devices for people with disabilities listed in Annex V that meet the competent public body's norms;\n5. medicines registered with Anvisa or made by compounding pharmacies, other than the zero-rated ones, only when industrialized or imported by companies that signed a conduct adjustment commitment with the União and the IBS managing committee or follow the system of the medicines market regulation chamber (CMED); and the enteral and parenteral nutrition compositions, special compositions and nutritional formulas for people with inborn errors of metabolism listed in Annex VI;\n6. foods for human … (continua na RFC; cláusulas: C-REDUCTION-60 ¶1-2)",
+   "sublabel": "redução da lista",
+   "yOffset": -110,
+   "drilldowns": [
+    {
+     "href": "calculo.html",
+     "label": "Fluxo do cálculo geral"
+    }
+   ]
+  },
+  {
+   "id": "q_zer",
+   "lane": "di",
+   "col": 4,
+   "type": "security",
+   "label": "Lista de alíquota zero?",
+   "explanation": "[C-ZERO-RATE ¶1] The CBS and IBS rates MUST be zero on the supply of the following, under the conditions stated:",
+   "sublabel": "dispositivos, remédios…"
+  },
+  {
+   "id": "x_zer",
+   "lane": "di",
+   "col": 4,
+   "type": "external",
+   "label": "Fluxo do cálculo geral",
+   "explanation": "[C-ZERO-RATE ¶1-2] The CBS and IBS rates MUST be zero on the supply of the following, under the conditions stated: 1. medical devices listed in LC 214/2025 Annex XII; and those listed in Annex IV when acquired by the direct public administration, autarchies or public foundations, or by health entities immune from CBS and IBS that hold the CEBAS certification for serving the public health system (SUS); in both cases only devices that meet Anvisa's norms, plus the devices an act adds during a recognized public health emergency, for its period and place;\n2. accessibility devices for people with disabilities listed in Annex XIII; and those listed in Annex V when acquired by the same public bodies and entities; in both cases only devices that meet the competent public body's norms;\n3. medicines registered with Anvisa intended, under their registration, for rare diseases, neglected diseases, oncology, diabetes, HIV/AIDS and other sexually transmitted infections, cardiovascular diseases, or the Farmácia Popular programme or its equivalent, as listed in the act the tax authorities publish periodically; medicines registered with Anvisa … (continua na RFC; cláusulas: C-ZERO-RATE ¶1-2)",
+   "sublabel": "alíquota zero da lista",
+   "yOffset": -110,
+   "drilldowns": [
+    {
+     "href": "calculo.html",
+     "label": "Fluxo do cálculo geral"
+    }
+   ]
+  },
+  {
+   "id": "q_car",
+   "lane": "di",
+   "col": 5,
+   "type": "security",
+   "label": "Carro para taxista ou PcD?",
+   "explanation": "[C-PASSENGER-CARS-ZERO ¶1-3] The CBS and IBS rates MUST be zero on the sale of passenger cars made in Brazil with at least four doors, the boot door included, when acquired by: 1. a professional driver who drives passengers autonomously in a car of the driver's own, holding a public authorization, permission or concession, and uses the car as a taxi, only for an electric car or one with an engine of up to the displacement the law sets running on renewable fuel, a flexible-fuel system or a hybrid system;\n2. a person with a physical, visual or auditory disability, with a severe or profound mental disability, or with autism spectrum disorder of moderate or severe level, as the law defines and proves them, acquiring directly or through a legal representative, only for a car whose consumer price, with the taxes that would apply without the reduction and without the cost of adapting it, does not exceed the limit the law sets, and only on the part of the value of the operation up to the amount the law sets. The right MUST be recognized beforehand by the state or district tax administration of the buyer's domicile and by the … (continua na RFC; cláusulas: C-PASSENGER-CARS-ZERO ¶1-3)",
+   "sublabel": "direito reconhecido antes"
+  },
+  {
+   "id": "x_car",
+   "lane": "di",
+   "col": 5,
+   "type": "external",
+   "label": "Fluxo do cálculo geral",
+   "explanation": "[C-PASSENGER-CARS-ZERO ¶1-3] The CBS and IBS rates MUST be zero on the sale of passenger cars made in Brazil with at least four doors, the boot door included, when acquired by: 1. a professional driver who drives passengers autonomously in a car of the driver's own, holding a public authorization, permission or concession, and uses the car as a taxi, only for an electric car or one with an engine of up to the displacement the law sets running on renewable fuel, a flexible-fuel system or a hybrid system;\n2. a person with a physical, visual or auditory disability, with a severe or profound mental disability, or with autism spectrum disorder of moderate or severe level, as the law defines and proves them, acquiring directly or through a legal representative, only for a car whose consumer price, with the taxes that would apply without the reduction and without the cost of adapting it, does not exceed the limit the law sets, and only on the part of the value of the operation up to the amount the law sets. The right MUST be recognized beforehand by the state or district tax administration of the buyer's domicile and by the … (continua na RFC; cláusulas: C-PASSENGER-CARS-ZERO ¶1-3)",
+   "sublabel": "alíquota zero do carro",
+   "yOffset": -110,
+   "drilldowns": [
+    {
+     "href": "calculo.html",
+     "label": "Fluxo do cálculo geral"
+    }
+   ]
+  },
+  {
+   "id": "q_reb",
+   "lane": "di",
+   "col": 5,
+   "type": "security",
+   "label": "Reabilitação urbana?",
+   "explanation": "[C-URBAN-REHABILITATION ¶1] For projects of urban rehabilitation of historic zones and of critical areas of urban recovery and reconversion, delimited by municipal or district law and approved by the tripartite committee, the CBS and IBS rates MUST be reduced by the percentage the law sets on:",
+   "sublabel": "projeto aprovado",
+   "yOffset": 110
+  },
+  {
+   "id": "x_reb",
+   "lane": "di",
+   "col": 5,
+   "type": "external",
+   "label": "Fluxo do cálculo geral",
+   "explanation": "[C-URBAN-REHABILITATION ¶1-3] For projects of urban rehabilitation of historic zones and of critical areas of urban recovery and reconversion, delimited by municipal or district law and approved by the tripartite committee, the CBS and IBS rates MUST be reduced by the percentage the law sets on: 1. architectural, urban, landscape, environmental, ecological, engineering, infrastructure and risk mitigation design services and their detailed designs;\n2. execution of civil construction works and services of buildings, urbanization, infrastructure and similar works, by administration, management, coordination, contract or subcontract, including auxiliary or complementary services typical of civil construction;\n3. repair, restoration, conservation and renovation of real estate;\n4. engineering, surveying, digital mapping, scanning and modelling, models, soil probing, foundations, geology, urban planning, maintenance, environmental performance, climate efficiency, cleaning, environment and sanitation services, and complementary designs of electrical, hydraulic, fire prevention and structural installations;\n5. the first sale by … (continua na RFC; cláusulas: C-URBAN-REHABILITATION ¶1-3)",
+   "sublabel": "redução até o fim do projeto",
+   "yOffset": 220,
+   "drilldowns": [
+    {
+     "href": "calculo.html",
+     "label": "Fluxo do cálculo geral"
+    }
+   ]
+  },
+  {
+   "id": "q_dif",
+   "lane": "di",
+   "col": 4,
+   "type": "security",
+   "label": "Insumo agropecuário?",
+   "explanation": "[C-AGRICULTURAL-INPUTS-DEFERRAL ¶1] The payment of the CBS and IBS on the agricultural and aquaculture inputs of item 9 of [[RFC-0003:C-REDUCTION-60]] MUST be deferred on: their supply by a regular-regime taxpayer to a regular-regime taxpayer; their import by a regular-regime taxpayer; and their supply by a regular-regime taxpayer to, or their import by, a rural producer that is not a taxpayer, only on the share of the inputs the producer uses to produce goods sold to buyers entitled to the presumed credit of [[RFC-0003:C-RURAL-PRODUCER]].",
+   "sublabel": "item 9 da lista de redução",
+   "yOffset": 110
+  },
+  {
+   "id": "x_dif",
+   "lane": "di",
+   "col": 4,
+   "type": "external",
+   "label": "Fluxo de diferimento",
+   "explanation": "[C-AGRICULTURAL-INPUTS-DEFERRAL ¶1-4] The payment of the CBS and IBS on the agricultural and aquaculture inputs of item 9 of [[RFC-0003:C-REDUCTION-60]] MUST be deferred on: their supply by a regular-regime taxpayer to a regular-regime taxpayer; their import by a regular-regime taxpayer; and their supply by a regular-regime taxpayer to, or their import by, a rural producer that is not a taxpayer, only on the share of the inputs the producer uses to produce goods sold to buyers entitled to the presumed credit of [[RFC-0003:C-RURAL-PRODUCER]]. Between regular-regime taxpayers, the deferral MUST end when the supply of the input, or of the product made from it, is not covered by the deferral, is exempt, untaxed, suspended or zero-rated, or is made without a fiscal document. The taxpayer that carries out the operation ending the deferral MUST pay the deferred CBS and IBS, even when that operation is not taxed, under the rules of a taxed operation, except that they MUST NOT be charged when that operation is exempt, untaxed, suspended or zero-rated and the law allows credit on it. The result MUST carry the deferred CBS … (continua na RFC; cláusulas: C-AGRICULTURAL-INPUTS-DEFERRAL ¶1-4)",
+   "sublabel": "pagamento adiado",
+   "yOffset": 220
+  },
+  {
+   "id": "q_cas",
+   "lane": "di",
+   "col": 3,
+   "type": "security",
+   "label": "Conta de consumo?",
+   "explanation": "[C-CASHBACK ¶1] The personal refund of CBS and IBS to individuals of low-income families (cashback) is calculated and paid by the tax authorities; for the household supply of electricity, water, sewage and piped gas and for telecommunications services, it MUST instead be granted on the bill, as the regulation sets, on only one bill per measurement period for the supply at the family's residence, except for mobile telephony, and so MUST it for other supplies billed at fixed intervals when the regulation provides.",
+   "sublabel": "luz, água, gás ou telecom",
+   "yOffset": 110
+  },
+  {
+   "id": "x_cas",
+   "lane": "di",
+   "col": 3,
+   "type": "external",
+   "label": "Fluxo do cálculo geral",
+   "explanation": "[C-CASHBACK ¶1-2] The personal refund of CBS and IBS to individuals of low-income families (cashback) is calculated and paid by the tax authorities; for the household supply of electricity, water, sewage and piped gas and for telecommunications services, it MUST instead be granted on the bill, as the regulation sets, on only one bill per measurement period for the supply at the family's residence, except for mobile telephony, and so MUST it for other supplies billed at fixed intervals when the regulation provides. The refund granted on a bill MUST be, for each tax, the refund percentage the law sets for those supplies applied to that tax on the supply, or the higher percentage an entity sets by its own law for its share, except where the law fixes the CBS percentage. The refund MUST be granted only to a family the tax authorities identify as entitled, through the CPF of the person responsible for it, and MUST NOT exceed the tax on the supply. The refund of CBS MUST apply to consumption from 2027-01-01, and that of IBS to consumption from 2029-01-01.",
+   "sublabel": "cashback na conta",
+   "yOffset": 220,
+   "drilldowns": [
+    {
+     "href": "calculo.html",
+     "label": "Fluxo do cálculo geral"
+    }
+   ]
+  },
+  {
+   "id": "q_tur",
+   "lane": "di",
+   "col": 2,
+   "type": "security",
+   "label": "Turista estrangeiro?",
+   "explanation": "[C-TOURIST-REFUND ¶1] The supply of material goods in Brazil to a person resident or domiciled abroad MUST be taxed like any other supply, and a refund the tax authorities grant that person on leaving Brazil MUST NOT change the supplier's result. When the supplier is enabled under the joint act of the Ministério da Fazenda and the IBS managing committee that provides for that refund, the result of each such supply MUST identify the CBS and IBS that the refund concerns.",
+   "sublabel": "bem vendido no Brasil",
+   "yOffset": 110
+  },
+  {
+   "id": "x_tur",
+   "lane": "di",
+   "col": 2,
+   "type": "external",
+   "label": "Fluxo do cálculo geral",
+   "explanation": "[C-TOURIST-REFUND ¶1] The supply of material goods in Brazil to a person resident or domiciled abroad MUST be taxed like any other supply, and a refund the tax authorities grant that person on leaving Brazil MUST NOT change the supplier's result. When the supplier is enabled under the joint act of the Ministério da Fazenda and the IBS managing committee that provides for that refund, the result of each such supply MUST identify the CBS and IBS that the refund concerns.",
+   "sublabel": "tributa; reembolso é do fisco",
+   "yOffset": 220,
+   "drilldowns": [
+    {
+     "href": "calculo.html",
+     "label": "Fluxo do cálculo geral"
+    }
+   ]
+  },
+  {
+   "id": "x_ger",
+   "lane": "di",
+   "col": 1,
+   "type": "external",
+   "label": "Fluxo do cálculo geral",
+   "explanation": "[C-DIFFERENTIATED-GENERAL ¶3] The goods and services of a differentiated regime that the law lists by NCM or NBS MUST be identified by those codes, through the classification of [[RFC-0003:C-CLASSIFICATION]]; a condition the law adds to the code, such as a registration with a public body or the kind of buyer, MUST be a fact required for the reduction, and the reduction MUST NOT apply when that fact is missing.",
+   "sublabel": "sem regime diferenciado",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "calculo.html",
+     "label": "Fluxo do cálculo geral"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "q_ces",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "q_ces",
+   "to": "q_r30",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e2",
+   "from": "q_r30",
+   "to": "q_r60",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e3",
+   "from": "q_r60",
+   "to": "q_zer",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "q_zer",
+   "to": "q_car",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e5",
+   "from": "q_car",
+   "to": "q_reb",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e6",
+   "from": "q_ces",
+   "to": "x_ces",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e7",
+   "from": "q_r30",
+   "to": "x_r30",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e8",
+   "from": "q_r60",
+   "to": "x_r60",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e9",
+   "from": "q_zer",
+   "to": "x_zer",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e10",
+   "from": "q_car",
+   "to": "x_car",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e11",
+   "from": "q_reb",
+   "to": "x_reb",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e12",
+   "from": "q_reb",
+   "to": "q_dif",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e13",
+   "from": "q_dif",
+   "to": "x_dif",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e14",
+   "from": "q_dif",
+   "to": "q_cas",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e15",
+   "from": "q_cas",
+   "to": "x_cas",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e16",
+   "from": "q_cas",
+   "to": "q_tur",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e17",
+   "from": "q_tur",
+   "to": "x_tur",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e18",
+   "from": "q_tur",
+   "to": "x_ger",
+   "label": "não",
+   "role": "main"
+  }
+ ]
+}

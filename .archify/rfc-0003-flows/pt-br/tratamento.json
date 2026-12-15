@@ -112,11 +112,17 @@
    "id": "b3",
    "lane": "tr",
    "col": 3,
-   "type": "backend",
-   "label": "Redução do regime",
+   "type": "external",
+   "label": "Fluxo dos diferenciados",
    "explanation": "[C-DIFFERENTIATED-GENERAL ¶1-3] The rate reductions and presumed credits of the differentiated regimes MUST be uniform across Brazil and MUST apply to each entity's standard rate, as [[RFC-0003:C-CBS-IBS-RATES]] specifies. They MUST apply to imports of the same goods and services when their own requirements are met, except as [[RFC-0003:C-CBS-IBS-IMPORTS]] provides for international parcels under the simplified taxation regime. A presumed credit of a differentiated regime MUST be taken only when the buyer has issued the electronic document of the acquisition identifying the supplier, and has actually paid the supplier. The goods and services of a differentiated regime that the law lists by NCM or NBS MUST be identified by those codes, through the classification of [[RFC-0003:C-CLASSIFICATION]]; a condition the law adds to the code, such as a registration with a public body or the kind of buyer, MUST be a fact required for the reduction, and the reduction MUST NOT apply when that fact is missing.",
-   "sublabel": "sobre a alíquota padrão",
-   "yOffset": -110
+   "sublabel": "redução, zero ou diferimento",
+   "yOffset": -110,
+   "drilldowns": [
+    {
+     "href": "diferenciados.html",
+     "label": "Fluxo dos regimes diferenciados"
+    }
+   ]
   }
  ],
  "edges": [
@@ -177,13 +183,6 @@
    "label": "sim",
    "role": "branch",
    "variant": "dashed"
-  },
-  {
-   "id": "e8",
-   "from": "b3",
-   "to": "e1",
-   "role": "main",
-   "toSide": "top"
   }
  ]
 }
