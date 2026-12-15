@@ -581,7 +581,7 @@ jobs:
     condition: SUCCESSFUL
     optional: false
   - type: CommandStep
-    name: assemble the site
+    name: copy the HTML pages into public
     runInContainer: true
     image: alpine:3.22
     interpreter:
@@ -589,16 +589,19 @@ jobs:
       shell: sh
       commands: |
         set -eu
-        mkdir -p site/xstate
-        cp -R .archify/rfc-0003-flows/. site/
-        cp -R examples/xstate/. site/xstate/
+        rm -rf public
+        mkdir -p public/xstate
+        (cd .archify/rfc-0003-flows && find . -type f -name '*.html' | tar -cf - -T -) | tar -xf - -C public
+        cp examples/xstate/*.html public/xstate/
+        find public -type d -exec chmod 755 {} +
+        find public -type f -exec chmod 644 {} +
     runAs: 0:0
     useTTY: false
     condition: SUCCESSFUL
     optional: false
   - type: PublishSiteStep
     name: publish the site
-    sourcePath: site
+    sourcePath: public
     siteFiles: '**'
     condition: SUCCESSFUL
     optional: false
