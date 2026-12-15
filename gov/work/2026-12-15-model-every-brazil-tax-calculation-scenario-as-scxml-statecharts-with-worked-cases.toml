@@ -3,10 +3,12 @@
 [govctl]
 id = "WI-2026-12-15-001"
 title = "Model every Brazil tax calculation scenario as SCXML statecharts with worked cases"
-status = "queue"
+status = "active"
 created = "2026-12-15"
+started = "2026-12-15"
 refs = [
     "ADR-0012",
+    "ADR-0013",
     "RFC-0003",
     "RFC-0003:C-TERMS",
     "RFC-0003:C-EFFECTIVE-DATING",
@@ -15,155 +17,184 @@ refs = [
 ]
 
 [content]
-description = """
-Model the branching and the calculation of every Brazil tax calculation scenario of [[RFC-0003]], for single operations and for the operations of a period, as SCXML statecharts, as [[ADR-0012]] decides, together with the worked cases that check them. The statecharts are built from the RFC's clauses and the law, in as many compound states as the scenarios need; they are not a copy of the reading diagrams. The fiscal data the worked cases need is stored with the statecharts, each item with its validity period. Each worked case carries the facts, the dates and the result the law gives; the chart must end in that result, and a reviewer can replay the case in the published chart to follow its path. The Rust library that will later use these charts as its test oracle is out of scope."""
+description = "Model the branching and the calculation of every Brazil tax calculation scenario of [[RFC-0003]], for single operations and for the operations of a period, as SCXML statecharts, as [[ADR-0012]] decides, together with the worked cases that check them. The statecharts are built from the RFC's clauses and the law, in as many compound states as the scenarios need; they are not a copy of the reading diagrams. The inventory of the fiscal data the clauses need, the fiscal data itself, each item with its validity period, and the worked cases are kept in the Dolt database that [[ADR-0013]] decides. Each worked case carries the facts, the dates and the result the law gives; the chart must end in that result, and a reviewer can replay the case in the published chart to follow its path. The Rust library that will later use these charts as its test oracle is out of scope."
 
 [[content.acceptance_criteria]]
-text = """Each final outcome of the chart names the [[RFC-0003]] clauses that determine it."""
+text = """Each item of the fiscal data inventory names the [[RFC-0003]] clause that needs it, its official source, its format and the periods it covers."""
 status = "pending"
 category = "chore"
 
 [[content.acceptance_criteria]]
-text = """Every normative clause of [[RFC-0003]] that determines a result is named by at least one final outcome of the chart."""
+text = """The inventory, the fiscal data and the worked cases are in one Dolt database whose source is a Dolt remote in the project's Git repository, outside its branches ([[ADR-0013]]: fiscal data, inventory and worked cases in Dolt)."""
 status = "pending"
 category = "chore"
 
 [[content.acceptance_criteria]]
-text = """Each statechart, with its state ids converted to valid XML IDs, validates against the W3C SCXML 1.0 schema and declares the ECMAScript data model."""
+text = """A query on the database lists the [[RFC-0003]] clauses that determine a result and still lack a worked case, and it returns no rows."""
 status = "pending"
 category = "chore"
 
 [[content.acceptance_criteria]]
-text = """A build step assembles the statecharts into one chart in which each subflow is a compound state."""
+text = """A query on the database lists the cClassTrib codes valid on or after 2027-01-01 that still lack a CBS and IBS worked case, and it returns no rows."""
 status = "pending"
 category = "chore"
 
 [[content.acceptance_criteria]]
-text = """scxmljs, pinned to one exact version, loads the assembled chart with no errors or warnings."""
+text = """CI copies each new version of the database to the public DoltHub database."""
 status = "pending"
 category = "chore"
 
 [[content.acceptance_criteria]]
-text = """Every final outcome of the chart is either a result as [[RFC-0003:C-TERMS]] defines it (the taxes that apply, with the base, rate and amount of each, and the other values and identifiers the determining clause requires), or a refusal that [[RFC-0003:C-EFFECTIVE-DATING]] (fiscal data with validity periods, chosen by the taxable event date) requires."""
+text = """The site build exports the statecharts' data from a named commit of the database, and the commit it used is recorded with the published chart."""
 status = "pending"
 category = "chore"
 
 [[content.acceptance_criteria]]
-text = """A taxable event date before 2027-01-01 ends in a refusal that says the date is not supported, except for the PIS/Pasep and Cofins due on cash-basis receipts, as [[RFC-0003:C-EFFECTIVE-DATING]] (fiscal data with validity periods, chosen by the taxable event date) states."""
+text = "Each final outcome of the chart names the [[RFC-0003]] clauses that determine it."
 status = "pending"
 category = "chore"
 
 [[content.acceptance_criteria]]
-text = """Fiscal data missing for a calculation ends in a refusal that names the missing data, as [[RFC-0003:C-EFFECTIVE-DATING]] (fiscal data with validity periods, chosen by the taxable event date) states."""
+text = "Every normative clause of [[RFC-0003]] that determines a result is named by at least one final outcome of the chart."
 status = "pending"
 category = "chore"
 
 [[content.acceptance_criteria]]
-text = """Every amount and value base in a chart outcome is rounded to 2 decimal places and every percentage rate to 4 when first calculated, with ties to the even digit ([[RFC-0003:C-ROUNDING]]: rounding of amounts, bases and rates)."""
+text = "Each statechart, with its state ids converted to valid XML IDs, validates against the W3C SCXML 1.0 schema and declares the ECMAScript data model."
 status = "pending"
 category = "chore"
 
 [[content.acceptance_criteria]]
-text = """Running a worked case twice on the assembled chart gives the same outcome."""
+text = "A build step assembles the statecharts into one chart in which each subflow is a compound state."
 status = "pending"
 category = "chore"
 
 [[content.acceptance_criteria]]
-text = """Every item of fiscal data the statecharts read has a validity period: its first day and, when known, its last ([[RFC-0003:C-EFFECTIVE-DATING]]: every item of fiscal data has one)."""
+text = "scxmljs, pinned to one exact version, loads the assembled chart with no errors or warnings."
 status = "pending"
 category = "chore"
 
 [[content.acceptance_criteria]]
-text = """For each tax, the chart takes the fiscal data valid on that tax's taxable event date, or on the other date a clause of [[RFC-0003]] names for it, such as the original operation's date for a return ([[RFC-0003:C-EFFECTIVE-DATING]]: fiscal data chosen by the taxable event date)."""
+text = "Every final outcome of the chart is either a result as [[RFC-0003:C-TERMS]] defines it (the taxes that apply, with the base, rate and amount of each, and the other values and identifiers the determining clause requires), or a refusal that [[RFC-0003:C-EFFECTIVE-DATING]] (fiscal data with validity periods, chosen by the taxable event date) requires."
 status = "pending"
 category = "chore"
 
 [[content.acceptance_criteria]]
-text = """No condition or expression in the statecharts contains a rate, share, base reduction, exemption, threshold or transition rule as a fixed value; each one comes from fiscal data given through the data model ([[RFC-0003:C-EFFECTIVE-DATING]]: no fixed fiscal values in code)."""
+text = "A taxable event date before 2027-01-01 ends in a refusal that says the date is not supported, except for the PIS/Pasep and Cofins due on cash-basis receipts, as [[RFC-0003:C-EFFECTIVE-DATING]] (fiscal data with validity periods, chosen by the taxable event date) states."
 status = "pending"
 category = "chore"
 
 [[content.acceptance_criteria]]
-text = """Every number and date literal in a condition or expression of the statecharts is listed with its reason, and none is a rate, share, base reduction, exemption, threshold or transition date, except the 2027-01-01 support boundary that [[RFC-0003:C-EFFECTIVE-DATING]] (calculations dated before 2027-01-01 are refused) sets."""
+text = "Fiscal data missing for a calculation ends in a refusal that names the missing data, as [[RFC-0003:C-EFFECTIVE-DATING]] (fiscal data with validity periods, chosen by the taxable event date) states."
 status = "pending"
 category = "chore"
 
 [[content.acceptance_criteria]]
-text = """Every clause of [[RFC-0003]] that determines a result has at least one worked case, with its facts, its dates and the result the law gives ([[RFC-0003:C-WORKED-CASES]]: worked cases per clause and per cClassTrib)."""
+text = "Every amount and value base in a chart outcome is rounded to 2 decimal places and every percentage rate to 4 when first calculated, with ties to the even digit ([[RFC-0003:C-ROUNDING]]: rounding of amounts, bases and rates)."
 status = "pending"
 category = "chore"
 
 [[content.acceptance_criteria]]
-text = """Each kind of refusal has at least one worked case that ends in it."""
+text = "Running a worked case twice on the assembled chart gives the same outcome."
 status = "pending"
 category = "chore"
 
 [[content.acceptance_criteria]]
-text = """At least one worked case has a value whose rounding is decided by a tie."""
+text = "Every item of fiscal data the statecharts read has a validity period: its first day and, when known, its last ([[RFC-0003:C-EFFECTIVE-DATING]]: every item of fiscal data has one)."
 status = "pending"
 category = "chore"
 
 [[content.acceptance_criteria]]
-text = """Every cClassTrib of the national table valid on or after 2027-01-01 has at least one worked case for CBS and IBS."""
+text = "For each tax, the chart takes the fiscal data valid on that tax's taxable event date, or on the other date a clause of [[RFC-0003]] names for it, such as the original operation's date for a return ([[RFC-0003:C-EFFECTIVE-DATING]]: fiscal data chosen by the taxable event date)."
 status = "pending"
 category = "chore"
 
 [[content.acceptance_criteria]]
-text = """Every cClassTrib of that table that applies to IS has at least one worked case for IS."""
+text = "No condition or expression in the statecharts contains a rate, share, base reduction, exemption, threshold or transition rule as a fixed value; each one comes from fiscal data given through the data model ([[RFC-0003:C-EFFECTIVE-DATING]]: no fixed fiscal values in code)."
 status = "pending"
 category = "chore"
 
 [[content.acceptance_criteria]]
-text = """The CBS result of each worked case equals the Receita Federal reference calculators' result for the same facts and dates."""
+text = "Every number and date literal in a condition or expression of the statecharts is listed with its reason, and none is a rate, share, base reduction, exemption, threshold or transition date, except the 2027-01-01 support boundary that [[RFC-0003:C-EFFECTIVE-DATING]] (calculations dated before 2027-01-01 are refused) sets."
 status = "pending"
 category = "chore"
 
 [[content.acceptance_criteria]]
-text = """The IBS result of each worked case equals the Receita Federal reference calculators' result for the same facts and dates."""
+text = "Every clause of [[RFC-0003]] that determines a result has at least one worked case, with its facts, its dates and the result the law gives ([[RFC-0003:C-WORKED-CASES]]: worked cases per clause and per cClassTrib)."
 status = "pending"
 category = "chore"
 
 [[content.acceptance_criteria]]
-text = """The IS result of each worked case that has IS equals the Receita Federal reference calculators' result for the same facts and dates."""
+text = "Each kind of refusal has at least one worked case that ends in it."
 status = "pending"
 category = "chore"
 
 [[content.acceptance_criteria]]
-text = """Each worked case checked against the reference calculators stores the calculator's output and the calculator's version."""
+text = "At least one worked case has a value whose rounding is decided by a tie."
 status = "pending"
 category = "chore"
 
 [[content.acceptance_criteria]]
-text = """A CI job runs every worked case on the assembled chart and fails when any case does not end in a final outcome, or ends in one whose result differs from the case's result."""
+text = "Every cClassTrib of the national table valid on or after 2027-01-01 has at least one worked case for CBS and IBS."
 status = "pending"
 category = "chore"
 
 [[content.acceptance_criteria]]
-text = """The assembled chart is published with the project's documentation site and drawn by scxmljs's statechart view, which highlights the active states while it runs."""
+text = "Every cClassTrib of that table that applies to IS has at least one worked case for IS."
 status = "pending"
 category = "chore"
 
 [[content.acceptance_criteria]]
-text = """The published chart can be advanced one step at a time."""
+text = "The CBS result of each worked case equals the Receita Federal reference calculators' result for the same facts and dates."
 status = "pending"
 category = "chore"
 
 [[content.acceptance_criteria]]
-text = """The published chart can play automatically, with pause and speed controls."""
+text = "The IBS result of each worked case equals the Receita Federal reference calculators' result for the same facts and dates."
 status = "pending"
 category = "chore"
 
 [[content.acceptance_criteria]]
-text = """On the published page, a paginated form collects the facts of an operation, or of the operations of a period, and runs the chart with them."""
+text = "The IS result of each worked case that has IS equals the Receita Federal reference calculators' result for the same facts and dates."
 status = "pending"
 category = "chore"
 
 [[content.acceptance_criteria]]
-text = """On the published page, choosing a worked case from a list runs the chart with that case's facts."""
+text = "Each worked case checked against the reference calculators stores the calculator's output and the calculator's version."
 status = "pending"
 category = "chore"
 
 [[content.acceptance_criteria]]
-text = """On the published page, the chosen worked case's expected result is shown next to the chart's outcome."""
+text = "A CI job runs every worked case on the assembled chart and fails when any case does not end in a final outcome, or ends in one whose result differs from the case's result."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "The assembled chart is published with the project's documentation site and drawn by scxmljs's statechart view, which highlights the active states while it runs."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "The published chart can be advanced one step at a time."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "The published chart can play automatically, with pause and speed controls."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "On the published page, a paginated form collects the facts of an operation, or of the operations of a period, and runs the chart with them."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "On the published page, choosing a worked case from a list runs the chart with that case's facts."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "On the published page, the chosen worked case's expected result is shown next to the chart's outcome."
 status = "pending"
 category = "chore"
