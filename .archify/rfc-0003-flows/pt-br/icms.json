@@ -179,7 +179,13 @@
    "label": "Fluxo do ICMS de energia",
    "explanation": "[C-ICMS-ENERGY-COMMUNICATION ¶1-2] The UF law MAY make electricity generators or distributors liable, as taxpayers or substitutes, for the ICMS from production or import to the last operation, calculated on the price of the final operation and paid to the UF where that operation takes place; in an interstate operation with electricity for a final consumer, the ICMS MUST go to the UF where the acquirer is and be paid by the sender. An acquirer of electricity from another UF not intended for trading or industrialization, including a consumer that buys in the free market, MUST be charged the ICMS on its entry, on the value of the operation from which the entry results, paid by whoever the UF law and the UFs' agreements make liable. Whether the transmission and distribution services and the sector charges linked to electricity operations enter the base MUST follow the rule in force on the taxable event date, including the court decisions that suspend or restore the exclusion the law provides, under [[RFC-0003:C-CONTESTED-RULES]]. Electricity injected and compensated under the distributed micro- and mini-generation scheme … (continua na RFC; cláusulas: C-ICMS-ENERGY-COMMUNICATION ¶1-2)",
    "sublabel": "energia e comunicação",
-   "yOffset": -110
+   "yOffset": -110,
+   "drilldowns": [
+    {
+     "href": "icms-energia.html",
+     "label": "Fluxo do ICMS de energia e comunicação"
+    }
+   ]
   },
   {
    "id": "calc",
