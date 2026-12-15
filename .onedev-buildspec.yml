@@ -580,16 +580,32 @@ jobs:
     withSubmodules: false
     condition: SUCCESSFUL
     optional: false
+  - type: CommandStep
+    name: assemble the site
+    runInContainer: true
+    image: alpine:3.22
+    interpreter:
+      type: PosixInterpreter
+      shell: sh
+      commands: |
+        set -eu
+        mkdir -p site/xstate
+        cp -R .archify/rfc-0003-flows/. site/
+        cp -R examples/xstate/. site/xstate/
+    runAs: 0:0
+    useTTY: false
+    condition: SUCCESSFUL
+    optional: false
   - type: PublishSiteStep
-    name: publish the RFC-0003 flows
-    sourcePath: .archify/rfc-0003-flows
+    name: publish the site
+    sourcePath: site
     siteFiles: '**'
     condition: SUCCESSFUL
     optional: false
   triggers:
   - type: BranchUpdateTrigger
     branches: main
-    paths: .archify/rfc-0003-flows/** .onedev-buildspec.yml
+    paths: .archify/rfc-0003-flows/** examples/xstate/** .onedev-buildspec.yml
     userMatch: anyone
   retryCondition: never
   maxAttempts: 3

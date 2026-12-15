@@ -19,7 +19,7 @@ nav button[aria-current=page]{font-weight:bold;border-width:2px}
 </style>
 </head>
 <body>
-<p><a href="index.html">← RFC-0003 tax flows</a></p>
+<p><a href="../index.html">← RFC-0003 tax flows</a></p>
 <h1 id="title"></h1>
 <p id="intro"></p>
 <form id="form" novalidate>
@@ -51,32 +51,32 @@ const T = {
     title: 'Initial conditions (example)', intro: 'Fill in the pages in any order, then run.',
     p1: 'Operation', p2: 'Issuer', p3: 'MEI only', prev: 'Previous', next: 'Next', run: 'Run',
     date: 'Operation date', regime: 'Tax regime', excess: 'Revenue of the year against the MEI limit',
-    choose: '— choose —', required: 'Missing answer on page', open: 'Open the flow',
+    choose: '— choose —', required: 'Missing answer on page',
     regimes: {mei: 'MEI', simples: 'Simples Nacional (ME or EPP)', regular: 'Lucro Real, Presumido or Arbitrado'},
     excesses: {within: 'Within the limit', small: 'Above it by up to 20%', large: 'Above it by more than 20%'},
     results: {
-      before: ['Operation until 2026', 'PIS and Cofins, ICMS, ISS and IPI under the rules before 2027.', 'anterior-2027.html'],
-      mei: ['MEI fixed monthly amount', 'Fixed DAS (INSS, ICMS, ISS, IBS and CBS); no tax per invoice, except the taxes outside the DAS.', 'mei.html'],
-      meiSmall: ['DAS on the excess', 'Pays the Simples Nacional single payment on the excess and leaves MEI next year.', 'mei.html'],
-      meiLarge: ['Retroactive Simples Nacional', 'Pays the single payment on the whole revenue since the start of the year and leaves MEI.', 'simples.html'],
-      simples: ['Simples Nacional', 'Single payment (DAS) per month, plus the taxes outside the DAS.', 'simples.html'],
-      regular: ['Regular regime', 'CBS and IBS per item, plus the other taxes and IRPJ and CSLL.', 'regular.html'],
+      before: ['Operation until 2026', 'PIS and Cofins, ICMS, ISS and IPI under the rules before 2027.'],
+      mei: ['MEI fixed monthly amount', 'Fixed DAS (INSS, ICMS, ISS, IBS and CBS); no tax per invoice, except the taxes outside the DAS.'],
+      meiSmall: ['DAS on the excess', 'Pays the Simples Nacional single payment on the excess and leaves MEI next year.'],
+      meiLarge: ['Retroactive Simples Nacional', 'Pays the single payment on the whole revenue since the start of the year and leaves MEI.'],
+      simples: ['Simples Nacional', 'Single payment (DAS) per month, plus the taxes outside the DAS.'],
+      regular: ['Regular regime', 'CBS and IBS per item, plus the other taxes and IRPJ and CSLL.'],
     },
   },
   'pt-br': {
     title: 'Condições iniciais (exemplo)', intro: 'Preencha as páginas em qualquer ordem e depois execute.',
     p1: 'Operação', p2: 'Emitente', p3: 'Só para MEI', prev: 'Anterior', next: 'Próxima', run: 'Executar',
     date: 'Data da operação', regime: 'Regime tributário', excess: 'Receita do ano em relação ao limite do MEI',
-    choose: '— escolha —', required: 'Falta resposta na página', open: 'Abrir o fluxo',
+    choose: '— escolha —', required: 'Falta resposta na página',
     regimes: {mei: 'MEI', simples: 'Simples Nacional (ME ou EPP)', regular: 'Lucro Real, Presumido ou Arbitrado'},
     excesses: {within: 'Dentro do limite', small: 'Acima em até 20%', large: 'Acima em mais de 20%'},
     results: {
-      before: ['Operação até 2026', 'PIS e Cofins, ICMS, ISS e IPI pelas regras anteriores a 2027.', 'anterior-2027.html'],
-      mei: ['Valor fixo mensal do MEI', 'DAS fixo (INSS, ICMS, ISS, IBS e CBS); nada por nota, exceto os tributos fora do DAS.', 'mei.html'],
-      meiSmall: ['DAS no excesso', 'Paga o DAS do Simples Nacional sobre o excesso e sai do MEI no ano seguinte.', 'mei.html'],
-      meiLarge: ['Simples Nacional retroativo', 'Paga o DAS sobre toda a receita desde o início do ano e sai do MEI.', 'simples.html'],
-      simples: ['Simples Nacional', 'DAS mensal, mais os tributos fora do DAS.', 'simples.html'],
-      regular: ['Regime regular', 'CBS e IBS por item, mais os outros tributos e o IRPJ e a CSLL.', 'regular.html'],
+      before: ['Operação até 2026', 'PIS e Cofins, ICMS, ISS e IPI pelas regras anteriores a 2027.'],
+      mei: ['Valor fixo mensal do MEI', 'DAS fixo (INSS, ICMS, ISS, IBS e CBS); nada por nota, exceto os tributos fora do DAS.'],
+      meiSmall: ['DAS no excesso', 'Paga o DAS do Simples Nacional sobre o excesso e sai do MEI no ano seguinte.'],
+      meiLarge: ['Simples Nacional retroativo', 'Paga o DAS sobre toda a receita desde o início do ano e sai do MEI.'],
+      simples: ['Simples Nacional', 'DAS mensal, mais os tributos fora do DAS.'],
+      regular: ['Regime regular', 'CBS e IBS por item, mais os outros tributos e o IRPJ e a CSLL.'],
     },
   },
 }[lang];
@@ -128,11 +128,10 @@ form.onsubmit = e => {
   $('#error').textContent = missing ? `${T.required} ${missing}.` : '';
   if (missing) { show(missing); $('#result').hidden = true; return; }
   const state = createActor(machine, {input: data}).start().getSnapshot().value;
-  const [title, text, flow] = T.results[state];
+  const [title, text] = T.results[state];
   const result = $('#result'); result.hidden = false; result.replaceChildren(
     Object.assign(document.createElement('h2'), {textContent: title}),
-    Object.assign(document.createElement('p'), {textContent: text}),
-    Object.assign(document.createElement('a'), {href: `${lang}/${flow}`, textContent: T.open}));
+    Object.assign(document.createElement('p'), {textContent: text}));
 };
 show(1);
 </script>
