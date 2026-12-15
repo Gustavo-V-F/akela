@@ -53,14 +53,17 @@ scxml-view{display:block;border:1px solid #ccc;border-radius:.5rem}
 // Prototype only: a paginated form collects the initial conditions, and an SCXML statechart,
 // drawn and run by <scxml-view> from @tinyactors/scxmljs, reads them one step at a time.
 import 'https://esm.sh/@tinyactors/scxmljs@0.6.0/view';
+import { PlaybackClock } from 'https://esm.sh/@tinyactors/scxmljs@0.6.0/trusted';
 
 const lang = new URLSearchParams(location.search).get('lang') === 'pt-br' ? 'pt-br' : 'en';
 const T = {
   en: {
-    title: 'Initial conditions (SCXML prototype)', intro: 'Fill in the pages in any order, run, then press “Next step” under the chart (or a STEP label) to advance one transition at a time.',
+    title: 'Initial conditions (SCXML prototype)', intro: 'Fill in the pages in any order and run. The chart advances by itself every 2 seconds; pause it with the controls under the diagram, step with Step, or send “step” now with “Next step”.',
     p1: 'Operation', p2: 'Issuer', p3: 'MEI only', prev: 'Previous', next: 'Next', run: 'Run',
     date: 'Operation date', regime: 'Tax regime', excess: 'Revenue of the year against the MEI limit',
     choose: '— choose —', required: 'Missing answer on page', step: 'Next step', done: 'Final state reached.',
+    event: 'step',
+    names: {date: 'Date', regime: 'Regime', excess: 'MEI excess', before: 'Until 2026', simples: 'Simples Nacional', regular: 'Regular regime', mei: 'MEI', meiSmall: 'DAS on the excess', meiLarge: 'Retroactive Simples'},
     states: {date: 'Is the operation before 2027?', regime: 'Which regime does the issuer use?', excess: 'How does the revenue compare with the MEI limit?'},
     regimes: {mei: 'MEI', simples: 'Simples Nacional (ME or EPP)', regular: 'Lucro Real, Presumido or Arbitrado'},
     excesses: {within: 'Within the limit', small: 'Above it by up to 20%', large: 'Above it by more than 20%'},
@@ -74,10 +77,12 @@ const T = {
     },
   },
   'pt-br': {
-    title: 'Condições iniciais (protótipo SCXML)', intro: 'Preencha as páginas em qualquer ordem, execute e depois clique em “Próximo passo” abaixo do diagrama (ou num rótulo STEP) para avançar uma transição por vez.',
+    title: 'Condições iniciais (protótipo SCXML)', intro: 'Preencha as páginas em qualquer ordem e execute. O diagrama avança sozinho a cada 2 segundos; pause nos controles abaixo do diagrama, avance com Step ou envie “avançar” na hora com “Próximo passo”.',
     p1: 'Operação', p2: 'Emitente', p3: 'Só para MEI', prev: 'Anterior', next: 'Próxima', run: 'Executar',
     date: 'Data da operação', regime: 'Regime tributário', excess: 'Receita do ano em relação ao limite do MEI',
     choose: '— escolha —', required: 'Falta resposta na página', step: 'Próximo passo', done: 'Estado final alcançado.',
+    event: 'avançar',
+    names: {date: 'Data', regime: 'Regime', excess: 'Excesso do MEI', before: 'Até 2026', simples: 'Simples Nacional', regular: 'Regime regular', mei: 'MEI', meiSmall: 'DAS no excesso', meiLarge: 'Simples retroativo'},
     states: {date: 'A operação é anterior a 2027?', regime: 'Qual o regime do emitente?', excess: 'Como a receita se compara ao limite do MEI?'},
     regimes: {mei: 'MEI', simples: 'Simples Nacional (ME ou EPP)', regular: 'Lucro Real, Presumido ou Arbitrado'},
     excesses: {within: 'Dentro do limite', small: 'Acima em até 20%', large: 'Acima em mais de 20%'},
@@ -92,33 +97,27 @@ const T = {
   },
 }[lang];
 
-// The statechart. The form's answers replace the <data> values; each STEP event takes one transition.
-const CHART = `<scxml xmlns="http://www.w3.org/2005/07/scxml" version="1.0" datamodel="ecmascript" initial="date">
+// The statechart. The box names are the state ids, so they are written in the page language with
+// U+2800 (blank Braille cell) in place of spaces: an id can't hold a space, and scxmljs splits id
+// lists only on real white space. The form's answers replace the <data> values. Each question
+// state sends the step event to itself after 2 seconds; a manual step cancels that timer on exit.
+const ID = Object.fromEntries(Object.entries(T.names).map(([key, name]) => [key, name.replaceAll(' ', '⠀')]));
+const KEY = Object.fromEntries(Object.entries(ID).map(([key, id]) => [id, key]));
+const ask = (key, branches) => `  <state id="${ID[key]}">
+    <onentry><send id="next" event="${T.event}" delay="2s"/></onentry>
+    <onexit><cancel sendid="next"/></onexit>
+${branches.map(([cond, to]) => `    <transition event="${T.event}"${cond ? ` cond="${cond}"` : ''} target="${ID[to]}"/>`).join('\n')}
+  </state>`;
+const CHART = `<scxml xmlns="http://www.w3.org/2005/07/scxml" version="1.0" datamodel="ecmascript" initial="${ID.date}">
   <datamodel>
     <data id="date" expr="''"/>
     <data id="regime" expr="''"/>
     <data id="excess" expr="''"/>
   </datamodel>
-  <state id="date">
-    <transition event="STEP" cond="date &lt; '2027-01-01'" target="before"/>
-    <transition event="STEP" target="regime"/>
-  </state>
-  <state id="regime">
-    <transition event="STEP" cond="regime === 'mei'" target="excess"/>
-    <transition event="STEP" cond="regime === 'simples'" target="simples"/>
-    <transition event="STEP" target="regular"/>
-  </state>
-  <state id="excess">
-    <transition event="STEP" cond="excess === 'small'" target="meiSmall"/>
-    <transition event="STEP" cond="excess === 'large'" target="meiLarge"/>
-    <transition event="STEP" target="mei"/>
-  </state>
-  <final id="before"/>
-  <final id="simples"/>
-  <final id="regular"/>
-  <final id="mei"/>
-  <final id="meiSmall"/>
-  <final id="meiLarge"/>
+${ask('date', [["date &lt; '2027-01-01'", 'before'], [null, 'regime']])}
+${ask('regime', [["regime === 'mei'", 'excess'], ["regime === 'simples'", 'simples'], [null, 'regular']])}
+${ask('excess', [["excess === 'small'", 'meiSmall'], ["excess === 'large'", 'meiLarge'], [null, 'mei']])}
+${['before', 'simples', 'regular', 'mei', 'meiSmall', 'meiLarge'].map(key => `  <final id="${ID[key]}"/>`).join('\n')}
 </scxml>`;
 
 const $ = s => document.querySelector(s);
@@ -130,8 +129,11 @@ for (const [name, options] of [['regime', T.regimes], ['excess', T.excesses]])
   form.elements[name].append(new Option(T.choose, ''), ...Object.entries(options).map(([v, t]) => new Option(t, v)));
 
 // Help popovers: the question each state asks, and the outcome of each final state.
-chart.descriptions = {...T.states, ...Object.fromEntries(Object.entries(T.results).map(([id, [title, text]]) => [id, `${title}. ${text}`]))};
-chart.setAttribute('sends', JSON.stringify([{event: 'STEP', label: T.step}]));
+chart.descriptions = Object.fromEntries(Object.entries(ID).map(([key, id]) =>
+  [id, T.states[key] ?? `${T.results[key][0]}. ${T.results[key][1]}`]));
+chart.setAttribute('sends', JSON.stringify([{event: T.event, label: T.step}]));
+// Play, pause, Step and speed controls; the chart plays as soon as a run starts.
+chart.clock = new PlaybackClock();
 chart.source = CHART;
 
 function show(n) {
@@ -161,9 +163,9 @@ form.onsubmit = e => {
 chart.addEventListener('scxml-load', e => {
   const {session} = e.detail;
   session.addEventListener('macrostep', () => {
-    const id = session.activeStateIds().find(s => T.results[s]);
-    if (!id) return;
-    const [title, text] = T.results[id];
+    const key = session.activeStateIds().map(id => KEY[id]).find(k => T.results[k]);
+    if (!key) return;
+    const [title, text] = T.results[key];
     const el = (tag, t) => Object.assign(document.createElement(tag), {textContent: t});
     const result = $('#result'); result.hidden = false;
     result.replaceChildren(el('h2', title), el('p', text), el('p', T.done));
