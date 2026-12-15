@@ -32,7 +32,7 @@
    "col": 0,
    "type": "frontend",
    "label": "Início",
-   "explanation": "[C-ICMS-SUBSTITUTION ¶1] Where the UF law, for the goods, services and operations it lists, makes a taxpayer or a depositary liable for the ICMS on previous, concurrent or later operations or services, including the rate difference owed by a taxpayer recipient in another UF, that substitute MUST calculate and pay that ICMS; in interstate operations, this MUST apply only under an agreement among the UFs concerned. The entry of the goods into the acquirer's establishment, or into another it indicates, MUST also count as a taxable event for the substitution.",
+   "explanation": "[C-ICMS-SUBSTITUTION ¶1] Where the UF law, for the goods, services and operations it lists, makes a taxpayer or a depositary liable for the ICMS on previous, concurrent or later operations or services, including the rate difference owed by a taxpayer recipient in another UF, that substitute, unless it is in MEI ([[RFC-0003:C-MEI]]), MUST calculate and pay that ICMS; in interstate operations, this MUST apply only under an agreement among the UFs concerned. The entry of the goods into the acquirer's establishment, or into another it indicates, MUST also count as a taxable event for the substitution.",
    "sublabel": "bem ou serviço com ST na UF",
    "drilldowns": [
     {
@@ -47,7 +47,7 @@
    "col": 1,
    "type": "security",
    "label": "É o substituto?",
-   "explanation": "[C-ICMS-SUBSTITUTION ¶1] Where the UF law, for the goods, services and operations it lists, makes a taxpayer or a depositary liable for the ICMS on previous, concurrent or later operations or services, including the rate difference owed by a taxpayer recipient in another UF, that substitute MUST calculate and pay that ICMS; in interstate operations, this MUST apply only under an agreement among the UFs concerned. The entry of the goods into the acquirer's establishment, or into another it indicates, MUST also count as a taxable event for the substitution.",
+   "explanation": "[C-ICMS-SUBSTITUTION ¶1] Where the UF law, for the goods, services and operations it lists, makes a taxpayer or a depositary liable for the ICMS on previous, concurrent or later operations or services, including the rate difference owed by a taxpayer recipient in another UF, that substitute, unless it is in MEI ([[RFC-0003:C-MEI]]), MUST calculate and pay that ICMS; in interstate operations, this MUST apply only under an agreement among the UFs concerned. The entry of the goods into the acquirer's establishment, or into another it indicates, MUST also count as a taxable event for the substitution.",
    "sublabel": "responsável pela lei da UF"
   },
   {
@@ -118,7 +118,7 @@
    "col": 2,
    "type": "security",
    "label": "Interestadual?",
-   "explanation": "[C-ICMS-SUBSTITUTION ¶1] Where the UF law, for the goods, services and operations it lists, makes a taxpayer or a depositary liable for the ICMS on previous, concurrent or later operations or services, including the rate difference owed by a taxpayer recipient in another UF, that substitute MUST calculate and pay that ICMS; in interstate operations, this MUST apply only under an agreement among the UFs concerned. The entry of the goods into the acquirer's establishment, or into another it indicates, MUST also count as a taxable event for the substitution.",
+   "explanation": "[C-ICMS-SUBSTITUTION ¶1] Where the UF law, for the goods, services and operations it lists, makes a taxpayer or a depositary liable for the ICMS on previous, concurrent or later operations or services, including the rate difference owed by a taxpayer recipient in another UF, that substitute, unless it is in MEI ([[RFC-0003:C-MEI]]), MUST calculate and pay that ICMS; in interstate operations, this MUST apply only under an agreement among the UFs concerned. The entry of the goods into the acquirer's establishment, or into another it indicates, MUST also count as a taxable event for the substitution.",
    "sublabel": "para outra UF"
   },
   {
@@ -127,7 +127,7 @@
    "col": 2,
    "type": "security",
    "label": "Acordo entre as UFs?",
-   "explanation": "[C-ICMS-SUBSTITUTION ¶1] Where the UF law, for the goods, services and operations it lists, makes a taxpayer or a depositary liable for the ICMS on previous, concurrent or later operations or services, including the rate difference owed by a taxpayer recipient in another UF, that substitute MUST calculate and pay that ICMS; in interstate operations, this MUST apply only under an agreement among the UFs concerned. The entry of the goods into the acquirer's establishment, or into another it indicates, MUST also count as a taxable event for the substitution.",
+   "explanation": "[C-ICMS-SUBSTITUTION ¶1] Where the UF law, for the goods, services and operations it lists, makes a taxpayer or a depositary liable for the ICMS on previous, concurrent or later operations or services, including the rate difference owed by a taxpayer recipient in another UF, that substitute, unless it is in MEI ([[RFC-0003:C-MEI]]), MUST calculate and pay that ICMS; in interstate operations, this MUST apply only under an agreement among the UFs concerned. The entry of the goods into the acquirer's establishment, or into another it indicates, MUST also count as a taxable event for the substitution.",
    "sublabel": "protocolo ou convênio",
    "yOffset": -110
   },
@@ -137,7 +137,7 @@
    "col": 1,
    "type": "backend",
    "label": "Sem ST",
-   "explanation": "[C-ICMS-SUBSTITUTION ¶1] Where the UF law, for the goods, services and operations it lists, makes a taxpayer or a depositary liable for the ICMS on previous, concurrent or later operations or services, including the rate difference owed by a taxpayer recipient in another UF, that substitute MUST calculate and pay that ICMS; in interstate operations, this MUST apply only under an agreement among the UFs concerned. The entry of the goods into the acquirer's establishment, or into another it indicates, MUST also count as a taxable event for the substitution.",
+   "explanation": "[C-ICMS-SUBSTITUTION ¶1] Where the UF law, for the goods, services and operations it lists, makes a taxpayer or a depositary liable for the ICMS on previous, concurrent or later operations or services, including the rate difference owed by a taxpayer recipient in another UF, that substitute, unless it is in MEI ([[RFC-0003:C-MEI]]), MUST calculate and pay that ICMS; in interstate operations, this MUST apply only under an agreement among the UFs concerned. The entry of the goods into the acquirer's establishment, or into another it indicates, MUST also count as a taxable event for the substitution.",
    "sublabel": "ICMS normal da operação",
    "yOffset": -110
   },
@@ -147,7 +147,7 @@
    "col": 1,
    "type": "frontend",
    "label": "Continuar",
-   "explanation": "[C-ICMS-SUBSTITUTION ¶1] Where the UF law, for the goods, services and operations it lists, makes a taxpayer or a depositary liable for the ICMS on previous, concurrent or later operations or services, including the rate difference owed by a taxpayer recipient in another UF, that substitute MUST calculate and pay that ICMS; in interstate operations, this MUST apply only under an agreement among the UFs concerned. The entry of the goods into the acquirer's establishment, or into another it indicates, MUST also count as a taxable event for the substitution.",
+   "explanation": "[C-ICMS-SUBSTITUTION ¶1] Where the UF law, for the goods, services and operations it lists, makes a taxpayer or a depositary liable for the ICMS on previous, concurrent or later operations or services, including the rate difference owed by a taxpayer recipient in another UF, that substitute, unless it is in MEI ([[RFC-0003:C-MEI]]), MUST calculate and pay that ICMS; in interstate operations, this MUST apply only under an agreement among the UFs concerned. The entry of the goods into the acquirer's establishment, or into another it indicates, MUST also count as a taxable event for the substitution.",
    "sublabel": "Fluxo da apuração do ICMS",
    "yOffset": -220,
    "drilldowns": [
@@ -163,7 +163,7 @@
    "col": 3,
    "type": "security",
    "label": "Exceção do acordo?",
-   "explanation": "[C-ICMS-SUBSTITUTION ¶4] Unless the agreement provides otherwise, substitution MUST NOT apply to interstate operations: to an industrial establishment that manufactures the same goods; in transfers between establishments of the sender, except to a retail establishment; to an industrial establishment that uses the goods as raw material, intermediate product or packaging and does not trade them; to an establishment that its UF makes the substitute for the internal operation; and with goods made at a non-relevant industrial scale, as the agreement defines. In those cases, except the last, the recipient MUST be the liable party unless its UF law provides otherwise. The destination UF MAY still apply substitution between interdependent companies, except to retail.",
+   "explanation": "[C-ICMS-SUBSTITUTION ¶4] Unless the agreement provides otherwise, substitution MUST NOT apply to interstate operations: to an industrial establishment that manufactures the same goods; in transfers between establishments of the sender, except to a retail establishment; to an industrial establishment that uses the goods as raw material, intermediate product or packaging and does not trade them; to an establishment that its UF makes the substitute for the internal operation; and with goods made at a non-relevant industrial scale, as the agreement defines. In those cases, except the last, the recipient MUST be the liable party unless its UF law provides otherwise; when the recipient is in MEI, the ICMS by substitution MUST NOT be charged to it, and it MUST pay the advance payment its UF requires as [[RFC-0003:C-MEI]] specifies. The destination UF MAY still apply substitution between interdependent companies, except to retail.",
    "sublabel": "indústria, transferência, insumo…",
    "yOffset": -110
   },
@@ -173,7 +173,7 @@
    "col": 3,
    "type": "backend",
    "label": "Destinatário responde",
-   "explanation": "[C-ICMS-SUBSTITUTION ¶4] Unless the agreement provides otherwise, substitution MUST NOT apply to interstate operations: to an industrial establishment that manufactures the same goods; in transfers between establishments of the sender, except to a retail establishment; to an industrial establishment that uses the goods as raw material, intermediate product or packaging and does not trade them; to an establishment that its UF makes the substitute for the internal operation; and with goods made at a non-relevant industrial scale, as the agreement defines. In those cases, except the last, the recipient MUST be the liable party unless its UF law provides otherwise. The destination UF MAY still apply substitution between interdependent companies, except to retail.",
+   "explanation": "[C-ICMS-SUBSTITUTION ¶4] Unless the agreement provides otherwise, substitution MUST NOT apply to interstate operations: to an industrial establishment that manufactures the same goods; in transfers between establishments of the sender, except to a retail establishment; to an industrial establishment that uses the goods as raw material, intermediate product or packaging and does not trade them; to an establishment that its UF makes the substitute for the internal operation; and with goods made at a non-relevant industrial scale, as the agreement defines. In those cases, except the last, the recipient MUST be the liable party unless its UF law provides otherwise; when the recipient is in MEI, the ICMS by substitution MUST NOT be charged to it, and it MUST pay the advance payment its UF requires as [[RFC-0003:C-MEI]] specifies. The destination UF MAY still apply substitution between interdependent companies, except to retail.",
    "sublabel": "salvo lei da UF",
    "yOffset": -220
   },
@@ -183,7 +183,7 @@
    "col": 3,
    "type": "frontend",
    "label": "Continuar",
-   "explanation": "[C-ICMS-SUBSTITUTION ¶4] Unless the agreement provides otherwise, substitution MUST NOT apply to interstate operations: to an industrial establishment that manufactures the same goods; in transfers between establishments of the sender, except to a retail establishment; to an industrial establishment that uses the goods as raw material, intermediate product or packaging and does not trade them; to an establishment that its UF makes the substitute for the internal operation; and with goods made at a non-relevant industrial scale, as the agreement defines. In those cases, except the last, the recipient MUST be the liable party unless its UF law provides otherwise. The destination UF MAY still apply substitution between interdependent companies, except to retail.",
+   "explanation": "[C-ICMS-SUBSTITUTION ¶4] Unless the agreement provides otherwise, substitution MUST NOT apply to interstate operations: to an industrial establishment that manufactures the same goods; in transfers between establishments of the sender, except to a retail establishment; to an industrial establishment that uses the goods as raw material, intermediate product or packaging and does not trade them; to an establishment that its UF makes the substitute for the internal operation; and with goods made at a non-relevant industrial scale, as the agreement defines. In those cases, except the last, the recipient MUST be the liable party unless its UF law provides otherwise; when the recipient is in MEI, the ICMS by substitution MUST NOT be charged to it, and it MUST pay the advance payment its UF requires as [[RFC-0003:C-MEI]] specifies. The destination UF MAY still apply substitution between interdependent companies, except to retail.",
    "sublabel": "Fluxo da apuração do ICMS",
    "yOffset": -330,
    "drilldowns": [
