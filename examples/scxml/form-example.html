@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akela · initial conditions form (SCXML prototype)</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:1rem;line-height:1.5}
+/* form and result on the left, the statechart on the right */
+.layout{display:grid;grid-template-columns:minmax(20rem,26rem) 1fr;gap:1rem;align-items:start}
+@media (max-width:60rem){.layout{grid-template-columns:1fr}}
+form{border:1px solid #ccc;border-radius:.5rem;padding:1rem 1.25rem}
+section[hidden]{display:none}
+label{display:block;margin:.4rem 0}
+input,select{font-size:1rem;padding:.3rem}
+nav{display:flex;gap:.4rem;align-items:center;margin-top:1rem;flex-wrap:wrap}
+nav button{min-width:2.4rem;padding:.3rem .6rem;font-size:1rem}
+nav button[aria-current=page]{font-weight:bold;border-width:2px}
+.run{margin-top:1rem;font-size:1rem;padding:.4rem .9rem}
+.error{color:#b00020}
+#result{border:1px solid #ccc;border-radius:.5rem;padding:1rem 1.25rem;margin-top:1rem}
+scxml-view{display:block;border:1px solid #ccc;border-radius:.5rem}
+</style>
+</head>
+<body>
+<p><a href="../index.html">← RFC-0003 tax flows</a></p>
+<h1 id="title"></h1>
+<p id="intro"></p>
+<div class="layout">
+<div>
+<form id="form" novalidate>
+  <section data-page="1">
+    <h2 data-t="p1"></h2>
+    <label><span data-t="date"></span><br><input type="date" name="date" required></label>
+  </section>
+  <section data-page="2" hidden>
+    <h2 data-t="p2"></h2>
+    <label><span data-t="regime"></span><br><select name="regime" required></select></label>
+  </section>
+  <section data-page="3" hidden>
+    <h2 data-t="p3"></h2>
+    <label><span data-t="excess"></span><br><select name="excess"></select></label>
+  </section>
+  <nav aria-label="pages"></nav>
+  <p class="error" id="error"></p>
+  <button class="run" type="submit" data-t="run"></button>
+</form>
+<div id="result" hidden></div>
+</div>
+<scxml-view id="chart" trusted autostart="false" direction="down"></scxml-view>
+</div>
+<script type="module">
+// Prototype only: a paginated form collects the initial conditions, and an SCXML statechart,
+// drawn and run by <scxml-view> from @tinyactors/scxmljs, reads them one step at a time.
+import 'https://esm.sh/@tinyactors/scxmljs@0.6.0/view';
+
+const lang = new URLSearchParams(location.search).get('lang') === 'pt-br' ? 'pt-br' : 'en';
+const T = {
+  en: {
+    title: 'Initial conditions (SCXML prototype)', intro: 'Fill in the pages in any order, run, then press “Next step” under the chart (or a STEP label) to advance one transition at a time.',
+    p1: 'Operation', p2: 'Issuer', p3: 'MEI only', prev: 'Previous', next: 'Next', run: 'Run',
+    date: 'Operation date', regime: 'Tax regime', excess: 'Revenue of the year against the MEI limit',
+    choose: '— choose —', required: 'Missing answer on page', step: 'Next step', done: 'Final state reached.',
+    states: {date: 'Is the operation before 2027?', regime: 'Which regime does the issuer use?', excess: 'How does the revenue compare with the MEI limit?'},
+    regimes: {mei: 'MEI', simples: 'Simples Nacional (ME or EPP)', regular: 'Lucro Real, Presumido or Arbitrado'},
+    excesses: {within: 'Within the limit', small: 'Above it by up to 20%', large: 'Above it by more than 20%'},
+    results: {
+      before: ['Operation until 2026', 'PIS and Cofins, ICMS, ISS and IPI under the rules before 2027.'],
+      mei: ['MEI fixed monthly amount', 'Fixed DAS (INSS, ICMS, ISS, IBS and CBS); no tax per invoice, except the taxes outside the DAS.'],
+      meiSmall: ['DAS on the excess', 'Pays the Simples Nacional single payment on the excess and leaves MEI next year.'],
+      meiLarge: ['Retroactive Simples Nacional', 'Pays the single payment on the whole revenue since the start of the year and leaves MEI.'],
+      simples: ['Simples Nacional', 'Single payment (DAS) per month, plus the taxes outside the DAS.'],
+      regular: ['Regular regime', 'CBS and IBS per item, plus the other taxes and IRPJ and CSLL.'],
+    },
+  },
+  'pt-br': {
+    title: 'Condições iniciais (protótipo SCXML)', intro: 'Preencha as páginas em qualquer ordem, execute e depois clique em “Próximo passo” abaixo do diagrama (ou num rótulo STEP) para avançar uma transição por vez.',
+    p1: 'Operação', p2: 'Emitente', p3: 'Só para MEI', prev: 'Anterior', next: 'Próxima', run: 'Executar',
+    date: 'Data da operação', regime: 'Regime tributário', excess: 'Receita do ano em relação ao limite do MEI',
+    choose: '— escolha —', required: 'Falta resposta na página', step: 'Próximo passo', done: 'Estado final alcançado.',
+    states: {date: 'A operação é anterior a 2027?', regime: 'Qual o regime do emitente?', excess: 'Como a receita se compara ao limite do MEI?'},
+    regimes: {mei: 'MEI', simples: 'Simples Nacional (ME ou EPP)', regular: 'Lucro Real, Presumido ou Arbitrado'},
+    excesses: {within: 'Dentro do limite', small: 'Acima em até 20%', large: 'Acima em mais de 20%'},
+    results: {
+      before: ['Operação até 2026', 'PIS e Cofins, ICMS, ISS e IPI pelas regras anteriores a 2027.'],
+      mei: ['Valor fixo mensal do MEI', 'DAS fixo (INSS, ICMS, ISS, IBS e CBS); nada por nota, exceto os tributos fora do DAS.'],
+      meiSmall: ['DAS no excesso', 'Paga o DAS do Simples Nacional sobre o excesso e sai do MEI no ano seguinte.'],
+      meiLarge: ['Simples Nacional retroativo', 'Paga o DAS sobre toda a receita desde o início do ano e sai do MEI.'],
+      simples: ['Simples Nacional', 'DAS mensal, mais os tributos fora do DAS.'],
+      regular: ['Regime regular', 'CBS e IBS por item, mais os outros tributos e o IRPJ e a CSLL.'],
+    },
+  },
+}[lang];
+
+// The statechart. The form's answers replace the <data> values; each STEP event takes one transition.
+const CHART = `<scxml xmlns="http://www.w3.org/2005/07/scxml" version="1.0" datamodel="ecmascript" initial="date">
+  <datamodel>
+    <data id="date" expr="''"/>
+    <data id="regime" expr="''"/>
+    <data id="excess" expr="''"/>
+  </datamodel>
+  <state id="date">
+    <transition event="STEP" cond="date &lt; '2027-01-01'" target="before"/>
+    <transition event="STEP" target="regime"/>
+  </state>
+  <state id="regime">
+    <transition event="STEP" cond="regime === 'mei'" target="excess"/>
+    <transition event="STEP" cond="regime === 'simples'" target="simples"/>
+    <transition event="STEP" target="regular"/>
+  </state>
+  <state id="excess">
+    <transition event="STEP" cond="excess === 'small'" target="meiSmall"/>
+    <transition event="STEP" cond="excess === 'large'" target="meiLarge"/>
+    <transition event="STEP" target="mei"/>
+  </state>
+  <final id="before"/>
+  <final id="simples"/>
+  <final id="regular"/>
+  <final id="mei"/>
+  <final id="meiSmall"/>
+  <final id="meiLarge"/>
+</scxml>`;
+
+const $ = s => document.querySelector(s);
+const form = $('#form'), pages = [...form.querySelectorAll('section')], chart = $('#chart');
+document.documentElement.lang = lang === 'en' ? 'en' : 'pt-BR';
+$('#title').textContent = T.title; $('#intro').textContent = T.intro;
+form.querySelectorAll('[data-t]').forEach(e => e.textContent = T[e.dataset.t]);
+for (const [name, options] of [['regime', T.regimes], ['excess', T.excesses]])
+  form.elements[name].append(new Option(T.choose, ''), ...Object.entries(options).map(([v, t]) => new Option(t, v)));
+
+// Help popovers: the question each state asks, and the outcome of each final state.
+chart.descriptions = {...T.states, ...Object.fromEntries(Object.entries(T.results).map(([id, [title, text]]) => [id, `${title}. ${text}`]))};
+chart.setAttribute('sends', JSON.stringify([{event: 'STEP', label: T.step}]));
+chart.source = CHART;
+
+function show(n) {
+  pages.forEach(p => p.hidden = Number(p.dataset.page) !== n);
+  const nav = $('nav'), button = (text, page, extra = {}) =>
+    Object.assign(document.createElement('button'), {type: 'button', textContent: text, onclick: () => show(page), ...extra});
+  nav.replaceChildren(
+    button(T.prev, n - 1, {disabled: n === 1}),
+    ...pages.map((_, i) => button(String(i + 1), i + 1, i + 1 === n ? {ariaCurrent: 'page'} : {})),
+    button(T.next, n + 1, {disabled: n === pages.length}));
+}
+
+form.onsubmit = e => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(form));
+  // Page 3 is only required when the regime is MEI.
+  const missing = !data.date ? 1 : !data.regime ? 2 : data.regime === 'mei' && !data.excess ? 3 : 0;
+  $('#error').textContent = missing ? `${T.required} ${missing}.` : '';
+  $('#result').hidden = true;
+  if (missing) { show(missing); return; }
+  // Changing data or autostart reloads the chart with a fresh session.
+  chart.setAttribute('data', JSON.stringify({date: data.date, regime: data.regime, excess: data.excess || ''}));
+  chart.setAttribute('autostart', 'true');
+};
+
+// Show the outcome when the session reaches a final state.
+chart.addEventListener('scxml-load', e => {
+  const {session} = e.detail;
+  session.addEventListener('macrostep', () => {
+    const id = session.activeStateIds().find(s => T.results[s]);
+    if (!id) return;
+    const [title, text] = T.results[id];
+    const el = (tag, t) => Object.assign(document.createElement(tag), {textContent: t});
+    const result = $('#result'); result.hidden = false;
+    result.replaceChildren(el('h2', title), el('p', text), el('p', T.done));
+  });
+});
+show(1);
+</script>
+</body>
+</html>

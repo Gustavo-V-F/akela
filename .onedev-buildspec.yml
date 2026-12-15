@@ -590,9 +590,10 @@ jobs:
       commands: |
         set -eu
         rm -rf public
-        mkdir -p public/xstate
+        mkdir -p public/xstate public/scxml
         (cd .archify/rfc-0003-flows && find . -type f -name '*.html' | tar -cf - -T -) | tar -xf - -C public
         cp examples/xstate/*.html public/xstate/
+        cp examples/scxml/*.html public/scxml/
         find public -type d -exec chmod 755 {} +
         find public -type f -exec chmod 644 {} +
     runAs: 0:0
@@ -608,7 +609,7 @@ jobs:
   triggers:
   - type: BranchUpdateTrigger
     branches: main
-    paths: .archify/rfc-0003-flows/** examples/xstate/** .onedev-buildspec.yml
+    paths: .archify/rfc-0003-flows/** examples/xstate/** examples/scxml/** .onedev-buildspec.yml
     userMatch: anyone
   retryCondition: never
   maxAttempts: 3
