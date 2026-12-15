@@ -48,10 +48,12 @@ import { createMachine, createActor } from 'https://esm.sh/xstate@5.33.5';
 const lang = new URLSearchParams(location.search).get('lang') === 'pt-br' ? 'pt-br' : 'en';
 const T = {
   en: {
-    title: 'Initial conditions (example)', intro: 'Fill in the pages in any order, then run.',
+    title: 'Initial conditions (example)', intro: 'Fill in the pages in any order, then run the machine one step at a time.',
     p1: 'Operation', p2: 'Issuer', p3: 'MEI only', prev: 'Previous', next: 'Next', run: 'Run',
     date: 'Operation date', regime: 'Tax regime', excess: 'Revenue of the year against the MEI limit',
-    choose: '— choose —', required: 'Missing answer on page',
+    choose: '— choose —', required: 'Missing answer on page', step: 'Next step', restart: 'Start again', done: 'Final state reached.',
+    checks: {date: 'Is the operation before 2027?', regime: 'Which regime does the issuer use?', excess: 'How does the revenue compare with the MEI limit?'},
+    yes: 'yes', no: 'no',
     regimes: {mei: 'MEI', simples: 'Simples Nacional (ME or EPP)', regular: 'Lucro Real, Presumido or Arbitrado'},
     excesses: {within: 'Within the limit', small: 'Above it by up to 20%', large: 'Above it by more than 20%'},
     results: {
@@ -64,10 +66,12 @@ const T = {
     },
   },
   'pt-br': {
-    title: 'Condições iniciais (exemplo)', intro: 'Preencha as páginas em qualquer ordem e depois execute.',
+    title: 'Condições iniciais (exemplo)', intro: 'Preencha as páginas em qualquer ordem e depois execute a máquina passo a passo.',
     p1: 'Operação', p2: 'Emitente', p3: 'Só para MEI', prev: 'Anterior', next: 'Próxima', run: 'Executar',
     date: 'Data da operação', regime: 'Regime tributário', excess: 'Receita do ano em relação ao limite do MEI',
-    choose: '— escolha —', required: 'Falta resposta na página',
+    choose: '— escolha —', required: 'Falta resposta na página', step: 'Próximo passo', restart: 'Recomeçar', done: 'Estado final alcançado.',
+    checks: {date: 'A operação é anterior a 2027?', regime: 'Qual o regime do emitente?', excess: 'Como a receita se compara ao limite do MEI?'},
+    yes: 'sim', no: 'não',
     regimes: {mei: 'MEI', simples: 'Simples Nacional (ME ou EPP)', regular: 'Lucro Real, Presumido ou Arbitrado'},
     excesses: {within: 'Dentro do limite', small: 'Acima em até 20%', large: 'Acima em mais de 20%'},
     results: {
@@ -81,20 +85,20 @@ const T = {
   },
 }[lang];
 
-// The machine starts from the form's answers and moves on its own until a result state.
+// The machine starts from the form's answers; each STEP event takes one transition.
 const machine = createMachine({
   context: ({input}) => input,
   initial: 'date',
   states: {
-    date: {always: [{guard: ({context}) => context.date < '2027-01-01', target: 'before'}, {target: 'regime'}]},
-    regime: {always: [
+    date: {on: {STEP: [{guard: ({context}) => context.date < '2027-01-01', target: 'before'}, {target: 'regime'}]}},
+    regime: {on: {STEP: [
       {guard: ({context}) => context.regime === 'mei', target: 'excess'},
       {guard: ({context}) => context.regime === 'simples', target: 'simples'},
-      {target: 'regular'}]},
-    excess: {always: [
+      {target: 'regular'}]}},
+    excess: {on: {STEP: [
       {guard: ({context}) => context.excess === 'small', target: 'meiSmall'},
       {guard: ({context}) => context.excess === 'large', target: 'meiLarge'},
-      {target: 'mei'}]},
+      {target: 'mei'}]}},
     before: {type: 'final'}, mei: {type: 'final'}, meiSmall: {type: 'final'}, meiLarge: {type: 'final'},
     simples: {type: 'final'}, regular: {type: 'final'},
   },
@@ -127,12 +131,43 @@ form.onsubmit = e => {
   const missing = !data.date ? 1 : !data.regime ? 2 : data.regime === 'mei' && !data.excess ? 3 : 0;
   $('#error').textContent = missing ? `${T.required} ${missing}.` : '';
   if (missing) { show(missing); $('#result').hidden = true; return; }
-  const state = createActor(machine, {input: data}).start().getSnapshot().value;
-  const [title, text] = T.results[state];
-  const result = $('#result'); result.hidden = false; result.replaceChildren(
-    Object.assign(document.createElement('h2'), {textContent: title}),
-    Object.assign(document.createElement('p'), {textContent: text}));
+  run(data);
 };
+
+let actor;
+function run(data) {
+  actor?.stop();
+  actor = createActor(machine, {input: data});
+  const trail = [];
+  actor.subscribe(snap => { trail.push(snap.value); render(snap, trail); });
+  actor.start();
+  if (!trail.length) { const snap = actor.getSnapshot(); trail.push(snap.value); render(snap, trail); }
+}
+
+function answer(state, ctx) {
+  if (state === 'date') return `${ctx.date} → ${ctx.date < '2027-01-01' ? T.yes : T.no}`;
+  if (state === 'regime') return T.regimes[ctx.regime];
+  return T.excesses[ctx.excess];
+}
+
+function render(snap, trail) {
+  const el = (tag, text) => Object.assign(document.createElement(tag), {textContent: text});
+  const result = $('#result'); result.hidden = false; result.replaceChildren();
+  const list = document.createElement('ol');
+  trail.forEach((state, i) => {
+    const current = i === trail.length - 1;
+    const item = T.checks[state] ? `${T.checks[state]} ${current ? '' : answer(state, snap.context)}` : T.results[state][0];
+    const li = el('li', item); if (current) li.style.fontWeight = 'bold'; list.append(li);
+  });
+  result.append(list);
+  if (snap.status === 'done') {
+    const [title, text] = T.results[snap.value];
+    result.append(el('h2', title), el('p', text), el('p', T.done));
+  } else {
+    result.append(Object.assign(el('button', T.step), {type: 'button', className: 'run', onclick: () => actor.send({type: 'STEP'})}));
+  }
+  result.append(Object.assign(el('button', T.restart), {type: 'button', className: 'run', onclick: () => run(snap.context)}));
+}
 show(1);
 </script>
 </body>
