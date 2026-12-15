@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akela · RFC-0003 flow simulator</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;line-height:1.5}
+fieldset{border:1px solid #ccc;border-radius:.5rem;margin:0 0 1rem}
+.card{border:1px solid #ccc;border-radius:.5rem;padding:1rem;margin:1rem 0}
+.kind{font-size:.8rem;text-transform:uppercase;color:#666}
+.sub{color:#444}
+button{font-size:1rem;margin:.25rem .5rem .25rem 0;padding:.4rem .9rem}
+details{margin-top:.5rem;font-size:.9rem;color:#333}
+ol{padding-left:1.2rem}
+</style>
+</head>
+<body>
+<p><a href="index.html">← RFC-0003 tax flows</a></p>
+<h1 id="title">RFC-0003 flow simulator</h1>
+<fieldset>
+  <legend id="start-legend">Start</legend>
+  <label><span id="lang-label">Language</span>
+    <select id="lang"><option value="en">English</option><option value="pt-br" lang="pt-BR">Português (Brasil)</option></select>
+  </label>
+  <label><span id="flow-label">Flow</span> <select id="flow"></select></label>
+  <button id="start"></button>
+</fieldset>
+<div id="stack"></div>
+<div id="card" class="card" hidden></div>
+<h2 id="path-title" hidden></h2>
+<ol id="path"></ol>
+<script type="module">
+// Runs each published flow as an XState machine built from the flow's own JSON,
+// so the simulator follows exactly the questions and answers the diagrams show.
+import { createMachine, createActor } from 'https://esm.sh/xstate@5.33.5';
+
+const T = {
+  en: {start: 'Start', run: 'Start the flow', lang: 'Language', flow: 'Flow', next: 'Next', enter: 'Enter',
+       back: 'Back', path: 'Answers so far', end: 'End of this flow.', rule: 'Rule (RFC-0003)', in: 'Inside',
+       kinds: {security: 'Question', backend: 'Step', external: 'Subflow', database: 'Result', frontend: ''}},
+  'pt-br': {start: 'Início', run: 'Iniciar o fluxo', lang: 'Idioma', flow: 'Fluxo', next: 'Próximo', enter: 'Entrar',
+       back: 'Voltar', path: 'Respostas até aqui', end: 'Fim deste fluxo.', rule: 'Regra (RFC-0003)', in: 'Dentro de',
+       kinds: {security: 'Pergunta', backend: 'Passo', external: 'Subfluxo', database: 'Resultado', frontend: ''}},
+};
+const $ = id => document.getElementById(id);
+const cache = new Map();
+let lang = new URLSearchParams(location.search).get('lang') === 'pt-br' ? 'pt-br' : 'en';
+let stack = [];   // [{file, flow, actor, via}] ; via = node id in the parent that opened this flow
+let history = []; // [{stack snapshot, text}]
+
+async function load(file) {
+  const key = lang + '/' + file;
+  if (!cache.has(key)) cache.set(key, fetch(`${lang}/${file.replace(/\.html$/, '.json')}`).then(r => r.json()));
+  return cache.get(key);
+}
+
+function machineOf(flow) {
+  const states = {};
+  for (const n of flow.nodes) {
+    const outs = flow.edges.filter(e => e.from === n.id);
+    states[n.id] = outs.length
+      ? {on: Object.fromEntries(outs.map(e => [e.label || flow.nodes.find(x => x.id === e.to).label, e.to]))}
+      : {type: 'final'};
+  }
+  return createMachine({id: flow.meta.title, initial: flow.mainPath[0], states});
+}
+
+async function open(file, via, at) {
+  const flow = await load(file), machine = machineOf(flow);
+  const actor = createActor(machine, at ? {snapshot: machine.resolveState({value: at, context: {}})} : undefined).start();
+  stack.push({file, flow, actor, via});
+}
+
+function top() { return stack[stack.length - 1]; }
+function node(f, id) { return f.flow.nodes.find(n => n.id === id); }
+
+async function act(fn, text) {
+  history.push({snap: stack.map(s => ({file: s.file, via: s.via, at: s.actor.getSnapshot().value})), text});
+  await fn();
+  render();
+}
+
+async function back() {
+  const h = history.pop();
+  if (!h) return;
+  stack = [];
+  for (const s of h.snap) await open(s.file, s.via, s.at);
+  render();
+}
+
+async function finishSubflow(n) {
+  // A "Continue" node returns to the parent flow at the node that opened this subflow.
+  const link = (n.drilldowns || [])[0];
+  if (stack.length > 1 && link && link.href === stack[stack.length - 2].file) {
+    stack.pop();
+    const p = top(), from = node(p, p.actor.getSnapshot().value);
+    const outs = p.flow.edges.filter(e => e.from === from.id);
+    if (outs.length === 1) p.actor.send({type: outs[0].label || node(p, outs[0].to).label});
+  } else if (link) {
+    stack = []; await open(link.href);
+  }
+}
+
+function render() {
+  const t = T[lang], f = top(), id = f.actor.getSnapshot().value, n = node(f, id);
+  document.documentElement.lang = lang === 'en' ? 'en' : 'pt-BR';
+  $('stack').textContent = t.in + ': ' + stack.map(s => s.flow.meta.title.replace(/^RFC-0003 · /, '')).join(' › ');
+  const card = $('card'); card.hidden = false; card.replaceChildren();
+  const add = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; card.append(e); return e; };
+  add('div', t.kinds[n.type] || '', 'kind');
+  add('h2', n.label);
+  if (n.sublabel) add('div', n.sublabel, 'sub');
+  const outs = f.flow.edges.filter(e => e.from === id);
+  for (const e of outs) {
+    const ev = e.label || node(f, e.to).label;
+    const b = add('button', e.label || t.next);
+    b.onclick = () => act(async () => f.actor.send({type: ev}), `${n.label} → ${e.label || t.next}`);
+  }
+  const links = (n.drilldowns || []).filter(d => id !== f.flow.mainPath[0]);
+  if (n.type === 'frontend' && !outs.length && links.length) {
+    const b = add('button', t.next);
+    b.onclick = () => act(() => finishSubflow(n), n.label);
+  } else for (const d of links) {
+    const b = add('button', `${t.enter}: ${d.label}`);
+    b.onclick = () => act(() => open(d.href, id), d.label);
+  }
+  if (!outs.length && !links.length) add('p', t.end);
+  if (history.length) { const b = add('button', t.back); b.onclick = back; }
+  if (n.explanation) { const d = add('details'); const s = document.createElement('summary'); s.textContent = t.rule; d.append(s, n.explanation); }
+  $('path-title').hidden = !history.length; $('path-title').textContent = t.path;
+  $('path').replaceChildren(...history.map(h => Object.assign(document.createElement('li'), {textContent: h.text})));
+}
+
+async function listFlows() {
+  // Every flow is reachable from the overview, so the list comes from following its links.
+  const seen = new Map(), queue = ['rfc-0003.html'];
+  while (queue.length) {
+    const file = queue.shift();
+    if (seen.has(file)) continue;
+    const flow = await load(file); seen.set(file, flow.meta.title.replace(/^RFC-0003 · /, ''));
+    for (const n of flow.nodes) for (const d of n.drilldowns || []) if (!seen.has(d.href)) queue.push(d.href);
+  }
+  return [...seen].sort((a, b) => a[0] === 'rfc-0003.html' ? -1 : b[0] === 'rfc-0003.html' ? 1 : a[1].localeCompare(b[1], lang));
+}
+
+async function setup() {
+  const t = T[lang];
+  $('lang').value = lang;
+  $('start-legend').textContent = t.start; $('lang-label').textContent = t.lang; $('flow-label').textContent = t.flow; $('start').textContent = t.run;
+  const want = new URLSearchParams(location.search).get('flow') || 'rfc-0003.html';
+  $('flow').replaceChildren(...(await listFlows()).map(([file, title]) => Object.assign(document.createElement('option'), {value: file, textContent: title, selected: file === want})));
+}
+
+$('lang').onchange = async () => { lang = $('lang').value; stack = []; history = []; $('card').hidden = true; $('path').replaceChildren(); $('stack').textContent = ''; await setup(); };
+$('start').onclick = async () => { stack = []; history = []; await open($('flow').value); render(); };
+await setup();
+</script>
+</body>
+</html>
