@@ -1,0 +1,251 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · Fluxo do DIFAL do ICMS",
+  "locale": "pt-BR",
+  "quality_profile": "showcase",
+  "output": ".archify/rfc-0003-flows/pt-br/icms-difal.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "dl",
+   "label": "Diferença de alíquotas para consumidor final em outra UF"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "q_tp",
+  "q1",
+  "q2",
+  "s1",
+  "c0"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "dl",
+   "col": 0,
+   "type": "frontend",
+   "label": "Início",
+   "explanation": "[C-ICMS-DIFAL ¶1] In an operation or service that sends goods or services to a final consumer in another UF, the ICMS MUST be split: the origin UF MUST receive the ICMS at the interstate rate, and the destination UF the difference between its internal rate, including the additional for its poverty fund, and the interstate rate.",
+   "sublabel": "consumidor final em outra UF",
+   "drilldowns": [
+    {
+     "href": "icms.html",
+     "label": "Fluxo do ICMS"
+    }
+   ]
+  },
+  {
+   "id": "q_tp",
+   "lane": "dl",
+   "col": 1,
+   "type": "security",
+   "label": "Transporte de passageiro?",
+   "explanation": "[C-ICMS-DIFAL ¶3] The difference MUST be due to the UF where the goods physically enter or the service ends when that differs from the UF of the non-taxpayer acquirer. In interstate passenger transport for a customer who is not a taxpayer, the passenger MUST be treated as the final consumer in the UF where the service begins, at that UF's internal rate, with no difference due. When the supplier carries the goods or has them carried on its behalf (CIF), the freight MUST be part of the goods' base for the difference, and the transport service MUST NOT bear a separate difference. The base reductions and exemptions authorized by the UFs' agreements and applied by the origin or the destination UF MUST be taken into account in the difference as the UFs' agreement specifies. A Simples Nacional supplier MUST NOT pay the difference on its sales to non-taxpayers; a Simples Nacional recipient MUST pay it on its acquisitions as [[RFC-0003:C-SIMPLES-OUTSIDE]] specifies.",
+   "sublabel": "cliente não contribuinte"
+  },
+  {
+   "id": "rt",
+   "lane": "dl",
+   "col": 1,
+   "type": "database",
+   "label": "Sem DIFAL",
+   "explanation": "[C-ICMS-DIFAL ¶3] The difference MUST be due to the UF where the goods physically enter or the service ends when that differs from the UF of the non-taxpayer acquirer. In interstate passenger transport for a customer who is not a taxpayer, the passenger MUST be treated as the final consumer in the UF where the service begins, at that UF's internal rate, with no difference due. When the supplier carries the goods or has them carried on its behalf (CIF), the freight MUST be part of the goods' base for the difference, and the transport service MUST NOT bear a separate difference. The base reductions and exemptions authorized by the UFs' agreements and applied by the origin or the destination UF MUST be taken into account in the difference as the UFs' agreement specifies. A Simples Nacional supplier MUST NOT pay the difference on its sales to non-taxpayers; a Simples Nacional recipient MUST pay it on its acquisitions as [[RFC-0003:C-SIMPLES-OUTSIDE]] specifies.",
+   "sublabel": "ICMS da UF de início",
+   "yOffset": 110
+  },
+  {
+   "id": "ct",
+   "lane": "dl",
+   "col": 1,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-ICMS-DIFAL ¶3] The difference MUST be due to the UF where the goods physically enter or the service ends when that differs from the UF of the non-taxpayer acquirer. In interstate passenger transport for a customer who is not a taxpayer, the passenger MUST be treated as the final consumer in the UF where the service begins, at that UF's internal rate, with no difference due. When the supplier carries the goods or has them carried on its behalf (CIF), the freight MUST be part of the goods' base for the difference, and the transport service MUST NOT bear a separate difference. The base reductions and exemptions authorized by the UFs' agreements and applied by the origin or the destination UF MUST be taken into account in the difference as the UFs' agreement specifies. A Simples Nacional supplier MUST NOT pay the difference on its sales to non-taxpayers; a Simples Nacional recipient MUST pay it on its acquisitions as [[RFC-0003:C-SIMPLES-OUTSIDE]] specifies.",
+   "sublabel": "Fluxo da apuração do ICMS",
+   "yOffset": 220,
+   "drilldowns": [
+    {
+     "href": "icms-apuracao.html",
+     "label": "Fluxo da apuração do ICMS"
+    }
+   ]
+  },
+  {
+   "id": "q1",
+   "lane": "dl",
+   "col": 2,
+   "type": "security",
+   "label": "Consumidor contribuinte?",
+   "explanation": "[C-ICMS-DIFAL ¶2] When the final consumer is an ICMS taxpayer, the recipient MUST pay that difference on the entry of goods from another UF for its use, consumption or fixed assets and on the use of a service begun in another UF not linked to a later operation, on two bases: the value of the operation or service in the origin UF, set with the interstate rate, for the ICMS due to the origin UF, and the value in the destination UF, set with the destination internal rate, for the ICMS due to the destination UF. When the final consumer is not a taxpayer, the supplier MUST pay the difference to the destination UF on the exit of the goods and on the start of an interstate transport service not linked to a later operation whose customer is not a taxpayer of the destination UF, on the value of the operation or the price of the service, set with the destination internal rate in the way that UF's law provides.",
+   "sublabel": "uso, consumo ou ativo"
+  },
+  {
+   "id": "c1",
+   "lane": "dl",
+   "col": 2,
+   "type": "backend",
+   "label": "Destinatário paga",
+   "explanation": "[C-ICMS-DIFAL ¶1-2] In an operation or service that sends goods or services to a final consumer in another UF, the ICMS MUST be split: the origin UF MUST receive the ICMS at the interstate rate, and the destination UF the difference between its internal rate, including the additional for its poverty fund, and the interstate rate. When the final consumer is an ICMS taxpayer, the recipient MUST pay that difference on the entry of goods from another UF for its use, consumption or fixed assets and on the use of a service begun in another UF not linked to a later operation, on two bases: the value of the operation or service in the origin UF, set with the interstate rate, for the ICMS due to the origin UF, and the value in the destination UF, set with the destination internal rate, for the ICMS due to the destination UF. When the final consumer is not a taxpayer, the supplier MUST pay the difference to the destination UF on the exit of the goods and on the start of an interstate transport service not linked to a later operation whose customer is not a taxpayer of the destination UF, on the value of the operation or the price of the … (continua na RFC; cláusulas: C-ICMS-DIFAL ¶1-2)",
+   "sublabel": "na entrada, base dupla",
+   "yOffset": 110
+  },
+  {
+   "id": "cc",
+   "lane": "dl",
+   "col": 2,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-ICMS-DIFAL ¶2] When the final consumer is an ICMS taxpayer, the recipient MUST pay that difference on the entry of goods from another UF for its use, consumption or fixed assets and on the use of a service begun in another UF not linked to a later operation, on two bases: the value of the operation or service in the origin UF, set with the interstate rate, for the ICMS due to the origin UF, and the value in the destination UF, set with the destination internal rate, for the ICMS due to the destination UF. When the final consumer is not a taxpayer, the supplier MUST pay the difference to the destination UF on the exit of the goods and on the start of an interstate transport service not linked to a later operation whose customer is not a taxpayer of the destination UF, on the value of the operation or the price of the service, set with the destination internal rate in the way that UF's law provides.",
+   "sublabel": "Fluxo da apuração do ICMS",
+   "yOffset": 220,
+   "drilldowns": [
+    {
+     "href": "icms-apuracao.html",
+     "label": "Fluxo da apuração do ICMS"
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "lane": "dl",
+   "col": 3,
+   "type": "security",
+   "label": "Fornecedor no Simples?",
+   "explanation": "[C-ICMS-DIFAL ¶3] The difference MUST be due to the UF where the goods physically enter or the service ends when that differs from the UF of the non-taxpayer acquirer. In interstate passenger transport for a customer who is not a taxpayer, the passenger MUST be treated as the final consumer in the UF where the service begins, at that UF's internal rate, with no difference due. When the supplier carries the goods or has them carried on its behalf (CIF), the freight MUST be part of the goods' base for the difference, and the transport service MUST NOT bear a separate difference. The base reductions and exemptions authorized by the UFs' agreements and applied by the origin or the destination UF MUST be taken into account in the difference as the UFs' agreement specifies. A Simples Nacional supplier MUST NOT pay the difference on its sales to non-taxpayers; a Simples Nacional recipient MUST pay it on its acquisitions as [[RFC-0003:C-SIMPLES-OUTSIDE]] specifies.",
+   "sublabel": "venda a não contribuinte"
+  },
+  {
+   "id": "rs",
+   "lane": "dl",
+   "col": 3,
+   "type": "database",
+   "label": "Sem DIFAL",
+   "explanation": "[C-ICMS-DIFAL ¶3] The difference MUST be due to the UF where the goods physically enter or the service ends when that differs from the UF of the non-taxpayer acquirer. In interstate passenger transport for a customer who is not a taxpayer, the passenger MUST be treated as the final consumer in the UF where the service begins, at that UF's internal rate, with no difference due. When the supplier carries the goods or has them carried on its behalf (CIF), the freight MUST be part of the goods' base for the difference, and the transport service MUST NOT bear a separate difference. The base reductions and exemptions authorized by the UFs' agreements and applied by the origin or the destination UF MUST be taken into account in the difference as the UFs' agreement specifies. A Simples Nacional supplier MUST NOT pay the difference on its sales to non-taxpayers; a Simples Nacional recipient MUST pay it on its acquisitions as [[RFC-0003:C-SIMPLES-OUTSIDE]] specifies.",
+   "sublabel": "o Simples não paga",
+   "yOffset": 110
+  },
+  {
+   "id": "cs",
+   "lane": "dl",
+   "col": 3,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-ICMS-DIFAL ¶3] The difference MUST be due to the UF where the goods physically enter or the service ends when that differs from the UF of the non-taxpayer acquirer. In interstate passenger transport for a customer who is not a taxpayer, the passenger MUST be treated as the final consumer in the UF where the service begins, at that UF's internal rate, with no difference due. When the supplier carries the goods or has them carried on its behalf (CIF), the freight MUST be part of the goods' base for the difference, and the transport service MUST NOT bear a separate difference. The base reductions and exemptions authorized by the UFs' agreements and applied by the origin or the destination UF MUST be taken into account in the difference as the UFs' agreement specifies. A Simples Nacional supplier MUST NOT pay the difference on its sales to non-taxpayers; a Simples Nacional recipient MUST pay it on its acquisitions as [[RFC-0003:C-SIMPLES-OUTSIDE]] specifies.",
+   "sublabel": "Fluxo da apuração do ICMS",
+   "yOffset": 220,
+   "drilldowns": [
+    {
+     "href": "icms-apuracao.html",
+     "label": "Fluxo da apuração do ICMS"
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "lane": "dl",
+   "col": 4,
+   "type": "backend",
+   "label": "Remetente paga na saída",
+   "explanation": "[C-ICMS-DIFAL ¶1-3] In an operation or service that sends goods or services to a final consumer in another UF, the ICMS MUST be split: the origin UF MUST receive the ICMS at the interstate rate, and the destination UF the difference between its internal rate, including the additional for its poverty fund, and the interstate rate. When the final consumer is an ICMS taxpayer, the recipient MUST pay that difference on the entry of goods from another UF for its use, consumption or fixed assets and on the use of a service begun in another UF not linked to a later operation, on two bases: the value of the operation or service in the origin UF, set with the interstate rate, for the ICMS due to the origin UF, and the value in the destination UF, set with the destination internal rate, for the ICMS due to the destination UF. When the final consumer is not a taxpayer, the supplier MUST pay the difference to the destination UF on the exit of the goods and on the start of an interstate transport service not linked to a later operation whose customer is not a taxpayer of the destination UF, on the value of the operation or the price of the … (continua na RFC; cláusulas: C-ICMS-DIFAL ¶1-3)",
+   "sublabel": "UF de entrada física; frete CIF na base"
+  },
+  {
+   "id": "c0",
+   "lane": "dl",
+   "col": 5,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-ICMS-DIFAL ¶2-3] When the final consumer is an ICMS taxpayer, the recipient MUST pay that difference on the entry of goods from another UF for its use, consumption or fixed assets and on the use of a service begun in another UF not linked to a later operation, on two bases: the value of the operation or service in the origin UF, set with the interstate rate, for the ICMS due to the origin UF, and the value in the destination UF, set with the destination internal rate, for the ICMS due to the destination UF. When the final consumer is not a taxpayer, the supplier MUST pay the difference to the destination UF on the exit of the goods and on the start of an interstate transport service not linked to a later operation whose customer is not a taxpayer of the destination UF, on the value of the operation or the price of the service, set with the destination internal rate in the way that UF's law provides. The difference MUST be due to the UF where the goods physically enter or the service ends when that differs from the UF of the non-taxpayer acquirer. In interstate passenger transport for a customer who is not a taxpayer, the … (continua na RFC; cláusulas: C-ICMS-DIFAL ¶2-3)",
+   "sublabel": "Fluxo da apuração do ICMS",
+   "drilldowns": [
+    {
+     "href": "icms-apuracao.html",
+     "label": "Fluxo da apuração do ICMS"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "q_tp",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "q_tp",
+   "to": "q1",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e2",
+   "from": "q1",
+   "to": "q2",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e3",
+   "from": "q2",
+   "to": "s1",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "s1",
+   "to": "c0",
+   "role": "main"
+  },
+  {
+   "id": "e5",
+   "from": "q_tp",
+   "to": "rt",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e6",
+   "from": "rt",
+   "to": "ct",
+   "role": "main"
+  },
+  {
+   "id": "e7",
+   "from": "q1",
+   "to": "c1",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e8",
+   "from": "c1",
+   "to": "cc",
+   "role": "main"
+  },
+  {
+   "id": "e9",
+   "from": "q2",
+   "to": "rs",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e10",
+   "from": "rs",
+   "to": "cs",
+   "role": "main"
+  }
+ ]
+}
