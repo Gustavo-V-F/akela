@@ -215,7 +215,13 @@
    "label": "Fluxo da substituição",
    "explanation": "[C-ICMS-SUBSTITUTION ¶1-5] Where the UF law, for the goods, services and operations it lists, makes a taxpayer or a depositary liable for the ICMS on previous, concurrent or later operations or services, including the rate difference owed by a taxpayer recipient in another UF, that substitute MUST calculate and pay that ICMS; in interstate operations, this MUST apply only under an agreement among the UFs concerned. The entry of the goods into the acquirer's establishment, or into another it indicates, MUST also count as a taxable event for the substitution. For previous or concurrent operations, the base MUST be the value of the substituted taxpayer's operation or service, and the liable party MUST pay the ICMS at the entry or receipt of the goods, assets or service, at its own later exit even when exempt or untaxed, or at any exit or event that prevents the event that triggers the payment. For later operations, the base MUST be the final consumer price, single or maximum, that a public body sets; where there is none, as the destination UF's law defines, the weighted average final consumer price (PMPF), the final consumer … (continua na RFC; cláusulas: C-ICMS-SUBSTITUTION ¶1-5)",
    "sublabel": "ICMS-ST",
-   "yOffset": 220
+   "yOffset": 220,
+   "drilldowns": [
+    {
+     "href": "icms-st.html",
+     "label": "Fluxo da substituição tributária"
+    }
+   ]
   },
   {
    "id": "q_df",
