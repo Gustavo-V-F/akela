@@ -129,7 +129,13 @@
    "label": "Fluxo do ICMS no exterior",
    "explanation": "[C-ICMS-IMPORTS-EXPORTS ¶1-2] On imports, the ICMS MUST be calculated on the base of [[RFC-0003:C-ICMS-BASE]], with the ICMS itself in the base, at the internal rate of the UF entitled to it under [[RFC-0003:C-ICMS-PLACE-TIMING]], for any importer, taxpayer or not, and MUST be paid at customs clearance, the release of the goods depending on proof of its payment or exemption, unless the UF law defers it or provides otherwise. Imports under special customs regimes, international parcels under the simplified taxation regime and travellers' baggage MUST be taxed, suspended or exempt as the UFs' agreements provide, international parcels at the uniform rate those agreements set. Exits and services abroad MUST NOT be charged ICMS, including exits with the specific purpose of export to a trading company, including trading companies and other establishments of the same company, or to a bonded or customs warehouse; the credits on their inputs MUST be kept and MUST NOT be reversed. When goods shipped with the specific purpose of export are not exported within the period and conditions the UF law sets, or are lost, traded in Brazil … (continua na RFC; cláusulas: C-ICMS-IMPORTS-EXPORTS ¶1-2)",
    "sublabel": "importação e exportação",
-   "yOffset": -110
+   "yOffset": -110,
+   "drilldowns": [
+    {
+     "href": "icms-exterior.html",
+     "label": "Fluxo do ICMS no exterior"
+    }
+   ]
   },
   {
    "id": "q_cmb",
@@ -182,7 +188,7 @@
   {
    "id": "q_st",
    "lane": "ic",
-   "col": 4,
+   "col": 3,
    "type": "security",
    "label": "Substituição tributária?",
    "explanation": "[C-ICMS-SUBSTITUTION ¶1] Where the UF law, for the goods, services and operations it lists, makes a taxpayer or a depositary liable for the ICMS on previous, concurrent or later operations or services, including the rate difference owed by a taxpayer recipient in another UF, that substitute MUST calculate and pay that ICMS; in interstate operations, this MUST apply only under an agreement among the UFs concerned. The entry of the goods into the acquirer's establishment, or into another it indicates, MUST also count as a taxable event for the substitution.",
@@ -192,7 +198,7 @@
   {
    "id": "x_st",
    "lane": "ic",
-   "col": 4,
+   "col": 3,
    "type": "external",
    "label": "Fluxo da substituição",
    "explanation": "[C-ICMS-SUBSTITUTION ¶1-5] Where the UF law, for the goods, services and operations it lists, makes a taxpayer or a depositary liable for the ICMS on previous, concurrent or later operations or services, including the rate difference owed by a taxpayer recipient in another UF, that substitute MUST calculate and pay that ICMS; in interstate operations, this MUST apply only under an agreement among the UFs concerned. The entry of the goods into the acquirer's establishment, or into another it indicates, MUST also count as a taxable event for the substitution. For previous or concurrent operations, the base MUST be the value of the substituted taxpayer's operation or service, and the liable party MUST pay the ICMS at the entry or receipt of the goods, assets or service, at its own later exit even when exempt or untaxed, or at any exit or event that prevents the event that triggers the payment. For later operations, the base MUST be the final consumer price, single or maximum, that a public body sets; where there is none, as the destination UF's law defines, the weighted average final consumer price (PMPF), the final consumer … (continua na RFC; cláusulas: C-ICMS-SUBSTITUTION ¶1-5)",
@@ -202,7 +208,7 @@
   {
    "id": "q_df",
    "lane": "ic",
-   "col": 3,
+   "col": 2,
    "type": "security",
    "label": "Consumidor em outra UF?",
    "explanation": "[C-ICMS-DIFAL ¶1] In an operation or service that sends goods or services to a final consumer in another UF, the ICMS MUST be split: the origin UF MUST receive the ICMS at the interstate rate, and the destination UF the difference between its internal rate, including the additional for its poverty fund, and the interstate rate.",
@@ -212,7 +218,7 @@
   {
    "id": "x_df",
    "lane": "ic",
-   "col": 3,
+   "col": 2,
    "type": "external",
    "label": "Fluxo do DIFAL",
    "explanation": "[C-ICMS-DIFAL ¶1-3] In an operation or service that sends goods or services to a final consumer in another UF, the ICMS MUST be split: the origin UF MUST receive the ICMS at the interstate rate, and the destination UF the difference between its internal rate, including the additional for its poverty fund, and the interstate rate. When the final consumer is an ICMS taxpayer, the recipient MUST pay that difference on the entry of goods from another UF for its use, consumption or fixed assets and on the use of a service begun in another UF not linked to a later operation, on two bases: the value of the operation or service in the origin UF, set with the interstate rate, for the ICMS due to the origin UF, and the value in the destination UF, set with the destination internal rate, for the ICMS due to the destination UF. When the final consumer is not a taxpayer, the supplier MUST pay the difference to the destination UF on the exit of the goods and on the start of an interstate transport service not linked to a later operation whose customer is not a taxpayer of the destination UF, on the value of the operation or the price of the … (continua na RFC; cláusulas: C-ICMS-DIFAL ¶1-3)",
@@ -222,7 +228,7 @@
   {
    "id": "ben",
    "lane": "ic",
-   "col": 2,
+   "col": 4,
    "type": "backend",
    "label": "Benefícios da UF",
    "explanation": "[C-ICMS-BENEFITS ¶1-2] Exemptions, base reductions, presumed credits, deferrals, suspensions, reduced rates and the other ICMS benefits MUST apply only as granted by the UFs under agreements among them, including those reinstated under the law that validated earlier benefits, for the period that law sets, as effective-dated data per UF, each with its conditions as required facts of the operation. Each benefit MUST state whether it keeps or annuls the credits of the inputs and, when it is silent, exemptions and base reductions MUST annul them under [[RFC-0003:C-ICMS-CREDITS]]. An optional benefit that replaces actual credits, such as a presumed credit, MUST apply only to a Location that has opted for it, and then MUST exclude the credits it replaces. For taxable events from 2029-01-01 to 2032-12-31, the percentages and other parameters used to calculate each benefit or incentive MUST be reduced in the same proportion as the rates under [[RFC-0003:C-ICMS-RATES]], under the rules the CONFAZ sets, unless the rate reduction already reduces the benefit proportionally. [C-ICMS-BENEFIT-COMPENSATION … (continua na RFC; cláusulas: C-ICMS-BENEFITS ¶1-2, C-ICMS-BENEFIT-COMPENSATION ¶1-3)",
@@ -233,25 +239,15 @@
    "id": "apu",
    "lane": "ic",
    "col": 1,
-   "type": "backend",
-   "label": "Apuração do ICMS",
+   "type": "external",
+   "label": "Fluxo da apuração do ICMS",
    "explanation": "[C-ICMS-CREDITS ¶1-4] ICMS MUST be non-cumulative: the ICMS due in each operation or service MUST be offset by the ICMS charged in previous operations by the same or another UF, the taxpayer taking a credit for the ICMS charged on the operations from which goods entered its establishment, really or symbolically, including those for its fixed assets, and on the interstate and intermunicipal transport and communication services it received. The credit MUST require a proper document and, where the UF law requires, bookkeeping within the deadline and conditions it sets, and the right to use it MUST end the period the law sets after the document's issue date. Where the supplier pays the rate difference of [[RFC-0003:C-ICMS-DIFAL]], its credits MUST be deducted only from the ICMS due to the origin UF. Credits MUST NOT be taken on: entries and services from exempt or untaxed operations; goods and services alien to the establishment's activity, vehicles for personal transport being presumed alien unless proven otherwise; goods and services for industrialization, rural production, trading or … (continua na RFC; cláusulas: C-ICMS-CREDITS ¶1-4, C-ICMS-SETTLEMENT ¶1-2, C-ICMS-TRANSITION ¶1-3)",
    "sublabel": "créditos e saldo da filial",
-   "yOffset": 110
-  },
-  {
-   "id": "cont",
-   "lane": "ic",
-   "col": 0,
-   "type": "frontend",
-   "label": "Continuar",
-   "explanation": "[C-ICMS-SETTLEMENT ¶1] ICMS MUST be settled per establishment for the period the UF law sets: the debits of the period MUST be offset by its credits plus the credit balance of earlier periods, a debit balance MUST be paid by the deadline the UF sets, a credit balance MUST be carried to the next period, and the debit and credit balances of the taxpayer's establishments in the same UF MUST be offset against each other. Where the UF law provides, settlement MUST instead compare credits and debits per good or service within a period or in each operation, or the ICMS MUST be paid in periodic instalments estimated by the establishment's size or activity, the difference found at the end of the period against its regular bookkeeping being paid when positive or offset against the next instalments when negative.",
-   "sublabel": "Fluxo do regime regular",
    "yOffset": 110,
    "drilldowns": [
     {
-     "href": "regular.html",
-     "label": "Fluxo do regime regular"
+     "href": "icms-apuracao.html",
+     "label": "Fluxo da apuração do ICMS"
     }
    ]
   }
@@ -353,11 +349,17 @@
   {
    "id": "e13",
    "from": "calc",
-   "to": "q_st",
+   "to": "ben",
    "role": "main"
   },
   {
    "id": "e14",
+   "from": "ben",
+   "to": "q_st",
+   "role": "main"
+  },
+  {
+   "id": "e15",
    "from": "q_st",
    "to": "x_st",
    "label": "sim",
@@ -365,14 +367,14 @@
    "variant": "dashed"
   },
   {
-   "id": "e15",
+   "id": "e16",
    "from": "q_st",
    "to": "q_df",
    "label": "não",
    "role": "main"
   },
   {
-   "id": "e16",
+   "id": "e17",
    "from": "q_df",
    "to": "x_df",
    "label": "sim",
@@ -380,22 +382,10 @@
    "variant": "dashed"
   },
   {
-   "id": "e17",
-   "from": "q_df",
-   "to": "ben",
-   "label": "não",
-   "role": "main"
-  },
-  {
    "id": "e18",
-   "from": "ben",
+   "from": "q_df",
    "to": "apu",
-   "role": "main"
-  },
-  {
-   "id": "e19",
-   "from": "apu",
-   "to": "cont",
+   "label": "não",
    "role": "main"
   }
  ]

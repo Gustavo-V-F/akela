@@ -1,0 +1,264 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · Fluxo do ICMS no exterior",
+  "locale": "pt-BR",
+  "quality_profile": "showcase",
+  "output": ".archify/rfc-0003-flows/pt-br/icms-exterior.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "ie",
+   "label": "ICMS na importação e na exportação"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "q1",
+  "q2",
+  "b1",
+  "p1",
+  "c1"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "ie",
+   "col": 0,
+   "type": "frontend",
+   "label": "Início",
+   "explanation": "[C-ICMS-IMPORTS-EXPORTS ¶1-2] On imports, the ICMS MUST be calculated on the base of [[RFC-0003:C-ICMS-BASE]], with the ICMS itself in the base, at the internal rate of the UF entitled to it under [[RFC-0003:C-ICMS-PLACE-TIMING]], for any importer, taxpayer or not, and MUST be paid at customs clearance, the release of the goods depending on proof of its payment or exemption, unless the UF law defers it or provides otherwise. Imports under special customs regimes, international parcels under the simplified taxation regime and travellers' baggage MUST be taxed, suspended or exempt as the UFs' agreements provide, international parcels at the uniform rate those agreements set. Exits and services abroad MUST NOT be charged ICMS, including exits with the specific purpose of export to a trading company, including trading companies and other establishments of the same company, or to a bonded or customs warehouse; the credits on their inputs MUST be kept and MUST NOT be reversed. When goods shipped with the specific purpose of export are not exported within the period and conditions the UF law sets, or are lost, traded in Brazil … (continua na RFC; cláusulas: C-ICMS-IMPORTS-EXPORTS ¶1-2)",
+   "sublabel": "operação com o exterior",
+   "drilldowns": [
+    {
+     "href": "icms.html",
+     "label": "Fluxo do ICMS"
+    }
+   ]
+  },
+  {
+   "id": "q1",
+   "lane": "ie",
+   "col": 1,
+   "type": "security",
+   "label": "Importação?",
+   "explanation": "[C-ICMS-IMPORTS-EXPORTS ¶1] On imports, the ICMS MUST be calculated on the base of [[RFC-0003:C-ICMS-BASE]], with the ICMS itself in the base, at the internal rate of the UF entitled to it under [[RFC-0003:C-ICMS-PLACE-TIMING]], for any importer, taxpayer or not, and MUST be paid at customs clearance, the release of the goods depending on proof of its payment or exemption, unless the UF law defers it or provides otherwise. Imports under special customs regimes, international parcels under the simplified taxation regime and travellers' baggage MUST be taxed, suspended or exempt as the UFs' agreements provide, international parcels at the uniform rate those agreements set.",
+   "sublabel": "entrada no país"
+  },
+  {
+   "id": "q2",
+   "lane": "ie",
+   "col": 2,
+   "type": "security",
+   "label": "Regime especial?",
+   "explanation": "[C-ICMS-IMPORTS-EXPORTS ¶1] On imports, the ICMS MUST be calculated on the base of [[RFC-0003:C-ICMS-BASE]], with the ICMS itself in the base, at the internal rate of the UF entitled to it under [[RFC-0003:C-ICMS-PLACE-TIMING]], for any importer, taxpayer or not, and MUST be paid at customs clearance, the release of the goods depending on proof of its payment or exemption, unless the UF law defers it or provides otherwise. Imports under special customs regimes, international parcels under the simplified taxation regime and travellers' baggage MUST be taxed, suspended or exempt as the UFs' agreements provide, international parcels at the uniform rate those agreements set.",
+   "sublabel": "aduaneiro, remessa ou bagagem"
+  },
+  {
+   "id": "r2",
+   "lane": "ie",
+   "col": 2,
+   "type": "backend",
+   "label": "Conforme convênio",
+   "explanation": "[C-ICMS-IMPORTS-EXPORTS ¶1] On imports, the ICMS MUST be calculated on the base of [[RFC-0003:C-ICMS-BASE]], with the ICMS itself in the base, at the internal rate of the UF entitled to it under [[RFC-0003:C-ICMS-PLACE-TIMING]], for any importer, taxpayer or not, and MUST be paid at customs clearance, the release of the goods depending on proof of its payment or exemption, unless the UF law defers it or provides otherwise. Imports under special customs regimes, international parcels under the simplified taxation regime and travellers' baggage MUST be taxed, suspended or exempt as the UFs' agreements provide, international parcels at the uniform rate those agreements set.",
+   "sublabel": "tributa, suspende ou isenta",
+   "yOffset": -110
+  },
+  {
+   "id": "b1",
+   "lane": "ie",
+   "col": 3,
+   "type": "backend",
+   "label": "Base com o ICMS",
+   "explanation": "[C-ICMS-IMPORTS-EXPORTS ¶1] On imports, the ICMS MUST be calculated on the base of [[RFC-0003:C-ICMS-BASE]], with the ICMS itself in the base, at the internal rate of the UF entitled to it under [[RFC-0003:C-ICMS-PLACE-TIMING]], for any importer, taxpayer or not, and MUST be paid at customs clearance, the release of the goods depending on proof of its payment or exemption, unless the UF law defers it or provides otherwise. Imports under special customs regimes, international parcels under the simplified taxation regime and travellers' baggage MUST be taxed, suspended or exempt as the UFs' agreements provide, international parcels at the uniform rate those agreements set. [C-ICMS-BASE ¶1-2] The ICMS base MUST be: the value of the operation, in the exit of goods and in the transfer of goods in deposit or of their ownership; the value of the operation, including goods and service, in the supply of food and drink; the price of the service, in transport and communication; the value of the operation in the supply of goods with services outside the municipalities' taxing power, and the current price of the goods … (continua na RFC; cláusulas: C-ICMS-IMPORTS-EXPORTS ¶1, C-ICMS-BASE ¶1-2)",
+   "sublabel": "alíquota interna da UF"
+  },
+  {
+   "id": "p1",
+   "lane": "ie",
+   "col": 4,
+   "type": "backend",
+   "label": "Pagar no desembaraço",
+   "explanation": "[C-ICMS-IMPORTS-EXPORTS ¶1] On imports, the ICMS MUST be calculated on the base of [[RFC-0003:C-ICMS-BASE]], with the ICMS itself in the base, at the internal rate of the UF entitled to it under [[RFC-0003:C-ICMS-PLACE-TIMING]], for any importer, taxpayer or not, and MUST be paid at customs clearance, the release of the goods depending on proof of its payment or exemption, unless the UF law defers it or provides otherwise. Imports under special customs regimes, international parcels under the simplified taxation regime and travellers' baggage MUST be taxed, suspended or exempt as the UFs' agreements provide, international parcels at the uniform rate those agreements set.",
+   "sublabel": "salvo diferimento da UF"
+  },
+  {
+   "id": "c1",
+   "lane": "ie",
+   "col": 5,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-ICMS-IMPORTS-EXPORTS ¶1] On imports, the ICMS MUST be calculated on the base of [[RFC-0003:C-ICMS-BASE]], with the ICMS itself in the base, at the internal rate of the UF entitled to it under [[RFC-0003:C-ICMS-PLACE-TIMING]], for any importer, taxpayer or not, and MUST be paid at customs clearance, the release of the goods depending on proof of its payment or exemption, unless the UF law defers it or provides otherwise. Imports under special customs regimes, international parcels under the simplified taxation regime and travellers' baggage MUST be taxed, suspended or exempt as the UFs' agreements provide, international parcels at the uniform rate those agreements set.",
+   "sublabel": "Fluxo da apuração do ICMS",
+   "drilldowns": [
+    {
+     "href": "icms-apuracao.html",
+     "label": "Fluxo da apuração do ICMS"
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "lane": "ie",
+   "col": 1,
+   "type": "security",
+   "label": "Fim específico?",
+   "explanation": "[C-ICMS-IMPORTS-EXPORTS ¶2] Exits and services abroad MUST NOT be charged ICMS, including exits with the specific purpose of export to a trading company, including trading companies and other establishments of the same company, or to a bonded or customs warehouse; the credits on their inputs MUST be kept and MUST NOT be reversed. When goods shipped with the specific purpose of export are not exported within the period and conditions the UF law sets, or are lost, traded in Brazil or used otherwise, whoever that law makes liable MUST pay the ICMS with late-payment additions. Credit balances accumulated by an exporting establishment MAY, in the proportion its exports bear to its total exits, be used at any establishment of the taxpayer in the UF and, for any remaining balance, be transferred to other taxpayers of the UF with the authority's recognition; other accumulated balances MAY be used or transferred as the UF law allows.",
+   "sublabel": "trading ou entreposto",
+   "yOffset": 110
+  },
+  {
+   "id": "q4",
+   "lane": "ie",
+   "col": 3,
+   "type": "security",
+   "label": "Exportou no prazo?",
+   "explanation": "[C-ICMS-IMPORTS-EXPORTS ¶2] Exits and services abroad MUST NOT be charged ICMS, including exits with the specific purpose of export to a trading company, including trading companies and other establishments of the same company, or to a bonded or customs warehouse; the credits on their inputs MUST be kept and MUST NOT be reversed. When goods shipped with the specific purpose of export are not exported within the period and conditions the UF law sets, or are lost, traded in Brazil or used otherwise, whoever that law makes liable MUST pay the ICMS with late-payment additions. Credit balances accumulated by an exporting establishment MAY, in the proportion its exports bear to its total exits, be used at any establishment of the taxpayer in the UF and, for any remaining balance, be transferred to other taxpayers of the UF with the authority's recognition; other accumulated balances MAY be used or transferred as the UF law allows.",
+   "sublabel": "como a UF exige",
+   "yOffset": 220
+  },
+  {
+   "id": "pd",
+   "lane": "ie",
+   "col": 4,
+   "type": "backend",
+   "label": "Paga o ICMS",
+   "explanation": "[C-ICMS-IMPORTS-EXPORTS ¶2] Exits and services abroad MUST NOT be charged ICMS, including exits with the specific purpose of export to a trading company, including trading companies and other establishments of the same company, or to a bonded or customs warehouse; the credits on their inputs MUST be kept and MUST NOT be reversed. When goods shipped with the specific purpose of export are not exported within the period and conditions the UF law sets, or are lost, traded in Brazil or used otherwise, whoever that law makes liable MUST pay the ICMS with late-payment additions. Credit balances accumulated by an exporting establishment MAY, in the proportion its exports bear to its total exits, be used at any establishment of the taxpayer in the UF and, for any remaining balance, be transferred to other taxpayers of the UF with the authority's recognition; other accumulated balances MAY be used or transferred as the UF law allows.",
+   "sublabel": "com acréscimos",
+   "yOffset": 220
+  },
+  {
+   "id": "e1",
+   "lane": "ie",
+   "col": 3,
+   "type": "database",
+   "label": "Sem ICMS",
+   "explanation": "[C-ICMS-IMPORTS-EXPORTS ¶2] Exits and services abroad MUST NOT be charged ICMS, including exits with the specific purpose of export to a trading company, including trading companies and other establishments of the same company, or to a bonded or customs warehouse; the credits on their inputs MUST be kept and MUST NOT be reversed. When goods shipped with the specific purpose of export are not exported within the period and conditions the UF law sets, or are lost, traded in Brazil or used otherwise, whoever that law makes liable MUST pay the ICMS with late-payment additions. Credit balances accumulated by an exporting establishment MAY, in the proportion its exports bear to its total exits, be used at any establishment of the taxpayer in the UF and, for any remaining balance, be transferred to other taxpayers of the UF with the authority's recognition; other accumulated balances MAY be used or transferred as the UF law allows.",
+   "sublabel": "créditos mantidos; saldo transferível",
+   "yOffset": 110
+  },
+  {
+   "id": "c2",
+   "lane": "ie",
+   "col": 5,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-ICMS-IMPORTS-EXPORTS ¶2] Exits and services abroad MUST NOT be charged ICMS, including exits with the specific purpose of export to a trading company, including trading companies and other establishments of the same company, or to a bonded or customs warehouse; the credits on their inputs MUST be kept and MUST NOT be reversed. When goods shipped with the specific purpose of export are not exported within the period and conditions the UF law sets, or are lost, traded in Brazil or used otherwise, whoever that law makes liable MUST pay the ICMS with late-payment additions. Credit balances accumulated by an exporting establishment MAY, in the proportion its exports bear to its total exits, be used at any establishment of the taxpayer in the UF and, for any remaining balance, be transferred to other taxpayers of the UF with the authority's recognition; other accumulated balances MAY be used or transferred as the UF law allows.",
+   "sublabel": "Fluxo da apuração do ICMS",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "icms-apuracao.html",
+     "label": "Fluxo da apuração do ICMS"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "q1",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "q1",
+   "to": "q2",
+   "label": "sim",
+   "role": "main"
+  },
+  {
+   "id": "e2",
+   "from": "q2",
+   "to": "b1",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e3",
+   "from": "b1",
+   "to": "p1",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "p1",
+   "to": "c1",
+   "role": "main"
+  },
+  {
+   "id": "e5",
+   "from": "q2",
+   "to": "r2",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e6",
+   "from": "r2",
+   "to": "c1",
+   "role": "main",
+   "toSide": "top",
+   "fromSide": "right"
+  },
+  {
+   "id": "e7",
+   "from": "q1",
+   "to": "q3",
+   "label": "não",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e8",
+   "from": "q3",
+   "to": "e1",
+   "label": "não",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e9",
+   "from": "q3",
+   "to": "q4",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e10",
+   "from": "q4",
+   "to": "e1",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e11",
+   "from": "q4",
+   "to": "pd",
+   "label": "não",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e12",
+   "from": "e1",
+   "to": "c2",
+   "role": "main"
+  },
+  {
+   "id": "e13",
+   "from": "pd",
+   "to": "c2",
+   "role": "main"
+  }
+ ]
+}
