@@ -1,0 +1,422 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · Fluxo do Repetro (CBS e IBS)",
+  "locale": "pt-BR",
+  "quality_profile": "showcase",
+  "output": ".archify/rfc-0003-flows/pt-br/repetro.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "rp",
+   "label": "CBS e IBS no Repetro, petróleo e gás"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "q0",
+  "q1",
+  "q2",
+  "q3",
+  "q4"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "rp",
+   "col": 0,
+   "type": "frontend",
+   "label": "Início",
+   "explanation": "[C-REPETRO ¶1] For taxable events up to the date the law sets, the CBS and IBS MUST be suspended, as the customs law governs Repetro, on:",
+   "sublabel": "bem para petróleo ou gás",
+   "drilldowns": [
+    {
+     "href": "aduaneiros.html",
+     "label": "Fluxo dos regimes aduaneiros"
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "lane": "rp",
+   "col": 1,
+   "type": "security",
+   "label": "Até a data da lei?",
+   "explanation": "[C-REPETRO ¶1] For taxable events up to the date the law sets, the CBS and IBS MUST be suspended, as the customs law governs Repetro, on:",
+   "sublabel": "fato gerador no prazo"
+  },
+  {
+   "id": "g0",
+   "lane": "rp",
+   "col": 1,
+   "type": "external",
+   "label": "Fluxo do cálculo geral",
+   "explanation": "[C-REPETRO ¶1] For taxable events up to the date the law sets, the CBS and IBS MUST be suspended, as the customs law governs Repetro, on:",
+   "sublabel": "sem suspensão",
+   "yOffset": -110,
+   "drilldowns": [
+    {
+     "href": "calculo.html",
+     "label": "Fluxo do cálculo geral"
+    }
+   ]
+  },
+  {
+   "id": "q1",
+   "lane": "rp",
+   "col": 2,
+   "type": "security",
+   "label": "Temporário?",
+   "explanation": "[C-REPETRO ¶2] 1. the import of goods listed in the regulation for oil, natural gas and other fluid hydrocarbons exploration, development and production, staying temporarily in Brazil (Repetro-Temporário);\n2. the import of goods listed in the regulation for liquefied natural gas transport, handling, transfer, storage or regasification (GNL-Temporário);\n3. the import of goods listed in the regulation staying permanently in Brazil and used in the activities of item 1 (Repetro-Permanente), except vessels for cabotage, inland, port support or maritime support navigation;\n4. the import or domestic acquisition of raw materials, intermediate products and packaging fully used to make a final product supplied to a company that uses it in the activities of item 1 (Repetro-Industrialização), including those of an intermediate manufacturer that makes an intermediate product for that process;\n5. the acquisition of that final product (Repetro-Nacional);\n6. the import or domestic acquisition of goods listed in the regulation for the conversion or construction in Brazil, contracted by a company based abroad, of goods whose final product is used in the activities of item 1 (Repetro-Entreposto).",
+   "sublabel": "exploração e produção"
+  },
+  {
+   "id": "s_tmp",
+   "lane": "rp",
+   "col": 2,
+   "type": "backend",
+   "label": "Suspensão no regime",
+   "explanation": "[C-REPETRO ¶2] 1. the import of goods listed in the regulation for oil, natural gas and other fluid hydrocarbons exploration, development and production, staying temporarily in Brazil (Repetro-Temporário);\n2. the import of goods listed in the regulation for liquefied natural gas transport, handling, transfer, storage or regasification (GNL-Temporário);\n3. the import of goods listed in the regulation staying permanently in Brazil and used in the activities of item 1 (Repetro-Permanente), except vessels for cabotage, inland, port support or maritime support navigation;\n4. the import or domestic acquisition of raw materials, intermediate products and packaging fully used to make a final product supplied to a company that uses it in the activities of item 1 (Repetro-Industrialização), including those of an intermediate manufacturer that makes an intermediate product for that process;\n5. the acquisition of that final product (Repetro-Nacional);\n6. the import or domestic acquisition of goods listed in the regulation for the conversion or construction in Brazil, contracted by a company based abroad, of goods whose final product is used in the activities of item 1 (Repetro-Entreposto).",
+   "sublabel": "enquanto o bem ficar",
+   "yOffset": -110
+  },
+  {
+   "id": "f_tmp",
+   "lane": "rp",
+   "col": 2,
+   "type": "frontend",
+   "label": "Fim",
+   "explanation": "[C-REPETRO ¶2] 1. the import of goods listed in the regulation for oil, natural gas and other fluid hydrocarbons exploration, development and production, staying temporarily in Brazil (Repetro-Temporário);\n2. the import of goods listed in the regulation for liquefied natural gas transport, handling, transfer, storage or regasification (GNL-Temporário);\n3. the import of goods listed in the regulation staying permanently in Brazil and used in the activities of item 1 (Repetro-Permanente), except vessels for cabotage, inland, port support or maritime support navigation;\n4. the import or domestic acquisition of raw materials, intermediate products and packaging fully used to make a final product supplied to a company that uses it in the activities of item 1 (Repetro-Industrialização), including those of an intermediate manufacturer that makes an intermediate product for that process;\n5. the acquisition of that final product (Repetro-Nacional);\n6. the import or domestic acquisition of goods listed in the regulation for the conversion or construction in Brazil, contracted by a company based abroad, of goods whose final product is used in the activities of item 1 (Repetro-Entreposto).",
+   "yOffset": -220
+  },
+  {
+   "id": "q2",
+   "lane": "rp",
+   "col": 3,
+   "type": "security",
+   "label": "GNL temporário?",
+   "explanation": "[C-REPETRO ¶2] 1. the import of goods listed in the regulation for oil, natural gas and other fluid hydrocarbons exploration, development and production, staying temporarily in Brazil (Repetro-Temporário);\n2. the import of goods listed in the regulation for liquefied natural gas transport, handling, transfer, storage or regasification (GNL-Temporário);\n3. the import of goods listed in the regulation staying permanently in Brazil and used in the activities of item 1 (Repetro-Permanente), except vessels for cabotage, inland, port support or maritime support navigation;\n4. the import or domestic acquisition of raw materials, intermediate products and packaging fully used to make a final product supplied to a company that uses it in the activities of item 1 (Repetro-Industrialização), including those of an intermediate manufacturer that makes an intermediate product for that process;\n5. the acquisition of that final product (Repetro-Nacional);\n6. the import or domestic acquisition of goods listed in the regulation for the conversion or construction in Brazil, contracted by a company based abroad, of goods whose final product is used in the activities of item 1 (Repetro-Entreposto).",
+   "sublabel": "gás natural liquefeito"
+  },
+  {
+   "id": "q3",
+   "lane": "rp",
+   "col": 4,
+   "type": "security",
+   "label": "Permanente?",
+   "explanation": "[C-REPETRO ¶2] 1. the import of goods listed in the regulation for oil, natural gas and other fluid hydrocarbons exploration, development and production, staying temporarily in Brazil (Repetro-Temporário);\n2. the import of goods listed in the regulation for liquefied natural gas transport, handling, transfer, storage or regasification (GNL-Temporário);\n3. the import of goods listed in the regulation staying permanently in Brazil and used in the activities of item 1 (Repetro-Permanente), except vessels for cabotage, inland, port support or maritime support navigation;\n4. the import or domestic acquisition of raw materials, intermediate products and packaging fully used to make a final product supplied to a company that uses it in the activities of item 1 (Repetro-Industrialização), including those of an intermediate manufacturer that makes an intermediate product for that process;\n5. the acquisition of that final product (Repetro-Nacional);\n6. the import or domestic acquisition of goods listed in the regulation for the conversion or construction in Brazil, contracted by a company based abroad, of goods whose final product is used in the activities of item 1 (Repetro-Entreposto).",
+   "sublabel": "bem que fica no país"
+  },
+  {
+   "id": "q_emb",
+   "lane": "rp",
+   "col": 4,
+   "type": "security",
+   "label": "Embarcação excluída?",
+   "explanation": "[C-REPETRO ¶2] 1. the import of goods listed in the regulation for oil, natural gas and other fluid hydrocarbons exploration, development and production, staying temporarily in Brazil (Repetro-Temporário);\n2. the import of goods listed in the regulation for liquefied natural gas transport, handling, transfer, storage or regasification (GNL-Temporário);\n3. the import of goods listed in the regulation staying permanently in Brazil and used in the activities of item 1 (Repetro-Permanente), except vessels for cabotage, inland, port support or maritime support navigation;\n4. the import or domestic acquisition of raw materials, intermediate products and packaging fully used to make a final product supplied to a company that uses it in the activities of item 1 (Repetro-Industrialização), including those of an intermediate manufacturer that makes an intermediate product for that process;\n5. the acquisition of that final product (Repetro-Nacional);\n6. the import or domestic acquisition of goods listed in the regulation for the conversion or construction in Brazil, contracted by a company based abroad, of goods whose final product is used in the activities of item 1 (Repetro-Entreposto).",
+   "sublabel": "cabotagem, interior ou apoio",
+   "yOffset": -110
+  },
+  {
+   "id": "x_imp",
+   "lane": "rp",
+   "col": 4,
+   "type": "external",
+   "label": "Fluxo de importação de bens",
+   "explanation": "[C-REPETRO ¶2] 1. the import of goods listed in the regulation for oil, natural gas and other fluid hydrocarbons exploration, development and production, staying temporarily in Brazil (Repetro-Temporário);\n2. the import of goods listed in the regulation for liquefied natural gas transport, handling, transfer, storage or regasification (GNL-Temporário);\n3. the import of goods listed in the regulation staying permanently in Brazil and used in the activities of item 1 (Repetro-Permanente), except vessels for cabotage, inland, port support or maritime support navigation;\n4. the import or domestic acquisition of raw materials, intermediate products and packaging fully used to make a final product supplied to a company that uses it in the activities of item 1 (Repetro-Industrialização), including those of an intermediate manufacturer that makes an intermediate product for that process;\n5. the acquisition of that final product (Repetro-Nacional);\n6. the import or domestic acquisition of goods listed in the regulation for the conversion or construction in Brazil, contracted by a company based abroad, of goods whose final product is used in the activities of item 1 (Repetro-Entreposto).",
+   "sublabel": "sem suspensão",
+   "yOffset": -220,
+   "drilldowns": [
+    {
+     "href": "importacao-bens.html",
+     "label": "Fluxo de importação de bens materiais"
+    }
+   ]
+  },
+  {
+   "id": "s_per",
+   "lane": "rp",
+   "col": 3,
+   "type": "backend",
+   "label": "Suspensão",
+   "explanation": "[C-REPETRO ¶3] The suspension of item 3 MUST convert into zero rate after the period the law sets from the registration of the import declaration; when the goods are not used as item 3 requires within the period the law sets, the beneficiary MUST pay the suspended CBS and IBS with late-payment additions from the taxable events. The suspensions of item 4 MUST convert into zero rate when the final product is supplied. The suspension of item 5 MUST convert into zero rate when the final product is used in the activities of item 1; when it is not used in them within the period the law sets from the acquisition, the beneficiary MUST pay the suspended CBS and IBS with a late-payment fine and correction by the Selic rate from the taxable events.",
+   "sublabel": "zero após prazo; paga se não usar",
+   "yOffset": -220
+  },
+  {
+   "id": "f_per",
+   "lane": "rp",
+   "col": 3,
+   "type": "frontend",
+   "label": "Fim",
+   "explanation": "[C-REPETRO ¶3] The suspension of item 3 MUST convert into zero rate after the period the law sets from the registration of the import declaration; when the goods are not used as item 3 requires within the period the law sets, the beneficiary MUST pay the suspended CBS and IBS with late-payment additions from the taxable events. The suspensions of item 4 MUST convert into zero rate when the final product is supplied. The suspension of item 5 MUST convert into zero rate when the final product is used in the activities of item 1; when it is not used in them within the period the law sets from the acquisition, the beneficiary MUST pay the suspended CBS and IBS with a late-payment fine and correction by the Selic rate from the taxable events.",
+   "yOffset": -330
+  },
+  {
+   "id": "q4",
+   "lane": "rp",
+   "col": 5,
+   "type": "security",
+   "label": "Insumo do produto final?",
+   "explanation": "[C-REPETRO ¶2] 1. the import of goods listed in the regulation for oil, natural gas and other fluid hydrocarbons exploration, development and production, staying temporarily in Brazil (Repetro-Temporário);\n2. the import of goods listed in the regulation for liquefied natural gas transport, handling, transfer, storage or regasification (GNL-Temporário);\n3. the import of goods listed in the regulation staying permanently in Brazil and used in the activities of item 1 (Repetro-Permanente), except vessels for cabotage, inland, port support or maritime support navigation;\n4. the import or domestic acquisition of raw materials, intermediate products and packaging fully used to make a final product supplied to a company that uses it in the activities of item 1 (Repetro-Industrialização), including those of an intermediate manufacturer that makes an intermediate product for that process;\n5. the acquisition of that final product (Repetro-Nacional);\n6. the import or domestic acquisition of goods listed in the regulation for the conversion or construction in Brazil, contracted by a company based abroad, of goods whose final product is used in the activities of item 1 (Repetro-Entreposto).",
+   "sublabel": "inclui fabricante intermediário"
+  },
+  {
+   "id": "s_ind",
+   "lane": "rp",
+   "col": 5,
+   "type": "backend",
+   "label": "Suspensão",
+   "explanation": "[C-REPETRO ¶3] The suspension of item 3 MUST convert into zero rate after the period the law sets from the registration of the import declaration; when the goods are not used as item 3 requires within the period the law sets, the beneficiary MUST pay the suspended CBS and IBS with late-payment additions from the taxable events. The suspensions of item 4 MUST convert into zero rate when the final product is supplied. The suspension of item 5 MUST convert into zero rate when the final product is used in the activities of item 1; when it is not used in them within the period the law sets from the acquisition, the beneficiary MUST pay the suspended CBS and IBS with a late-payment fine and correction by the Selic rate from the taxable events.",
+   "sublabel": "zero ao fornecer",
+   "yOffset": -110
+  },
+  {
+   "id": "f_ind",
+   "lane": "rp",
+   "col": 5,
+   "type": "frontend",
+   "label": "Fim",
+   "explanation": "[C-REPETRO ¶3] The suspension of item 3 MUST convert into zero rate after the period the law sets from the registration of the import declaration; when the goods are not used as item 3 requires within the period the law sets, the beneficiary MUST pay the suspended CBS and IBS with late-payment additions from the taxable events. The suspensions of item 4 MUST convert into zero rate when the final product is supplied. The suspension of item 5 MUST convert into zero rate when the final product is used in the activities of item 1; when it is not used in them within the period the law sets from the acquisition, the beneficiary MUST pay the suspended CBS and IBS with a late-payment fine and correction by the Selic rate from the taxable events.",
+   "yOffset": -220
+  },
+  {
+   "id": "q5",
+   "lane": "rp",
+   "col": 5,
+   "type": "security",
+   "label": "Compra do produto final?",
+   "explanation": "[C-REPETRO ¶2] 1. the import of goods listed in the regulation for oil, natural gas and other fluid hydrocarbons exploration, development and production, staying temporarily in Brazil (Repetro-Temporário);\n2. the import of goods listed in the regulation for liquefied natural gas transport, handling, transfer, storage or regasification (GNL-Temporário);\n3. the import of goods listed in the regulation staying permanently in Brazil and used in the activities of item 1 (Repetro-Permanente), except vessels for cabotage, inland, port support or maritime support navigation;\n4. the import or domestic acquisition of raw materials, intermediate products and packaging fully used to make a final product supplied to a company that uses it in the activities of item 1 (Repetro-Industrialização), including those of an intermediate manufacturer that makes an intermediate product for that process;\n5. the acquisition of that final product (Repetro-Nacional);\n6. the import or domestic acquisition of goods listed in the regulation for the conversion or construction in Brazil, contracted by a company based abroad, of goods whose final product is used in the activities of item 1 (Repetro-Entreposto).",
+   "sublabel": "Repetro-Nacional",
+   "yOffset": 110
+  },
+  {
+   "id": "s_nac",
+   "lane": "rp",
+   "col": 5,
+   "type": "backend",
+   "label": "Suspensão",
+   "explanation": "[C-REPETRO ¶3] The suspension of item 3 MUST convert into zero rate after the period the law sets from the registration of the import declaration; when the goods are not used as item 3 requires within the period the law sets, the beneficiary MUST pay the suspended CBS and IBS with late-payment additions from the taxable events. The suspensions of item 4 MUST convert into zero rate when the final product is supplied. The suspension of item 5 MUST convert into zero rate when the final product is used in the activities of item 1; when it is not used in them within the period the law sets from the acquisition, the beneficiary MUST pay the suspended CBS and IBS with a late-payment fine and correction by the Selic rate from the taxable events.",
+   "sublabel": "zero ao usar; paga se não usar",
+   "yOffset": 220
+  },
+  {
+   "id": "f_nac",
+   "lane": "rp",
+   "col": 5,
+   "type": "frontend",
+   "label": "Fim",
+   "explanation": "[C-REPETRO ¶3] The suspension of item 3 MUST convert into zero rate after the period the law sets from the registration of the import declaration; when the goods are not used as item 3 requires within the period the law sets, the beneficiary MUST pay the suspended CBS and IBS with late-payment additions from the taxable events. The suspensions of item 4 MUST convert into zero rate when the final product is supplied. The suspension of item 5 MUST convert into zero rate when the final product is used in the activities of item 1; when it is not used in them within the period the law sets from the acquisition, the beneficiary MUST pay the suspended CBS and IBS with a late-payment fine and correction by the Selic rate from the taxable events.",
+   "yOffset": 330
+  },
+  {
+   "id": "q6",
+   "lane": "rp",
+   "col": 4,
+   "type": "security",
+   "label": "Conversão ou construção?",
+   "explanation": "[C-REPETRO ¶2] 1. the import of goods listed in the regulation for oil, natural gas and other fluid hydrocarbons exploration, development and production, staying temporarily in Brazil (Repetro-Temporário);\n2. the import of goods listed in the regulation for liquefied natural gas transport, handling, transfer, storage or regasification (GNL-Temporário);\n3. the import of goods listed in the regulation staying permanently in Brazil and used in the activities of item 1 (Repetro-Permanente), except vessels for cabotage, inland, port support or maritime support navigation;\n4. the import or domestic acquisition of raw materials, intermediate products and packaging fully used to make a final product supplied to a company that uses it in the activities of item 1 (Repetro-Industrialização), including those of an intermediate manufacturer that makes an intermediate product for that process;\n5. the acquisition of that final product (Repetro-Nacional);\n6. the import or domestic acquisition of goods listed in the regulation for the conversion or construction in Brazil, contracted by a company based abroad, of goods whose final product is used in the activities of item 1 (Repetro-Entreposto).",
+   "sublabel": "contratada do exterior",
+   "yOffset": 110
+  },
+  {
+   "id": "s_ent",
+   "lane": "rp",
+   "col": 4,
+   "type": "backend",
+   "label": "Suspensão",
+   "explanation": "[C-REPETRO ¶2] 1. the import of goods listed in the regulation for oil, natural gas and other fluid hydrocarbons exploration, development and production, staying temporarily in Brazil (Repetro-Temporário);\n2. the import of goods listed in the regulation for liquefied natural gas transport, handling, transfer, storage or regasification (GNL-Temporário);\n3. the import of goods listed in the regulation staying permanently in Brazil and used in the activities of item 1 (Repetro-Permanente), except vessels for cabotage, inland, port support or maritime support navigation;\n4. the import or domestic acquisition of raw materials, intermediate products and packaging fully used to make a final product supplied to a company that uses it in the activities of item 1 (Repetro-Industrialização), including those of an intermediate manufacturer that makes an intermediate product for that process;\n5. the acquisition of that final product (Repetro-Nacional);\n6. the import or domestic acquisition of goods listed in the regulation for the conversion or construction in Brazil, contracted by a company based abroad, of goods whose final product is used in the activities of item 1 (Repetro-Entreposto).",
+   "sublabel": "Repetro-Entreposto",
+   "yOffset": 220
+  },
+  {
+   "id": "f_ent",
+   "lane": "rp",
+   "col": 4,
+   "type": "frontend",
+   "label": "Fim",
+   "explanation": "[C-REPETRO ¶2] 1. the import of goods listed in the regulation for oil, natural gas and other fluid hydrocarbons exploration, development and production, staying temporarily in Brazil (Repetro-Temporário);\n2. the import of goods listed in the regulation for liquefied natural gas transport, handling, transfer, storage or regasification (GNL-Temporário);\n3. the import of goods listed in the regulation staying permanently in Brazil and used in the activities of item 1 (Repetro-Permanente), except vessels for cabotage, inland, port support or maritime support navigation;\n4. the import or domestic acquisition of raw materials, intermediate products and packaging fully used to make a final product supplied to a company that uses it in the activities of item 1 (Repetro-Industrialização), including those of an intermediate manufacturer that makes an intermediate product for that process;\n5. the acquisition of that final product (Repetro-Nacional);\n6. the import or domestic acquisition of goods listed in the regulation for the conversion or construction in Brazil, contracted by a company based abroad, of goods whose final product is used in the activities of item 1 (Repetro-Entreposto).",
+   "yOffset": 330
+  },
+  {
+   "id": "g1",
+   "lane": "rp",
+   "col": 3,
+   "type": "external",
+   "label": "Fluxo do cálculo geral",
+   "explanation": "[C-REPETRO ¶1] For taxable events up to the date the law sets, the CBS and IBS MUST be suspended, as the customs law governs Repetro, on:",
+   "sublabel": "fora do Repetro",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "calculo.html",
+     "label": "Fluxo do cálculo geral"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "q0",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "q0",
+   "to": "q1",
+   "label": "sim",
+   "role": "main"
+  },
+  {
+   "id": "e2",
+   "from": "q1",
+   "to": "q2",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e3",
+   "from": "q2",
+   "to": "q3",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "q3",
+   "to": "q4",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e5",
+   "from": "q0",
+   "to": "g0",
+   "label": "não",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e6",
+   "from": "q1",
+   "to": "s_tmp",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e7",
+   "from": "q2",
+   "to": "s_tmp",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e8",
+   "from": "s_tmp",
+   "to": "f_tmp",
+   "role": "main"
+  },
+  {
+   "id": "e9",
+   "from": "q3",
+   "to": "q_emb",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e10",
+   "from": "q_emb",
+   "to": "x_imp",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e11",
+   "from": "q_emb",
+   "to": "s_per",
+   "label": "não",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e12",
+   "from": "s_per",
+   "to": "f_per",
+   "role": "main"
+  },
+  {
+   "id": "e13",
+   "from": "q4",
+   "to": "s_ind",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e14",
+   "from": "s_ind",
+   "to": "f_ind",
+   "role": "main"
+  },
+  {
+   "id": "e15",
+   "from": "q4",
+   "to": "q5",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e16",
+   "from": "q5",
+   "to": "s_nac",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e17",
+   "from": "s_nac",
+   "to": "f_nac",
+   "role": "main"
+  },
+  {
+   "id": "e18",
+   "from": "q5",
+   "to": "q6",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e19",
+   "from": "q6",
+   "to": "s_ent",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e20",
+   "from": "s_ent",
+   "to": "f_ent",
+   "role": "main"
+  },
+  {
+   "id": "e21",
+   "from": "q6",
+   "to": "g1",
+   "label": "não",
+   "role": "main"
+  }
+ ]
+}

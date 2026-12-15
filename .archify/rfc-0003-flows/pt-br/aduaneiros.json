@@ -59,7 +59,13 @@
    "label": "Fluxo do Repetro",
    "explanation": "[C-REPETRO ¶1-3] For taxable events up to the date the law sets, the CBS and IBS MUST be suspended, as the customs law governs Repetro, on: 1. the import of goods listed in the regulation for oil, natural gas and other fluid hydrocarbons exploration, development and production, staying temporarily in Brazil (Repetro-Temporário);\n2. the import of goods listed in the regulation for liquefied natural gas transport, handling, transfer, storage or regasification (GNL-Temporário);\n3. the import of goods listed in the regulation staying permanently in Brazil and used in the activities of item 1 (Repetro-Permanente), except vessels for cabotage, inland, port support or maritime support navigation;\n4. the import or domestic acquisition of raw materials, intermediate products and packaging fully used to make a final product supplied to a company that uses it in the activities of item 1 (Repetro-Industrialização), including those of an intermediate manufacturer that makes an intermediate product for that process;\n5. the acquisition of that final product (Repetro-Nacional);\n6. the import or domestic acquisition of goods listed in the regulation … (continua na RFC; cláusulas: C-REPETRO ¶1-3)",
    "sublabel": "suspensões do setor",
-   "yOffset": -110
+   "yOffset": -110,
+   "drilldowns": [
+    {
+     "href": "repetro.html",
+     "label": "Fluxo do Repetro"
+    }
+   ]
   },
   {
    "id": "q_bag",
