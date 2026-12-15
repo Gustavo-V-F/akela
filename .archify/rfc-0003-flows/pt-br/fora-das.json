@@ -120,7 +120,13 @@
    "label": "ISS fora do DAS",
    "explanation": "[C-SIMPLES-OUTSIDE ¶2] The ICMS cases MUST include: the ICMS on operations and services under tax substitution, single-stage taxation or advance payment closing the taxation, for the goods and services LC 123/2006 and the UFs' agreements list for Simples Nacional companies, including the ICMS it owes as a substitute ([[RFC-0003:C-ICMS-SUBSTITUTION]], [[RFC-0003:C-ICMS-FUELS]]); the ICMS owed by a third party that the state law makes it liable for; the ICMS on the entry into the UF of petroleum, including lubricants and fuels derived from it, and of electricity, when not intended for resale or industrialization, except the fuels taxed once under [[RFC-0003:C-ICMS-FUELS]]; the ICMS on imports, at customs clearance; the ICMS on acquiring or keeping in stock goods without a fiscal document, and on operations or services without one; the advance payment a UF requires on acquisitions from another UF, either closing the taxation or, without closing it, as the difference between the internal and the interstate rate with no value-added margin (MVA); and, on its other acquisitions from another UF, except … (continua na RFC; cláusulas: C-SIMPLES-OUTSIDE ¶2, C-ISS-TAXPAYERS-WITHHOLDING ¶1)",
    "sublabel": "como substituto ou responsável",
-   "yOffset": 110
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "iss-simples.html",
+     "label": "Fluxo do ISS do Simples fora do DAS"
+    }
+   ]
   },
   {
    "id": "b4",
