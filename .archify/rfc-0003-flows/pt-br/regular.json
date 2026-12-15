@@ -166,7 +166,13 @@
    "label": "ISS",
    "explanation": "[C-ISS-INCIDENCE ¶1] Until 2032-12-31, ISS MUST be calculated on the provision of the services in the list annexed to the ISS law, even when they are not the provider's main activity and whatever name is given to them, including services provided with public goods and services exploited under authorization, permission or concession and paid by the end user through a tariff, price or toll, and services coming from abroad or begun abroad. The services in that list MUST NOT be subject to ICMS, even when they involve the supply of goods, except where the list provides otherwise ([[RFC-0003:C-ICMS-INCIDENCE]]); the licensing and assignment of use of software MUST be subject to ISS, as the courts have settled.",
    "sublabel": "regras do ISS",
-   "yOffset": -110
+   "yOffset": -110,
+   "drilldowns": [
+    {
+     "href": "iss.html",
+     "label": "Fluxo do ISS"
+    }
+   ]
   },
   {
    "id": "b4",

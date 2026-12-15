@@ -2,7 +2,7 @@
  "schema_version": 2,
  "diagram_type": "workflow",
  "meta": {
-  "title": "RFC-0003 · ISS até 2032",
+  "title": "RFC-0003 · Fluxo do ISS (até 2032)",
   "locale": "pt-BR",
   "quality_profile": "showcase",
   "output": ".archify/rfc-0003-flows/pt-br/iss.html",
@@ -13,248 +13,264 @@
  },
  "lanes": [
   {
-   "id": "ini",
-   "label": "1. Vigência"
-  },
-  {
-   "id": "iss",
-   "label": "2. ISS"
+   "id": "is",
+   "label": "ISS do serviço, até 2032"
   }
  ],
  "mainPath": [
   "s0",
-  "d1"
+  "q_inc",
+  "loc",
+  "q_ret",
+  "q_pes",
+  "preco"
  ],
  "nodes": [
   {
-   "id": "d1",
-   "lane": "ini",
-   "col": 1,
-   "type": "security",
-   "label": "Até 2032?",
-   "explanation": "[C-ICMS-TRANSITION ¶3] From 2029 to 2032, when the same operation is a taxable event of ICMS or ISS and of IBS in different calendar years, the legislation in force in the calendar year of the first of them MUST govern those taxes. When the temporal element of the ICMS or ISS taxable event has not been completed by 2032-12-31, ICMS and ISS MUST NOT be levied on the operation and only IBS MUST be due, the remaining IBS being calculated under the legislation in force on 2033-01-01.",
-   "sublabel": "ISS extinto em 2033"
-  },
-  {
-   "id": "d1x",
-   "lane": "ini",
-   "col": 1,
-   "type": "external",
-   "label": "Sem ISS",
-   "explanation": "[C-ICMS-TRANSITION ¶3] From 2029 to 2032, when the same operation is a taxable event of ICMS or ISS and of IBS in different calendar years, the legislation in force in the calendar year of the first of them MUST govern those taxes. When the temporal element of the ICMS or ISS taxable event has not been completed by 2032-12-31, ICMS and ISS MUST NOT be levied on the operation and only IBS MUST be due, the remaining IBS being calculated under the legislation in force on 2033-01-01.",
-   "sublabel": "só IBS",
-   "yOffset": 110
-  },
-  {
    "id": "s0",
-   "lane": "ini",
+   "lane": "is",
    "col": 0,
    "type": "frontend",
    "label": "Início",
    "explanation": "[C-ISS-INCIDENCE ¶1] Until 2032-12-31, ISS MUST be calculated on the provision of the services in the list annexed to the ISS law, even when they are not the provider's main activity and whatever name is given to them, including services provided with public goods and services exploited under authorization, permission or concession and paid by the end user through a tariff, price or toll, and services coming from abroad or begun abroad. The services in that list MUST NOT be subject to ICMS, even when they involve the supply of goods, except where the list provides otherwise ([[RFC-0003:C-ICMS-INCIDENCE]]); the licensing and assignment of use of software MUST be subject to ISS, as the courts have settled.",
-   "sublabel": "serviço da lista",
+   "sublabel": "serviço com ISS, até 2032",
    "drilldowns": [
     {
-     "href": "rfc-0003.html",
-     "label": "Visão geral"
-    },
-    {
-     "href": "simples.html",
-     "label": "Simples Nacional"
+     "href": "regular.html",
+     "label": "Fluxo do regime regular"
     }
    ]
   },
   {
-   "id": "s2",
-   "lane": "iss",
+   "id": "q_inc",
+   "lane": "is",
    "col": 1,
    "type": "security",
-   "label": "Não incide?",
-   "explanation": "[C-ISS-INCIDENCE ¶2] ISS MUST NOT be charged on: the export of services abroad, which MUST NOT include services developed in Brazil whose result occurs here, even when a resident abroad pays for them; services under an employment relationship, by casual workers, by directors and members of advisory or fiscal boards of companies and foundations, and by managing partners and managing delegates; and the value intermediated in the securities market, bank deposits, and the principal, interest and late charges of credit operations by financial institutions.",
-   "sublabel": "exportação, emprego…"
+   "label": "Incide ISS?",
+   "explanation": "[C-ISS-INCIDENCE ¶1-2] Until 2032-12-31, ISS MUST be calculated on the provision of the services in the list annexed to the ISS law, even when they are not the provider's main activity and whatever name is given to them, including services provided with public goods and services exploited under authorization, permission or concession and paid by the end user through a tariff, price or toll, and services coming from abroad or begun abroad. The services in that list MUST NOT be subject to ICMS, even when they involve the supply of goods, except where the list provides otherwise ([[RFC-0003:C-ICMS-INCIDENCE]]); the licensing and assignment of use of software MUST be subject to ISS, as the courts have settled. ISS MUST NOT be charged on: the export of services abroad, which MUST NOT include services developed in Brazil whose result occurs here, even when a resident abroad pays for them; services under an employment relationship, by casual workers, by directors and members of advisory or fiscal boards of companies and foundations, and by managing partners and managing delegates; and the value intermediated in the securities market, … (continua na RFC; cláusulas: C-ISS-INCIDENCE ¶1-2)",
+   "sublabel": "não é exportação, emprego…"
   },
   {
-   "id": "s2x",
-   "lane": "iss",
+   "id": "r_inc",
+   "lane": "is",
    "col": 1,
-   "type": "external",
+   "type": "database",
    "label": "Sem ISS",
    "explanation": "[C-ISS-INCIDENCE ¶2] ISS MUST NOT be charged on: the export of services abroad, which MUST NOT include services developed in Brazil whose result occurs here, even when a resident abroad pays for them; services under an employment relationship, by casual workers, by directors and members of advisory or fiscal boards of companies and foundations, and by managing partners and managing delegates; and the value intermediated in the securities market, bank deposits, and the principal, interest and late charges of credit operations by financial institutions.",
-   "sublabel": "resultado fora do país",
-   "yOffset": 110
-  },
-  {
-   "id": "s3",
-   "lane": "iss",
-   "col": 2,
-   "type": "security",
-   "label": "Local é exceção?",
-   "explanation": "[C-ISS-PLACE] ISS MUST be due at the provider's establishment, the place where it carries on the activity of providing services, permanently or temporarily, as an economic or professional unit, whatever its name, or, without an establishment, at its domicile, except where the ISS law sets the place: of the customer's or intermediary's establishment, or of its domicile when it has none, for services from abroad; of the installation, for the assignment of scaffolding, stages, roofing and other temporary structures (list item 3.05); of the execution of the work, for civil construction (7.02), for the supervision of engineering, architecture and urban planning works (7.19) and for intramunicipal towing, cranes and lifting (14.14); of the demolition (7.04); of the buildings, roads, bridges, ports and similar works repaired or renovated (7.05); of the execution, for waste sweeping, collection, treatment, recycling and disposal (7.09), for the cleaning and upkeep of public ways, buildings, chimneys, pools, parks and gardens (7.10), for decoration, gardening and tree cutting (7.11), for effluent control and treatment (7.12), for … (continua na RFC)",
-   "sublabel": "obra, limpeza, exterior…"
-  },
-  {
-   "id": "s3x",
-   "lane": "iss",
-   "col": 2,
-   "type": "backend",
-   "label": "Município da execução",
-   "explanation": "[C-ISS-PLACE] ISS MUST be due at the provider's establishment, the place where it carries on the activity of providing services, permanently or temporarily, as an economic or professional unit, whatever its name, or, without an establishment, at its domicile, except where the ISS law sets the place: of the customer's or intermediary's establishment, or of its domicile when it has none, for services from abroad; of the installation, for the assignment of scaffolding, stages, roofing and other temporary structures (list item 3.05); of the execution of the work, for civil construction (7.02), for the supervision of engineering, architecture and urban planning works (7.19) and for intramunicipal towing, cranes and lifting (14.14); of the demolition (7.04); of the buildings, roads, bridges, ports and similar works repaired or renovated (7.05); of the execution, for waste sweeping, collection, treatment, recycling and disposal (7.09), for the cleaning and upkeep of public ways, buildings, chimneys, pools, parks and gardens (7.10), for decoration, gardening and tree cutting (7.11), for effluent control and treatment (7.12), for … (continua na RFC)",
-   "sublabel": "ou do tomador",
-   "yOffset": 110
-  },
-  {
-   "id": "s4",
-   "lane": "iss",
-   "col": 3,
-   "type": "security",
-   "label": "Trabalho pessoal?",
-   "explanation": "[C-ISS-BASE-RATES ¶1] The ISS base MUST be the price of the service. It MUST exclude the value of the materials the provider supplies in civil construction (7.02) and in the repair and renovation of buildings, roads, bridges, ports and similar works (7.05), as the municipal law and the courts' reading define them, under [[RFC-0003:C-CONTESTED-RULES]]. Where the service is the personal work of the taxpayer itself, the ISS MUST be the fixed or variable amount the municipal law sets by the nature of the service or other factors, not by the pay for that work; and where a professional society provides the services the law lists, being those of physicians, nurses, obstetricians, orthoptists, speech therapists and prosthetists, veterinarians, accountants, auditors, bookkeepers and accounting technicians, industrial property agents, lawyers, engineers, architects, urban planners and agronomists, dentists, economists and psychologists, under the personal responsibility of its professionals, it MUST pay that amount for each qualified professional, partner or employee, who provides services in its name, while it meets the conditions the law and the courts set for that treatment.",
-   "sublabel": "ou sociedade profissional"
-  },
-  {
-   "id": "s4x",
-   "lane": "iss",
-   "col": 3,
-   "type": "database",
-   "label": "Valor fixo",
-   "explanation": "[C-ISS-BASE-RATES ¶1] The ISS base MUST be the price of the service. It MUST exclude the value of the materials the provider supplies in civil construction (7.02) and in the repair and renovation of buildings, roads, bridges, ports and similar works (7.05), as the municipal law and the courts' reading define them, under [[RFC-0003:C-CONTESTED-RULES]]. Where the service is the personal work of the taxpayer itself, the ISS MUST be the fixed or variable amount the municipal law sets by the nature of the service or other factors, not by the pay for that work; and where a professional society provides the services the law lists, being those of physicians, nurses, obstetricians, orthoptists, speech therapists and prosthetists, veterinarians, accountants, auditors, bookkeepers and accounting technicians, industrial property agents, lawyers, engineers, architects, urban planners and agronomists, dentists, economists and psychologists, under the personal responsibility of its professionals, it MUST pay that amount for each qualified professional, partner or employee, who provides services in its name, while it meets the conditions the law and the courts set for that treatment.",
-   "sublabel": "por profissional",
+   "sublabel": "não incidência",
    "yOffset": -110
   },
   {
-   "id": "s5",
-   "lane": "iss",
-   "col": 4,
-   "type": "backend",
-   "label": "Base e alíquota",
-   "explanation": "[C-ISS-BASE-RATES] The ISS base MUST be the price of the service. It MUST exclude the value of the materials the provider supplies in civil construction (7.02) and in the repair and renovation of buildings, roads, bridges, ports and similar works (7.05), as the municipal law and the courts' reading define them, under [[RFC-0003:C-CONTESTED-RULES]]. Where the service is the personal work of the taxpayer itself, the ISS MUST be the fixed or variable amount the municipal law sets by the nature of the service or other factors, not by the pay for that work; and where a professional society provides the services the law lists, being those of physicians, nurses, obstetricians, orthoptists, speech therapists and prosthetists, veterinarians, accountants, auditors, bookkeepers and accounting technicians, industrial property agents, lawyers, engineers, architects, urban planners and agronomists, dentists, economists and psychologists, under the personal responsibility of its professionals, it MUST pay that amount for each qualified professional, partner or employee, who provides services in its name, while it meets the conditions the law and … (continua na RFC)",
-   "sublabel": "preço; 2% a 5%"
+   "id": "c_inc",
+   "lane": "is",
+   "col": 1,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-ISS-INCIDENCE ¶2] ISS MUST NOT be charged on: the export of services abroad, which MUST NOT include services developed in Brazil whose result occurs here, even when a resident abroad pays for them; services under an employment relationship, by casual workers, by directors and members of advisory or fiscal boards of companies and foundations, and by managing partners and managing delegates; and the value intermediated in the securities market, bank deposits, and the principal, interest and late charges of credit operations by financial institutions.",
+   "sublabel": "Fluxo do regime regular",
+   "yOffset": -220,
+   "drilldowns": [
+    {
+     "href": "regular.html",
+     "label": "Fluxo do regime regular"
+    }
+   ]
   },
   {
-   "id": "s6",
-   "lane": "iss",
-   "col": 5,
+   "id": "loc",
+   "lane": "is",
+   "col": 2,
+   "type": "backend",
+   "label": "Local do ISS",
+   "explanation": "[C-ISS-PLACE ¶1-2] ISS MUST be due at the provider's establishment, the place where it carries on the activity of providing services, permanently or temporarily, as an economic or professional unit, whatever its name, or, without an establishment, at its domicile, except where the ISS law sets the place: of the customer's or intermediary's establishment, or of its domicile when it has none, for services from abroad; of the installation, for the assignment of scaffolding, stages, roofing and other temporary structures (list item 3.05); of the execution of the work, for civil construction (7.02), for the supervision of engineering, architecture and urban planning works (7.19) and for intramunicipal towing, cranes and lifting (14.14); of the demolition (7.04); of the buildings, roads, bridges, ports and similar works repaired or renovated (7.05); of the execution, for waste sweeping, collection, treatment, recycling and disposal (7.09), for the cleaning and upkeep of public ways, buildings, chimneys, pools, parks and gardens (7.10), for decoration, gardening and tree cutting (7.11), for effluent control and treatment (7.12), for … (continua na RFC; cláusulas: C-ISS-PLACE ¶1-2)",
+   "sublabel": "município devedor",
+   "drilldowns": [
+    {
+     "href": "iss-local.html",
+     "label": "Fluxo do local do ISS"
+    }
+   ]
+  },
+  {
+   "id": "q_ret",
+   "lane": "is",
+   "col": 3,
    "type": "security",
    "label": "Tomador retém?",
-   "explanation": "[C-ISS-TAXPAYERS-WITHHOLDING] The ISS taxpayer MUST be the service provider. The customer or intermediary MUST withhold and pay the ISS in full, with fines and additions, whether or not it actually retained it: for services from abroad or begun abroad; when it is a legal entity, even immune or exempt, for the services of assignment of temporary structures (3.05), civil construction (7.02), demolition (7.04), repair and renovation works (7.05), waste (7.09), cleaning and upkeep (7.10), effluent control (7.12), forestry (7.16), shoring (7.17), works supervision (7.19), surveillance and security (11.02), labour supply (17.05) and event planning (17.10), except the remote monitoring and tracking of vehicles, cargo, people and animals; when it is a legal entity, even immune or exempt, and the provider's municipality breaches the minimum rate; and, for card transactions, the card schemes and acquirers for the ISS of the issuers only where the law providing it remains in force after the courts' decisions, under [[RFC-0003:C-CONTESTED-RULES]]. The municipal law MAY make other third persons linked to the taxable event liable for the ISS, … (continua na RFC)",
-   "sublabel": "lista e PJ, exterior"
+   "explanation": "[C-ISS-TAXPAYERS-WITHHOLDING ¶1] The ISS taxpayer MUST be the service provider. The customer or intermediary MUST withhold and pay the ISS in full, with fines and additions, whether or not it actually retained it: for services from abroad or begun abroad; when it is a legal entity, even immune or exempt, for the services of assignment of temporary structures (3.05), civil construction (7.02), demolition (7.04), repair and renovation works (7.05), waste (7.09), cleaning and upkeep (7.10), effluent control (7.12), forestry (7.16), shoring (7.17), works supervision (7.19), surveillance and security (11.02), labour supply (17.05) and event planning (17.10), except the remote monitoring and tracking of vehicles, cargo, people and animals; when it is a legal entity, even immune or exempt, and the provider's municipality breaches the minimum rate; and, for card transactions, the card schemes and acquirers for the ISS of the issuers only where the law providing it remains in force after the courts' decisions, under [[RFC-0003:C-CONTESTED-RULES]]. The municipal law MAY make other third persons linked to the taxable event liable … (continua na RFC; cláusulas: C-ISS-TAXPAYERS-WITHHOLDING ¶1)",
+   "sublabel": "exterior, itens da lista…"
   },
   {
-   "id": "s6x",
-   "lane": "iss",
-   "col": 5,
-   "type": "database",
-   "label": "Retido pelo tomador",
-   "explanation": "[C-ISS-TAXPAYERS-WITHHOLDING] The ISS taxpayer MUST be the service provider. The customer or intermediary MUST withhold and pay the ISS in full, with fines and additions, whether or not it actually retained it: for services from abroad or begun abroad; when it is a legal entity, even immune or exempt, for the services of assignment of temporary structures (3.05), civil construction (7.02), demolition (7.04), repair and renovation works (7.05), waste (7.09), cleaning and upkeep (7.10), effluent control (7.12), forestry (7.16), shoring (7.17), works supervision (7.19), surveillance and security (11.02), labour supply (17.05) and event planning (17.10), except the remote monitoring and tracking of vehicles, cargo, people and animals; when it is a legal entity, even immune or exempt, and the provider's municipality breaches the minimum rate; and, for card transactions, the card schemes and acquirers for the ISS of the issuers only where the law providing it remains in force after the courts' decisions, under [[RFC-0003:C-CONTESTED-RULES]]. The municipal law MAY make other third persons linked to the taxable event liable for the ISS, … (continua na RFC)",
-   "sublabel": "deduz do devido",
+   "id": "ret",
+   "lane": "is",
+   "col": 3,
+   "type": "backend",
+   "label": "Tomador retém e paga",
+   "explanation": "[C-ISS-TAXPAYERS-WITHHOLDING ¶1] The ISS taxpayer MUST be the service provider. The customer or intermediary MUST withhold and pay the ISS in full, with fines and additions, whether or not it actually retained it: for services from abroad or begun abroad; when it is a legal entity, even immune or exempt, for the services of assignment of temporary structures (3.05), civil construction (7.02), demolition (7.04), repair and renovation works (7.05), waste (7.09), cleaning and upkeep (7.10), effluent control (7.12), forestry (7.16), shoring (7.17), works supervision (7.19), surveillance and security (11.02), labour supply (17.05) and event planning (17.10), except the remote monitoring and tracking of vehicles, cargo, people and animals; when it is a legal entity, even immune or exempt, and the provider's municipality breaches the minimum rate; and, for card transactions, the card schemes and acquirers for the ISS of the issuers only where the law providing it remains in force after the courts' decisions, under [[RFC-0003:C-CONTESTED-RULES]]. The municipal law MAY make other third persons linked to the taxable event liable … (continua na RFC; cláusulas: C-ISS-TAXPAYERS-WITHHOLDING ¶1)",
+   "sublabel": "mesmo local e alíquota",
+   "yOffset": -110
+  },
+  {
+   "id": "q_pes",
+   "lane": "is",
+   "col": 4,
+   "type": "security",
+   "label": "Trabalho pessoal?",
+   "explanation": "[C-ISS-BASE-RATES ¶1] The ISS base MUST be the price of the service. It MUST exclude the value of the materials the provider supplies in civil construction (7.02) and in the repair and renovation of buildings, roads, bridges, ports and similar works (7.05), as the municipal law and the courts' reading define them, under [[RFC-0003:C-CONTESTED-RULES]]. Where the service is the personal work of the taxpayer itself, the ISS MUST be the fixed or variable amount the municipal law sets by the nature of the service or other factors, not by the pay for that work; and where a professional society provides the services the law lists, being those of physicians, nurses, obstetricians, orthoptists, speech therapists and prosthetists, veterinarians, accountants, auditors, bookkeepers and accounting technicians, industrial property agents, lawyers, engineers, architects, urban planners and agronomists, dentists, economists and psychologists, under the personal responsibility of its professionals, it MUST pay that amount for each qualified professional, partner or employee, who provides services in its name, while it meets the conditions the law and the courts set for that treatment.",
+   "sublabel": "ou sociedade de profissionais"
+  },
+  {
+   "id": "fixo",
+   "lane": "is",
+   "col": 4,
+   "type": "backend",
+   "label": "Valor fixo",
+   "explanation": "[C-ISS-BASE-RATES ¶1] The ISS base MUST be the price of the service. It MUST exclude the value of the materials the provider supplies in civil construction (7.02) and in the repair and renovation of buildings, roads, bridges, ports and similar works (7.05), as the municipal law and the courts' reading define them, under [[RFC-0003:C-CONTESTED-RULES]]. Where the service is the personal work of the taxpayer itself, the ISS MUST be the fixed or variable amount the municipal law sets by the nature of the service or other factors, not by the pay for that work; and where a professional society provides the services the law lists, being those of physicians, nurses, obstetricians, orthoptists, speech therapists and prosthetists, veterinarians, accountants, auditors, bookkeepers and accounting technicians, industrial property agents, lawyers, engineers, architects, urban planners and agronomists, dentists, economists and psychologists, under the personal responsibility of its professionals, it MUST pay that amount for each qualified professional, partner or employee, who provides services in its name, while it meets the conditions the law and the courts set for that treatment.",
+   "sublabel": "por profissional",
    "yOffset": 110
   },
   {
-   "id": "s6n",
-   "lane": "iss",
+   "id": "preco",
+   "lane": "is",
    "col": 5,
-   "type": "database",
-   "label": "Apuração no município",
-   "explanation": "[C-ISS-SETTLEMENT] ISS MUST be settled for each municipality entitled to it, for the period and by the deadline that municipality's law sets, through the national NFS-e environment where the municipality uses it. The ISS withheld by customers MUST be shown on the documents and MUST be deducted from the ISS the provider owes to the same municipality. The result MUST identify ISS paid under a municipal law void for breaching the minimum rate, which the provider can claim back from the municipality that granted the lower burden.",
-   "sublabel": "NFS-e nacional",
+   "type": "backend",
+   "label": "Base: preço do serviço",
+   "explanation": "[C-ISS-BASE-RATES ¶1] The ISS base MUST be the price of the service. It MUST exclude the value of the materials the provider supplies in civil construction (7.02) and in the repair and renovation of buildings, roads, bridges, ports and similar works (7.05), as the municipal law and the courts' reading define them, under [[RFC-0003:C-CONTESTED-RULES]]. Where the service is the personal work of the taxpayer itself, the ISS MUST be the fixed or variable amount the municipal law sets by the nature of the service or other factors, not by the pay for that work; and where a professional society provides the services the law lists, being those of physicians, nurses, obstetricians, orthoptists, speech therapists and prosthetists, veterinarians, accountants, auditors, bookkeepers and accounting technicians, industrial property agents, lawyers, engineers, architects, urban planners and agronomists, dentists, economists and psychologists, under the personal responsibility of its professionals, it MUST pay that amount for each qualified professional, partner or employee, who provides services in its name, while it meets the conditions the law and the courts set for that treatment.",
+   "sublabel": "sem materiais de 7.02 e 7.05"
+  },
+  {
+   "id": "aliq",
+   "lane": "is",
+   "col": 5,
+   "type": "backend",
+   "label": "Alíquota do município",
+   "explanation": "[C-ISS-BASE-RATES ¶2] The ISS rates MUST be the ones each municipality's law sets for each list item, as effective-dated data, never above the maximum rate the law sets. The burden MUST NOT fall below the minimum rate the law sets through any exemption, incentive, base reduction, presumed credit or other benefit, except for civil construction (7.02), the repair and renovation works (7.05) and municipal public passenger transport (16.01). For taxable events from 2029-01-01 to 2032-12-31, every ISS rate MUST be the rate in the municipal law in force on 2028-12-31 reduced by the percentage the law sets for each year, and the percentages and other parameters of each benefit or incentive MUST be reduced in the same proportion, unless the rate reduction already reduces the benefit proportionally. ISS MUST NOT be charged on taxable events from 2033-01-01.",
+   "sublabel": "de 2% a 5%, reduzida 2029–2032",
+   "yOffset": 110
+  },
+  {
+   "id": "apu",
+   "lane": "is",
+   "col": 5,
+   "type": "backend",
+   "label": "Apuração por município",
+   "explanation": "[C-ISS-SETTLEMENT ¶1] ISS MUST be settled for each municipality entitled to it, for the period and by the deadline that municipality's law sets, through the national NFS-e environment where the municipality uses it. The ISS withheld by customers MUST be shown on the documents and MUST be deducted from the ISS the provider owes to the same municipality. The result MUST identify ISS paid under a municipal law void for breaching the minimum rate, which the provider can claim back from the municipality that granted the lower burden.",
+   "sublabel": "retido deduzido do devido",
    "yOffset": 220
+  },
+  {
+   "id": "cont",
+   "lane": "is",
+   "col": 5,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-ISS-SETTLEMENT ¶1] ISS MUST be settled for each municipality entitled to it, for the period and by the deadline that municipality's law sets, through the national NFS-e environment where the municipality uses it. The ISS withheld by customers MUST be shown on the documents and MUST be deducted from the ISS the provider owes to the same municipality. The result MUST identify ISS paid under a municipal law void for breaching the minimum rate, which the provider can claim back from the municipality that granted the lower burden.",
+   "sublabel": "Fluxo do regime regular",
+   "yOffset": 330,
+   "drilldowns": [
+    {
+     "href": "regular.html",
+     "label": "Fluxo do regime regular"
+    }
+   ]
   }
  ],
  "edges": [
   {
    "id": "e0",
    "from": "s0",
-   "to": "d1",
+   "to": "q_inc",
    "role": "main"
   },
   {
    "id": "e1",
-   "from": "d1",
-   "to": "d1x",
-   "label": "não",
-   "role": "branch",
-   "variant": "dashed"
-  },
-  {
-   "id": "e2",
-   "from": "d1",
-   "to": "s2",
+   "from": "q_inc",
+   "to": "loc",
    "label": "sim",
    "role": "main"
   },
   {
+   "id": "e2",
+   "from": "loc",
+   "to": "q_ret",
+   "role": "main"
+  },
+  {
    "id": "e3",
-   "from": "s2",
-   "to": "s2x",
-   "label": "sim",
-   "role": "branch",
-   "variant": "dashed"
+   "from": "q_ret",
+   "to": "q_pes",
+   "label": "não",
+   "role": "main"
   },
   {
    "id": "e4",
-   "from": "s2",
-   "to": "s3",
+   "from": "q_pes",
+   "to": "preco",
    "label": "não",
    "role": "main"
   },
   {
    "id": "e5",
-   "from": "s3",
-   "to": "s3x",
-   "label": "sim",
+   "from": "q_inc",
+   "to": "r_inc",
+   "label": "não",
    "role": "branch",
    "variant": "dashed"
   },
   {
    "id": "e6",
-   "from": "s3x",
-   "to": "s4",
-   "role": "main",
-   "toSide": "bottom"
+   "from": "r_inc",
+   "to": "c_inc",
+   "role": "main"
   },
   {
    "id": "e7",
-   "from": "s3",
-   "to": "s4",
-   "label": "não",
-   "role": "main"
+   "from": "q_ret",
+   "to": "ret",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
   },
   {
    "id": "e8",
-   "from": "s4",
-   "to": "s4x",
-   "label": "sim",
-   "role": "branch",
-   "variant": "dashed"
+   "from": "ret",
+   "to": "q_pes",
+   "role": "main",
+   "toSide": "top"
   },
   {
    "id": "e9",
-   "from": "s4",
-   "to": "s5",
-   "label": "não",
-   "role": "main"
-  },
-  {
-   "id": "e10",
-   "from": "s5",
-   "to": "s6",
-   "role": "main"
-  },
-  {
-   "id": "e11",
-   "from": "s6",
-   "to": "s6x",
+   "from": "q_pes",
+   "to": "fixo",
    "label": "sim",
    "role": "branch",
    "variant": "dashed"
   },
   {
+   "id": "e10",
+   "from": "fixo",
+   "to": "apu",
+   "role": "main",
+   "fromSide": "bottom",
+   "toSide": "left"
+  },
+  {
+   "id": "e11",
+   "from": "preco",
+   "to": "aliq",
+   "role": "main"
+  },
+  {
    "id": "e12",
-   "from": "s6",
-   "to": "s6n",
-   "label": "não",
-   "role": "branch",
-   "variant": "dashed"
+   "from": "aliq",
+   "to": "apu",
+   "role": "main"
+  },
+  {
+   "id": "e13",
+   "from": "apu",
+   "to": "cont",
+   "role": "main"
   }
  ]
 }
