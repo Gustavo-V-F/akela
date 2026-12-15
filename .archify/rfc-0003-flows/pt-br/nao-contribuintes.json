@@ -1,0 +1,482 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · Fluxo dos não contribuintes de CBS e IBS",
+  "locale": "pt-BR",
+  "quality_profile": "showcase",
+  "output": ".archify/rfc-0003-flows/pt-br/nao-contribuintes.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "nc",
+   "label": "Quem a lei exclui de contribuinte"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "q_opt",
+  "q_cond",
+  "q_cons",
+  "q_scp",
+  "q_rp"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "nc",
+   "col": 0,
+   "type": "frontend",
+   "label": "Início",
+   "explanation": "[C-CBS-IBS-TAXPAYERS ¶2] The following MUST NOT be taxpayers unless they opt for the regular regime where the law allows: building condominiums; consortia of companies (Lei 6.404/1976, art. 278); silent partnerships (sociedade em conta de participação); the nanoentrepreneur, an individual who has not joined MEI and whose gross revenue is below the share of the MEI revenue limit the law sets, counting as revenue, for individuals who drive passengers or deliver goods, even through a digital platform, the share of the gross monthly amount received the law sets; the investment funds the law excludes (LC 214/2025, art. 26, §§5-A to 8-A); the rural producer and the autonomous cargo carrier under their own rules; nonprofit self-managed health plans and closed supplementary pension entities, while they meet the requirements of the Código Tributário Nacional, art. 14; and endowment funds (Lei 13.800/2019).",
+   "sublabel": "não contribuinte da lista",
+   "drilldowns": [
+    {
+     "href": "sujeito.html",
+     "label": "Fluxo do sujeito passivo"
+    }
+   ]
+  },
+  {
+   "id": "q_opt",
+   "lane": "nc",
+   "col": 1,
+   "type": "security",
+   "label": "Optou pelo regular?",
+   "explanation": "[C-CBS-IBS-TAXPAYERS ¶2] The following MUST NOT be taxpayers unless they opt for the regular regime where the law allows: building condominiums; consortia of companies (Lei 6.404/1976, art. 278); silent partnerships (sociedade em conta de participação); the nanoentrepreneur, an individual who has not joined MEI and whose gross revenue is below the share of the MEI revenue limit the law sets, counting as revenue, for individuals who drive passengers or deliver goods, even through a digital platform, the share of the gross monthly amount received the law sets; the investment funds the law excludes (LC 214/2025, art. 26, §§5-A to 8-A); the rural producer and the autonomous cargo carrier under their own rules; nonprofit self-managed health plans and closed supplementary pension entities, while they meet the requirements of the Código Tributário Nacional, art. 14; and endowment funds (Lei 13.800/2019).",
+   "sublabel": "onde a lei permite"
+  },
+  {
+   "id": "q_c1",
+   "lane": "nc",
+   "col": 1,
+   "type": "security",
+   "label": "Condomínio?",
+   "explanation": "[C-CBS-IBS-TAXPAYERS ¶3] A building condominium that opts for the regular regime MUST be taxed on all fees and other amounts it charges its co-owners and third parties. One that does not opt MUST, when the fees and other amounts it charges its co-owners are below the share of its total revenue the law sets, be taxed on the operations it carries out as a supplier, and take credit in the proportion of the revenue from those operations to its total revenue. When a consortium does not opt, its members MUST pay the CBS and IBS of its operations in proportion to their shares. When a silent partnership does not opt, the ostensible partner MUST pay the CBS and IBS of all of the partnership's operations, without excluding amounts due to the other partners.",
+   "sublabel": "edilício",
+   "yOffset": -110
+  },
+  {
+   "id": "r_c1",
+   "lane": "nc",
+   "col": 1,
+   "type": "database",
+   "label": "Todas as taxas",
+   "explanation": "[C-CBS-IBS-TAXPAYERS ¶3] A building condominium that opts for the regular regime MUST be taxed on all fees and other amounts it charges its co-owners and third parties. One that does not opt MUST, when the fees and other amounts it charges its co-owners are below the share of its total revenue the law sets, be taxed on the operations it carries out as a supplier, and take credit in the proportion of the revenue from those operations to its total revenue. When a consortium does not opt, its members MUST pay the CBS and IBS of its operations in proportion to their shares. When a silent partnership does not opt, the ostensible partner MUST pay the CBS and IBS of all of the partnership's operations, without excluding amounts due to the other partners.",
+   "sublabel": "e demais valores cobrados",
+   "yOffset": -220
+  },
+  {
+   "id": "c_c1",
+   "lane": "nc",
+   "col": 1,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-CBS-IBS-TAXPAYERS ¶3] A building condominium that opts for the regular regime MUST be taxed on all fees and other amounts it charges its co-owners and third parties. One that does not opt MUST, when the fees and other amounts it charges its co-owners are below the share of its total revenue the law sets, be taxed on the operations it carries out as a supplier, and take credit in the proportion of the revenue from those operations to its total revenue. When a consortium does not opt, its members MUST pay the CBS and IBS of its operations in proportion to their shares. When a silent partnership does not opt, the ostensible partner MUST pay the CBS and IBS of all of the partnership's operations, without excluding amounts due to the other partners.",
+   "sublabel": "Fluxo do sujeito passivo",
+   "yOffset": -330,
+   "drilldowns": [
+    {
+     "href": "sujeito.html",
+     "label": "Fluxo do sujeito passivo"
+    }
+   ]
+  },
+  {
+   "id": "r_reg",
+   "lane": "nc",
+   "col": 2,
+   "type": "database",
+   "label": "Contribuinte regular",
+   "explanation": "[C-CBS-IBS-TAXPAYERS ¶2] The following MUST NOT be taxpayers unless they opt for the regular regime where the law allows: building condominiums; consortia of companies (Lei 6.404/1976, art. 278); silent partnerships (sociedade em conta de participação); the nanoentrepreneur, an individual who has not joined MEI and whose gross revenue is below the share of the MEI revenue limit the law sets, counting as revenue, for individuals who drive passengers or deliver goods, even through a digital platform, the share of the gross monthly amount received the law sets; the investment funds the law excludes (LC 214/2025, art. 26, §§5-A to 8-A); the rural producer and the autonomous cargo carrier under their own rules; nonprofit self-managed health plans and closed supplementary pension entities, while they meet the requirements of the Código Tributário Nacional, art. 14; and endowment funds (Lei 13.800/2019).",
+   "sublabel": "pela opção",
+   "yOffset": -110
+  },
+  {
+   "id": "c_reg",
+   "lane": "nc",
+   "col": 2,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-CBS-IBS-TAXPAYERS ¶2] The following MUST NOT be taxpayers unless they opt for the regular regime where the law allows: building condominiums; consortia of companies (Lei 6.404/1976, art. 278); silent partnerships (sociedade em conta de participação); the nanoentrepreneur, an individual who has not joined MEI and whose gross revenue is below the share of the MEI revenue limit the law sets, counting as revenue, for individuals who drive passengers or deliver goods, even through a digital platform, the share of the gross monthly amount received the law sets; the investment funds the law excludes (LC 214/2025, art. 26, §§5-A to 8-A); the rural producer and the autonomous cargo carrier under their own rules; nonprofit self-managed health plans and closed supplementary pension entities, while they meet the requirements of the Código Tributário Nacional, art. 14; and endowment funds (Lei 13.800/2019).",
+   "sublabel": "Fluxo do sujeito passivo",
+   "yOffset": -220,
+   "drilldowns": [
+    {
+     "href": "sujeito.html",
+     "label": "Fluxo do sujeito passivo"
+    }
+   ]
+  },
+  {
+   "id": "q_cond",
+   "lane": "nc",
+   "col": 2,
+   "type": "security",
+   "label": "Condomínio?",
+   "explanation": "[C-CBS-IBS-TAXPAYERS ¶3] A building condominium that opts for the regular regime MUST be taxed on all fees and other amounts it charges its co-owners and third parties. One that does not opt MUST, when the fees and other amounts it charges its co-owners are below the share of its total revenue the law sets, be taxed on the operations it carries out as a supplier, and take credit in the proportion of the revenue from those operations to its total revenue. When a consortium does not opt, its members MUST pay the CBS and IBS of its operations in proportion to their shares. When a silent partnership does not opt, the ostensible partner MUST pay the CBS and IBS of all of the partnership's operations, without excluding amounts due to the other partners.",
+   "sublabel": "sem opção"
+  },
+  {
+   "id": "q_lim",
+   "lane": "nc",
+   "col": 2,
+   "type": "security",
+   "label": "Taxas abaixo do limite?",
+   "explanation": "[C-CBS-IBS-TAXPAYERS ¶3] A building condominium that opts for the regular regime MUST be taxed on all fees and other amounts it charges its co-owners and third parties. One that does not opt MUST, when the fees and other amounts it charges its co-owners are below the share of its total revenue the law sets, be taxed on the operations it carries out as a supplier, and take credit in the proportion of the revenue from those operations to its total revenue. When a consortium does not opt, its members MUST pay the CBS and IBS of its operations in proportion to their shares. When a silent partnership does not opt, the ostensible partner MUST pay the CBS and IBS of all of the partnership's operations, without excluding amounts due to the other partners.",
+   "sublabel": "parcela da receita total",
+   "yOffset": 110
+  },
+  {
+   "id": "r_lim",
+   "lane": "nc",
+   "col": 2,
+   "type": "database",
+   "label": "Operações de fornecedor",
+   "explanation": "[C-CBS-IBS-TAXPAYERS ¶3] A building condominium that opts for the regular regime MUST be taxed on all fees and other amounts it charges its co-owners and third parties. One that does not opt MUST, when the fees and other amounts it charges its co-owners are below the share of its total revenue the law sets, be taxed on the operations it carries out as a supplier, and take credit in the proportion of the revenue from those operations to its total revenue. When a consortium does not opt, its members MUST pay the CBS and IBS of its operations in proportion to their shares. When a silent partnership does not opt, the ostensible partner MUST pay the CBS and IBS of all of the partnership's operations, without excluding amounts due to the other partners.",
+   "sublabel": "crédito proporcional",
+   "yOffset": 220
+  },
+  {
+   "id": "c_lim",
+   "lane": "nc",
+   "col": 2,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-CBS-IBS-TAXPAYERS ¶3] A building condominium that opts for the regular regime MUST be taxed on all fees and other amounts it charges its co-owners and third parties. One that does not opt MUST, when the fees and other amounts it charges its co-owners are below the share of its total revenue the law sets, be taxed on the operations it carries out as a supplier, and take credit in the proportion of the revenue from those operations to its total revenue. When a consortium does not opt, its members MUST pay the CBS and IBS of its operations in proportion to their shares. When a silent partnership does not opt, the ostensible partner MUST pay the CBS and IBS of all of the partnership's operations, without excluding amounts due to the other partners.",
+   "sublabel": "Fluxo do sujeito passivo",
+   "yOffset": 330,
+   "drilldowns": [
+    {
+     "href": "sujeito.html",
+     "label": "Fluxo do sujeito passivo"
+    }
+   ]
+  },
+  {
+   "id": "r_sc",
+   "lane": "nc",
+   "col": 3,
+   "type": "database",
+   "label": "Sem CBS e IBS",
+   "explanation": "[C-CBS-IBS-TAXPAYERS ¶3] A building condominium that opts for the regular regime MUST be taxed on all fees and other amounts it charges its co-owners and third parties. One that does not opt MUST, when the fees and other amounts it charges its co-owners are below the share of its total revenue the law sets, be taxed on the operations it carries out as a supplier, and take credit in the proportion of the revenue from those operations to its total revenue. When a consortium does not opt, its members MUST pay the CBS and IBS of its operations in proportion to their shares. When a silent partnership does not opt, the ostensible partner MUST pay the CBS and IBS of all of the partnership's operations, without excluding amounts due to the other partners.",
+   "sublabel": "taxas do condomínio",
+   "yOffset": 110
+  },
+  {
+   "id": "c_sc",
+   "lane": "nc",
+   "col": 3,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-CBS-IBS-TAXPAYERS ¶3] A building condominium that opts for the regular regime MUST be taxed on all fees and other amounts it charges its co-owners and third parties. One that does not opt MUST, when the fees and other amounts it charges its co-owners are below the share of its total revenue the law sets, be taxed on the operations it carries out as a supplier, and take credit in the proportion of the revenue from those operations to its total revenue. When a consortium does not opt, its members MUST pay the CBS and IBS of its operations in proportion to their shares. When a silent partnership does not opt, the ostensible partner MUST pay the CBS and IBS of all of the partnership's operations, without excluding amounts due to the other partners.",
+   "sublabel": "Fluxo do regime regular",
+   "yOffset": 220,
+   "drilldowns": [
+    {
+     "href": "regular.html",
+     "label": "Fluxo do regime regular"
+    }
+   ]
+  },
+  {
+   "id": "q_cons",
+   "lane": "nc",
+   "col": 3,
+   "type": "security",
+   "label": "Consórcio?",
+   "explanation": "[C-CBS-IBS-TAXPAYERS ¶3] A building condominium that opts for the regular regime MUST be taxed on all fees and other amounts it charges its co-owners and third parties. One that does not opt MUST, when the fees and other amounts it charges its co-owners are below the share of its total revenue the law sets, be taxed on the operations it carries out as a supplier, and take credit in the proportion of the revenue from those operations to its total revenue. When a consortium does not opt, its members MUST pay the CBS and IBS of its operations in proportion to their shares. When a silent partnership does not opt, the ostensible partner MUST pay the CBS and IBS of all of the partnership's operations, without excluding amounts due to the other partners.",
+   "sublabel": "de empresas"
+  },
+  {
+   "id": "r_cons",
+   "lane": "nc",
+   "col": 3,
+   "type": "database",
+   "label": "Consorciados pagam",
+   "explanation": "[C-CBS-IBS-TAXPAYERS ¶3] A building condominium that opts for the regular regime MUST be taxed on all fees and other amounts it charges its co-owners and third parties. One that does not opt MUST, when the fees and other amounts it charges its co-owners are below the share of its total revenue the law sets, be taxed on the operations it carries out as a supplier, and take credit in the proportion of the revenue from those operations to its total revenue. When a consortium does not opt, its members MUST pay the CBS and IBS of its operations in proportion to their shares. When a silent partnership does not opt, the ostensible partner MUST pay the CBS and IBS of all of the partnership's operations, without excluding amounts due to the other partners.",
+   "sublabel": "pela participação",
+   "yOffset": -110
+  },
+  {
+   "id": "c_cons",
+   "lane": "nc",
+   "col": 3,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-CBS-IBS-TAXPAYERS ¶3] A building condominium that opts for the regular regime MUST be taxed on all fees and other amounts it charges its co-owners and third parties. One that does not opt MUST, when the fees and other amounts it charges its co-owners are below the share of its total revenue the law sets, be taxed on the operations it carries out as a supplier, and take credit in the proportion of the revenue from those operations to its total revenue. When a consortium does not opt, its members MUST pay the CBS and IBS of its operations in proportion to their shares. When a silent partnership does not opt, the ostensible partner MUST pay the CBS and IBS of all of the partnership's operations, without excluding amounts due to the other partners.",
+   "sublabel": "Fluxo do regime regular",
+   "yOffset": -220,
+   "drilldowns": [
+    {
+     "href": "regular.html",
+     "label": "Fluxo do regime regular"
+    }
+   ]
+  },
+  {
+   "id": "q_scp",
+   "lane": "nc",
+   "col": 4,
+   "type": "security",
+   "label": "Conta de participação?",
+   "explanation": "[C-CBS-IBS-TAXPAYERS ¶3] A building condominium that opts for the regular regime MUST be taxed on all fees and other amounts it charges its co-owners and third parties. One that does not opt MUST, when the fees and other amounts it charges its co-owners are below the share of its total revenue the law sets, be taxed on the operations it carries out as a supplier, and take credit in the proportion of the revenue from those operations to its total revenue. When a consortium does not opt, its members MUST pay the CBS and IBS of its operations in proportion to their shares. When a silent partnership does not opt, the ostensible partner MUST pay the CBS and IBS of all of the partnership's operations, without excluding amounts due to the other partners.",
+   "sublabel": "SCP"
+  },
+  {
+   "id": "r_scp",
+   "lane": "nc",
+   "col": 4,
+   "type": "database",
+   "label": "Sócio ostensivo paga",
+   "explanation": "[C-CBS-IBS-TAXPAYERS ¶3] A building condominium that opts for the regular regime MUST be taxed on all fees and other amounts it charges its co-owners and third parties. One that does not opt MUST, when the fees and other amounts it charges its co-owners are below the share of its total revenue the law sets, be taxed on the operations it carries out as a supplier, and take credit in the proportion of the revenue from those operations to its total revenue. When a consortium does not opt, its members MUST pay the CBS and IBS of its operations in proportion to their shares. When a silent partnership does not opt, the ostensible partner MUST pay the CBS and IBS of all of the partnership's operations, without excluding amounts due to the other partners.",
+   "sublabel": "todas as operações",
+   "yOffset": 110
+  },
+  {
+   "id": "c_scp",
+   "lane": "nc",
+   "col": 4,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-CBS-IBS-TAXPAYERS ¶3] A building condominium that opts for the regular regime MUST be taxed on all fees and other amounts it charges its co-owners and third parties. One that does not opt MUST, when the fees and other amounts it charges its co-owners are below the share of its total revenue the law sets, be taxed on the operations it carries out as a supplier, and take credit in the proportion of the revenue from those operations to its total revenue. When a consortium does not opt, its members MUST pay the CBS and IBS of its operations in proportion to their shares. When a silent partnership does not opt, the ostensible partner MUST pay the CBS and IBS of all of the partnership's operations, without excluding amounts due to the other partners.",
+   "sublabel": "Fluxo do sujeito passivo",
+   "yOffset": 220,
+   "drilldowns": [
+    {
+     "href": "sujeito.html",
+     "label": "Fluxo do sujeito passivo"
+    }
+   ]
+  },
+  {
+   "id": "q_rp",
+   "lane": "nc",
+   "col": 5,
+   "type": "security",
+   "label": "Produtor rural ou TAC?",
+   "explanation": "[C-CBS-IBS-TAXPAYERS ¶2] The following MUST NOT be taxpayers unless they opt for the regular regime where the law allows: building condominiums; consortia of companies (Lei 6.404/1976, art. 278); silent partnerships (sociedade em conta de participação); the nanoentrepreneur, an individual who has not joined MEI and whose gross revenue is below the share of the MEI revenue limit the law sets, counting as revenue, for individuals who drive passengers or deliver goods, even through a digital platform, the share of the gross monthly amount received the law sets; the investment funds the law excludes (LC 214/2025, art. 26, §§5-A to 8-A); the rural producer and the autonomous cargo carrier under their own rules; nonprofit self-managed health plans and closed supplementary pension entities, while they meet the requirements of the Código Tributário Nacional, art. 14; and endowment funds (Lei 13.800/2019). [C-RURAL-PRODUCER ¶1] A rural producer, individual or company, whose revenue in the calendar year is below the threshold the law sets, and an integrated rural producer (one bound to an … (continua na RFC; cláusulas: C-CBS-IBS-TAXPAYERS ¶2, C-RURAL-PRODUCER ¶1, C-AUTONOMOUS-CARRIER ¶1)",
+   "sublabel": "regras próprias"
+  },
+  {
+   "id": "r_rp",
+   "lane": "nc",
+   "col": 5,
+   "type": "database",
+   "label": "Regras próprias",
+   "explanation": "[C-RURAL-PRODUCER ¶1] A rural producer, individual or company, whose revenue in the calendar year is below the threshold the law sets, and an integrated rural producer (one bound to an integrator by a vertical integration contract), MUST NOT be CBS and IBS taxpayers. The revenue for this threshold MUST be the total sales of its rural activities in the year, excluding revenue from integration contracts, from the sale of goods used in production and from the sale of bare land; advances received under contracts for the future delivery of rural products MUST count in the month of actual delivery, and adjustment surcharges, interest and fines in the month received. An integrated producer MUST be a non-taxpayer for the supplies under its integration contract, even when it also makes other supplies as a non-taxpayer rural producer or other operations as a taxpayer. A rural producer or integrated producer company under Simples Nacional MUST be a non-taxpayer only when it opted to pay CBS and IBS outside Simples Nacional under [[RFC-0003:C-SIMPLES-OUTSIDE]] and its revenue, or for an integrated producer its … (continua na RFC; cláusulas: C-RURAL-PRODUCER ¶1, C-AUTONOMOUS-CARRIER ¶1)",
+   "sublabel": "produtor rural ou autônomo",
+   "yOffset": -110
+  },
+  {
+   "id": "c_rp",
+   "lane": "nc",
+   "col": 5,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-CBS-IBS-TAXPAYERS ¶2] The following MUST NOT be taxpayers unless they opt for the regular regime where the law allows: building condominiums; consortia of companies (Lei 6.404/1976, art. 278); silent partnerships (sociedade em conta de participação); the nanoentrepreneur, an individual who has not joined MEI and whose gross revenue is below the share of the MEI revenue limit the law sets, counting as revenue, for individuals who drive passengers or deliver goods, even through a digital platform, the share of the gross monthly amount received the law sets; the investment funds the law excludes (LC 214/2025, art. 26, §§5-A to 8-A); the rural producer and the autonomous cargo carrier under their own rules; nonprofit self-managed health plans and closed supplementary pension entities, while they meet the requirements of the Código Tributário Nacional, art. 14; and endowment funds (Lei 13.800/2019).",
+   "sublabel": "Fluxo do regime regular",
+   "yOffset": -220,
+   "drilldowns": [
+    {
+     "href": "regular.html",
+     "label": "Fluxo do regime regular"
+    }
+   ]
+  },
+  {
+   "id": "r_out",
+   "lane": "nc",
+   "col": 5,
+   "type": "database",
+   "label": "Sem CBS e IBS",
+   "explanation": "[C-CBS-IBS-TAXPAYERS ¶2] The following MUST NOT be taxpayers unless they opt for the regular regime where the law allows: building condominiums; consortia of companies (Lei 6.404/1976, art. 278); silent partnerships (sociedade em conta de participação); the nanoentrepreneur, an individual who has not joined MEI and whose gross revenue is below the share of the MEI revenue limit the law sets, counting as revenue, for individuals who drive passengers or deliver goods, even through a digital platform, the share of the gross monthly amount received the law sets; the investment funds the law excludes (LC 214/2025, art. 26, §§5-A to 8-A); the rural producer and the autonomous cargo carrier under their own rules; nonprofit self-managed health plans and closed supplementary pension entities, while they meet the requirements of the Código Tributário Nacional, art. 14; and endowment funds (Lei 13.800/2019).",
+   "sublabel": "nano, fundos, planos, previdência…",
+   "yOffset": 110
+  },
+  {
+   "id": "c_out",
+   "lane": "nc",
+   "col": 5,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-CBS-IBS-TAXPAYERS ¶2] The following MUST NOT be taxpayers unless they opt for the regular regime where the law allows: building condominiums; consortia of companies (Lei 6.404/1976, art. 278); silent partnerships (sociedade em conta de participação); the nanoentrepreneur, an individual who has not joined MEI and whose gross revenue is below the share of the MEI revenue limit the law sets, counting as revenue, for individuals who drive passengers or deliver goods, even through a digital platform, the share of the gross monthly amount received the law sets; the investment funds the law excludes (LC 214/2025, art. 26, §§5-A to 8-A); the rural producer and the autonomous cargo carrier under their own rules; nonprofit self-managed health plans and closed supplementary pension entities, while they meet the requirements of the Código Tributário Nacional, art. 14; and endowment funds (Lei 13.800/2019).",
+   "sublabel": "Fluxo do regime regular",
+   "yOffset": 220,
+   "drilldowns": [
+    {
+     "href": "regular.html",
+     "label": "Fluxo do regime regular"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "q_opt",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "q_opt",
+   "to": "q_cond",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e2",
+   "from": "q_cond",
+   "to": "q_cons",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e3",
+   "from": "q_cons",
+   "to": "q_scp",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "q_scp",
+   "to": "q_rp",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e5",
+   "from": "q_opt",
+   "to": "q_c1",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e6",
+   "from": "q_c1",
+   "to": "r_c1",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e7",
+   "from": "r_c1",
+   "to": "c_c1",
+   "role": "main"
+  },
+  {
+   "id": "e8",
+   "from": "q_c1",
+   "to": "r_reg",
+   "label": "não",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e9",
+   "from": "r_reg",
+   "to": "c_reg",
+   "role": "main"
+  },
+  {
+   "id": "e10",
+   "from": "q_cond",
+   "to": "q_lim",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e11",
+   "from": "q_lim",
+   "to": "r_lim",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e12",
+   "from": "r_lim",
+   "to": "c_lim",
+   "role": "main"
+  },
+  {
+   "id": "e13",
+   "from": "q_lim",
+   "to": "r_sc",
+   "label": "não",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e14",
+   "from": "r_sc",
+   "to": "c_sc",
+   "role": "main"
+  },
+  {
+   "id": "e15",
+   "from": "q_cons",
+   "to": "r_cons",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e16",
+   "from": "r_cons",
+   "to": "c_cons",
+   "role": "main"
+  },
+  {
+   "id": "e17",
+   "from": "q_scp",
+   "to": "r_scp",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e18",
+   "from": "r_scp",
+   "to": "c_scp",
+   "role": "main"
+  },
+  {
+   "id": "e19",
+   "from": "q_rp",
+   "to": "r_rp",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e20",
+   "from": "r_rp",
+   "to": "c_rp",
+   "role": "main"
+  },
+  {
+   "id": "e21",
+   "from": "q_rp",
+   "to": "r_out",
+   "label": "não",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e22",
+   "from": "r_out",
+   "to": "c_out",
+   "role": "main"
+  }
+ ]
+}

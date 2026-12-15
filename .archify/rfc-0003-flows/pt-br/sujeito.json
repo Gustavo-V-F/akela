@@ -1,0 +1,237 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · Fluxo do sujeito passivo de CBS e IBS",
+  "locale": "pt-BR",
+  "quality_profile": "showcase",
+  "output": ".archify/rfc-0003-flows/pt-br/sujeito.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "sp",
+   "label": "Quem calcula e paga a CBS e o IBS"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "q_nc",
+  "q_plat",
+  "q_cam",
+  "q_oleo",
+  "c0"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "sp",
+   "col": 0,
+   "type": "frontend",
+   "label": "Início",
+   "explanation": "[C-CBS-IBS-TAXPAYERS ¶1] The taxpayer of CBS and IBS MUST be: the supplier that carries out operations in an economic activity, habitually or in a volume that characterizes an economic activity, or professionally, even in an unregulated profession; the buyer, even when not a taxpayer otherwise, of seized or abandoned goods in a public tender or of goods in a judicial auction; the importer; and anyone else the law names.",
+   "sublabel": "contribuinte ou responsável",
+   "drilldowns": [
+    {
+     "href": "cbs-ibs.html",
+     "label": "Fluxo de CBS e IBS"
+    }
+   ]
+  },
+  {
+   "id": "q_nc",
+   "lane": "sp",
+   "col": 1,
+   "type": "security",
+   "label": "Não contribuinte da lista?",
+   "explanation": "[C-CBS-IBS-TAXPAYERS ¶2] The following MUST NOT be taxpayers unless they opt for the regular regime where the law allows: building condominiums; consortia of companies (Lei 6.404/1976, art. 278); silent partnerships (sociedade em conta de participação); the nanoentrepreneur, an individual who has not joined MEI and whose gross revenue is below the share of the MEI revenue limit the law sets, counting as revenue, for individuals who drive passengers or deliver goods, even through a digital platform, the share of the gross monthly amount received the law sets; the investment funds the law excludes (LC 214/2025, art. 26, §§5-A to 8-A); the rural producer and the autonomous cargo carrier under their own rules; nonprofit self-managed health plans and closed supplementary pension entities, while they meet the requirements of the Código Tributário Nacional, art. 14; and endowment funds (Lei 13.800/2019).",
+   "sublabel": "condomínio, consórcio, SCP…"
+  },
+  {
+   "id": "x_nc",
+   "lane": "sp",
+   "col": 1,
+   "type": "external",
+   "label": "Fluxo dos não contribuintes",
+   "explanation": "[C-CBS-IBS-TAXPAYERS ¶2-3] The following MUST NOT be taxpayers unless they opt for the regular regime where the law allows: building condominiums; consortia of companies (Lei 6.404/1976, art. 278); silent partnerships (sociedade em conta de participação); the nanoentrepreneur, an individual who has not joined MEI and whose gross revenue is below the share of the MEI revenue limit the law sets, counting as revenue, for individuals who drive passengers or deliver goods, even through a digital platform, the share of the gross monthly amount received the law sets; the investment funds the law excludes (LC 214/2025, art. 26, §§5-A to 8-A); the rural producer and the autonomous cargo carrier under their own rules; nonprofit self-managed health plans and closed supplementary pension entities, while they meet the requirements of the Código Tributário Nacional, art. 14; and endowment funds (Lei 13.800/2019). A building condominium that opts for the regular regime MUST be taxed on all fees and other amounts it charges its co-owners and third parties. One that does not opt MUST, when the fees and other amounts it charges its co-owners … (continua na RFC; cláusulas: C-CBS-IBS-TAXPAYERS ¶2-3)",
+   "sublabel": "opção e regras próprias",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "nao-contribuintes.html",
+     "label": "Fluxo dos não contribuintes"
+    }
+   ]
+  },
+  {
+   "id": "q_plat",
+   "lane": "sp",
+   "col": 2,
+   "type": "security",
+   "label": "Plataforma digital?",
+   "explanation": "[C-CBS-IBS-TAXPAYERS ¶4] A digital platform, one that intermediates operations carried out at a distance or electronically and controls at least one of billing, payment, terms and conditions, or delivery, MUST be liable for the CBS and IBS of the operations and imports it intermediates: in place of a supplier resident abroad, jointly with the buyer or the recipient; and jointly with a supplier resident in Brazil when the platform does not report those operations to the tax authorities, or the supplier is a taxpayer, registered or not, and issues no document for the operation or for its full value. A provider that only gives internet access, payment services as an institution authorized by the Banco Central do Brasil, advertising, or search or comparison of suppliers not charged on sales MUST NOT be a digital platform. When the platform is liable for a supplier registered in Brazil, the CBS and IBS MUST be calculated with that supplier's own rules; in every other case, with the rules of the regular regime, including its rates and its differentiated and specific regimes. A platform that, with the consent of a supplier resident … (continua na RFC; cláusulas: C-CBS-IBS-TAXPAYERS ¶4)",
+   "sublabel": "controla cobrança, pagamento…"
+  },
+  {
+   "id": "plat",
+   "lane": "sp",
+   "col": 2,
+   "type": "backend",
+   "label": "Responsabilidade da plataforma",
+   "explanation": "[C-CBS-IBS-TAXPAYERS ¶4] A digital platform, one that intermediates operations carried out at a distance or electronically and controls at least one of billing, payment, terms and conditions, or delivery, MUST be liable for the CBS and IBS of the operations and imports it intermediates: in place of a supplier resident abroad, jointly with the buyer or the recipient; and jointly with a supplier resident in Brazil when the platform does not report those operations to the tax authorities, or the supplier is a taxpayer, registered or not, and issues no document for the operation or for its full value. A provider that only gives internet access, payment services as an institution authorized by the Banco Central do Brasil, advertising, or search or comparison of suppliers not charged on sales MUST NOT be a digital platform. When the platform is liable for a supplier registered in Brazil, the CBS and IBS MUST be calculated with that supplier's own rules; in every other case, with the rules of the regular regime, including its rates and its differentiated and specific regimes. A platform that, with the consent of a supplier resident … (continua na RFC; cláusulas: C-CBS-IBS-TAXPAYERS ¶4)",
+   "sublabel": "no lugar ou solidária",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "plataforma.html",
+     "label": "Fluxo da plataforma digital"
+    }
+   ]
+  },
+  {
+   "id": "q_cam",
+   "lane": "sp",
+   "col": 3,
+   "type": "security",
+   "label": "Exterior sem cadastro?",
+   "explanation": "[C-CBS-IBS-TAXPAYERS ¶5] When a supplier or platform resident abroad is not registered for CBS and IBS, the institution that makes the exchange transaction collects them at the reference rates on the remittance; the buyer or importer MUST pay any difference when the applicable rates are higher, and MUST receive it back when they are lower.",
+   "sublabel": "fornecedor ou plataforma"
+  },
+  {
+   "id": "cam",
+   "lane": "sp",
+   "col": 3,
+   "type": "backend",
+   "label": "Câmbio recolhe",
+   "explanation": "[C-CBS-IBS-TAXPAYERS ¶5] When a supplier or platform resident abroad is not registered for CBS and IBS, the institution that makes the exchange transaction collects them at the reference rates on the remittance; the buyer or importer MUST pay any difference when the applicable rates are higher, and MUST receive it back when they are lower.",
+   "sublabel": "comprador acerta a diferença",
+   "yOffset": -110
+  },
+  {
+   "id": "q_oleo",
+   "lane": "sp",
+   "col": 4,
+   "type": "security",
+   "label": "Compra óleo usado?",
+   "explanation": "[C-CBS-IBS-TAXPAYERS ¶6] In the acquisition of used or contaminated lubricating oil from a regular-regime taxpayer, the re-refiner or collector authorized by the ANP MUST issue the document and calculate the CBS and IBS of the operation, and MAY do so once per period for all of the period's operations.",
+   "sublabel": "rerrefinador ou coletor da ANP"
+  },
+  {
+   "id": "oleo",
+   "lane": "sp",
+   "col": 4,
+   "type": "backend",
+   "label": "Emite e calcula",
+   "explanation": "[C-CBS-IBS-TAXPAYERS ¶6] In the acquisition of used or contaminated lubricating oil from a regular-regime taxpayer, the re-refiner or collector authorized by the ANP MUST issue the document and calculate the CBS and IBS of the operation, and MAY do so once per period for all of the period's operations.",
+   "sublabel": "pode agrupar no período",
+   "yOffset": 110
+  },
+  {
+   "id": "c0",
+   "lane": "sp",
+   "col": 5,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-CBS-IBS-TAXPAYERS ¶1] The taxpayer of CBS and IBS MUST be: the supplier that carries out operations in an economic activity, habitually or in a volume that characterizes an economic activity, or professionally, even in an unregulated profession; the buyer, even when not a taxpayer otherwise, of seized or abandoned goods in a public tender or of goods in a judicial auction; the importer; and anyone else the law names.",
+   "sublabel": "Fluxo de CBS e IBS",
+   "drilldowns": [
+    {
+     "href": "cbs-ibs.html",
+     "label": "Fluxo de CBS e IBS"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "q_nc",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "q_nc",
+   "to": "q_plat",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e2",
+   "from": "q_plat",
+   "to": "q_cam",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e3",
+   "from": "q_cam",
+   "to": "q_oleo",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "q_oleo",
+   "to": "c0",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e5",
+   "from": "q_nc",
+   "to": "x_nc",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e6",
+   "from": "q_plat",
+   "to": "plat",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e7",
+   "from": "plat",
+   "to": "q_cam",
+   "role": "main",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e8",
+   "from": "q_cam",
+   "to": "cam",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e9",
+   "from": "cam",
+   "to": "q_oleo",
+   "role": "main",
+   "toSide": "top"
+  },
+  {
+   "id": "e10",
+   "from": "q_oleo",
+   "to": "oleo",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e11",
+   "from": "oleo",
+   "to": "c0",
+   "role": "main",
+   "toSide": "bottom"
+  }
+ ]
+}
