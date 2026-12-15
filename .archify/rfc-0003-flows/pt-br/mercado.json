@@ -139,13 +139,23 @@
    "yOffset": 220
   },
   {
-   "id": "x3",
+   "id": "r3",
    "lane": "mk",
    "col": 3,
+   "type": "backend",
+   "label": "Regras gerais",
+   "explanation": "[C-FINANCIAL-INSURANCE ¶7] Mutual asset protection MUST be taxed at the rate the law sets for it, with the administrator as taxpayer, on all the revenue from its operations and on any other amount that, whatever its name, form of charge, formal recipient or regulatory standing, is in substance consideration for the protection, the company that receives such an amount in its own name, a mutual protection association included, being the taxpayer for it. The contributions to cover the apportionment of the reference period, the apportionment stabilization contributions, the income from investing the group's technical reserves and the proceeds from selling salvage assigned to the group MUST NOT be revenue. Intermediation of mutual asset protection MUST follow the general rules.",
+   "sublabel": "intermediação de proteção",
+   "yOffset": 110
+  },
+  {
+   "id": "x3",
+   "lane": "mk",
+   "col": 4,
    "type": "external",
    "label": "Fluxo do cálculo geral",
    "explanation": "[C-FINANCIAL-INSURANCE ¶7] Mutual asset protection MUST be taxed at the rate the law sets for it, with the administrator as taxpayer, on all the revenue from its operations and on any other amount that, whatever its name, form of charge, formal recipient or regulatory standing, is in substance consideration for the protection, the company that receives such an amount in its own name, a mutual protection association included, being the taxpayer for it. The contributions to cover the apportionment of the reference period, the apportionment stabilization contributions, the income from investing the group's technical reserves and the proceeds from selling salvage assigned to the group MUST NOT be revenue. Intermediation of mutual asset protection MUST follow the general rules.",
-   "sublabel": "regras gerais",
+   "sublabel": "data, local, base e alíquota",
    "yOffset": 110,
    "drilldowns": [
     {
@@ -267,10 +277,16 @@
   {
    "id": "e11",
    "from": "q3",
-   "to": "x3",
+   "to": "r3",
    "label": "sim",
    "role": "branch",
    "variant": "dashed"
+  },
+  {
+   "id": "e12",
+   "from": "r3",
+   "to": "x3",
+   "role": "main"
   }
  ]
 }

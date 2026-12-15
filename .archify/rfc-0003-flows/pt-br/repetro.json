@@ -51,14 +51,24 @@
    "sublabel": "fato gerador no prazo"
   },
   {
+   "id": "r0",
+   "lane": "rp",
+   "col": 1,
+   "type": "backend",
+   "label": "Sem suspensão",
+   "explanation": "[C-REPETRO ¶1] For taxable events up to the date the law sets, the CBS and IBS MUST be suspended, as the customs law governs Repetro, on:",
+   "sublabel": "fato gerador após a data",
+   "yOffset": -110
+  },
+  {
    "id": "g0",
    "lane": "rp",
    "col": 1,
    "type": "external",
    "label": "Fluxo do cálculo geral",
    "explanation": "[C-REPETRO ¶1] For taxable events up to the date the law sets, the CBS and IBS MUST be suspended, as the customs law governs Repetro, on:",
-   "sublabel": "sem suspensão",
-   "yOffset": -110,
+   "sublabel": "data, local, base e alíquota",
+   "yOffset": -220,
    "drilldowns": [
     {
      "href": "calculo.html",
@@ -123,14 +133,24 @@
    "yOffset": -110
   },
   {
+   "id": "r_imp",
+   "lane": "rp",
+   "col": 4,
+   "type": "backend",
+   "label": "Sem suspensão",
+   "explanation": "[C-REPETRO ¶2] 1. the import of goods listed in the regulation for oil, natural gas and other fluid hydrocarbons exploration, development and production, staying temporarily in Brazil (Repetro-Temporário);\n2. the import of goods listed in the regulation for liquefied natural gas transport, handling, transfer, storage or regasification (GNL-Temporário);\n3. the import of goods listed in the regulation staying permanently in Brazil and used in the activities of item 1 (Repetro-Permanente), except vessels for cabotage, inland, port support or maritime support navigation;\n4. the import or domestic acquisition of raw materials, intermediate products and packaging fully used to make a final product supplied to a company that uses it in the activities of item 1 (Repetro-Industrialização), including those of an intermediate manufacturer that makes an intermediate product for that process;\n5. the acquisition of that final product (Repetro-Nacional);\n6. the import or domestic acquisition of goods listed in the regulation for the conversion or construction in Brazil, contracted by a company based abroad, of goods whose final product is used in the activities of item 1 (Repetro-Entreposto).",
+   "sublabel": "embarcação excluída",
+   "yOffset": -220
+  },
+  {
    "id": "x_imp",
    "lane": "rp",
    "col": 4,
    "type": "external",
    "label": "Fluxo de importação de bens",
    "explanation": "[C-REPETRO ¶2] 1. the import of goods listed in the regulation for oil, natural gas and other fluid hydrocarbons exploration, development and production, staying temporarily in Brazil (Repetro-Temporário);\n2. the import of goods listed in the regulation for liquefied natural gas transport, handling, transfer, storage or regasification (GNL-Temporário);\n3. the import of goods listed in the regulation staying permanently in Brazil and used in the activities of item 1 (Repetro-Permanente), except vessels for cabotage, inland, port support or maritime support navigation;\n4. the import or domestic acquisition of raw materials, intermediate products and packaging fully used to make a final product supplied to a company that uses it in the activities of item 1 (Repetro-Industrialização), including those of an intermediate manufacturer that makes an intermediate product for that process;\n5. the acquisition of that final product (Repetro-Nacional);\n6. the import or domestic acquisition of goods listed in the regulation for the conversion or construction in Brazil, contracted by a company based abroad, of goods whose final product is used in the activities of item 1 (Repetro-Entreposto).",
-   "sublabel": "sem suspensão",
-   "yOffset": -220,
+   "sublabel": "importação comum",
+   "yOffset": -330,
    "drilldowns": [
     {
      "href": "importacao-bens.html",
@@ -244,14 +264,24 @@
    "yOffset": 330
   },
   {
+   "id": "r1",
+   "lane": "rp",
+   "col": 3,
+   "type": "backend",
+   "label": "Fora do Repetro",
+   "explanation": "[C-REPETRO ¶1] For taxable events up to the date the law sets, the CBS and IBS MUST be suspended, as the customs law governs Repetro, on:",
+   "sublabel": "nenhuma hipótese da lei",
+   "yOffset": 110
+  },
+  {
    "id": "g1",
    "lane": "rp",
    "col": 3,
    "type": "external",
    "label": "Fluxo do cálculo geral",
    "explanation": "[C-REPETRO ¶1] For taxable events up to the date the law sets, the CBS and IBS MUST be suspended, as the customs law governs Repetro, on:",
-   "sublabel": "fora do Repetro",
-   "yOffset": 110,
+   "sublabel": "data, local, base e alíquota",
+   "yOffset": 220,
    "drilldowns": [
     {
      "href": "calculo.html",
@@ -298,13 +328,19 @@
   {
    "id": "e5",
    "from": "q0",
-   "to": "g0",
+   "to": "r0",
    "label": "não",
    "role": "branch",
    "variant": "dashed"
   },
   {
    "id": "e6",
+   "from": "r0",
+   "to": "g0",
+   "role": "main"
+  },
+  {
+   "id": "e7",
    "from": "q1",
    "to": "s_tmp",
    "label": "sim",
@@ -312,7 +348,7 @@
    "variant": "dashed"
   },
   {
-   "id": "e7",
+   "id": "e8",
    "from": "q2",
    "to": "s_tmp",
    "label": "sim",
@@ -320,13 +356,13 @@
    "variant": "dashed"
   },
   {
-   "id": "e8",
+   "id": "e9",
    "from": "s_tmp",
    "to": "f_tmp",
    "role": "main"
   },
   {
-   "id": "e9",
+   "id": "e10",
    "from": "q3",
    "to": "q_emb",
    "label": "sim",
@@ -334,15 +370,21 @@
    "variant": "dashed"
   },
   {
-   "id": "e10",
+   "id": "e11",
    "from": "q_emb",
-   "to": "x_imp",
+   "to": "r_imp",
    "label": "sim",
    "role": "branch",
    "variant": "dashed"
   },
   {
-   "id": "e11",
+   "id": "e12",
+   "from": "r_imp",
+   "to": "x_imp",
+   "role": "main"
+  },
+  {
+   "id": "e13",
    "from": "q_emb",
    "to": "s_per",
    "label": "não",
@@ -350,13 +392,13 @@
    "variant": "dashed"
   },
   {
-   "id": "e12",
+   "id": "e14",
    "from": "s_per",
    "to": "f_per",
    "role": "main"
   },
   {
-   "id": "e13",
+   "id": "e15",
    "from": "q4",
    "to": "s_ind",
    "label": "sim",
@@ -364,20 +406,20 @@
    "variant": "dashed"
   },
   {
-   "id": "e14",
+   "id": "e16",
    "from": "s_ind",
    "to": "f_ind",
    "role": "main"
   },
   {
-   "id": "e15",
+   "id": "e17",
    "from": "q4",
    "to": "q5",
    "label": "não",
    "role": "main"
   },
   {
-   "id": "e16",
+   "id": "e18",
    "from": "q5",
    "to": "s_nac",
    "label": "sim",
@@ -385,20 +427,20 @@
    "variant": "dashed"
   },
   {
-   "id": "e17",
+   "id": "e19",
    "from": "s_nac",
    "to": "f_nac",
    "role": "main"
   },
   {
-   "id": "e18",
+   "id": "e20",
    "from": "q5",
    "to": "q6",
    "label": "não",
    "role": "main"
   },
   {
-   "id": "e19",
+   "id": "e21",
    "from": "q6",
    "to": "s_ent",
    "label": "sim",
@@ -406,16 +448,22 @@
    "variant": "dashed"
   },
   {
-   "id": "e20",
+   "id": "e22",
    "from": "s_ent",
    "to": "f_ent",
    "role": "main"
   },
   {
-   "id": "e21",
+   "id": "e23",
    "from": "q6",
-   "to": "g1",
+   "to": "r1",
    "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e24",
+   "from": "r1",
+   "to": "g1",
    "role": "main"
   }
  ]

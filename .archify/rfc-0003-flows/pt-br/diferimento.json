@@ -74,14 +74,24 @@
    "yOffset": -220
   },
   {
+   "id": "rn",
+   "lane": "df",
+   "col": 2,
+   "type": "backend",
+   "label": "Sem cobrar o diferido",
+   "explanation": "[C-AGRICULTURAL-INPUTS-DEFERRAL ¶2] Between regular-regime taxpayers, the deferral MUST end when the supply of the input, or of the product made from it, is not covered by the deferral, is exempt, untaxed, suspended or zero-rated, or is made without a fiscal document. The taxpayer that carries out the operation ending the deferral MUST pay the deferred CBS and IBS, even when that operation is not taxed, under the rules of a taxed operation, except that they MUST NOT be charged when that operation is exempt, untaxed, suspended or zero-rated and the law allows credit on it.",
+   "sublabel": "lei dá crédito na saída",
+   "yOffset": -220
+  },
+  {
    "id": "xn",
    "lane": "df",
    "col": 2,
    "type": "external",
    "label": "Fluxo do cálculo geral",
    "explanation": "[C-AGRICULTURAL-INPUTS-DEFERRAL ¶2] Between regular-regime taxpayers, the deferral MUST end when the supply of the input, or of the product made from it, is not covered by the deferral, is exempt, untaxed, suspended or zero-rated, or is made without a fiscal document. The taxpayer that carries out the operation ending the deferral MUST pay the deferred CBS and IBS, even when that operation is not taxed, under the rules of a taxed operation, except that they MUST NOT be charged when that operation is exempt, untaxed, suspended or zero-rated and the law allows credit on it.",
-   "sublabel": "sem cobrar o diferido",
-   "yOffset": -220,
+   "sublabel": "data, local, base e alíquota",
+   "yOffset": -330,
    "drilldowns": [
     {
      "href": "calculo.html",
@@ -188,14 +198,24 @@
    "yOffset": 220
   },
   {
+   "id": "r3",
+   "lane": "df",
+   "col": 3,
+   "type": "backend",
+   "label": "Sem diferimento",
+   "explanation": "[C-AGRICULTURAL-INPUTS-DEFERRAL ¶3] The result MUST carry the deferred CBS and IBS of each item apart from the amounts due. When the deferral ends between regular-regime taxpayers through a later operation not covered by it, the taxpayer that ends it MUST pay the deferred amount as an adjustment in the assessment of the period in which it ends, at the rate in force on the taxable event of the deferred operation, unless the law allows the supplier credit on it. The deferral to a rural producer that is not a taxpayer MUST depend on the producer's declaration that the inputs will be used to produce goods for buyers entitled to the presumed credit, and the producer MUST pay the deferred tax with legal charges from the taxable event when it uses them otherwise.",
+   "sublabel": "uso não declarado",
+   "yOffset": 220
+  },
+  {
    "id": "g3",
    "lane": "df",
    "col": 3,
    "type": "external",
    "label": "Fluxo do cálculo geral",
    "explanation": "[C-AGRICULTURAL-INPUTS-DEFERRAL ¶3] The result MUST carry the deferred CBS and IBS of each item apart from the amounts due. When the deferral ends between regular-regime taxpayers through a later operation not covered by it, the taxpayer that ends it MUST pay the deferred amount as an adjustment in the assessment of the period in which it ends, at the rate in force on the taxable event of the deferred operation, unless the law allows the supplier credit on it. The deferral to a rural producer that is not a taxpayer MUST depend on the producer's declaration that the inputs will be used to produce goods for buyers entitled to the presumed credit, and the producer MUST pay the deferred tax with legal charges from the taxable event when it uses them otherwise.",
-   "sublabel": "sem diferimento",
-   "yOffset": 220,
+   "sublabel": "data, local, base e alíquota",
+   "yOffset": 330,
    "drilldowns": [
     {
      "href": "calculo.html",
@@ -204,14 +224,24 @@
    ]
   },
   {
+   "id": "r2",
+   "lane": "df",
+   "col": 2,
+   "type": "backend",
+   "label": "Sem diferimento",
+   "explanation": "[C-AGRICULTURAL-INPUTS-DEFERRAL ¶1] The payment of the CBS and IBS on the agricultural and aquaculture inputs of item 9 of [[RFC-0003:C-REDUCTION-60]] MUST be deferred on: their supply by a regular-regime taxpayer to a regular-regime taxpayer; their import by a regular-regime taxpayer; and their supply by a regular-regime taxpayer to, or their import by, a rural producer that is not a taxpayer, only on the share of the inputs the producer uses to produce goods sold to buyers entitled to the presumed credit of [[RFC-0003:C-RURAL-PRODUCER]].",
+   "sublabel": "fora das hipóteses da lei",
+   "yOffset": 220
+  },
+  {
    "id": "g2",
    "lane": "df",
    "col": 2,
    "type": "external",
    "label": "Fluxo do cálculo geral",
    "explanation": "[C-AGRICULTURAL-INPUTS-DEFERRAL ¶1] The payment of the CBS and IBS on the agricultural and aquaculture inputs of item 9 of [[RFC-0003:C-REDUCTION-60]] MUST be deferred on: their supply by a regular-regime taxpayer to a regular-regime taxpayer; their import by a regular-regime taxpayer; and their supply by a regular-regime taxpayer to, or their import by, a rural producer that is not a taxpayer, only on the share of the inputs the producer uses to produce goods sold to buyers entitled to the presumed credit of [[RFC-0003:C-RURAL-PRODUCER]].",
-   "sublabel": "sem diferimento",
-   "yOffset": 220,
+   "sublabel": "data, local, base e alíquota",
+   "yOffset": 330,
    "drilldowns": [
     {
      "href": "calculo.html",
@@ -276,13 +306,19 @@
   {
    "id": "e7",
    "from": "qc",
-   "to": "xn",
+   "to": "rn",
    "label": "sim",
    "role": "branch",
    "variant": "dashed"
   },
   {
    "id": "e8",
+   "from": "rn",
+   "to": "xn",
+   "role": "main"
+  },
+  {
+   "id": "e9",
    "from": "qc",
    "to": "pd",
    "label": "não",
@@ -290,13 +326,13 @@
    "variant": "dashed"
   },
   {
-   "id": "e9",
+   "id": "e10",
    "from": "pd",
    "to": "cp",
    "role": "main"
   },
   {
-   "id": "e10",
+   "id": "e11",
    "from": "q1",
    "to": "q2",
    "label": "não",
@@ -304,7 +340,7 @@
    "variant": "dashed"
   },
   {
-   "id": "e11",
+   "id": "e12",
    "from": "q2",
    "to": "q3",
    "label": "sim",
@@ -312,7 +348,7 @@
    "variant": "dashed"
   },
   {
-   "id": "e12",
+   "id": "e13",
    "from": "q3",
    "to": "d2",
    "label": "sim",
@@ -320,26 +356,38 @@
    "variant": "dashed"
   },
   {
-   "id": "e13",
+   "id": "e14",
    "from": "d2",
    "to": "f2",
    "role": "main"
   },
   {
-   "id": "e14",
+   "id": "e15",
    "from": "q3",
-   "to": "g3",
+   "to": "r3",
    "label": "não",
    "role": "branch",
    "variant": "dashed"
   },
   {
-   "id": "e15",
+   "id": "e16",
+   "from": "r3",
+   "to": "g3",
+   "role": "main"
+  },
+  {
+   "id": "e17",
    "from": "q2",
-   "to": "g2",
+   "to": "r2",
    "label": "não",
    "role": "branch",
    "variant": "dashed"
+  },
+  {
+   "id": "e18",
+   "from": "r2",
+   "to": "g2",
+   "role": "main"
   }
  ]
 }

@@ -50,14 +50,24 @@
    "sublabel": "ratificado pelo Brasil"
   },
   {
+   "id": "r1",
+   "lane": "di",
+   "col": 1,
+   "type": "backend",
+   "label": "Fora do regime",
+   "explanation": "[C-DIPLOMATIC ¶1] Operations with goods and services covered by an international treaty or convention ratified by Brazil, including those with diplomatic missions, consular posts, representations of international organizations and their accredited staff, MUST follow the treatment that the act of the Ministry of Finance and the IBS managing committee sets for each treaty or convention, and the general rules where it sets none. The reimbursement of the CBS and IBS paid on goods and services for permanent diplomatic missions and consular posts and their accredited staff, approved by the Ministry of Foreign Affairs according to the treatment of Brazilian missions in the other country, is made by the tax authorities and MUST NOT change the supplier's result.",
+   "sublabel": "sem tratado ratificado",
+   "yOffset": 110
+  },
+  {
    "id": "g1",
    "lane": "di",
    "col": 1,
    "type": "external",
    "label": "Fluxo do cálculo geral",
    "explanation": "[C-DIPLOMATIC ¶1] Operations with goods and services covered by an international treaty or convention ratified by Brazil, including those with diplomatic missions, consular posts, representations of international organizations and their accredited staff, MUST follow the treatment that the act of the Ministry of Finance and the IBS managing committee sets for each treaty or convention, and the general rules where it sets none. The reimbursement of the CBS and IBS paid on goods and services for permanent diplomatic missions and consular posts and their accredited staff, approved by the Ministry of Foreign Affairs according to the treatment of Brazilian missions in the other country, is made by the tax authorities and MUST NOT change the supplier's result.",
-   "sublabel": "fora do regime",
-   "yOffset": 110,
+   "sublabel": "data, local, base e alíquota",
+   "yOffset": 220,
    "drilldowns": [
     {
      "href": "calculo.html",
@@ -75,14 +85,24 @@
    "sublabel": "Fazenda e comitê gestor do IBS"
   },
   {
+   "id": "r2",
+   "lane": "di",
+   "col": 2,
+   "type": "backend",
+   "label": "Regras gerais",
+   "explanation": "[C-DIPLOMATIC ¶1] Operations with goods and services covered by an international treaty or convention ratified by Brazil, including those with diplomatic missions, consular posts, representations of international organizations and their accredited staff, MUST follow the treatment that the act of the Ministry of Finance and the IBS managing committee sets for each treaty or convention, and the general rules where it sets none. The reimbursement of the CBS and IBS paid on goods and services for permanent diplomatic missions and consular posts and their accredited staff, approved by the Ministry of Foreign Affairs according to the treatment of Brazilian missions in the other country, is made by the tax authorities and MUST NOT change the supplier's result.",
+   "sublabel": "reembolso não muda o resultado",
+   "yOffset": 110
+  },
+  {
    "id": "g2",
    "lane": "di",
    "col": 2,
    "type": "external",
    "label": "Fluxo do cálculo geral",
    "explanation": "[C-DIPLOMATIC ¶1] Operations with goods and services covered by an international treaty or convention ratified by Brazil, including those with diplomatic missions, consular posts, representations of international organizations and their accredited staff, MUST follow the treatment that the act of the Ministry of Finance and the IBS managing committee sets for each treaty or convention, and the general rules where it sets none. The reimbursement of the CBS and IBS paid on goods and services for permanent diplomatic missions and consular posts and their accredited staff, approved by the Ministry of Foreign Affairs according to the treatment of Brazilian missions in the other country, is made by the tax authorities and MUST NOT change the supplier's result.",
-   "sublabel": "reembolso não muda o resultado",
-   "yOffset": 110,
+   "sublabel": "data, local, base e alíquota",
+   "yOffset": 220,
    "drilldowns": [
     {
      "href": "calculo.html",
@@ -145,18 +165,30 @@
   {
    "id": "e4",
    "from": "q1",
-   "to": "g1",
+   "to": "r1",
    "label": "não",
    "role": "branch",
    "variant": "dashed"
   },
   {
    "id": "e5",
+   "from": "r1",
+   "to": "g1",
+   "role": "main"
+  },
+  {
+   "id": "e6",
    "from": "q2",
-   "to": "g2",
+   "to": "r2",
    "label": "não",
    "role": "branch",
    "variant": "dashed"
+  },
+  {
+   "id": "e7",
+   "from": "r2",
+   "to": "g2",
+   "role": "main"
   }
  ]
 }

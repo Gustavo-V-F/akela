@@ -97,14 +97,24 @@
    "yOffset": 110
   },
   {
+   "id": "r1",
+   "lane": "sg",
+   "col": 0,
+   "type": "backend",
+   "label": "Regras gerais",
+   "explanation": "[C-FINANCIAL-INSURANCE ¶5] Intermediation of insurance, reinsurance, private pension and capitalization MUST be taxed on the value of the operation at the rate of the service intermediated, or under Simples Nacional when the intermediary is in it and has not opted for the regular regime. Regular-regime insured parties and buyers of capitalization bonds that the intermediary identifies MUST be able to take credit at the CBS and IBS the intermediary paid, except on the intermediation of personal insurance with survival coverage, private pension plans, and insurance or capitalization for personal use. The services of insurance, reinsurance, pension and capitalization stipulants MUST follow the general rules.",
+   "sublabel": "estipulante não corretor",
+   "yOffset": 220
+  },
+  {
    "id": "x1",
    "lane": "sg",
    "col": 0,
    "type": "external",
    "label": "Fluxo do cálculo geral",
    "explanation": "[C-FINANCIAL-INSURANCE ¶5] Intermediation of insurance, reinsurance, private pension and capitalization MUST be taxed on the value of the operation at the rate of the service intermediated, or under Simples Nacional when the intermediary is in it and has not opted for the regular regime. Regular-regime insured parties and buyers of capitalization bonds that the intermediary identifies MUST be able to take credit at the CBS and IBS the intermediary paid, except on the intermediation of personal insurance with survival coverage, private pension plans, and insurance or capitalization for personal use. The services of insurance, reinsurance, pension and capitalization stipulants MUST follow the general rules.",
-   "sublabel": "regras gerais",
-   "yOffset": 220,
+   "sublabel": "data, local, base e alíquota",
+   "yOffset": 330,
    "drilldowns": [
     {
      "href": "calculo.html",
@@ -247,26 +257,32 @@
   {
    "id": "e6",
    "from": "q1b",
-   "to": "x1",
+   "to": "r1",
    "label": "sim",
    "role": "branch",
    "variant": "dashed"
   },
   {
    "id": "e7",
+   "from": "r1",
+   "to": "x1",
+   "role": "main"
+  },
+  {
+   "id": "e8",
    "from": "q1b",
    "to": "b1",
    "label": "não",
    "role": "main"
   },
   {
-   "id": "e8",
+   "id": "e9",
    "from": "b1",
    "to": "c1",
    "role": "main"
   },
   {
-   "id": "e9",
+   "id": "e10",
    "from": "q2",
    "to": "z2",
    "label": "sim",
@@ -274,13 +290,13 @@
    "variant": "dashed"
   },
   {
-   "id": "e10",
+   "id": "e11",
    "from": "z2",
    "to": "cr",
    "role": "main"
   },
   {
-   "id": "e11",
+   "id": "e12",
    "from": "q3",
    "to": "b3",
    "label": "sim",
@@ -288,13 +304,13 @@
    "variant": "dashed"
   },
   {
-   "id": "e12",
+   "id": "e13",
    "from": "b3",
    "to": "cf",
    "role": "main"
   },
   {
-   "id": "e13",
+   "id": "e14",
    "from": "q4",
    "to": "b4",
    "label": "sim",
@@ -302,13 +318,13 @@
    "variant": "dashed"
   },
   {
-   "id": "e14",
+   "id": "e15",
    "from": "b4",
    "to": "cf",
    "role": "main"
   },
   {
-   "id": "e15",
+   "id": "e16",
    "from": "b5",
    "to": "cf",
    "role": "main",

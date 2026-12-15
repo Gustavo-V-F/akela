@@ -199,14 +199,24 @@
    "yOffset": 110
   },
   {
+   "id": "r1",
+   "lane": "ex",
+   "col": 1,
+   "type": "backend",
+   "label": "Não é exportação",
+   "explanation": "[C-CBS-IBS-EXPORTS ¶2] An export of a service or an intangible good, rights included, MUST be a supply to a resident abroad that is consumed abroad: when the place of the operation is not in Brazil under LC 214/2025 art. 11, items II to IX, or otherwise when both the buyer and the recipient reside abroad. A service to a resident abroad MUST also be an export when it relates to real estate located abroad, or to movable goods that enter Brazil for the service and return abroad after it within the period the regulation sets. The following MUST also be exports when linked directly and only to the export of tangible goods or to their delivery abroad: intermediation in the distribution of goods abroad (agent's commission); cargo insurance; customs clearance; storage; road, rail, air, waterway or multimodal cargo transport; cargo and container handling; unitization and de-unitization of cargo; documentary consolidation and deconsolidation of cargo; cargo transport agency; express shipments; weighing and measuring of cargo; cargo refrigeration; operating lease or rental of containers; and installation, assembly and training in the use … (continua na RFC; cláusulas: C-CBS-IBS-EXPORTS ¶2)",
+   "sublabel": "operação interna",
+   "yOffset": 220
+  },
+  {
    "id": "g1",
    "lane": "ex",
    "col": 1,
    "type": "external",
    "label": "Fluxo do cálculo geral",
    "explanation": "[C-CBS-IBS-EXPORTS ¶2] An export of a service or an intangible good, rights included, MUST be a supply to a resident abroad that is consumed abroad: when the place of the operation is not in Brazil under LC 214/2025 art. 11, items II to IX, or otherwise when both the buyer and the recipient reside abroad. A service to a resident abroad MUST also be an export when it relates to real estate located abroad, or to movable goods that enter Brazil for the service and return abroad after it within the period the regulation sets. The following MUST also be exports when linked directly and only to the export of tangible goods or to their delivery abroad: intermediation in the distribution of goods abroad (agent's commission); cargo insurance; customs clearance; storage; road, rail, air, waterway or multimodal cargo transport; cargo and container handling; unitization and de-unitization of cargo; documentary consolidation and deconsolidation of cargo; cargo transport agency; express shipments; weighing and measuring of cargo; cargo refrigeration; operating lease or rental of containers; and installation, assembly and training in the use … (continua na RFC; cláusulas: C-CBS-IBS-EXPORTS ¶2)",
-   "sublabel": "não é exportação",
-   "yOffset": 220,
+   "sublabel": "data, local, base e alíquota",
+   "yOffset": 330,
    "drilldowns": [
     {
      "href": "calculo.html",
@@ -370,13 +380,19 @@
   {
    "id": "e16",
    "from": "qs",
-   "to": "g1",
+   "to": "r1",
    "label": "não",
    "role": "branch",
    "variant": "dashed"
   },
   {
    "id": "e17",
+   "from": "r1",
+   "to": "g1",
+   "role": "main"
+  },
+  {
+   "id": "e18",
    "from": "qs",
    "to": "qp",
    "label": "sim",
@@ -384,7 +400,7 @@
    "variant": "dashed"
   },
   {
-   "id": "e18",
+   "id": "e19",
    "from": "qp",
    "to": "is",
    "label": "não",
@@ -392,7 +408,7 @@
    "variant": "dashed"
   },
   {
-   "id": "e19",
+   "id": "e20",
    "from": "qp",
    "to": "pa",
    "label": "sim",
@@ -400,7 +416,7 @@
    "variant": "dashed"
   },
   {
-   "id": "e20",
+   "id": "e21",
    "from": "pa",
    "to": "is",
    "role": "main",
@@ -408,7 +424,7 @@
    "toSide": "bottom"
   },
   {
-   "id": "e21",
+   "id": "e22",
    "from": "is",
    "to": "f4",
    "role": "main"

@@ -63,14 +63,24 @@
    "yOffset": -110
   },
   {
+   "id": "r1",
+   "lane": "tr",
+   "col": 0,
+   "type": "backend",
+   "label": "Fora do regime",
+   "explanation": "[C-PASSENGER-TRANSPORT ¶1] The following collective passenger transport MUST be taxed under this specific regime: by road between municipalities or between States; by rail or waterway between municipalities or between States; by rail or waterway of urban, semi-urban or metropolitan character, with routes and prices set by the public authority, except transport exempt under [[RFC-0003:C-PUBLIC-TRANSPORT]]; and regional air transport of passengers or cargo. Road, rail and waterway transport MUST be under the regime only when public, under a public authorization, permission or concession. Collective transport MUST be transport open to the whole population with individual fares, and regional air transport MUST be domestic flights with origin or destination in the Legal Amazon or in regional capitals, sub-regional centres, zone centres or local centres as the IBGE defines them, on the routes an act lists.",
+   "sublabel": "rota não listada",
+   "yOffset": -110
+  },
+  {
    "id": "g1",
    "lane": "tr",
    "col": 0,
    "type": "external",
    "label": "Fluxo do cálculo geral",
    "explanation": "[C-PASSENGER-TRANSPORT ¶1] The following collective passenger transport MUST be taxed under this specific regime: by road between municipalities or between States; by rail or waterway between municipalities or between States; by rail or waterway of urban, semi-urban or metropolitan character, with routes and prices set by the public authority, except transport exempt under [[RFC-0003:C-PUBLIC-TRANSPORT]]; and regional air transport of passengers or cargo. Road, rail and waterway transport MUST be under the regime only when public, under a public authorization, permission or concession. Collective transport MUST be transport open to the whole population with individual fares, and regional air transport MUST be domestic flights with origin or destination in the Legal Amazon or in regional capitals, sub-regional centres, zone centres or local centres as the IBGE defines them, on the routes an act lists.",
-   "sublabel": "fora do regime",
-   "yOffset": -110,
+   "sublabel": "data, local, base e alíquota",
+   "yOffset": -220,
    "drilldowns": [
     {
      "href": "calculo.html",
@@ -88,14 +98,24 @@
    "sublabel": "delegado, tarifa individual"
   },
   {
+   "id": "r2",
+   "lane": "tr",
+   "col": 2,
+   "type": "backend",
+   "label": "Fora do regime",
+   "explanation": "[C-PASSENGER-TRANSPORT ¶1] The following collective passenger transport MUST be taxed under this specific regime: by road between municipalities or between States; by rail or waterway between municipalities or between States; by rail or waterway of urban, semi-urban or metropolitan character, with routes and prices set by the public authority, except transport exempt under [[RFC-0003:C-PUBLIC-TRANSPORT]]; and regional air transport of passengers or cargo. Road, rail and waterway transport MUST be under the regime only when public, under a public authorization, permission or concession. Collective transport MUST be transport open to the whole population with individual fares, and regional air transport MUST be domestic flights with origin or destination in the Legal Amazon or in regional capitals, sub-regional centres, zone centres or local centres as the IBGE defines them, on the routes an act lists.",
+   "sublabel": "não é público e coletivo",
+   "yOffset": 110
+  },
+  {
    "id": "g2",
    "lane": "tr",
    "col": 2,
    "type": "external",
    "label": "Fluxo do cálculo geral",
    "explanation": "[C-PASSENGER-TRANSPORT ¶1] The following collective passenger transport MUST be taxed under this specific regime: by road between municipalities or between States; by rail or waterway between municipalities or between States; by rail or waterway of urban, semi-urban or metropolitan character, with routes and prices set by the public authority, except transport exempt under [[RFC-0003:C-PUBLIC-TRANSPORT]]; and regional air transport of passengers or cargo. Road, rail and waterway transport MUST be under the regime only when public, under a public authorization, permission or concession. Collective transport MUST be transport open to the whole population with individual fares, and regional air transport MUST be domestic flights with origin or destination in the Legal Amazon or in regional capitals, sub-regional centres, zone centres or local centres as the IBGE defines them, on the routes an act lists.",
-   "sublabel": "fora do regime",
-   "yOffset": 110,
+   "sublabel": "data, local, base e alíquota",
+   "yOffset": 220,
    "drilldowns": [
     {
      "href": "calculo.html",
@@ -176,14 +196,24 @@
    "sublabel": "ou entre Estados"
   },
   {
+   "id": "r3",
+   "lane": "tr",
+   "col": 5,
+   "type": "backend",
+   "label": "Fora do regime",
+   "explanation": "[C-PASSENGER-TRANSPORT ¶1] The following collective passenger transport MUST be taxed under this specific regime: by road between municipalities or between States; by rail or waterway between municipalities or between States; by rail or waterway of urban, semi-urban or metropolitan character, with routes and prices set by the public authority, except transport exempt under [[RFC-0003:C-PUBLIC-TRANSPORT]]; and regional air transport of passengers or cargo. Road, rail and waterway transport MUST be under the regime only when public, under a public authorization, permission or concession. Collective transport MUST be transport open to the whole population with individual fares, and regional air transport MUST be domestic flights with origin or destination in the Legal Amazon or in regional capitals, sub-regional centres, zone centres or local centres as the IBGE defines them, on the routes an act lists.",
+   "sublabel": "transporte municipal",
+   "yOffset": 110
+  },
+  {
    "id": "g3",
    "lane": "tr",
    "col": 5,
    "type": "external",
    "label": "Fluxo do cálculo geral",
    "explanation": "[C-PASSENGER-TRANSPORT ¶1] The following collective passenger transport MUST be taxed under this specific regime: by road between municipalities or between States; by rail or waterway between municipalities or between States; by rail or waterway of urban, semi-urban or metropolitan character, with routes and prices set by the public authority, except transport exempt under [[RFC-0003:C-PUBLIC-TRANSPORT]]; and regional air transport of passengers or cargo. Road, rail and waterway transport MUST be under the regime only when public, under a public authorization, permission or concession. Collective transport MUST be transport open to the whole population with individual fares, and regional air transport MUST be domestic flights with origin or destination in the Legal Amazon or in regional capitals, sub-regional centres, zone centres or local centres as the IBGE defines them, on the routes an act lists.",
-   "sublabel": "fora do regime",
-   "yOffset": 110,
+   "sublabel": "data, local, base e alíquota",
+   "yOffset": 220,
    "drilldowns": [
     {
      "href": "calculo.html",
@@ -285,21 +315,33 @@
   {
    "id": "e9",
    "from": "ql",
-   "to": "g1",
+   "to": "r1",
    "label": "não",
    "role": "branch",
    "variant": "dashed"
   },
   {
    "id": "e10",
+   "from": "r1",
+   "to": "g1",
+   "role": "main"
+  },
+  {
+   "id": "e11",
    "from": "q1",
-   "to": "g2",
+   "to": "r2",
    "label": "não",
    "role": "branch",
    "variant": "dashed"
   },
   {
-   "id": "e11",
+   "id": "e12",
+   "from": "r2",
+   "to": "g2",
+   "role": "main"
+  },
+  {
+   "id": "e13",
    "from": "q2",
    "to": "is",
    "label": "sim",
@@ -307,13 +349,13 @@
    "variant": "dashed"
   },
   {
-   "id": "e12",
+   "id": "e14",
    "from": "is",
    "to": "fim",
    "role": "main"
   },
   {
-   "id": "e13",
+   "id": "e15",
    "from": "q3",
    "to": "a1",
    "label": "sim",
@@ -321,18 +363,24 @@
    "variant": "dashed"
   },
   {
-   "id": "e14",
+   "id": "e16",
    "from": "a1",
    "to": "c1",
    "role": "main"
   },
   {
-   "id": "e15",
+   "id": "e17",
    "from": "q4",
-   "to": "g3",
+   "to": "r3",
    "label": "não",
    "role": "branch",
    "variant": "dashed"
+  },
+  {
+   "id": "e18",
+   "from": "r3",
+   "to": "g3",
+   "role": "main"
   }
  ]
 }

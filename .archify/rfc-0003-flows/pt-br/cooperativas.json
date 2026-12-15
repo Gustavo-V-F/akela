@@ -87,14 +87,24 @@
    "sublabel": "cooperado pode transferir créditos"
   },
   {
+   "id": "r1",
+   "lane": "co",
+   "col": 1,
+   "type": "backend",
+   "label": "Fora do regime",
+   "explanation": "[C-COOPERATIVES ¶1] A cooperative MAY opt, between September 1 and the last day of November of the year before the one in which the option takes effect, or when it registers at the start of its activity with effect from the registration, irrevocably for the whole calendar year and for all its qualifying operations, for a specific regime in which the CBS and IBS rates MUST be zero on: the supply of goods or services by a member to its cooperative; the supply of goods or services by the cooperative to a member under the regular regime, financial services included even when charged by fees and commissions; operations between single cooperatives, central cooperatives, federations and confederations, and those originating from the cooperative banks they participate in; and the supply of tangible goods by an agricultural production cooperative to a member not under the regular regime, provided the cooperative annuls the credits it took on the goods supplied, and without annulling credits when the supply is zero-rated on another ground. The supply of agricultural and aquaculture inputs covered by … (continua na RFC; cláusulas: C-COOPERATIVES ¶1)",
+   "sublabel": "sem opção para o ano",
+   "yOffset": 110
+  },
+  {
    "id": "x1",
    "lane": "co",
    "col": 1,
    "type": "external",
    "label": "Fluxo do cálculo geral",
    "explanation": "[C-COOPERATIVES ¶1] A cooperative MAY opt, between September 1 and the last day of November of the year before the one in which the option takes effect, or when it registers at the start of its activity with effect from the registration, irrevocably for the whole calendar year and for all its qualifying operations, for a specific regime in which the CBS and IBS rates MUST be zero on: the supply of goods or services by a member to its cooperative; the supply of goods or services by the cooperative to a member under the regular regime, financial services included even when charged by fees and commissions; operations between single cooperatives, central cooperatives, federations and confederations, and those originating from the cooperative banks they participate in; and the supply of tangible goods by an agricultural production cooperative to a member not under the regular regime, provided the cooperative annuls the credits it took on the goods supplied, and without annulling credits when the supply is zero-rated on another ground. The supply of agricultural and aquaculture inputs covered by … (continua na RFC; cláusulas: C-COOPERATIVES ¶1)",
-   "sublabel": "regras gerais",
-   "yOffset": 110,
+   "sublabel": "data, local, base e alíquota",
+   "yOffset": 220,
    "drilldowns": [
     {
      "href": "calculo.html",
@@ -103,14 +113,24 @@
    ]
   },
   {
+   "id": "r2",
+   "lane": "co",
+   "col": 2,
+   "type": "backend",
+   "label": "Fora do regime",
+   "explanation": "[C-COOPERATIVES ¶1] A cooperative MAY opt, between September 1 and the last day of November of the year before the one in which the option takes effect, or when it registers at the start of its activity with effect from the registration, irrevocably for the whole calendar year and for all its qualifying operations, for a specific regime in which the CBS and IBS rates MUST be zero on: the supply of goods or services by a member to its cooperative; the supply of goods or services by the cooperative to a member under the regular regime, financial services included even when charged by fees and commissions; operations between single cooperatives, central cooperatives, federations and confederations, and those originating from the cooperative banks they participate in; and the supply of tangible goods by an agricultural production cooperative to a member not under the regular regime, provided the cooperative annuls the credits it took on the goods supplied, and without annulling credits when the supply is zero-rated on another ground. The supply of agricultural and aquaculture inputs covered by … (continua na RFC; cláusulas: C-COOPERATIVES ¶1)",
+   "sublabel": "terceiro, uso pessoal, fora do objeto",
+   "yOffset": 110
+  },
+  {
    "id": "x2",
    "lane": "co",
    "col": 2,
    "type": "external",
    "label": "Fluxo do cálculo geral",
    "explanation": "[C-COOPERATIVES ¶1] A cooperative MAY opt, between September 1 and the last day of November of the year before the one in which the option takes effect, or when it registers at the start of its activity with effect from the registration, irrevocably for the whole calendar year and for all its qualifying operations, for a specific regime in which the CBS and IBS rates MUST be zero on: the supply of goods or services by a member to its cooperative; the supply of goods or services by the cooperative to a member under the regular regime, financial services included even when charged by fees and commissions; operations between single cooperatives, central cooperatives, federations and confederations, and those originating from the cooperative banks they participate in; and the supply of tangible goods by an agricultural production cooperative to a member not under the regular regime, provided the cooperative annuls the credits it took on the goods supplied, and without annulling credits when the supply is zero-rated on another ground. The supply of agricultural and aquaculture inputs covered by … (continua na RFC; cláusulas: C-COOPERATIVES ¶1)",
-   "sublabel": "terceiro, uso pessoal, fora do objeto",
-   "yOffset": 110,
+   "sublabel": "data, local, base e alíquota",
+   "yOffset": 220,
    "drilldowns": [
     {
      "href": "calculo.html",
@@ -205,21 +225,33 @@
   {
    "id": "e6",
    "from": "q1",
-   "to": "x1",
+   "to": "r1",
    "label": "não",
    "role": "branch",
    "variant": "dashed"
   },
   {
    "id": "e7",
+   "from": "r1",
+   "to": "x1",
+   "role": "main"
+  },
+  {
+   "id": "e8",
    "from": "q2",
-   "to": "x2",
+   "to": "r2",
    "label": "não",
    "role": "branch",
    "variant": "dashed"
   },
   {
-   "id": "e8",
+   "id": "e9",
+   "from": "r2",
+   "to": "x2",
+   "role": "main"
+  },
+  {
+   "id": "e10",
    "from": "q3",
    "to": "x3",
    "label": "sim",
@@ -227,7 +259,7 @@
    "variant": "dashed"
   },
   {
-   "id": "e9",
+   "id": "e11",
    "from": "q4",
    "to": "z4",
    "label": "sim",
@@ -235,7 +267,7 @@
    "variant": "dashed"
   },
   {
-   "id": "e10",
+   "id": "e12",
    "from": "z4",
    "to": "cr",
    "role": "main"

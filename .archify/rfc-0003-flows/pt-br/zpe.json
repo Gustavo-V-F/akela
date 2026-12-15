@@ -23,7 +23,7 @@
   "q2",
   "q3",
   "q4",
-  "g1"
+  "r1"
  ],
  "nodes": [
   {
@@ -161,13 +161,23 @@
    "yOffset": 220
   },
   {
+   "id": "r1",
+   "lane": "zp",
+   "col": 5,
+   "type": "backend",
+   "label": "Fora da ZPE",
+   "explanation": "[C-EXPORT-PROCESSING-ZONES ¶1] A company authorized to operate in an export processing zone MUST have CBS and IBS suspended on its imports and domestic acquisitions of: new or used machines, apparatus, instruments and equipment needed for its activities and incorporated into its fixed assets, used goods only when imported as an industrial set paid in as capital; and raw materials, intermediate products and packaging fully used in producing the final product for export, electricity from renewable sources counting as raw material, also for service companies in the zone. The same MUST apply to these acquisitions between companies authorized to operate in such zones.",
+   "sublabel": "nenhuma regra própria"
+  },
+  {
    "id": "g1",
    "lane": "zp",
    "col": 5,
    "type": "external",
    "label": "Fluxo do cálculo geral",
    "explanation": "[C-EXPORT-PROCESSING-ZONES ¶1] A company authorized to operate in an export processing zone MUST have CBS and IBS suspended on its imports and domestic acquisitions of: new or used machines, apparatus, instruments and equipment needed for its activities and incorporated into its fixed assets, used goods only when imported as an industrial set paid in as capital; and raw materials, intermediate products and packaging fully used in producing the final product for export, electricity from renewable sources counting as raw material, also for service companies in the zone. The same MUST apply to these acquisitions between companies authorized to operate in such zones.",
-   "sublabel": "fora das regras da ZPE",
+   "sublabel": "data, local, base e alíquota",
+   "yOffset": 110,
    "drilldowns": [
     {
      "href": "calculo.html",
@@ -207,12 +217,18 @@
   {
    "id": "e4",
    "from": "q4",
-   "to": "g1",
+   "to": "r1",
    "label": "não",
    "role": "main"
   },
   {
    "id": "e5",
+   "from": "r1",
+   "to": "g1",
+   "role": "main"
+  },
+  {
+   "id": "e6",
    "from": "q1",
    "to": "s1",
    "label": "sim",
@@ -220,13 +236,13 @@
    "variant": "dashed"
   },
   {
-   "id": "e6",
+   "id": "e7",
    "from": "s1",
    "to": "c1",
    "role": "main"
   },
   {
-   "id": "e7",
+   "id": "e8",
    "from": "q2",
    "to": "s2",
    "label": "sim",
@@ -234,13 +250,13 @@
    "variant": "dashed"
   },
   {
-   "id": "e8",
+   "id": "e9",
    "from": "s2",
    "to": "f2",
    "role": "main"
   },
   {
-   "id": "e9",
+   "id": "e10",
    "from": "q3",
    "to": "s3",
    "label": "sim",
@@ -248,13 +264,13 @@
    "variant": "dashed"
   },
   {
-   "id": "e10",
+   "id": "e11",
    "from": "s3",
    "to": "f3",
    "role": "main"
   },
   {
-   "id": "e11",
+   "id": "e12",
    "from": "q4",
    "to": "r4",
    "label": "sim",
@@ -262,7 +278,7 @@
    "variant": "dashed"
   },
   {
-   "id": "e12",
+   "id": "e13",
    "from": "r4",
    "to": "f4",
    "role": "main"

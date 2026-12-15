@@ -93,14 +93,24 @@
    "sublabel": "base negativa vai para depois"
   },
   {
+   "id": "r1",
+   "lane": "fi",
+   "col": 1,
+   "type": "backend",
+   "label": "Regras gerais",
+   "explanation": "[C-FINANCIAL-SCOPE ¶3] Services that, by regulation, only banks and savings banks may provide and that are paid by fees and commissions, such as opening, keeping and closing demand deposit and savings accounts, supplying cheques, withdrawals and transfers; the keeping and closing of prepaid and postpaid payment accounts by payment institutions, paid by fees and commissions; and every other service of these suppliers that is not a financial service, MUST follow the general rules and, where applicable, the differentiated regimes.",
+   "sublabel": "tarifa ou serviço não financeiro",
+   "yOffset": 110
+  },
+  {
    "id": "x1",
    "lane": "fi",
    "col": 1,
    "type": "external",
    "label": "Fluxo do cálculo geral",
    "explanation": "[C-FINANCIAL-SCOPE ¶3] Services that, by regulation, only banks and savings banks may provide and that are paid by fees and commissions, such as opening, keeping and closing demand deposit and savings accounts, supplying cheques, withdrawals and transfers; the keeping and closing of prepaid and postpaid payment accounts by payment institutions, paid by fees and commissions; and every other service of these suppliers that is not a financial service, MUST follow the general rules and, where applicable, the differentiated regimes.",
-   "sublabel": "regras gerais",
-   "yOffset": 110,
+   "sublabel": "data, local, base e alíquota",
+   "yOffset": 220,
    "drilldowns": [
     {
      "href": "calculo.html",
@@ -182,13 +192,19 @@
   {
    "id": "e6",
    "from": "q1",
-   "to": "x1",
+   "to": "r1",
    "label": "sim",
    "role": "branch",
    "variant": "dashed"
   },
   {
    "id": "e7",
+   "from": "r1",
+   "to": "x1",
+   "role": "main"
+  },
+  {
+   "id": "e8",
    "from": "q2",
    "to": "x2",
    "label": "sim",
