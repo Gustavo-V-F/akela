@@ -21,3 +21,28 @@ patch(
   /routeTree,\n/,
   "routeTree,\n    history: typeof window === 'undefined' ? undefined : createHashHistory(),\n",
 );
+
+// Highlight the current state on the inspect page. Snapshots sent by the browser
+// inspector lose _nodes (XState's snapshot toJSON drops it), so resolve the active
+// nodes from the state value with the machine Sketch already rebuilt.
+patch(
+  'src/routes/inspect.tsx',
+  /function getActiveIds\(snapshot: ActorInfo\['snapshot'\]\): Set<string> \{\n  const nodes = \(snapshot as \{ _nodes\?: Array<\{ id: string \}> \} \| undefined\)\n    \?\._nodes;\n/,
+  `function getActiveIds(snapshot: ActorInfo['snapshot'], machine?: AnyStateMachine): Set<string> {
+  let nodes = (snapshot as { _nodes?: Array<{ id: string }> } | undefined)
+    ?._nodes;
+  const value = (snapshot as { value?: unknown } | undefined)?.value;
+  if (!nodes && machine && value !== undefined) {
+    try {
+      nodes = machine.resolveState({ value: value as never, context: {} })._nodes;
+    } catch {
+      nodes = undefined;
+    }
+  }
+`,
+);
+patch(
+  'src/routes/inspect.tsx',
+  /\(\) => getActiveIds\(selectedActor\?\.snapshot\),\n    \[selectedActor\?\.snapshot\],/,
+  '() => getActiveIds(selectedActor?.snapshot, selectedActor?.machine),\n    [selectedActor?.snapshot, selectedActor?.machine],',
+);

@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Akela · initial conditions form (example)</title>
 <style>
-body{font-family:system-ui,sans-serif;max-width:52rem;margin:2rem auto;padding:0 1rem;line-height:1.5}
+body{font-family:system-ui,sans-serif;margin:1rem;line-height:1.5}
+/* form and result on the left, the Sketch diagram on the right */
+.layout{display:grid;grid-template-columns:minmax(20rem,26rem) 1fr;gap:1rem;align-items:start}
+@media (max-width:60rem){.layout{grid-template-columns:1fr}}
 form{border:1px solid #ccc;border-radius:.5rem;padding:1rem 1.25rem}
 section[hidden]{display:none}
 label{display:block;margin:.4rem 0}
@@ -16,13 +19,16 @@ nav button[aria-current=page]{font-weight:bold;border-width:2px}
 .run{margin-top:1rem;font-size:1rem;padding:.4rem .9rem}
 .error{color:#b00020}
 #result{border:1px solid #ccc;border-radius:.5rem;padding:1rem 1.25rem;margin-top:1rem}
-#sketch{width:100%;height:32rem;margin-top:1rem;border:1px solid #ccc;border-radius:.5rem}
+#sketch-box{position:sticky;top:1rem}
+#sketch{width:100%;height:calc(100vh - 2rem);border:1px solid #ccc;border-radius:.5rem}
 </style>
 </head>
 <body>
 <p><a href="../index.html">← RFC-0003 tax flows</a></p>
 <h1 id="title"></h1>
 <p id="intro"></p>
+<div class="layout">
+<div>
 <form id="form" novalidate>
   <section data-page="1">
     <h2 data-t="p1"></h2>
@@ -41,7 +47,9 @@ nav button[aria-current=page]{font-weight:bold;border-width:2px}
   <button class="run" type="submit" data-t="run"></button>
 </form>
 <div id="result" hidden></div>
+</div>
 <div id="sketch-box"></div>
+</div>
 <script type="module">
 // Example only: a paginated form collects the initial conditions; a small XState machine
 // then reads them and settles on the matching result. Stately Sketch, built from source and
