@@ -94,7 +94,13 @@
    "label": "Tributos do exterior",
    "explanation": "[C-SIMPLES-OUTSIDE ¶1-2] A Simples Nacional company MUST pay, outside the single payment and under their own rules: IOF; import and export duty; ITR; income tax on financial investments and capital gains, and the income tax it must withhold; the contributions withheld from its employees and individual contributors and, for the activities the law lists, such as construction, surveillance, cleaning and law services, the employer contribution and the occupational-risk contribution on payroll; the FGTS deposits; IPI, CBS and IBS on imports; CBS and IBS on operations with goods without a fiscal document; the IBS of the Zona Franca de Manaus rule ([[RFC-0003:C-ZFM]]); IS; and the ICMS and ISS cases the law lists. A Simples Nacional company MUST NOT pay the contributions to third parties. The ICMS cases MUST include: the ICMS on operations and services under tax substitution, single-stage taxation or advance payment closing the taxation, for the goods and services LC 123/2006 and the UFs' agreements list for Simples Nacional companies, including the ICMS it owes as a substitute … (continua na RFC; cláusulas: C-SIMPLES-OUTSIDE ¶1-2, C-IMPORT-DUTY ¶1, C-EXPORT-DUTY ¶1)",
    "sublabel": "II, IE; IPI, CBS, IBS, ICMS e ISS",
-   "yOffset": 110
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "exterior-simples.html",
+     "label": "Fluxo do exterior no Simples"
+    }
+   ]
   },
   {
    "id": "b2",
