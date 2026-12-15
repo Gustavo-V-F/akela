@@ -3,7 +3,7 @@
 [govctl]
 id = "ADR-0012"
 title = "Model the tax calculation's branching as SCXML statecharts used as the Rust library's test oracle"
-status = "proposed"
+status = "accepted"
 date = "2026-12-15"
 refs = [
     "ADR-0011",
