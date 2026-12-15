@@ -2,7 +2,7 @@
  "schema_version": 2,
  "diagram_type": "workflow",
  "meta": {
-  "title": "RFC-0003 · IPI",
+  "title": "RFC-0003 · Fluxo do IPI",
   "locale": "pt-BR",
   "quality_profile": "showcase",
   "output": ".archify/rfc-0003-flows/pt-br/ipi.html",
@@ -13,173 +13,370 @@
  },
  "lanes": [
   {
-   "id": "ipi",
-   "label": "1. IPI"
-  },
-  {
-   "id": "ext",
-   "label": "2. Comércio exterior"
+   "id": "ip",
+   "label": "IPI do produto industrializado, a partir de 2027"
   }
  ],
  "mainPath": [
   "s0",
-  "p2",
-  "p4",
-  "p5",
-  "p6"
+  "q_ctb",
+  "q_pre",
+  "q_imu",
+  "q_sus",
+  "tipi"
  ],
  "nodes": [
   {
    "id": "s0",
-   "lane": "ipi",
+   "lane": "ip",
    "col": 0,
    "type": "frontend",
    "label": "Início",
-   "explanation": "[C-IPI-SCOPE ¶1] From 2027-01-01, IPI MUST be calculated only on products whose rate the law keeps above zero: products made outside the Zona Franca de Manaus of the kinds whose industrialization is incentivized there, except those the União lists with a zero rate under [[RFC-0003:C-ZFM]], and the goods without a national similar and the products industrialized in the ZFM with a positive rate, for which [[RFC-0003:C-ZFM]] sets the rate. Every other product MUST have a zero IPI rate, which, with the product's classification in the IPI table (TIPI), MUST still be provided in the result.",
+   "explanation": "[C-IPI-CALCULATION ¶1] IPI MUST be levied on industrialized products, national or foreign, at the customs clearance of imported products and at the exit from an industrial establishment or from an establishment treated as industrial, industrialization being any operation that changes the nature, working, finish, presentation or purpose of a product or improves it for consumption, such as transformation, processing, assembly, packaging and renovation, except the operations the IPI regulation (RIPI) excludes. The taxpayer MUST be the importer, the industrial establishment, the establishments RIPI treats as industrial, and the buyer at auction of seized or abandoned products.",
    "sublabel": "produto industrializado",
    "drilldowns": [
     {
-     "href": "rfc-0003.html",
-     "label": "Visão geral"
+     "href": "regular.html",
+     "label": "Fluxo do regime regular"
     }
    ]
   },
   {
-   "id": "p2",
-   "lane": "ipi",
+   "id": "q_ctb",
+   "lane": "ip",
    "col": 1,
    "type": "security",
-   "label": "Alíquota mantida?",
-   "explanation": "[C-IPI-SCOPE ¶1] From 2027-01-01, IPI MUST be calculated only on products whose rate the law keeps above zero: products made outside the Zona Franca de Manaus of the kinds whose industrialization is incentivized there, except those the União lists with a zero rate under [[RFC-0003:C-ZFM]], and the goods without a national similar and the products industrialized in the ZFM with a positive rate, for which [[RFC-0003:C-ZFM]] sets the rate. Every other product MUST have a zero IPI rate, which, with the product's classification in the IPI table (TIPI), MUST still be provided in the result.",
-   "sublabel": "produtos da ZFM fora dela"
+   "label": "Contribuinte do IPI?",
+   "explanation": "[C-IPI-CALCULATION ¶1] IPI MUST be levied on industrialized products, national or foreign, at the customs clearance of imported products and at the exit from an industrial establishment or from an establishment treated as industrial, industrialization being any operation that changes the nature, working, finish, presentation or purpose of a product or improves it for consumption, such as transformation, processing, assembly, packaging and renovation, except the operations the IPI regulation (RIPI) excludes. The taxpayer MUST be the importer, the industrial establishment, the establishments RIPI treats as industrial, and the buyer at auction of seized or abandoned products.",
+   "sublabel": "indústria, equiparado, importador…"
   },
   {
-   "id": "p2x",
-   "lane": "ipi",
+   "id": "r_ctb",
+   "lane": "ip",
    "col": 1,
+   "type": "database",
+   "label": "Sem IPI",
+   "explanation": "[C-IPI-CALCULATION ¶1] IPI MUST be levied on industrialized products, national or foreign, at the customs clearance of imported products and at the exit from an industrial establishment or from an establishment treated as industrial, industrialization being any operation that changes the nature, working, finish, presentation or purpose of a product or improves it for consumption, such as transformation, processing, assembly, packaging and renovation, except the operations the IPI regulation (RIPI) excludes. The taxpayer MUST be the importer, the industrial establishment, the establishments RIPI treats as industrial, and the buyer at auction of seized or abandoned products.",
+   "sublabel": "não é contribuinte",
+   "yOffset": -110
+  },
+  {
+   "id": "c_ctb",
+   "lane": "ip",
+   "col": 1,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-IPI-CALCULATION ¶1] IPI MUST be levied on industrialized products, national or foreign, at the customs clearance of imported products and at the exit from an industrial establishment or from an establishment treated as industrial, industrialization being any operation that changes the nature, working, finish, presentation or purpose of a product or improves it for consumption, such as transformation, processing, assembly, packaging and renovation, except the operations the IPI regulation (RIPI) excludes. The taxpayer MUST be the importer, the industrial establishment, the establishments RIPI treats as industrial, and the buyer at auction of seized or abandoned products.",
+   "sublabel": "Fluxo do regime regular",
+   "yOffset": -220,
+   "drilldowns": [
+    {
+     "href": "regular.html",
+     "label": "Fluxo do regime regular"
+    }
+   ]
+  },
+  {
+   "id": "q_pre",
+   "lane": "ip",
+   "col": 2,
+   "type": "security",
+   "label": "Documento antes de 2027?",
+   "explanation": "[C-IPI-SCOPE ¶2] Operations that refer to documents issued before 2027-01-01, such as returns, MUST use the IPI values stated in the original document, as [[RFC-0003:C-PRE-2027-DOCUMENTS]] specifies. [C-PRE-2027-DOCUMENTS ¶1] For an operation that refers to a document issued before 2027-01-01, by others or by the issuer itself, such as a return, the return of goods sent for repair or demonstration, or the resale of goods bought with tax substitution, the values this RFC takes from the original operation MUST be the values stated in that document, identified by its access key, and the calculation MUST NOT require fiscal data valid before 2027-01-01, except as [[RFC-0003:C-PIS-COFINS-RECEIPTS]] requires. The CBS credit on a return from 2027-01-01 of a sale made before that date MUST be calculated as [[RFC-0003:C-PIS-COFINS-CREDIT-BALANCE]] specifies.",
+   "sublabel": "devolução e outras referências"
+  },
+  {
+   "id": "r_pre",
+   "lane": "ip",
+   "col": 2,
+   "type": "database",
+   "label": "Valores do original",
+   "explanation": "[C-IPI-SCOPE ¶2] Operations that refer to documents issued before 2027-01-01, such as returns, MUST use the IPI values stated in the original document, as [[RFC-0003:C-PRE-2027-DOCUMENTS]] specifies. [C-PRE-2027-DOCUMENTS ¶1] For an operation that refers to a document issued before 2027-01-01, by others or by the issuer itself, such as a return, the return of goods sent for repair or demonstration, or the resale of goods bought with tax substitution, the values this RFC takes from the original operation MUST be the values stated in that document, identified by its access key, and the calculation MUST NOT require fiscal data valid before 2027-01-01, except as [[RFC-0003:C-PIS-COFINS-RECEIPTS]] requires. The CBS credit on a return from 2027-01-01 of a sale made before that date MUST be calculated as [[RFC-0003:C-PIS-COFINS-CREDIT-BALANCE]] specifies.",
+   "sublabel": "IPI do documento antigo",
+   "yOffset": -110
+  },
+  {
+   "id": "c_pre",
+   "lane": "ip",
+   "col": 2,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-IPI-SCOPE ¶2] Operations that refer to documents issued before 2027-01-01, such as returns, MUST use the IPI values stated in the original document, as [[RFC-0003:C-PRE-2027-DOCUMENTS]] specifies.",
+   "sublabel": "Fluxo do regime regular",
+   "yOffset": -220,
+   "drilldowns": [
+    {
+     "href": "regular.html",
+     "label": "Fluxo do regime regular"
+    }
+   ]
+  },
+  {
+   "id": "q_imu",
+   "lane": "ip",
+   "col": 3,
+   "type": "security",
+   "label": "Exportação, ZFM ou ALC?",
+   "explanation": "[C-IPI-CALCULATION ¶4] IPI MUST NOT be charged on exports, which the Constitution makes immune, nor on products under the Zona Franca de Manaus and free-trade-area regimes ([[RFC-0003:C-ZFM]], [[RFC-0003:C-FREE-TRADE-AREAS]]), and MUST be suspended, exempt or zero-rated as RIPI and the special regimes it covers, such as drawback, the customs regimes and the export processing zones, set, as effective-dated data, each with its conditions as required facts. [C-ZFM ¶1] The rules of this clause MUST apply only until the end date the Constitution sets for the Zona Franca de Manaus (ZFM), and only to taxpayers authorized by Suframa: by specific registration, or, for an incentivized industry, by specific registration and an approved technical-economic project. They MUST NOT apply to arms and ammunition, tobacco and its products, alcoholic beverages, passenger cars, oil, lubricants and fuels derived from oil (except the internal sales to the ZFM of the refinery located there that meets its basic production process), or perfumery and cosmetics of NCM positions 3303 to 3307 (except those intended only for … (continua na RFC; cláusulas: C-IPI-CALCULATION ¶4, C-ZFM ¶1, C-FREE-TRADE-AREAS ¶1)",
+   "sublabel": "imunidade ou regime da zona"
+  },
+  {
+   "id": "r_imu",
+   "lane": "ip",
+   "col": 3,
+   "type": "database",
+   "label": "Sem IPI",
+   "explanation": "[C-IPI-CALCULATION ¶4] IPI MUST NOT be charged on exports, which the Constitution makes immune, nor on products under the Zona Franca de Manaus and free-trade-area regimes ([[RFC-0003:C-ZFM]], [[RFC-0003:C-FREE-TRADE-AREAS]]), and MUST be suspended, exempt or zero-rated as RIPI and the special regimes it covers, such as drawback, the customs regimes and the export processing zones, set, as effective-dated data, each with its conditions as required facts.",
+   "sublabel": "não cobrado",
+   "yOffset": -110
+  },
+  {
+   "id": "c_imu",
+   "lane": "ip",
+   "col": 3,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-IPI-CALCULATION ¶4] IPI MUST NOT be charged on exports, which the Constitution makes immune, nor on products under the Zona Franca de Manaus and free-trade-area regimes ([[RFC-0003:C-ZFM]], [[RFC-0003:C-FREE-TRADE-AREAS]]), and MUST be suspended, exempt or zero-rated as RIPI and the special regimes it covers, such as drawback, the customs regimes and the export processing zones, set, as effective-dated data, each with its conditions as required facts.",
+   "sublabel": "Fluxo do regime regular",
+   "yOffset": -220,
+   "drilldowns": [
+    {
+     "href": "regular.html",
+     "label": "Fluxo do regime regular"
+    }
+   ]
+  },
+  {
+   "id": "q_sus",
+   "lane": "ip",
+   "col": 4,
+   "type": "security",
+   "label": "Suspensão ou isenção?",
+   "explanation": "[C-IPI-CALCULATION ¶4] IPI MUST NOT be charged on exports, which the Constitution makes immune, nor on products under the Zona Franca de Manaus and free-trade-area regimes ([[RFC-0003:C-ZFM]], [[RFC-0003:C-FREE-TRADE-AREAS]]), and MUST be suspended, exempt or zero-rated as RIPI and the special regimes it covers, such as drawback, the customs regimes and the export processing zones, set, as effective-dated data, each with its conditions as required facts.",
+   "sublabel": "drawback, aduaneiros, ZPE…"
+  },
+  {
+   "id": "r_sus",
+   "lane": "ip",
+   "col": 4,
+   "type": "database",
+   "label": "Suspenso ou isento",
+   "explanation": "[C-IPI-CALCULATION ¶4] IPI MUST NOT be charged on exports, which the Constitution makes immune, nor on products under the Zona Franca de Manaus and free-trade-area regimes ([[RFC-0003:C-ZFM]], [[RFC-0003:C-FREE-TRADE-AREAS]]), and MUST be suspended, exempt or zero-rated as RIPI and the special regimes it covers, such as drawback, the customs regimes and the export processing zones, set, as effective-dated data, each with its conditions as required facts.",
+   "sublabel": "condições como fatos",
+   "yOffset": -110
+  },
+  {
+   "id": "c_sus",
+   "lane": "ip",
+   "col": 4,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-IPI-CALCULATION ¶4] IPI MUST NOT be charged on exports, which the Constitution makes immune, nor on products under the Zona Franca de Manaus and free-trade-area regimes ([[RFC-0003:C-ZFM]], [[RFC-0003:C-FREE-TRADE-AREAS]]), and MUST be suspended, exempt or zero-rated as RIPI and the special regimes it covers, such as drawback, the customs regimes and the export processing zones, set, as effective-dated data, each with its conditions as required facts.",
+   "sublabel": "Fluxo do regime regular",
+   "yOffset": -220,
+   "drilldowns": [
+    {
+     "href": "regular.html",
+     "label": "Fluxo do regime regular"
+    }
+   ]
+  },
+  {
+   "id": "tipi",
+   "lane": "ip",
+   "col": 5,
+   "type": "backend",
+   "label": "Classificação na TIPI",
+   "explanation": "[C-IPI-SCOPE ¶1] From 2027-01-01, IPI MUST be calculated only on products whose rate the law keeps above zero: products made outside the Zona Franca de Manaus of the kinds whose industrialization is incentivized there, except those the União lists with a zero rate under [[RFC-0003:C-ZFM]], and the goods without a national similar and the products industrialized in the ZFM with a positive rate, for which [[RFC-0003:C-ZFM]] sets the rate. Every other product MUST have a zero IPI rate, which, with the product's classification in the IPI table (TIPI), MUST still be provided in the result. [C-IPI-CALCULATION ¶2] The IPI base MUST be: in imports, the customs value plus import duty and the exchange charges the importer pays; in the exit from the establishment, the value of the operation, including the freight and other charges billed to the buyer that RIPI includes, under [[RFC-0003:C-CONTESTED-RULES]], and excluding unconditional discounts, as the courts have settled; never below the minimum base RIPI sets, by reference to the wholesale or retail price, in exits to related or interdependent parties and in its other … (continua na RFC; cláusulas: C-IPI-SCOPE ¶1, C-IPI-CALCULATION ¶2)",
+   "sublabel": "informada mesmo com alíquota zero"
+  },
+  {
+   "id": "q_zero",
+   "lane": "ip",
+   "col": 5,
+   "type": "security",
+   "label": "Alíquota zero?",
+   "explanation": "[C-IPI-SCOPE ¶1] From 2027-01-01, IPI MUST be calculated only on products whose rate the law keeps above zero: products made outside the Zona Franca de Manaus of the kinds whose industrialization is incentivized there, except those the União lists with a zero rate under [[RFC-0003:C-ZFM]], and the goods without a national similar and the products industrialized in the ZFM with a positive rate, for which [[RFC-0003:C-ZFM]] sets the rate. Every other product MUST have a zero IPI rate, which, with the product's classification in the IPI table (TIPI), MUST still be provided in the result.",
+   "sublabel": "só concorrente da ZFM fica positiva",
+   "yOffset": 110
+  },
+  {
+   "id": "zr",
+   "lane": "ip",
+   "col": 5,
    "type": "database",
    "label": "IPI zero",
    "explanation": "[C-IPI-SCOPE ¶1] From 2027-01-01, IPI MUST be calculated only on products whose rate the law keeps above zero: products made outside the Zona Franca de Manaus of the kinds whose industrialization is incentivized there, except those the União lists with a zero rate under [[RFC-0003:C-ZFM]], and the goods without a national similar and the products industrialized in the ZFM with a positive rate, for which [[RFC-0003:C-ZFM]] sets the rate. Every other product MUST have a zero IPI rate, which, with the product's classification in the IPI table (TIPI), MUST still be provided in the result.",
-   "sublabel": "TIPI no resultado",
+   "sublabel": "alíquota zero da TIPI",
+   "yOffset": 220
+  },
+  {
+   "id": "base",
+   "lane": "ip",
+   "col": 4,
+   "type": "backend",
+   "label": "Base e alíquota",
+   "explanation": "[C-IPI-CALCULATION ¶2] The IPI base MUST be: in imports, the customs value plus import duty and the exchange charges the importer pays; in the exit from the establishment, the value of the operation, including the freight and other charges billed to the buyer that RIPI includes, under [[RFC-0003:C-CONTESTED-RULES]], and excluding unconditional discounts, as the courts have settled; never below the minimum base RIPI sets, by reference to the wholesale or retail price, in exits to related or interdependent parties and in its other cases; and, for products under a specific rate, the quantity in the unit of measure. The rate MUST be the TIPI rate of the product's classification, ad valorem or specific, as effective-dated data. IPI MUST NOT be part of its own base.",
+   "sublabel": "valor da operação ou aduaneiro",
+   "yOffset": 110
+  },
+  {
+   "id": "apu",
+   "lane": "ip",
+   "col": 3,
+   "type": "backend",
+   "label": "Apuração mensal",
+   "explanation": "[C-IPI-CALCULATION ¶3] IPI MUST be non-cumulative: the taxpayer MUST take credit for the IPI charged on the raw materials, intermediate products and packaging it acquires for industrialization and on products returned to it, and MUST NOT take credit on fixed assets or on inputs for products that are untaxed, the credits on inputs for exempt or zero-rated products being kept, used or refunded only as the law allows. IPI MUST be settled monthly per establishment, a debit balance paid by the deadline the law sets and a credit balance carried forward or refunded as the law allows.",
+   "sublabel": "por estabelecimento, com créditos",
+   "yOffset": 110
+  },
+  {
+   "id": "cont",
+   "lane": "ip",
+   "col": 2,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-IPI-CALCULATION ¶3] IPI MUST be non-cumulative: the taxpayer MUST take credit for the IPI charged on the raw materials, intermediate products and packaging it acquires for industrialization and on products returned to it, and MUST NOT take credit on fixed assets or on inputs for products that are untaxed, the credits on inputs for exempt or zero-rated products being kept, used or refunded only as the law allows. IPI MUST be settled monthly per establishment, a debit balance paid by the deadline the law sets and a credit balance carried forward or refunded as the law allows.",
+   "sublabel": "Fluxo do regime regular",
    "yOffset": 110,
    "drilldowns": [
     {
-     "href": "zfm.html",
-     "label": "ZFM"
+     "href": "regular.html",
+     "label": "Fluxo do regime regular"
     }
    ]
-  },
-  {
-   "id": "p4",
-   "lane": "ipi",
-   "col": 2,
-   "type": "backend",
-   "label": "Base",
-   "explanation": "[C-IPI-CALCULATION ¶2] The IPI base MUST be: in imports, the customs value plus import duty and the exchange charges the importer pays; in the exit from the establishment, the value of the operation, including the freight and other charges billed to the buyer that RIPI includes, under [[RFC-0003:C-CONTESTED-RULES]], and excluding unconditional discounts, as the courts have settled; never below the minimum base RIPI sets, by reference to the wholesale or retail price, in exits to related or interdependent parties and in its other cases; and, for products under a specific rate, the quantity in the unit of measure. The rate MUST be the TIPI rate of the product's classification, ad valorem or specific, as effective-dated data. IPI MUST NOT be part of its own base.",
-   "sublabel": "valor; importação: aduaneiro"
-  },
-  {
-   "id": "p5",
-   "lane": "ipi",
-   "col": 3,
-   "type": "backend",
-   "label": "Alíquota TIPI",
-   "explanation": "[C-IPI-CALCULATION ¶2] The IPI base MUST be: in imports, the customs value plus import duty and the exchange charges the importer pays; in the exit from the establishment, the value of the operation, including the freight and other charges billed to the buyer that RIPI includes, under [[RFC-0003:C-CONTESTED-RULES]], and excluding unconditional discounts, as the courts have settled; never below the minimum base RIPI sets, by reference to the wholesale or retail price, in exits to related or interdependent parties and in its other cases; and, for products under a specific rate, the quantity in the unit of measure. The rate MUST be the TIPI rate of the product's classification, ad valorem or specific, as effective-dated data. IPI MUST NOT be part of its own base.",
-   "sublabel": "ad valorem ou específica"
-  },
-  {
-   "id": "p6",
-   "lane": "ipi",
-   "col": 4,
-   "type": "database",
-   "label": "IPI devido",
-   "explanation": "[C-IPI-CALCULATION ¶3] IPI MUST be non-cumulative: the taxpayer MUST take credit for the IPI charged on the raw materials, intermediate products and packaging it acquires for industrialization and on products returned to it, and MUST NOT take credit on fixed assets or on inputs for products that are untaxed, the credits on inputs for exempt or zero-rated products being kept, used or refunded only as the law allows. IPI MUST be settled monthly per establishment, a debit balance paid by the deadline the law sets and a credit balance carried forward or refunded as the law allows.",
-   "sublabel": "crédito nas entradas"
-  },
-  {
-   "id": "sI",
-   "lane": "ext",
-   "col": 0,
-   "type": "frontend",
-   "label": "Início: importação",
-   "explanation": "[C-IPI-CALCULATION ¶2] The IPI base MUST be: in imports, the customs value plus import duty and the exchange charges the importer pays; in the exit from the establishment, the value of the operation, including the freight and other charges billed to the buyer that RIPI includes, under [[RFC-0003:C-CONTESTED-RULES]], and excluding unconditional discounts, as the courts have settled; never below the minimum base RIPI sets, by reference to the wholesale or retail price, in exits to related or interdependent parties and in its other cases; and, for products under a specific rate, the quantity in the unit of measure. The rate MUST be the TIPI rate of the product's classification, ad valorem or specific, as effective-dated data. IPI MUST NOT be part of its own base.",
-   "sublabel": "vem do comércio exterior",
-   "drilldowns": [
-    {
-     "href": "foreign-trade.html",
-     "label": "Comércio exterior"
-    }
-   ]
-  },
-  {
-   "id": "sE",
-   "lane": "ext",
-   "col": 2,
-   "type": "frontend",
-   "label": "Início: exportação",
-   "explanation": "[C-IPI-CALCULATION ¶4] IPI MUST NOT be charged on exports, which the Constitution makes immune, nor on products under the Zona Franca de Manaus and free-trade-area regimes ([[RFC-0003:C-ZFM]], [[RFC-0003:C-FREE-TRADE-AREAS]]), and MUST be suspended, exempt or zero-rated as RIPI and the special regimes it covers, such as drawback, the customs regimes and the export processing zones, set, as effective-dated data, each with its conditions as required facts.",
-   "sublabel": "vem do comércio exterior",
-   "drilldowns": [
-    {
-     "href": "foreign-trade.html",
-     "label": "Comércio exterior"
-    }
-   ]
-  },
-  {
-   "id": "xE",
-   "lane": "ext",
-   "col": 3,
-   "type": "database",
-   "label": "Imune",
-   "explanation": "[C-IPI-CALCULATION ¶4] IPI MUST NOT be charged on exports, which the Constitution makes immune, nor on products under the Zona Franca de Manaus and free-trade-area regimes ([[RFC-0003:C-ZFM]], [[RFC-0003:C-FREE-TRADE-AREAS]]), and MUST be suspended, exempt or zero-rated as RIPI and the special regimes it covers, such as drawback, the customs regimes and the export processing zones, set, as effective-dated data, each with its conditions as required facts.",
-   "sublabel": "mantém créditos"
   }
  ],
  "edges": [
   {
    "id": "e0",
    "from": "s0",
-   "to": "p2",
+   "to": "q_ctb",
    "role": "main"
   },
   {
    "id": "e1",
-   "from": "p2",
-   "to": "p4",
+   "from": "q_ctb",
+   "to": "q_pre",
    "label": "sim",
    "role": "main"
   },
   {
    "id": "e2",
-   "from": "sI",
-   "to": "p4",
+   "from": "q_pre",
+   "to": "q_imu",
+   "label": "não",
    "role": "main"
   },
   {
    "id": "e3",
-   "from": "sE",
-   "to": "xE",
+   "from": "q_imu",
+   "to": "q_sus",
+   "label": "não",
    "role": "main"
   },
   {
    "id": "e4",
-   "from": "p2",
-   "to": "p2x",
+   "from": "q_sus",
+   "to": "tipi",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e5",
+   "from": "q_ctb",
+   "to": "r_ctb",
    "label": "não",
    "role": "branch",
    "variant": "dashed"
   },
   {
-   "id": "e5",
-   "from": "p4",
-   "to": "p5",
+   "id": "e6",
+   "from": "r_ctb",
+   "to": "c_ctb",
    "role": "main"
   },
   {
-   "id": "e6",
-   "from": "p5",
-   "to": "p6",
+   "id": "e7",
+   "from": "q_pre",
+   "to": "r_pre",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e8",
+   "from": "r_pre",
+   "to": "c_pre",
+   "role": "main"
+  },
+  {
+   "id": "e9",
+   "from": "q_imu",
+   "to": "r_imu",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e10",
+   "from": "r_imu",
+   "to": "c_imu",
+   "role": "main"
+  },
+  {
+   "id": "e11",
+   "from": "q_sus",
+   "to": "r_sus",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e12",
+   "from": "r_sus",
+   "to": "c_sus",
+   "role": "main"
+  },
+  {
+   "id": "e13",
+   "from": "tipi",
+   "to": "q_zero",
+   "role": "main"
+  },
+  {
+   "id": "e14",
+   "from": "q_zero",
+   "to": "zr",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e15",
+   "from": "q_zero",
+   "to": "base",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e16",
+   "from": "zr",
+   "to": "apu",
+   "role": "main",
+   "fromSide": "left",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e17",
+   "from": "base",
+   "to": "apu",
+   "role": "main"
+  },
+  {
+   "id": "e18",
+   "from": "apu",
+   "to": "cont",
    "role": "main"
   }
  ]

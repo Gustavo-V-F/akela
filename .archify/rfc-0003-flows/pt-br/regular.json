@@ -23,7 +23,7 @@
   "q2",
   "q3",
   "q4",
-  "q5"
+  "q6"
  ],
  "nodes": [
   {
@@ -79,9 +79,18 @@
    "lane": "reg",
    "col": 4,
    "type": "security",
-   "label": "Tem IPI ou IS?",
-   "explanation": "[C-IPI-SCOPE ¶1] From 2027-01-01, IPI MUST be calculated only on products whose rate the law keeps above zero: products made outside the Zona Franca de Manaus of the kinds whose industrialization is incentivized there, except those the União lists with a zero rate under [[RFC-0003:C-ZFM]], and the goods without a national similar and the products industrialized in the ZFM with a positive rate, for which [[RFC-0003:C-ZFM]] sets the rate. Every other product MUST have a zero IPI rate, which, with the product's classification in the IPI table (TIPI), MUST still be provided in the result. [C-IS-INCIDENCE ¶1] IS MUST be calculated on the production, extraction, trading or import of the goods classified in the NCM codes, mineral coal and the services listed in LC 214/2025 Annex XVII, being vehicles; vessels and aircraft; smoking products; alcoholic beverages; sugary drinks; mineral goods; and prognostic contests and fantasy sports. Smoking products and alcoholic beverages MUST be subject to IS only when in primary packaging, the one in direct contact with the product and intended for the final consumer.",
-   "sublabel": "produto industrializado ou nocivo"
+   "label": "Tem IPI?",
+   "explanation": "[C-IPI-SCOPE ¶1] From 2027-01-01, IPI MUST be calculated only on products whose rate the law keeps above zero: products made outside the Zona Franca de Manaus of the kinds whose industrialization is incentivized there, except those the União lists with a zero rate under [[RFC-0003:C-ZFM]], and the goods without a national similar and the products industrialized in the ZFM with a positive rate, for which [[RFC-0003:C-ZFM]] sets the rate. Every other product MUST have a zero IPI rate, which, with the product's classification in the IPI table (TIPI), MUST still be provided in the result. [C-IPI-CALCULATION ¶1] IPI MUST be levied on industrialized products, national or foreign, at the customs clearance of imported products and at the exit from an industrial establishment or from an establishment treated as industrial, industrialization being any operation that changes the nature, working, finish, presentation or purpose of a product or improves it for consumption, such as transformation, processing, assembly, packaging and renovation, except the operations the IPI regulation (RIPI) excludes. The taxpayer MUST be the … (continua na RFC; cláusulas: C-IPI-SCOPE ¶1, C-IPI-CALCULATION ¶1)",
+   "sublabel": "produto industrializado"
+  },
+  {
+   "id": "q6",
+   "lane": "reg",
+   "col": 5,
+   "type": "security",
+   "label": "Tem IS?",
+   "explanation": "[C-IS-INCIDENCE ¶1] IS MUST be calculated on the production, extraction, trading or import of the goods classified in the NCM codes, mineral coal and the services listed in LC 214/2025 Annex XVII, being vehicles; vessels and aircraft; smoking products; alcoholic beverages; sugary drinks; mineral goods; and prognostic contests and fantasy sports. Smoking products and alcoholic beverages MUST be subject to IS only when in primary packaging, the one in direct contact with the product and intended for the final consumer.",
+   "sublabel": "bem ou serviço nocivo"
   },
   {
    "id": "q5",
@@ -90,16 +99,17 @@
    "type": "security",
    "label": "Outros tributos?",
    "explanation": "[C-SCOPE ¶1] This RFC specifies how Akela's Brazil fiscal module calculates the taxes of a taxpayer from the facts its activity provides: which taxes and contributions apply, and the base, rate and amount of each, for every taxable event on or after 2027-01-01, and for the PIS/Pasep and Cofins due from that date on earlier taxable events ([[RFC-0003:C-PIS-COFINS-RECEIPTS]]).",
-   "sublabel": "retenções, folha, exterior…"
+   "sublabel": "retenções, folha, exterior…",
+   "yOffset": -220
   },
   {
    "id": "b5",
    "lane": "reg",
-   "col": 5,
+   "col": 4,
    "type": "backend",
    "label": "Fluxo de outros tributos",
    "explanation": "[C-SCOPE ¶1] This RFC specifies how Akela's Brazil fiscal module calculates the taxes of a taxpayer from the facts its activity provides: which taxes and contributions apply, and the base, rate and amount of each, for every taxable event on or after 2027-01-01, and for the PIS/Pasep and Cofins due from that date on earlier taxable events ([[RFC-0003:C-PIS-COFINS-RECEIPTS]]).",
-   "yOffset": -110,
+   "yOffset": -220,
    "drilldowns": [
     {
      "href": "outros.html",
@@ -115,7 +125,7 @@
    "label": "IRPJ e CSLL do período",
    "explanation": "[C-IRPJ-CSLL-REGIMES ¶1] A legal entity outside Simples Nacional MUST calculate IRPJ and CSLL under Lucro Real, Lucro Presumido or Lucro Arbitrado. Lucro Real MUST apply to the entities the law obliges, such as those whose revenue exceeds the limit the law sets, financial institutions, those with profits, income or capital gains from abroad and those enjoying benefits the law conditions on it; the others MAY opt for Lucro Presumido by paying the first quota of the tax due for the first quarter, the option holding for the whole calendar year. Lucro Arbitrado MUST apply when the authority arbitrates the profit, and the taxpayer MAY opt for it, knowing its gross revenue, in the cases the law allows.",
    "sublabel": "Lucro Real, Presumido ou Arbitrado",
-   "yOffset": -330
+   "yOffset": -440
   },
   {
    "id": "ap",
@@ -125,7 +135,7 @@
    "label": "Apuração de CBS e IBS",
    "explanation": "[C-CBS-IBS-SETTLEMENT ¶2-3] The CBS and IBS settlement MUST be monthly and MUST consolidate the operations of all of the taxpayer's establishments, with all of its regular-regime debits and credits, including those of the differentiated and specific regimes, except where the law provides otherwise. For each period, the balance of CBS and the balance of IBS MUST each be: the debits of the taxable events of the period; minus the credits taken in the period, presumed credits included, and the balance to recover carried from earlier periods and not used or refunded; plus or minus the adjustments the regulation allows, including the reversal of credits taken in earlier periods; minus the debits of the period extinguished by split payment, by payment by the buyer or by payment by a liable party. A positive balance MUST be a balance to pay, due on the date the regulation sets. A negative balance MUST be a balance to recover, which the taxpayer MAY ask to be refunded, in whole or in part; the part not refunded MUST remain a credit for later periods. [C-CBS-IBS-PAYMENT ¶1] The CBS and IBS debts of an operation … (continua na RFC; cláusulas: C-CBS-IBS-SETTLEMENT ¶2-3, C-CBS-IBS-PAYMENT ¶1)",
    "sublabel": "mensal: débitos − créditos",
-   "yOffset": -220,
+   "yOffset": -330,
    "drilldowns": [
     {
      "href": "apuracao.html",
@@ -140,7 +150,7 @@
    "type": "frontend",
    "label": "Fim",
    "explanation": "[C-IRPJ-CSLL-REGIMES ¶1] A legal entity outside Simples Nacional MUST calculate IRPJ and CSLL under Lucro Real, Lucro Presumido or Lucro Arbitrado. Lucro Real MUST apply to the entities the law obliges, such as those whose revenue exceeds the limit the law sets, financial institutions, those with profits, income or capital gains from abroad and those enjoying benefits the law conditions on it; the others MAY opt for Lucro Presumido by paying the first quota of the tax due for the first quarter, the option holding for the whole calendar year. Lucro Arbitrado MUST apply when the authority arbitrates the profit, and the taxpayer MAY opt for it, knowing its gross revenue, in the cases the law allows.",
-   "yOffset": -440
+   "yOffset": -550
   },
   {
    "id": "b2",
@@ -179,10 +189,32 @@
    "lane": "reg",
    "col": 4,
    "type": "backend",
-   "label": "IPI e IS",
-   "explanation": "[C-IPI-CALCULATION ¶1] IPI MUST be levied on industrialized products, national or foreign, at the customs clearance of imported products and at the exit from an industrial establishment or from an establishment treated as industrial, industrialization being any operation that changes the nature, working, finish, presentation or purpose of a product or improves it for consumption, such as transformation, processing, assembly, packaging and renovation, except the operations the IPI regulation (RIPI) excludes. The taxpayer MUST be the importer, the industrial establishment, the establishments RIPI treats as industrial, and the buyer at auction of seized or abandoned products. [C-IS-BASE-RATES ¶1] The IS base MUST be: the sale value, in trading; the auction price, in a purchase at auction; the reference value the União's act sets, in a transfer free of charge, in the consumption of the good, in the extraction of a mineral good, and in the trading and import of smoking products, for which it takes the retail price into account; the book value at which the manufacturer incorporates the good into its fixed assets; … (continua na RFC; cláusulas: C-IPI-CALCULATION ¶1, C-IS-BASE-RATES ¶1)",
-   "sublabel": "regras de cada um",
-   "yOffset": 110
+   "label": "IPI",
+   "explanation": "[C-IPI-CALCULATION ¶1] IPI MUST be levied on industrialized products, national or foreign, at the customs clearance of imported products and at the exit from an industrial establishment or from an establishment treated as industrial, industrialization being any operation that changes the nature, working, finish, presentation or purpose of a product or improves it for consumption, such as transformation, processing, assembly, packaging and renovation, except the operations the IPI regulation (RIPI) excludes. The taxpayer MUST be the importer, the industrial establishment, the establishments RIPI treats as industrial, and the buyer at auction of seized or abandoned products.",
+   "sublabel": "regras do IPI",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "ipi.html",
+     "label": "Fluxo do IPI"
+    }
+   ]
+  },
+  {
+   "id": "b6",
+   "lane": "reg",
+   "col": 5,
+   "type": "backend",
+   "label": "IS",
+   "explanation": "[C-IS-INCIDENCE ¶1] IS MUST be calculated on the production, extraction, trading or import of the goods classified in the NCM codes, mineral coal and the services listed in LC 214/2025 Annex XVII, being vehicles; vessels and aircraft; smoking products; alcoholic beverages; sugary drinks; mineral goods; and prognostic contests and fantasy sports. Smoking products and alcoholic beverages MUST be subject to IS only when in primary packaging, the one in direct contact with the product and intended for the final consumer.",
+   "sublabel": "regras do IS",
+   "yOffset": -110,
+   "drilldowns": [
+    {
+     "href": "is.html",
+     "label": "Fluxo do Imposto Seletivo"
+    }
+   ]
   }
  ],
  "edges": [
@@ -215,12 +247,21 @@
   {
    "id": "e4",
    "from": "q4",
-   "to": "q5",
+   "to": "q6",
    "label": "não",
    "role": "main"
   },
   {
    "id": "e5",
+   "from": "q6",
+   "to": "q5",
+   "label": "não",
+   "role": "main",
+   "fromSide": "right",
+   "toSide": "right"
+  },
+  {
+   "id": "e6",
    "from": "q5",
    "to": "b5",
    "label": "sim",
@@ -228,35 +269,34 @@
    "variant": "dashed"
   },
   {
-   "id": "e6",
+   "id": "e7",
    "from": "b5",
    "to": "ap",
-   "role": "main"
+   "role": "main",
+   "fromSide": "top",
+   "toSide": "left"
   },
   {
-   "id": "e7",
+   "id": "e8",
    "from": "ap",
    "to": "e1",
    "role": "main"
   },
   {
-   "id": "e8",
+   "id": "e9",
    "from": "e1",
    "to": "fim",
    "role": "main"
   },
   {
-   "id": "e9",
+   "id": "e10",
    "from": "q5",
    "to": "ap",
    "label": "não",
-   "role": "branch",
-   "variant": "dashed",
-   "fromSide": "right",
-   "toSide": "right"
+   "role": "main"
   },
   {
-   "id": "e10",
+   "id": "e11",
    "from": "q2",
    "to": "b2",
    "label": "sim",
@@ -264,14 +304,14 @@
    "variant": "dashed"
   },
   {
-   "id": "e11",
+   "id": "e12",
    "from": "b2",
    "to": "q3",
    "role": "main",
    "toSide": "bottom"
   },
   {
-   "id": "e12",
+   "id": "e13",
    "from": "q3",
    "to": "b3",
    "label": "sim",
@@ -279,14 +319,14 @@
    "variant": "dashed"
   },
   {
-   "id": "e13",
+   "id": "e14",
    "from": "b3",
    "to": "q4",
    "role": "main",
    "toSide": "top"
   },
   {
-   "id": "e14",
+   "id": "e15",
    "from": "q4",
    "to": "b4",
    "label": "sim",
@@ -294,11 +334,25 @@
    "variant": "dashed"
   },
   {
-   "id": "e15",
+   "id": "e16",
    "from": "b4",
-   "to": "q5",
+   "to": "q6",
    "role": "main",
    "toSide": "bottom"
+  },
+  {
+   "id": "e17",
+   "from": "q6",
+   "to": "b6",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e18",
+   "from": "b6",
+   "to": "q5",
+   "role": "main"
   }
  ]
 }
