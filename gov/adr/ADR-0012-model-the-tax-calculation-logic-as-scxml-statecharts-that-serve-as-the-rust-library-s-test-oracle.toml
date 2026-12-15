@@ -1,0 +1,77 @@
+#:schema ../schema/adr.schema.json
+
+[govctl]
+id = "ADR-0012"
+title = "Model the tax calculation's branching as SCXML statecharts used as the Rust library's test oracle"
+status = "proposed"
+date = "2026-12-15"
+refs = [
+    "ADR-0011",
+    "RFC-0003",
+    "RFC-0003:C-EFFECTIVE-DATING",
+    "RFC-0003:C-WORKED-CASES",
+]
+
+[content]
+context = """
+[[RFC-0003]] states in prose which taxes apply to an operation and how each is calculated, branching by date, tax regime, operation and the parties' situation. Diagrams of those branches help people read the rules, but they cannot be run, so nothing shows that a set of facts reaches the rules the prose intends.
+
+The calculation will be a Rust library inside the Brazil fiscal module ([[ADR-0011]]). Before writing it, the branching needs a form that can be run on a set of facts, shown while it runs, and later used to check the library. The branching is made of subflows, per date, regime and operation, that each end in an outcome and hand back to the flow that entered them, which is what nested states and their completion events express.
+
+The people who review the calculation cannot follow its tests through the prose and the test files alone, which are too large to read case by case. They can follow a case through the Rust code, but that asks them to know the language and the library's structure; a drawn state machine asks them to know only state machines. They need to watch each worked case take its path through the rules and compare where it ends with where the library ends. A run-and-draw test with a paginated form, nested subflows and step-by-step playback showed that SCXML statecharts drawn by the scxmljs library meet that need."""
+decision = """
+The branching of the tax calculation is modelled as statecharts in W3C SCXML 1.0 with the ECMAScript data model. Each flow is its own SCXML document. They are assembled into one chart, with each subflow as a compound state. The facts of an operation enter as values of the chart's data model.
+
+The statecharts are run and drawn with scxmljs, at a pinned version. They are a specification and test tool, never part of a program Akela ships.
+
+The statecharts are the test oracle of the Rust library: the worked cases of [[RFC-0003:C-WORKED-CASES]] run against both, and for each case the library must reach the outcome the chart reaches. The worked cases keep their own authority over the results, which come from the law and the reference calculators; the chart adds the path, so a reviewer can replay any worked case in the drawn chart, see which rules it went through, and check the library's outcome against it.
+
+The diagrams written for reading the rules remain, as a separate view; the statecharts model what must run and are not a copy of them.
+
+Deferred to implementation: how the outcome is compared between the chart and the library, which flows are modelled first, and whether the statecharts carry the calculation of amounts or only the branching. Whatever they carry, the fiscal data they use enters through the data model, so the library can take it from effective-dated fiscal data ([[RFC-0003:C-EFFECTIVE-DATING]])."""
+consequences = """
+Benefits: the branching can be run and watched on any set of facts before the Rust library exists; each change to a rule can be checked against the worked cases in the chart first; SCXML is a W3C standard, so the charts are not tied to scxmljs: another interpreter that supports the ECMAScript data model can run them once their state ids are valid XML IDs.
+
+Costs: the same logic is kept twice, in the charts and in the library, and the oracle tests are what keeps them equal; since the same people and tools write both, their errors may agree, which is why the worked cases keep the authority over results. The charts' conditions and data-model expressions are ECMAScript, and running them needs a JavaScript runtime in the build and tests: in-house code outside Rust, accepted only because the charts are a specification and test tool that no shipped program contains. The reading diagrams are not checked against the charts or the prose and can drift from them; they stay a reading aid with no authority. scxmljs is young (0.x, breaking changes allowed in minor versions), written mostly by one author with AI tools, and accepts no outside contributions; the pinned version and the standard format limit that risk. scxmljs draws state ids as box names, and readable Portuguese names do not fit in valid XML IDs. How the readable name is carried is left to implementation; ids that are not valid XML IDs, such as names with U+2800 in place of spaces, which scxmljs accepts, must be converted before another SCXML tool reads the charts."""
+
+[[content.alternatives]]
+text = "SCXML statecharts run and drawn by scxmljs, used as the Rust library's test oracle"
+status = "accepted"
+pros = [
+    "Runs SCXML 1.0 with compound states and their completion events, and draws the chart, highlighting the active states while it runs (shown in a prototype); its authors report passing the 160 automatic mandatory W3C conformance tests",
+    "A W3C standard format, not tied to one library as long as state ids stay valid XML IDs",
+]
+cons = [
+    "scxmljs is young, with one main author",
+    "The logic exists twice, in the charts and in the library",
+]
+
+[[content.alternatives]]
+text = "XState machines drawn by the Stately tools"
+status = "rejected"
+pros = ["Mature JavaScript library with a large community"]
+cons = [
+    "Its own machine format, not a standard",
+    "Stately's visualizer is hosted or needs its own server, and its static build did not highlight the current state without patching",
+]
+rejection_reason = "The machines would be tied to one JavaScript library, and the tested visualizer did not run as a static page without patches."
+
+[[content.alternatives]]
+text = "SCXML read and simulated by the scxml Rust crate, drawn through DOT"
+status = "rejected"
+pros = ["Rust, the language of the future library"]
+cons = [
+    "Its simulator keeps one active state only: no parallel states, no history and no eventless transitions",
+    "It does not draw the chart; another tool must lay out and highlight it",
+]
+rejection_reason = "Its simulator cannot run compound subflows that end by themselves, which the charts need."
+
+[[content.alternatives]]
+text = "Write the Rust library directly, with the reading diagrams as its only guide"
+status = "rejected"
+pros = ["One implementation to maintain"]
+cons = [
+    "Nothing runs the branching before the library exists",
+    "Reviewers can follow a worked case only through the Rust code, which asks them to know the language and the library's structure; a chart asks them to know only state machines",
+]
+rejection_reason = "The branching could only be checked once the Rust code is written."
