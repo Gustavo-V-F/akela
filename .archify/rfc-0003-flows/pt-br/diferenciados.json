@@ -211,7 +211,13 @@
    "label": "Fluxo de diferimento",
    "explanation": "[C-AGRICULTURAL-INPUTS-DEFERRAL ¶1-4] The payment of the CBS and IBS on the agricultural and aquaculture inputs of item 9 of [[RFC-0003:C-REDUCTION-60]] MUST be deferred on: their supply by a regular-regime taxpayer to a regular-regime taxpayer; their import by a regular-regime taxpayer; and their supply by a regular-regime taxpayer to, or their import by, a rural producer that is not a taxpayer, only on the share of the inputs the producer uses to produce goods sold to buyers entitled to the presumed credit of [[RFC-0003:C-RURAL-PRODUCER]]. Between regular-regime taxpayers, the deferral MUST end when the supply of the input, or of the product made from it, is not covered by the deferral, is exempt, untaxed, suspended or zero-rated, or is made without a fiscal document. The taxpayer that carries out the operation ending the deferral MUST pay the deferred CBS and IBS, even when that operation is not taxed, under the rules of a taxed operation, except that they MUST NOT be charged when that operation is exempt, untaxed, suspended or zero-rated and the law allows credit on it. The result MUST carry the deferred CBS … (continua na RFC; cláusulas: C-AGRICULTURAL-INPUTS-DEFERRAL ¶1-4)",
    "sublabel": "pagamento adiado",
-   "yOffset": 220
+   "yOffset": 220,
+   "drilldowns": [
+    {
+     "href": "diferimento.html",
+     "label": "Fluxo de diferimento"
+    }
+   ]
   },
   {
    "id": "q_cas",
