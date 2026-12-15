@@ -1,0 +1,319 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · Payments flow",
+  "locale": "en",
+  "quality_profile": "showcase",
+  "output": ".archify/rfc-0003-flows/en/pagamentos.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "pg",
+   "label": "Funds, FGTS, payment schemes and loyalty"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "q1",
+  "q2",
+  "q3",
+  "q4",
+  "bf"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "pg",
+   "col": 0,
+   "type": "frontend",
+   "label": "Start",
+   "explanation": "[C-FINANCIAL-FUNDS-PAYMENTS ¶1] Services to investment funds that are not financial services MUST follow the general rules and, where applicable, the differentiated regimes. An investment fund and its quota holders MUST NOT take credit on the CBS and IBS of the fund's suppliers, unless the fund is a regular-regime taxpayer. Management and administration of resources supplied to the investor rather than to a fund, such as managed portfolios, MUST be taxed at the rates of this regime, without credit for the buyer.",
+   "sublabel": "payments group service",
+   "drilldowns": [
+    {
+     "href": "base-financeira.html",
+     "label": "Financial base flow"
+    }
+   ]
+  },
+  {
+   "id": "q1",
+   "lane": "pg",
+   "col": 1,
+   "type": "security",
+   "label": "FGTS or public fund?",
+   "explanation": "[C-FINANCIAL-FUNDS-PAYMENTS ¶2] Operations related to the FGTS MUST have zero rate when carried out by its operating agent, and, when carried out by its financial agents and other banks, the rates whose sum the law sets for each year, split in proportion to the reference rates and applied to the value of the services excluding CBS, IBS and ISS. The FGTS MUST NOT be a taxpayer. Operations related to the other guarantee funds and funds executing public policies provided by law, as the tax authorities list them, including the administration services supplied to them, MUST NOT be taxed, and those funds MUST NOT be taxpayers.",
+   "sublabel": "collateral or public policy"
+  },
+  {
+   "id": "q2",
+   "lane": "pg",
+   "col": 2,
+   "type": "security",
+   "label": "Asset management?",
+   "explanation": "[C-FINANCIAL-FUNDS-PAYMENTS ¶1] Services to investment funds that are not financial services MUST follow the general rules and, where applicable, the differentiated regimes. An investment fund and its quota holders MUST NOT take credit on the CBS and IBS of the fund's suppliers, unless the fund is a regular-regime taxpayer. Management and administration of resources supplied to the investor rather than to a fund, such as managed portfolios, MUST be taxed at the rates of this regime, without credit for the buyer.",
+   "sublabel": "fund or managed portfolio"
+  },
+  {
+   "id": "q3",
+   "lane": "pg",
+   "col": 3,
+   "type": "security",
+   "label": "Payment scheme?",
+   "explanation": "[C-FINANCIAL-FUNDS-PAYMENTS ¶3] Payment arrangement services, being those of accreditation, capture, processing and settlement of payment transactions and the other goods and services supplied to the accredited merchant, to another recipient of the arrangement or between its participants, including the merchant discount rate, the rental of terminals and the software that runs the arrangement, the goods and services the institutor supplies to the other participants, and those imported from card brands, MUST be taxed under this regime on the gross remuneration actually received from the merchant, the institutor or other participants, with credit for the amounts paid to the others when their CBS and IBS debts were extinguished. For arrangements other than accreditation, the base MUST also include the yield from investing payment account balances minus the yield paid to the account holders. The relationship between the issuer and the holder of the payment instrument MUST follow the general rules, except its credit operations. The accredited merchant MUST be the buyer of accreditation, capture, processing and settlement … (continued in the RFC; clauses: C-FINANCIAL-FUNDS-PAYMENTS ¶3)",
+   "sublabel": "acquiring, capture, MDR"
+  },
+  {
+   "id": "q4",
+   "lane": "pg",
+   "col": 4,
+   "type": "security",
+   "label": "Receivables advance?",
+   "explanation": "[C-FINANCIAL-FUNDS-PAYMENTS ¶4] The early settlement of payment arrangement receivables, including by a FIDC or other investment fund not classified as an investment entity, whose quota holders MUST NOT be taxed, MUST be taxed at the rate of the other arrangement services on the discount applied minus the DI futures curve for the term of the anticipation (the DI futures contract maturing closest to the receivable's due date, the higher of the two when two maturities are equidistant), and minus the losses on receiving or assigning the credits and on granting discounts at market value, carried to later periods when they exceed the period's taxable amounts. A regular-regime taxpayer that takes such an early settlement MUST be able to take credit, on a cash basis at the settlement, on the part of the discount above the DI futures curve for the term of the anticipation, taking the higher rate when two maturities are equidistant, and dividing by one plus the sum of the CBS and IBS rates when the discount includes them.",
+   "sublabel": "from a payment scheme"
+  },
+  {
+   "id": "bf",
+   "lane": "pg",
+   "col": 5,
+   "type": "backend",
+   "label": "Loyalty programme",
+   "explanation": "[C-FINANCIAL-FUNDS-PAYMENTS ¶5] In the administration of loyalty programmes, own or coalition, in which points are issued for consideration (paid by the participant or a partner, directly or through subscriptions, fees or other conditions, renewal or reactivation of expired points included), the base of each period, on a cash basis, MUST be the value of the points issued for consideration minus the amounts paid to redemption partners for points used, even points issued free of charge, and those reimbursed for unused points already counted as revenue; reimbursing unused free points MUST NOT be deducted. A transfer or exchange of points between administrators of different programmes MUST be a redemption for the one that transfers them and an issue for the one that receives them. The buyer of points MUST NOT take credit. Programmes whose points are only issued free of charge by the supplier itself MUST follow the general rules on unconditional discounts. This MUST also apply to a supplier's own loyalty programme whose points are used as consideration for its own goods and services, deducting the points so used at the market value taken as the base of that operation.",
+   "sublabel": "points sold − redemptions paid"
+  },
+  {
+   "id": "q1b",
+   "lane": "pg",
+   "col": 1,
+   "type": "security",
+   "label": "FGTS agent bank?",
+   "explanation": "[C-FINANCIAL-FUNDS-PAYMENTS ¶2] Operations related to the FGTS MUST have zero rate when carried out by its operating agent, and, when carried out by its financial agents and other banks, the rates whose sum the law sets for each year, split in proportion to the reference rates and applied to the value of the services excluding CBS, IBS and ISS. The FGTS MUST NOT be a taxpayer. Operations related to the other guarantee funds and funds executing public policies provided by law, as the tax authorities list them, including the administration services supplied to them, MUST NOT be taxed, and those funds MUST NOT be taxpayers.",
+   "sublabel": "not the operating agent",
+   "yOffset": 110
+  },
+  {
+   "id": "b1",
+   "lane": "pg",
+   "col": 0,
+   "type": "backend",
+   "label": "Service value",
+   "explanation": "[C-FINANCIAL-FUNDS-PAYMENTS ¶2] Operations related to the FGTS MUST have zero rate when carried out by its operating agent, and, when carried out by its financial agents and other banks, the rates whose sum the law sets for each year, split in proportion to the reference rates and applied to the value of the services excluding CBS, IBS and ISS. The FGTS MUST NOT be a taxpayer. Operations related to the other guarantee funds and funds executing public policies provided by law, as the tax authorities list them, including the administration services supplied to them, MUST NOT be taxed, and those funds MUST NOT be taxpayers.",
+   "sublabel": "FGTS own rate",
+   "yOffset": 220
+  },
+  {
+   "id": "z1",
+   "lane": "pg",
+   "col": 1,
+   "type": "backend",
+   "label": "No CBS and IBS",
+   "explanation": "[C-FINANCIAL-FUNDS-PAYMENTS ¶2] Operations related to the FGTS MUST have zero rate when carried out by its operating agent, and, when carried out by its financial agents and other banks, the rates whose sum the law sets for each year, split in proportion to the reference rates and applied to the value of the services excluding CBS, IBS and ISS. The FGTS MUST NOT be a taxpayer. Operations related to the other guarantee funds and funds executing public policies provided by law, as the tax authorities list them, including the administration services supplied to them, MUST NOT be taxed, and those funds MUST NOT be taxpayers.",
+   "sublabel": "operating agent or public fund",
+   "yOffset": 220
+  },
+  {
+   "id": "c1",
+   "lane": "pg",
+   "col": 0,
+   "type": "frontend",
+   "label": "Continue",
+   "explanation": "[C-FINANCIAL-SCOPE ¶5] Unless this regime provides otherwise, the CBS and IBS rates MUST be nationally uniform, their sum MUST be the one the law sets for each year from 2027 to 2033 and the 2033 one from 2034, and it MUST be split between CBS and the State, district and municipal IBS in proportion to their reference rates, as the authorities publish. The rates MUST apply to the value of the services excluding CBS, IBS and ISS; for financial services on which ISS is levied, their sum MUST be reduced, from 2027 to 2032, by the percentage points the law sets for each year. The buyer's credits on financial services, where this regime allows them, MUST be taken on the information the suppliers report to the tax authorities.",
+   "sublabel": "Financial flow",
+   "yOffset": 330,
+   "drilldowns": [
+    {
+     "href": "financeiro.html",
+     "label": "Financial flow"
+    }
+   ]
+  },
+  {
+   "id": "cr",
+   "lane": "pg",
+   "col": 1,
+   "type": "frontend",
+   "label": "Continue",
+   "explanation": "[C-FINANCIAL-FUNDS-PAYMENTS ¶2] Operations related to the FGTS MUST have zero rate when carried out by its operating agent, and, when carried out by its financial agents and other banks, the rates whose sum the law sets for each year, split in proportion to the reference rates and applied to the value of the services excluding CBS, IBS and ISS. The FGTS MUST NOT be a taxpayer. Operations related to the other guarantee funds and funds executing public policies provided by law, as the tax authorities list them, including the administration services supplied to them, MUST NOT be taxed, and those funds MUST NOT be taxpayers.",
+   "sublabel": "Regular regime flow",
+   "yOffset": 330,
+   "drilldowns": [
+    {
+     "href": "regular.html",
+     "label": "Regular regime flow"
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "lane": "pg",
+   "col": 2,
+   "type": "backend",
+   "label": "Management fee",
+   "explanation": "[C-FINANCIAL-FUNDS-PAYMENTS ¶1] Services to investment funds that are not financial services MUST follow the general rules and, where applicable, the differentiated regimes. An investment fund and its quota holders MUST NOT take credit on the CBS and IBS of the fund's suppliers, unless the fund is a regular-regime taxpayer. Management and administration of resources supplied to the investor rather than to a fund, such as managed portfolios, MUST be taxed at the rates of this regime, without credit for the buyer.",
+   "sublabel": "portfolio: buyer without credit",
+   "yOffset": 110
+  },
+  {
+   "id": "b3",
+   "lane": "pg",
+   "col": 3,
+   "type": "backend",
+   "label": "Gross pay",
+   "explanation": "[C-FINANCIAL-FUNDS-PAYMENTS ¶3] Payment arrangement services, being those of accreditation, capture, processing and settlement of payment transactions and the other goods and services supplied to the accredited merchant, to another recipient of the arrangement or between its participants, including the merchant discount rate, the rental of terminals and the software that runs the arrangement, the goods and services the institutor supplies to the other participants, and those imported from card brands, MUST be taxed under this regime on the gross remuneration actually received from the merchant, the institutor or other participants, with credit for the amounts paid to the others when their CBS and IBS debts were extinguished. For arrangements other than accreditation, the base MUST also include the yield from investing payment account balances minus the yield paid to the account holders. The relationship between the issuer and the holder of the payment instrument MUST follow the general rules, except its credit operations. The accredited merchant MUST be the buyer of accreditation, capture, processing and settlement … (continued in the RFC; clauses: C-FINANCIAL-FUNDS-PAYMENTS ¶3)",
+   "sublabel": "+ account yields",
+   "yOffset": 110
+  },
+  {
+   "id": "b4",
+   "lane": "pg",
+   "col": 4,
+   "type": "backend",
+   "label": "Discount − DI curve",
+   "explanation": "[C-FINANCIAL-FUNDS-PAYMENTS ¶4] The early settlement of payment arrangement receivables, including by a FIDC or other investment fund not classified as an investment entity, whose quota holders MUST NOT be taxed, MUST be taxed at the rate of the other arrangement services on the discount applied minus the DI futures curve for the term of the anticipation (the DI futures contract maturing closest to the receivable's due date, the higher of the two when two maturities are equidistant), and minus the losses on receiving or assigning the credits and on granting discounts at market value, carried to later periods when they exceed the period's taxable amounts. A regular-regime taxpayer that takes such an early settlement MUST be able to take credit, on a cash basis at the settlement, on the part of the discount above the DI futures curve for the term of the anticipation, taking the higher rate when two maturities are equidistant, and dividing by one plus the sum of the CBS and IBS rates when the discount includes them.",
+   "sublabel": "− losses at market value",
+   "yOffset": 110
+  },
+  {
+   "id": "cf",
+   "lane": "pg",
+   "col": 5,
+   "type": "frontend",
+   "label": "Continue",
+   "explanation": "[C-FINANCIAL-SCOPE ¶5] Unless this regime provides otherwise, the CBS and IBS rates MUST be nationally uniform, their sum MUST be the one the law sets for each year from 2027 to 2033 and the 2033 one from 2034, and it MUST be split between CBS and the State, district and municipal IBS in proportion to their reference rates, as the authorities publish. The rates MUST apply to the value of the services excluding CBS, IBS and ISS; for financial services on which ISS is levied, their sum MUST be reduced, from 2027 to 2032, by the percentage points the law sets for each year. The buyer's credits on financial services, where this regime allows them, MUST be taken on the information the suppliers report to the tax authorities.",
+   "sublabel": "Financial flow",
+   "yOffset": 220,
+   "drilldowns": [
+    {
+     "href": "financeiro.html",
+     "label": "Financial flow"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "q1",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "q1",
+   "to": "q2",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e2",
+   "from": "q2",
+   "to": "q3",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e3",
+   "from": "q3",
+   "to": "q4",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "q4",
+   "to": "bf",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e5",
+   "from": "q1",
+   "to": "q1b",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e6",
+   "from": "q1b",
+   "to": "b1",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e7",
+   "from": "q1b",
+   "to": "z1",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e8",
+   "from": "b1",
+   "to": "c1",
+   "role": "main"
+  },
+  {
+   "id": "e9",
+   "from": "z1",
+   "to": "cr",
+   "role": "main"
+  },
+  {
+   "id": "e10",
+   "from": "q2",
+   "to": "b2",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e11",
+   "from": "b2",
+   "to": "cf",
+   "role": "main"
+  },
+  {
+   "id": "e12",
+   "from": "q3",
+   "to": "b3",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e13",
+   "from": "b3",
+   "to": "cf",
+   "role": "main"
+  },
+  {
+   "id": "e14",
+   "from": "q4",
+   "to": "b4",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e15",
+   "from": "b4",
+   "to": "cf",
+   "role": "main"
+  },
+  {
+   "id": "e16",
+   "from": "bf",
+   "to": "cf",
+   "role": "main",
+   "fromSide": "right",
+   "toSide": "right"
+  }
+ ]
+}

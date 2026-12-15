@@ -1,0 +1,197 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · CBS and IBS general calculation flow",
+  "locale": "en",
+  "quality_profile": "showcase",
+  "output": ".archify/rfc-0003-flows/en/calculo.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "cg",
+   "label": "Item CBS and IBS calculation"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "q1",
+  "d1",
+  "b1",
+  "a1",
+  "q2"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "cg",
+   "col": 0,
+   "type": "frontend",
+   "label": "Start",
+   "explanation": "[C-CBS-IBS-RATES ¶1] The CBS rate MUST be the rate of the União, and the IBS rate the sum of the rate of the UF and the rate of the municipality of the place of the operation. In the Distrito Federal both IBS rates MUST be those of the Distrito Federal, and in Fernando de Noronha the municipal rate MUST be that of the State of Pernambuco. Each rate MUST be the standard rate the entity set by its own law, either as the reference rate plus or minus a number of percentage points or as a rate of its own, as informed to the IBS managing committee and published by it; when an entity never informed its rate, its reference rate MUST apply, and when it changed its rate without informing it, the rate it informed before MUST apply.",
+   "sublabel": "item with set treatment",
+   "drilldowns": [
+    {
+     "href": "tratamento.html",
+     "label": "Item treatment flow"
+    }
+   ]
+  },
+  {
+   "id": "q1",
+   "lane": "cg",
+   "col": 1,
+   "type": "security",
+   "label": "Energy before consumption?",
+   "explanation": "[C-CBS-IBS-ELECTRICITY ¶1] In operations with electricity or rights related to it, the CBS and IBS on import, generation, trading, distribution and transmission MUST be collected only on the supply for consumption or to a taxpayer not under the regular regime, and only by: the distributor, on the supply to buyers in the regulated contracting environment and on the charges for the use of the distribution system by consumers in the free contracting environment; the seller, on purchases in the free contracting environment for the buyer's consumption or when the buyer is not under the regular regime; in multilateral purchases for consumption, the retail trader, for the consumer units it represents, or otherwise the consuming establishment; and the transmitter, on transmission and connection services to consumers connected directly to the basic transmission grid. The other operations of the chain MUST have no CBS and IBS collected.",
+   "sublabel": "intermediate link in the chain"
+  },
+  {
+   "id": "d1",
+   "lane": "cg",
+   "col": 2,
+   "type": "backend",
+   "label": "Date and place",
+   "explanation": "[C-CBS-IBS-TAXABLE-EVENT ¶1-3] The taxable event date of CBS and IBS MUST be the moment of supply of the goods or services. The supply MUST be deemed to occur: at the start of the transport, for a transport service begun in Brazil; at the end of the transport, for a cargo transport service begun abroad; at the end of the provision, for any other service; when goods are found without proper fiscal documentation; and at the acquisition, for goods bought in a public tender of seized or abandoned goods or in a judicial auction. For continuous or fractional supply, the taxable event date of each part of the consideration MUST be the earlier of the date that part falls due and the date it is paid. In the acquisitions of [[RFC-0003:C-GOVERNMENT-PURCHASES]] it MUST be the date of payment. An advance paid before the supply MUST be taxed on each parcel paid, excluding from it the taxes the base excludes (which MAY be estimated when they are not levied at the payment), at the rates in force on the earlier of the date of its fiscal document and the date of payment, and MUST be a debit of the period of … (continued in the RFC; clauses: C-CBS-IBS-TAXABLE-EVENT ¶1-3, C-CBS-IBS-PLACE ¶1-3)",
+   "sublabel": "taxable event and destination"
+  },
+  {
+   "id": "b1",
+   "lane": "cg",
+   "col": 3,
+   "type": "backend",
+   "label": "Tax base",
+   "explanation": "[C-CBS-IBS-BASE ¶1-5] The CBS and IBS base MUST be the value of the operation: the whole amount the supplier charges on any account, including adjustment surcharges, interest, fines and charges, conditional discounts, freight charged as part of the value when the supplier carries the goods or has them carried on its behalf, taxes, public prices and tariffs levied on the operation or borne by the supplier (IS included), and any other amount charged or received as part of the value, such as insurance and fees. The base MUST exclude the CBS and IBS of the operation, IPI, unconditional discounts (shown on the document and not depending on a later event, including those given through a loyalty programme the supplier itself grants free of charge), reimbursements of amounts paid in operations on behalf of another (conta e ordem) or in another's name when their documents are issued in that other party's name, the public-lighting contribution (COSIP), and, until 2032-12-31, the ISS of the operation and the ICMS of the operation in every form it is charged: the supplier's own ICMS, the ICMS it charges by tax substitution, the … (continued in the RFC; clauses: C-CBS-IBS-BASE ¶1-5)",
+   "sublabel": "operation or market value"
+  },
+  {
+   "id": "a1",
+   "lane": "cg",
+   "col": 4,
+   "type": "backend",
+   "label": "Rates and amount",
+   "explanation": "[C-CBS-IBS-RATES ¶1-4] The CBS rate MUST be the rate of the União, and the IBS rate the sum of the rate of the UF and the rate of the municipality of the place of the operation. In the Distrito Federal both IBS rates MUST be those of the Distrito Federal, and in Fernando de Noronha the municipal rate MUST be that of the State of Pernambuco. Each rate MUST be the standard rate the entity set by its own law, either as the reference rate plus or minus a number of percentage points or as a rate of its own, as informed to the IBS managing committee and published by it; when an entity never informed its rate, its reference rate MUST apply, and when it changed its rate without informing it, the rate it informed before MUST apply. For taxable events from 2027-01-01 to 2028-12-31, the UF and municipal IBS rates MUST be the transition rates the law sets, whatever the entities' own laws set, and the CBS rate MUST be the rate of the União minus the transition reduction the law sets. For fuels under their specific regime, the CBS rate MUST NOT be reduced, and the transition IBS rates MUST apply to the value of the … (continued in the RFC; clauses: C-CBS-IBS-RATES ¶1-4, C-ROUNDING ¶1-2)",
+   "sublabel": "CBS, UF and municipal IBS"
+  },
+  {
+   "id": "q2",
+   "lane": "cg",
+   "col": 5,
+   "type": "security",
+   "label": "Public purchase?",
+   "explanation": "[C-GOVERNMENT-PURCHASES ¶1-3] In an acquisition by a legal entity of internal public law, the CBS and IBS rates MUST be reduced uniformly by the government-purchase reducer valid on the taxable event date. The reducer MUST NOT apply when the acquisition is both made in person and exempt from public bidding, when the operation is subject to a nationally uniform rate, or when the supplier pays CBS and IBS within Simples Nacional or as MEI. In an acquisition by the direct administration, an autarchy or a public foundation, all of the CBS and IBS MUST go to the contracting entity: the rates of the other entities MUST be zero, and the rate of the contracting entity MUST equal the sum of the CBS and IBS rates of the operation after the reducer. That rate is the CBS rate when the União contracts, and the IBS rate of the contracting State, municipality or Distrito Federal otherwise. An acquisition by a public consortium governed by public law MUST be treated as an acquisition by the municipality of the consortium's seat, with the document issued in the consortium's name. The IBS managing committee MUST be treated as a public … (continued in the RFC; clauses: C-GOVERNMENT-PURCHASES ¶1-3)",
+   "sublabel": "public-law body"
+  },
+  {
+   "id": "x1",
+   "lane": "cg",
+   "col": 1,
+   "type": "database",
+   "label": "No CBS and IBS at this stage",
+   "explanation": "[C-CBS-IBS-ELECTRICITY ¶1] In operations with electricity or rights related to it, the CBS and IBS on import, generation, trading, distribution and transmission MUST be collected only on the supply for consumption or to a taxpayer not under the regular regime, and only by: the distributor, on the supply to buyers in the regulated contracting environment and on the charges for the use of the distribution system by consumers in the free contracting environment; the seller, on purchases in the free contracting environment for the buyer's consumption or when the buyer is not under the regular regime; in multilateral purchases for consumption, the retail trader, for the consumer units it represents, or otherwise the consuming establishment; and the transmitter, on transmission and connection services to consumers connected directly to the basic transmission grid. The other operations of the chain MUST have no CBS and IBS collected.",
+   "sublabel": "only on supply for consumption",
+   "yOffset": 110
+  },
+  {
+   "id": "r2",
+   "lane": "cg",
+   "col": 5,
+   "type": "backend",
+   "label": "Public purchase reducer",
+   "explanation": "[C-GOVERNMENT-PURCHASES ¶1-3] In an acquisition by a legal entity of internal public law, the CBS and IBS rates MUST be reduced uniformly by the government-purchase reducer valid on the taxable event date. The reducer MUST NOT apply when the acquisition is both made in person and exempt from public bidding, when the operation is subject to a nationally uniform rate, or when the supplier pays CBS and IBS within Simples Nacional or as MEI. In an acquisition by the direct administration, an autarchy or a public foundation, all of the CBS and IBS MUST go to the contracting entity: the rates of the other entities MUST be zero, and the rate of the contracting entity MUST equal the sum of the CBS and IBS rates of the operation after the reducer. That rate is the CBS rate when the União contracts, and the IBS rate of the contracting State, municipality or Distrito Federal otherwise. An acquisition by a public consortium governed by public law MUST be treated as an acquisition by the municipality of the consortium's seat, with the document issued in the consortium's name. The IBS managing committee MUST be treated as a public … (continued in the RFC; clauses: C-GOVERNMENT-PURCHASES ¶1-3)",
+   "sublabel": "tax goes to the buying entity",
+   "yOffset": 110
+  },
+  {
+   "id": "cont",
+   "lane": "cg",
+   "col": 5,
+   "type": "frontend",
+   "label": "Continue",
+   "explanation": "[C-CBS-IBS-SETTLEMENT ¶2] The CBS and IBS settlement MUST be monthly and MUST consolidate the operations of all of the taxpayer's establishments, with all of its regular-regime debits and credits, including those of the differentiated and specific regimes, except where the law provides otherwise.",
+   "sublabel": "Regular regime flow",
+   "yOffset": 220,
+   "drilldowns": [
+    {
+     "href": "regular.html",
+     "label": "Regular regime flow"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "q1",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "q1",
+   "to": "d1",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e2",
+   "from": "d1",
+   "to": "b1",
+   "role": "main"
+  },
+  {
+   "id": "e3",
+   "from": "b1",
+   "to": "a1",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "a1",
+   "to": "q2",
+   "role": "main"
+  },
+  {
+   "id": "e5",
+   "from": "q1",
+   "to": "x1",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e6",
+   "from": "x1",
+   "to": "cont",
+   "role": "main"
+  },
+  {
+   "id": "e7",
+   "from": "q2",
+   "to": "r2",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e8",
+   "from": "r2",
+   "to": "cont",
+   "role": "main"
+  },
+  {
+   "id": "e9",
+   "from": "q2",
+   "to": "cont",
+   "label": "no",
+   "role": "branch",
+   "variant": "dashed",
+   "fromSide": "right",
+   "toSide": "right"
+  }
+ ]
+}

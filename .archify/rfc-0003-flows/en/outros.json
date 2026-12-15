@@ -1,0 +1,238 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · Other taxes flow",
+  "locale": "en",
+  "quality_profile": "showcase",
+  "output": ".archify/rfc-0003-flows/en/outros.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "out",
+   "label": "Other taxes of the regular regime"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "q1",
+  "q2",
+  "q3",
+  "q4",
+  "e1"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "out",
+   "col": 0,
+   "type": "frontend",
+   "label": "Start",
+   "explanation": "[C-SCOPE ¶1] This RFC specifies how Akela's Brazil fiscal module calculates the taxes of a taxpayer from the facts its activity provides: which taxes and contributions apply, and the base, rate and amount of each, for every taxable event on or after 2027-01-01, and for the PIS/Pasep and Cofins due from that date on earlier taxable events ([[RFC-0003:C-PIS-COFINS-RECEIPTS]]).",
+   "sublabel": "regular regime, from 2027",
+   "drilldowns": [
+    {
+     "href": "regular.html",
+     "label": "Regular regime flow"
+    }
+   ]
+  },
+  {
+   "id": "q1",
+   "lane": "out",
+   "col": 1,
+   "type": "security",
+   "label": "Withholding?",
+   "explanation": "[C-IRRF-DOMESTIC ¶1] A Location that pays or credits income MUST withhold income tax where the law makes the payer liable, at the rate or table the law sets as effective-dated data, including on: payments to legal entities for the professional services the law lists, for cleaning, conservation, security, surveillance and labour supply, and for commissions, brokerage, representation and advertising-agency fees; payments to labour cooperatives and professional associations for the personal services their members provide; payments to individuals for work with or without employment, on the monthly progressive table after the deductions the law allows, such as the social security contribution, dependants and alimony, or after the simplified discount, with the monthly reduction the law grants up to the income limit it sets; rents and royalties paid to individuals; prizes and draws; interest on equity; and profits and dividends paid by the same legal entity to the same resident individual within a month, on the whole amount when it exceeds the monthly threshold the law sets, … (continued in the RFC; clauses: C-IRRF-DOMESTIC ¶1, C-CSLL-WITHHOLDING ¶1, C-SOCIAL-SECURITY-WITHHOLDING ¶1)",
+   "sublabel": "payment to third parties"
+  },
+  {
+   "id": "q2",
+   "lane": "out",
+   "col": 2,
+   "type": "security",
+   "label": "Payroll?",
+   "explanation": "[C-PAYROLL-CONTRIBUTIONS ¶1] An employer MUST calculate, for each month and for the thirteenth salary separately: the employer contribution at the rate the law sets on the remuneration paid or due to employees and casual workers and on the remuneration paid to individual contributors, with the additional rate the law sets for financial institutions; the occupational-risk contribution at the rate the law sets for the risk of its main activity, multiplied by its accident prevention factor (FAP); the additional rates the law sets on the remuneration of employees exposed to agents that give right to special retirement; and the contributions to third parties the law sets for its activity code (FPAS), such as the education salary, INCRA and the social and learning services of its sector. It MUST withhold its employees' and casual workers' contribution at the progressive rates the law sets, up to the contribution ceiling. A company, or an entity the law treats as a company such as a building condominium or an association, that hires an MEI for plumbing, electrical, painting, masonry, carpentry or vehicle maintenance or repair … (continued in the RFC; clauses: C-PAYROLL-CONTRIBUTIONS ¶1)",
+   "sublabel": "employees and self-employed"
+  },
+  {
+   "id": "q3",
+   "lane": "out",
+   "col": 3,
+   "type": "security",
+   "label": "Abroad?",
+   "explanation": "[C-IMPORT-DUTY ¶1] Import duty MUST be calculated on foreign goods that enter the customs territory for consumption, at the registration of the import declaration, with the importer as taxpayer, the acquirer jointly liable in an import on its behalf or by its order, and the buyer at auction of seized or abandoned goods as taxpayer. Its base MUST be the customs value under the customs valuation rules, including the transport, loading, unloading and handling costs and the insurance up to the place of entry, converted at the exchange rate in force on the registration date, or, for goods under a specific rate, the quantity in the unit of measure. Its rate MUST be the rate of the Mercosur Common External Tariff for the goods' classification, as effective-dated data, with the exceptions, quotas, reductions for goods without national production (ex-tarifários) and trade-agreement preferences the law and the agreements set, each preference applying only with the proof of origin it requires; any antidumping, countervailing or safeguard duty the competent authority sets for the goods, their origin … (continued in the RFC; clauses: C-IMPORT-DUTY ¶1, C-EXPORT-DUTY ¶1, C-REMITTANCES-ABROAD ¶1)",
+   "sublabel": "import, export, parcel"
+  },
+  {
+   "id": "q4",
+   "lane": "out",
+   "col": 4,
+   "type": "security",
+   "label": "Sector tax?",
+   "explanation": "[C-IOF ¶1] A taxpayer that lends money to another legal entity or to an individual MUST calculate the IOF on that credit operation under the rules for loans by financial institutions, at the daily and additional rates the law sets, on the principal and over the term the law defines, and MUST collect it as the party the law makes liable. A taxpayer that carries out factoring MUST calculate the IOF on its operations in the same way. The IOF that a financial institution charges the taxpayer MUST be recorded as charged. [C-CIDE-FUELS ¶1] The CIDE on fuels MUST be calculated on the import and on the sale in the domestic market, by the producer, the formulator or the importer, of gasoline and its streams, diesel and its streams, aviation and other kerosene, fuel oils, liquefied petroleum gas, including that derived from natural gas and naphtha, and fuel ethyl alcohol, on the quantity in the unit of measure the law sets, at the specific rate per unit the law and the executive act in force set for each product, as effective-dated data. It MUST NOT be charged on exports, nor on the other cases the law excludes, such as … (continued in the RFC; clauses: C-IOF ¶1, C-CIDE-FUELS ¶1, C-CFEM ¶1)",
+   "sublabel": "IOF, CIDE, CFEM…"
+  },
+  {
+   "id": "e1",
+   "lane": "out",
+   "col": 5,
+   "type": "frontend",
+   "label": "Continue",
+   "explanation": "[C-IRPJ-CSLL-REGIMES ¶1] A legal entity outside Simples Nacional MUST calculate IRPJ and CSLL under Lucro Real, Lucro Presumido or Lucro Arbitrado. Lucro Real MUST apply to the entities the law obliges, such as those whose revenue exceeds the limit the law sets, financial institutions, those with profits, income or capital gains from abroad and those enjoying benefits the law conditions on it; the others MAY opt for Lucro Presumido by paying the first quota of the tax due for the first quarter, the option holding for the whole calendar year. Lucro Arbitrado MUST apply when the authority arbitrates the profit, and the taxpayer MAY opt for it, knowing its gross revenue, in the cases the law allows.",
+   "sublabel": "Regular regime flow",
+   "drilldowns": [
+    {
+     "href": "regular.html",
+     "label": "Regular regime flow"
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "lane": "out",
+   "col": 1,
+   "type": "backend",
+   "label": "Withholding",
+   "explanation": "[C-IRRF-DOMESTIC ¶1] A Location that pays or credits income MUST withhold income tax where the law makes the payer liable, at the rate or table the law sets as effective-dated data, including on: payments to legal entities for the professional services the law lists, for cleaning, conservation, security, surveillance and labour supply, and for commissions, brokerage, representation and advertising-agency fees; payments to labour cooperatives and professional associations for the personal services their members provide; payments to individuals for work with or without employment, on the monthly progressive table after the deductions the law allows, such as the social security contribution, dependants and alimony, or after the simplified discount, with the monthly reduction the law grants up to the income limit it sets; rents and royalties paid to individuals; prizes and draws; interest on equity; and profits and dividends paid by the same legal entity to the same resident individual within a month, on the whole amount … (continued in the RFC; clauses: C-IRRF-DOMESTIC ¶1, C-CSLL-WITHHOLDING ¶1, C-SOCIAL-SECURITY-WITHHOLDING ¶1, C-PUBLIC-PAYER-WITHHOLDING ¶1, C-RURAL-WITHHOLDING ¶1)",
+   "sublabel": "IRRF, CSLL, INSS, public body",
+   "yOffset": 110
+  },
+  {
+   "id": "b2",
+   "lane": "out",
+   "col": 2,
+   "type": "backend",
+   "label": "Payroll contributions",
+   "explanation": "[C-PAYROLL-CONTRIBUTIONS ¶1] An employer MUST calculate, for each month and for the thirteenth salary separately: the employer contribution at the rate the law sets on the remuneration paid or due to employees and casual workers and on the remuneration paid to individual contributors, with the additional rate the law sets for financial institutions; the occupational-risk contribution at the rate the law sets for the risk of its main activity, multiplied by its accident prevention factor (FAP); the additional rates the law sets on the remuneration of employees exposed to agents that give right to special retirement; and the contributions to third parties the law sets for its activity code (FPAS), such as the education salary, INCRA and the social and learning services of its sector. It MUST withhold its employees' and casual workers' contribution at the progressive rates the law sets, up to the contribution ceiling. A company, or an entity the law treats as a company such as a building condominium or an association, that hires an MEI for plumbing, electrical, painting, masonry, carpentry or vehicle maintenance … (continued in the RFC; clauses: C-PAYROLL-CONTRIBUTIONS ¶1, C-CPRB ¶1)",
+   "sublabel": "or CPRB on revenue",
+   "yOffset": -110,
+   "drilldowns": [
+    {
+     "href": "folha.html",
+     "label": "Regular-regime payroll flow"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "lane": "out",
+   "col": 3,
+   "type": "backend",
+   "label": "Foreign trade taxes",
+   "explanation": "[C-IMPORT-DUTY ¶1] Import duty MUST be calculated on foreign goods that enter the customs territory for consumption, at the registration of the import declaration, with the importer as taxpayer, the acquirer jointly liable in an import on its behalf or by its order, and the buyer at auction of seized or abandoned goods as taxpayer. Its base MUST be the customs value under the customs valuation rules, including the transport, loading, unloading and handling costs and the insurance up to the place of entry, converted at the exchange rate in force on the registration date, or, for goods under a specific rate, the quantity in the unit of measure. Its rate MUST be the rate of the Mercosur Common External Tariff for the goods' classification, as effective-dated data, with the exceptions, quotas, reductions for goods without national production (ex-tarifários) and trade-agreement preferences the law and the agreements set, each preference applying only with the proof of origin it requires; any antidumping, countervailing or safeguard duty the competent authority sets for … (continued in the RFC; clauses: C-IMPORT-DUTY ¶1, C-EXPORT-DUTY ¶1, C-CUSTOMS-CHARGES ¶1, C-REMITTANCES-ABROAD ¶1)",
+   "sublabel": "II, IE, charges, IRRF",
+   "yOffset": 110
+  },
+  {
+   "id": "b4",
+   "lane": "out",
+   "col": 4,
+   "type": "backend",
+   "label": "Sector taxes",
+   "explanation": "[C-IOF ¶1] A taxpayer that lends money to another legal entity or to an individual MUST calculate the IOF on that credit operation under the rules for loans by financial institutions, at the daily and additional rates the law sets, on the principal and over the term the law defines, and MUST collect it as the party the law makes liable. A taxpayer that carries out factoring MUST calculate the IOF on its operations in the same way. The IOF that a financial institution charges the taxpayer MUST be recorded as charged. [C-CIDE-FUELS ¶1] The CIDE on fuels MUST be calculated on the import and on the sale in the domestic market, by the producer, the formulator or the importer, of gasoline and its streams, diesel and its streams, aviation and other kerosene, fuel oils, liquefied petroleum gas, including that derived from natural gas and naphtha, and fuel ethyl alcohol, on the quantity in the unit of measure the law sets, at the specific rate per unit the law and the executive act in force set for each product, as effective-dated data. It MUST … (continued in the RFC; clauses: C-IOF ¶1, C-CIDE-FUELS ¶1, C-CFEM ¶1, C-RESOURCE-COMPENSATION ¶1, C-TELECOM-AUDIOVISUAL ¶1, C-PASEP-PUBLIC ¶1)",
+   "sublabel": "IOF, CIDE, CFEM, compensations…",
+   "yOffset": -110
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "q1",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "q1",
+   "to": "q2",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e2",
+   "from": "q2",
+   "to": "q3",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e3",
+   "from": "q3",
+   "to": "q4",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "q4",
+   "to": "e1",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e5",
+   "from": "q1",
+   "to": "b1",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e6",
+   "from": "b1",
+   "to": "q2",
+   "role": "main",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e7",
+   "from": "q2",
+   "to": "b2",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e8",
+   "from": "b2",
+   "to": "q3",
+   "role": "main",
+   "toSide": "top"
+  },
+  {
+   "id": "e9",
+   "from": "q3",
+   "to": "b3",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e10",
+   "from": "b3",
+   "to": "q4",
+   "role": "main",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e11",
+   "from": "q4",
+   "to": "b4",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e12",
+   "from": "b4",
+   "to": "e1",
+   "role": "main",
+   "toSide": "top"
+  }
+ ]
+}

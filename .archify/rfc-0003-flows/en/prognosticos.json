@@ -1,0 +1,327 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · Lotteries and betting flow",
+  "locale": "en",
+  "quality_profile": "showcase",
+  "output": ".archify/rfc-0003-flows/en/prognosticos.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "pr",
+   "label": "Lotteries, betting, horse racing and fantasy"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "qm",
+  "q1",
+  "q2",
+  "b1",
+  "a1"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "pr",
+   "col": 0,
+   "type": "frontend",
+   "label": "Start",
+   "explanation": "[C-PROGNOSTIC-CONTESTS ¶1] Prognostic contests, physical or virtual, including every kind of lottery, fixed-odds betting, sweepstakes, horse race betting, other bets and fantasy sports, MUST be taxed under this specific regime. The base MUST be the entity's own revenue from the activity, being the amount collected minus the prizes paid and the amounts the law allocates to public bodies, public funds and other beneficiaries; the IS MUST be part of the base. The amount collected MUST include the bets placed, those made with rewards or advantages the supplier offers included, whether or not the event has ended. Prizes paid MUST NOT be taxed, MUST include the amounts paid when a bet is closed before the end of its event, MUST NOT include rewards or advantages the supplier offers, and MUST be deducted when paid. Both deductions MUST be reduced in the proportion of export bets to all bets. The monthly base MUST be [(gross amount − deductions) − ISS] / (1 + IBS rate + CBS rate). The yield from investing the bettors' funds, except those of open bets, MUST be taxed under the financial services regime, and the entity's other … (continued in the RFC; clauses: C-PROGNOSTIC-CONTESTS ¶1)",
+   "sublabel": "physical or virtual",
+   "drilldowns": [
+    {
+     "href": "especificos.html",
+     "label": "Specific regimes flow"
+    }
+   ]
+  },
+  {
+   "id": "q1",
+   "lane": "pr",
+   "col": 2,
+   "type": "security",
+   "label": "Abroad?",
+   "explanation": "[C-PROGNOSTIC-CONTESTS ¶2] If imports of these services become allowed, an entity resident abroad that supplies them virtually to bettors residing in Brazil MUST be the taxpayer, at the rates of the same services in Brazil, on its revenue from the operation reduced by the factor the regulation sets from the deductions allowed in Brazil, and the bettor MUST be jointly liable in the cases the general rules on joint liability set. Contests supplied virtually to residents abroad MUST be immune exports, except when the resident abroad bets while in Brazil; the export MUST be proven by the IP address of the device used, the geolocation of the place abroad where the bet was placed, and the bettor's declaration of residence abroad, all of them.",
+   "sublabel": "bettor or operator abroad"
+  },
+  {
+   "id": "q2",
+   "lane": "pr",
+   "col": 3,
+   "type": "security",
+   "label": "Betting yield?",
+   "explanation": "[C-PROGNOSTIC-CONTESTS ¶1] Prognostic contests, physical or virtual, including every kind of lottery, fixed-odds betting, sweepstakes, horse race betting, other bets and fantasy sports, MUST be taxed under this specific regime. The base MUST be the entity's own revenue from the activity, being the amount collected minus the prizes paid and the amounts the law allocates to public bodies, public funds and other beneficiaries; the IS MUST be part of the base. The amount collected MUST include the bets placed, those made with rewards or advantages the supplier offers included, whether or not the event has ended. Prizes paid MUST NOT be taxed, MUST include the amounts paid when a bet is closed before the end of its event, MUST NOT include rewards or advantages the supplier offers, and MUST be deducted when paid. Both deductions MUST be reduced in the proportion of export bets to all bets. The monthly base MUST be [(gross amount − deductions) − ISS] / (1 + IBS rate + CBS rate). The yield from investing the bettors' funds, except those of open bets, MUST be taxed under the financial services regime, and the entity's other … (continued in the RFC; clauses: C-PROGNOSTIC-CONTESTS ¶1)",
+   "sublabel": "investment of bettors' balances"
+  },
+  {
+   "id": "b1",
+   "lane": "pr",
+   "col": 4,
+   "type": "backend",
+   "label": "Bets − prizes − transfers",
+   "explanation": "[C-PROGNOSTIC-CONTESTS ¶1] Prognostic contests, physical or virtual, including every kind of lottery, fixed-odds betting, sweepstakes, horse race betting, other bets and fantasy sports, MUST be taxed under this specific regime. The base MUST be the entity's own revenue from the activity, being the amount collected minus the prizes paid and the amounts the law allocates to public bodies, public funds and other beneficiaries; the IS MUST be part of the base. The amount collected MUST include the bets placed, those made with rewards or advantages the supplier offers included, whether or not the event has ended. Prizes paid MUST NOT be taxed, MUST include the amounts paid when a bet is closed before the end of its event, MUST NOT include rewards or advantages the supplier offers, and MUST be deducted when paid. Both deductions MUST be reduced in the proportion of export bets to all bets. The monthly base MUST be [(gross amount − deductions) − ISS] / (1 + IBS rate + CBS rate). The yield from investing the bettors' funds, except those of open bets, MUST be taxed under the financial services regime, and the entity's other … (continued in the RFC; clauses: C-PROGNOSTIC-CONTESTS ¶1)",
+   "sublabel": "IS enters the base"
+  },
+  {
+   "id": "a1",
+   "lane": "pr",
+   "col": 5,
+   "type": "backend",
+   "label": "Full rate",
+   "explanation": "[C-PROGNOSTIC-CONTESTS ¶1] Prognostic contests, physical or virtual, including every kind of lottery, fixed-odds betting, sweepstakes, horse race betting, other bets and fantasy sports, MUST be taxed under this specific regime. The base MUST be the entity's own revenue from the activity, being the amount collected minus the prizes paid and the amounts the law allocates to public bodies, public funds and other beneficiaries; the IS MUST be part of the base. The amount collected MUST include the bets placed, those made with rewards or advantages the supplier offers included, whether or not the event has ended. Prizes paid MUST NOT be taxed, MUST include the amounts paid when a bet is closed before the end of its event, MUST NOT include rewards or advantages the supplier offers, and MUST be deducted when paid. Both deductions MUST be reduced in the proportion of export bets to all bets. The monthly base MUST be [(gross amount − deductions) − ISS] / (1 + IBS rate + CBS rate). The yield from investing the bettors' funds, except those of open bets, MUST be taxed under the financial services regime, and the entity's other … (continued in the RFC; clauses: C-PROGNOSTIC-CONTESTS ¶1)",
+   "sublabel": "bettor gets no credit"
+  },
+  {
+   "id": "ap",
+   "lane": "pr",
+   "col": 5,
+   "type": "backend",
+   "label": "Monthly settlement",
+   "explanation": "[C-SPECIFIC-COMMON ¶1-2] The settlement of the financial services, health plan and prognostic contest regimes MUST be monthly. When the base of one of these regimes is negative in a period, the taxpayer MAY deduct the negative amount, without correction, from the positive bases of later periods within the period the law sets, counted from the last business day of the period. Taxpayers under the financial services, health plan, prognostic contest and real estate regimes MUST take credit on their acquisitions as [[RFC-0003:C-CBS-IBS-CREDITS]] specifies, except where a specific regime of the goods or services acquired provides otherwise, and their settlement under these regimes MUST NOT reverse credits, in whole or in part. Credit MUST NOT be taken on amounts deducted from the base of a specific regime, and an amount MUST NOT be deducted twice.",
+   "sublabel": "negative base carried forward",
+   "yOffset": -110
+  },
+  {
+   "id": "cont",
+   "lane": "pr",
+   "col": 5,
+   "type": "frontend",
+   "label": "Continue",
+   "explanation": "[C-SPECIFIC-COMMON ¶1] The settlement of the financial services, health plan and prognostic contest regimes MUST be monthly. When the base of one of these regimes is negative in a period, the taxpayer MAY deduct the negative amount, without correction, from the positive bases of later periods within the period the law sets, counted from the last business day of the period.",
+   "sublabel": "Regular regime flow",
+   "yOffset": -220,
+   "drilldowns": [
+    {
+     "href": "regular.html",
+     "label": "Regular regime flow"
+    }
+   ]
+  },
+  {
+   "id": "qm",
+   "lane": "pr",
+   "col": 1,
+   "type": "security",
+   "label": "Fixed amount when prohibited?",
+   "explanation": "[C-PROGNOSTIC-CONTESTS ¶3] A calculation for a fixed-odds bet placed on a date on which the law prohibits fixed-odds betting, such as while Medida Provisória 1.394/2026 is in force, MUST be refused, with a message saying that the operation is prohibited on that date. The prohibition periods MUST be fiscal data ([[RFC-0003:C-EFFECTIVE-DATING]]). Prizes paid and bets closed during a prohibition period for bets placed before it, and the other prognostic contests, MUST NOT be affected by the prohibition.",
+   "sublabel": "bet placed while MP 1.394 is in force"
+  },
+  {
+   "id": "pb",
+   "lane": "pr",
+   "col": 1,
+   "type": "backend",
+   "label": "Prohibited operation",
+   "explanation": "[C-PROGNOSTIC-CONTESTS ¶3] A calculation for a fixed-odds bet placed on a date on which the law prohibits fixed-odds betting, such as while Medida Provisória 1.394/2026 is in force, MUST be refused, with a message saying that the operation is prohibited on that date. The prohibition periods MUST be fiscal data ([[RFC-0003:C-EFFECTIVE-DATING]]). Prizes paid and bets closed during a prohibition period for bets placed before it, and the other prognostic contests, MUST NOT be affected by the prohibition.",
+   "sublabel": "no CBS and IBS calculation",
+   "yOffset": -110
+  },
+  {
+   "id": "fim",
+   "lane": "pr",
+   "col": 0,
+   "type": "frontend",
+   "label": "End",
+   "explanation": "[C-PROGNOSTIC-CONTESTS ¶1] Prognostic contests, physical or virtual, including every kind of lottery, fixed-odds betting, sweepstakes, horse race betting, other bets and fantasy sports, MUST be taxed under this specific regime. The base MUST be the entity's own revenue from the activity, being the amount collected minus the prizes paid and the amounts the law allocates to public bodies, public funds and other beneficiaries; the IS MUST be part of the base. The amount collected MUST include the bets placed, those made with rewards or advantages the supplier offers included, whether or not the event has ended. Prizes paid MUST NOT be taxed, MUST include the amounts paid when a bet is closed before the end of its event, MUST NOT include rewards or advantages the supplier offers, and MUST be deducted when paid. Both deductions MUST be reduced in the proportion of export bets to all bets. The monthly base MUST be [(gross amount − deductions) − ISS] / (1 + IBS rate + CBS rate). The yield from investing the bettors' funds, except those of open bets, MUST be taxed under the financial services regime, and the entity's other … (continued in the RFC; clauses: C-PROGNOSTIC-CONTESTS ¶1)",
+   "yOffset": -110
+  },
+  {
+   "id": "x2",
+   "lane": "pr",
+   "col": 3,
+   "type": "external",
+   "label": "Financial flow",
+   "explanation": "[C-PROGNOSTIC-CONTESTS ¶1] Prognostic contests, physical or virtual, including every kind of lottery, fixed-odds betting, sweepstakes, horse race betting, other bets and fantasy sports, MUST be taxed under this specific regime. The base MUST be the entity's own revenue from the activity, being the amount collected minus the prizes paid and the amounts the law allocates to public bodies, public funds and other beneficiaries; the IS MUST be part of the base. The amount collected MUST include the bets placed, those made with rewards or advantages the supplier offers included, whether or not the event has ended. Prizes paid MUST NOT be taxed, MUST include the amounts paid when a bet is closed before the end of its event, MUST NOT include rewards or advantages the supplier offers, and MUST be deducted when paid. Both deductions MUST be reduced in the proportion of export bets to all bets. The monthly base MUST be [(gross amount − deductions) − ISS] / (1 + IBS rate + CBS rate). The yield from investing the bettors' funds, except those of open bets, MUST be taxed under the financial services regime, and the entity's other … (continued in the RFC; clauses: C-PROGNOSTIC-CONTESTS ¶1)",
+   "sublabel": "financial services regime",
+   "yOffset": -110,
+   "drilldowns": [
+    {
+     "href": "financeiro.html",
+     "label": "Financial flow"
+    }
+   ]
+  },
+  {
+   "id": "q1b",
+   "lane": "pr",
+   "col": 2,
+   "type": "security",
+   "label": "Import?",
+   "explanation": "[C-PROGNOSTIC-CONTESTS ¶2] If imports of these services become allowed, an entity resident abroad that supplies them virtually to bettors residing in Brazil MUST be the taxpayer, at the rates of the same services in Brazil, on its revenue from the operation reduced by the factor the regulation sets from the deductions allowed in Brazil, and the bettor MUST be jointly liable in the cases the general rules on joint liability set. Contests supplied virtually to residents abroad MUST be immune exports, except when the resident abroad bets while in Brazil; the export MUST be proven by the IP address of the device used, the geolocation of the place abroad where the bet was placed, and the bettor's declaration of residence abroad, all of them.",
+   "sublabel": "operator abroad",
+   "yOffset": 110
+  },
+  {
+   "id": "bm",
+   "lane": "pr",
+   "col": 2,
+   "type": "backend",
+   "label": "Revenue × factor",
+   "explanation": "[C-PROGNOSTIC-CONTESTS ¶2] If imports of these services become allowed, an entity resident abroad that supplies them virtually to bettors residing in Brazil MUST be the taxpayer, at the rates of the same services in Brazil, on its revenue from the operation reduced by the factor the regulation sets from the deductions allowed in Brazil, and the bettor MUST be jointly liable in the cases the general rules on joint liability set. Contests supplied virtually to residents abroad MUST be immune exports, except when the resident abroad bets while in Brazil; the export MUST be proven by the IP address of the device used, the geolocation of the place abroad where the bet was placed, and the bettor's declaration of residence abroad, all of them.",
+   "sublabel": "bettor jointly liable",
+   "yOffset": 220
+  },
+  {
+   "id": "qe",
+   "lane": "pr",
+   "col": 3,
+   "type": "security",
+   "label": "Export proven?",
+   "explanation": "[C-PROGNOSTIC-CONTESTS ¶2] If imports of these services become allowed, an entity resident abroad that supplies them virtually to bettors residing in Brazil MUST be the taxpayer, at the rates of the same services in Brazil, on its revenue from the operation reduced by the factor the regulation sets from the deductions allowed in Brazil, and the bettor MUST be jointly liable in the cases the general rules on joint liability set. Contests supplied virtually to residents abroad MUST be immune exports, except when the resident abroad bets while in Brazil; the export MUST be proven by the IP address of the device used, the geolocation of the place abroad where the bet was placed, and the bettor's declaration of residence abroad, all of them.",
+   "sublabel": "IP, geolocation and declaration",
+   "yOffset": 110
+  },
+  {
+   "id": "ex",
+   "lane": "pr",
+   "col": 3,
+   "type": "backend",
+   "label": "Immune export",
+   "explanation": "[C-PROGNOSTIC-CONTESTS ¶2] If imports of these services become allowed, an entity resident abroad that supplies them virtually to bettors residing in Brazil MUST be the taxpayer, at the rates of the same services in Brazil, on its revenue from the operation reduced by the factor the regulation sets from the deductions allowed in Brazil, and the bettor MUST be jointly liable in the cases the general rules on joint liability set. Contests supplied virtually to residents abroad MUST be immune exports, except when the resident abroad bets while in Brazil; the export MUST be proven by the IP address of the device used, the geolocation of the place abroad where the bet was placed, and the bettor's declaration of residence abroad, all of them.",
+   "sublabel": "bet placed outside Brazil",
+   "yOffset": 220
+  },
+  {
+   "id": "c1",
+   "lane": "pr",
+   "col": 3,
+   "type": "frontend",
+   "label": "Continue",
+   "explanation": "[C-PROGNOSTIC-CONTESTS ¶2] If imports of these services become allowed, an entity resident abroad that supplies them virtually to bettors residing in Brazil MUST be the taxpayer, at the rates of the same services in Brazil, on its revenue from the operation reduced by the factor the regulation sets from the deductions allowed in Brazil, and the bettor MUST be jointly liable in the cases the general rules on joint liability set. Contests supplied virtually to residents abroad MUST be immune exports, except when the resident abroad bets while in Brazil; the export MUST be proven by the IP address of the device used, the geolocation of the place abroad where the bet was placed, and the bettor's declaration of residence abroad, all of them.",
+   "sublabel": "Regular regime flow",
+   "yOffset": 330,
+   "drilldowns": [
+    {
+     "href": "regular.html",
+     "label": "Regular regime flow"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "qm",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "qm",
+   "to": "q1",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e2",
+   "from": "qm",
+   "to": "pb",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e3",
+   "from": "pb",
+   "to": "fim",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "q1",
+   "to": "q2",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e5",
+   "from": "q2",
+   "to": "b1",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e6",
+   "from": "b1",
+   "to": "a1",
+   "role": "main"
+  },
+  {
+   "id": "e7",
+   "from": "a1",
+   "to": "ap",
+   "role": "main"
+  },
+  {
+   "id": "e8",
+   "from": "ap",
+   "to": "cont",
+   "role": "main"
+  },
+  {
+   "id": "e9",
+   "from": "q2",
+   "to": "x2",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e10",
+   "from": "q1",
+   "to": "q1b",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e11",
+   "from": "q1b",
+   "to": "bm",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e12",
+   "from": "bm",
+   "to": "a1",
+   "role": "main"
+  },
+  {
+   "id": "e13",
+   "from": "q1b",
+   "to": "qe",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e14",
+   "from": "qe",
+   "to": "ex",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e15",
+   "from": "ex",
+   "to": "c1",
+   "role": "main"
+  },
+  {
+   "id": "e16",
+   "from": "qe",
+   "to": "b1",
+   "label": "no",
+   "role": "branch",
+   "variant": "dashed"
+  }
+ ]
+}

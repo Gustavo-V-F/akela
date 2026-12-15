@@ -1,0 +1,230 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · IRPJ and CSLL flow",
+  "locale": "en",
+  "quality_profile": "showcase",
+  "output": ".archify/rfc-0003-flows/en/irpj-csll.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "ir",
+   "label": "IRPJ and CSLL of companies outside Simples"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "q_imu",
+  "q_arb",
+  "q_obr",
+  "q_pres",
+  "x_pres"
+ ],
+ "nodes": [
+  {
+   "id": "q_imu",
+   "lane": "ir",
+   "col": 1,
+   "type": "security",
+   "label": "Immune or exempt?",
+   "explanation": "[C-IMMUNE-EXEMPT-ENTITIES ¶1] An entity immune or exempt from IRPJ and CSLL, such as political parties, workers' unions, education and social assistance institutions without profit, religious institutions and the philanthropic, recreational, cultural, scientific and civic associations the law exempts, MUST NOT calculate those taxes while it meets the conditions the law sets, such as not distributing any surplus, applying its resources in Brazil in its purposes and keeping proper books; it MUST still withhold the taxes on the payments it makes under [[RFC-0003:C-IRRF-DOMESTIC]], [[RFC-0003:C-CSLL-WITHHOLDING]], [[RFC-0003:C-SOCIAL-SECURITY-WITHHOLDING]], [[RFC-0003:C-RURAL-WITHHOLDING]] and [[RFC-0003:C-REMITTANCES-ABROAD]]. An entity certified as social assistance under the law (CEBAS) MUST NOT pay the employer contribution, the occupational-risk contribution and the third-party contributions of [[RFC-0003:C-PAYROLL-CONTRIBUTIONS]] while it meets the certificate's conditions.",
+   "sublabel": "party, union, assistance…"
+  },
+  {
+   "id": "r_imu",
+   "lane": "ir",
+   "col": 1,
+   "type": "database",
+   "label": "No IRPJ and CSLL",
+   "explanation": "[C-IMMUNE-EXEMPT-ENTITIES ¶1] An entity immune or exempt from IRPJ and CSLL, such as political parties, workers' unions, education and social assistance institutions without profit, religious institutions and the philanthropic, recreational, cultural, scientific and civic associations the law exempts, MUST NOT calculate those taxes while it meets the conditions the law sets, such as not distributing any surplus, applying its resources in Brazil in its purposes and keeping proper books; it MUST still withhold the taxes on the payments it makes under [[RFC-0003:C-IRRF-DOMESTIC]], [[RFC-0003:C-CSLL-WITHHOLDING]], [[RFC-0003:C-SOCIAL-SECURITY-WITHHOLDING]], [[RFC-0003:C-RURAL-WITHHOLDING]] and [[RFC-0003:C-REMITTANCES-ABROAD]]. An entity certified as social assistance under the law (CEBAS) MUST NOT pay the employer contribution, the occupational-risk contribution and the third-party contributions of [[RFC-0003:C-PAYROLL-CONTRIBUTIONS]] while it meets the certificate's conditions.",
+   "sublabel": "keeps the withholdings",
+   "yOffset": -110
+  },
+  {
+   "id": "c_imu",
+   "lane": "ir",
+   "col": 1,
+   "type": "frontend",
+   "label": "Continue",
+   "explanation": "[C-IMMUNE-EXEMPT-ENTITIES ¶1] An entity immune or exempt from IRPJ and CSLL, such as political parties, workers' unions, education and social assistance institutions without profit, religious institutions and the philanthropic, recreational, cultural, scientific and civic associations the law exempts, MUST NOT calculate those taxes while it meets the conditions the law sets, such as not distributing any surplus, applying its resources in Brazil in its purposes and keeping proper books; it MUST still withhold the taxes on the payments it makes under [[RFC-0003:C-IRRF-DOMESTIC]], [[RFC-0003:C-CSLL-WITHHOLDING]], [[RFC-0003:C-SOCIAL-SECURITY-WITHHOLDING]], [[RFC-0003:C-RURAL-WITHHOLDING]] and [[RFC-0003:C-REMITTANCES-ABROAD]]. An entity certified as social assistance under the law (CEBAS) MUST NOT pay the employer contribution, the occupational-risk contribution and the third-party contributions of [[RFC-0003:C-PAYROLL-CONTRIBUTIONS]] while it meets the certificate's conditions.",
+   "sublabel": "Regular regime flow",
+   "yOffset": -220,
+   "drilldowns": [
+    {
+     "href": "regular.html",
+     "label": "Regular regime flow"
+    }
+   ]
+  },
+  {
+   "id": "s0",
+   "lane": "ir",
+   "col": 0,
+   "type": "frontend",
+   "label": "Start",
+   "explanation": "[C-IRPJ-CSLL-REGIMES ¶1-2] A legal entity outside Simples Nacional MUST calculate IRPJ and CSLL under Lucro Real, Lucro Presumido or Lucro Arbitrado. Lucro Real MUST apply to the entities the law obliges, such as those whose revenue exceeds the limit the law sets, financial institutions, those with profits, income or capital gains from abroad and those enjoying benefits the law conditions on it; the others MAY opt for Lucro Presumido by paying the first quota of the tax due for the first quarter, the option holding for the whole calendar year. Lucro Arbitrado MUST apply when the authority arbitrates the profit, and the taxpayer MAY opt for it, knowing its gross revenue, in the cases the law allows. Gross revenue, for every regime, MUST be the income tax law's: the proceeds of sales and services and the other revenues from the entity's main activity, excluding returns, cancellations and unconditional discounts and the non-cumulative taxes charged separately to the buyer, of which the seller is a mere depositary, such as CBS, IBS, IPI and the ICMS by tax substitution.",
+   "sublabel": "Period's IRPJ and CSLL",
+   "drilldowns": [
+    {
+     "href": "regular.html",
+     "label": "Regular regime flow"
+    }
+   ]
+  },
+  {
+   "id": "q_arb",
+   "lane": "ir",
+   "col": 2,
+   "type": "security",
+   "label": "Lucro Arbitrado?",
+   "explanation": "[C-IRPJ-CSLL-REGIMES ¶1] A legal entity outside Simples Nacional MUST calculate IRPJ and CSLL under Lucro Real, Lucro Presumido or Lucro Arbitrado. Lucro Real MUST apply to the entities the law obliges, such as those whose revenue exceeds the limit the law sets, financial institutions, those with profits, income or capital gains from abroad and those enjoying benefits the law conditions on it; the others MAY opt for Lucro Presumido by paying the first quota of the tax due for the first quarter, the option holding for the whole calendar year. Lucro Arbitrado MUST apply when the authority arbitrates the profit, and the taxpayer MAY opt for it, knowing its gross revenue, in the cases the law allows.",
+   "sublabel": "by the tax authority or by option"
+  },
+  {
+   "id": "x_arb",
+   "lane": "ir",
+   "col": 2,
+   "type": "external",
+   "label": "Lucro Arbitrado flow",
+   "explanation": "[C-LUCRO-ARBITRADO ¶1] Under Lucro Arbitrado, IRPJ and CSLL MUST be calculated per quarter: when the gross revenue is known, the IRPJ on the presumption percentages of [[RFC-0003:C-LUCRO-PRESUMIDO]] increased by the percentage the law sets for arbitration, and the CSLL on the Lucro Presumido percentages, plus, for both, the other revenues and results in full; when the gross revenue is not known, on the alternative bases the law sets, such as multiples of the last profit declared, of assets or of payroll. The rates MUST be those of [[RFC-0003:C-LUCRO-REAL]].",
+   "sublabel": "revenue known or not",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "lucro-arbitrado.html",
+     "label": "Lucro Arbitrado flow"
+    }
+   ]
+  },
+  {
+   "id": "q_obr",
+   "lane": "ir",
+   "col": 3,
+   "type": "security",
+   "label": "Required to use Lucro Real?",
+   "explanation": "[C-IRPJ-CSLL-REGIMES ¶1] A legal entity outside Simples Nacional MUST calculate IRPJ and CSLL under Lucro Real, Lucro Presumido or Lucro Arbitrado. Lucro Real MUST apply to the entities the law obliges, such as those whose revenue exceeds the limit the law sets, financial institutions, those with profits, income or capital gains from abroad and those enjoying benefits the law conditions on it; the others MAY opt for Lucro Presumido by paying the first quota of the tax due for the first quarter, the option holding for the whole calendar year. Lucro Arbitrado MUST apply when the authority arbitrates the profit, and the taxpayer MAY opt for it, knowing its gross revenue, in the cases the law allows.",
+   "sublabel": "revenue, financial, abroad…"
+  },
+  {
+   "id": "x_real",
+   "lane": "ir",
+   "col": 3,
+   "type": "external",
+   "label": "Lucro Real flow",
+   "explanation": "[C-LUCRO-REAL ¶1-4] Under Lucro Real, IRPJ and CSLL MUST be calculated per quarter, or yearly with monthly estimated payments when the taxpayer opts for that for the calendar year, on the accounting profit adjusted by the additions, exclusions and offsets the law sets and recorded in the taxable-income records (Lalur and Lacs), the tax losses of earlier periods being offset up to the share of the adjusted profit the law sets. The monthly estimate MUST be the presumption percentages of [[RFC-0003:C-LUCRO-PRESUMIDO]] applied to the month's gross revenue, plus the other revenues in full, or, where the taxpayer shows through suspension or reduction balance sheets that the tax due up to that month is lower, that lower amount. IRPJ MUST be the rate the law sets plus the additional rate on the part of the profit above the monthly threshold the law sets multiplied by the months of the period, and CSLL the rate the law sets for the taxpayer's activity. The IRPJ due MUST be reduced by the incentives the law allows within its limits, and both taxes by the amounts withheld from the taxpayer and the estimates paid. Interest on equity MUST be … (continued in the RFC; clauses: C-LUCRO-REAL ¶1-4)",
+   "sublabel": "adjusted profit",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "lucro-real.html",
+     "label": "Lucro Real flow"
+    }
+   ]
+  },
+  {
+   "id": "q_pres",
+   "lane": "ir",
+   "col": 4,
+   "type": "security",
+   "label": "Opted for Presumido?",
+   "explanation": "[C-IRPJ-CSLL-REGIMES ¶1] A legal entity outside Simples Nacional MUST calculate IRPJ and CSLL under Lucro Real, Lucro Presumido or Lucro Arbitrado. Lucro Real MUST apply to the entities the law obliges, such as those whose revenue exceeds the limit the law sets, financial institutions, those with profits, income or capital gains from abroad and those enjoying benefits the law conditions on it; the others MAY opt for Lucro Presumido by paying the first quota of the tax due for the first quarter, the option holding for the whole calendar year. Lucro Arbitrado MUST apply when the authority arbitrates the profit, and the taxpayer MAY opt for it, knowing its gross revenue, in the cases the law allows.",
+   "sublabel": "1st instalment of 1st quarter"
+  },
+  {
+   "id": "x_pres",
+   "lane": "ir",
+   "col": 5,
+   "type": "external",
+   "label": "Lucro Presumido flow",
+   "explanation": "[C-LUCRO-PRESUMIDO ¶1] Under Lucro Presumido, IRPJ and CSLL MUST be calculated per quarter on the sum of: the presumption percentage the law sets for each activity, separately for IRPJ and for CSLL, applied to the quarter's gross revenue from that activity, increased by the percentage the law sets on the part of the year's gross revenue above the annual threshold the law sets, as its regulation apportions that part among the quarters and activities; and, in full, capital gains, financial income and the other revenues and results the law adds. The rates MUST be those of [[RFC-0003:C-LUCRO-REAL]], with the IRPJ additional on the part above the quarterly threshold. Revenue MUST be recognized on the accrual basis or, when the taxpayer opts for it for the year, on the cash basis, and the IRPJ and CSLL withheld from the taxpayer MUST be deducted from the amounts due.",
+   "sublabel": "percentages by activity",
+   "drilldowns": [
+    {
+     "href": "lucro-presumido.html",
+     "label": "Lucro Presumido flow"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "q_imu",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "q_imu",
+   "to": "q_arb",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e2",
+   "from": "q_imu",
+   "to": "r_imu",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e3",
+   "from": "r_imu",
+   "to": "c_imu",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "q_arb",
+   "to": "q_obr",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e5",
+   "from": "q_obr",
+   "to": "q_pres",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e6",
+   "from": "q_pres",
+   "to": "x_pres",
+   "label": "yes",
+   "role": "main"
+  },
+  {
+   "id": "e7",
+   "from": "q_arb",
+   "to": "x_arb",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e8",
+   "from": "q_obr",
+   "to": "x_real",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e9",
+   "from": "q_pres",
+   "to": "x_real",
+   "label": "no",
+   "role": "branch",
+   "variant": "dashed",
+   "fromSide": "bottom",
+   "toSide": "right"
+  }
+ ]
+}

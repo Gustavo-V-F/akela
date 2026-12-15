@@ -1,0 +1,313 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · Leasing flow",
+  "locale": "en",
+  "quality_profile": "showcase",
+  "output": ".archify/rfc-0003-flows/en/leasing.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "le",
+   "label": "Leasing, consortium and consortium brokerage"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "qg",
+  "qc",
+  "ql",
+  "xo"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "le",
+   "col": 0,
+   "type": "frontend",
+   "label": "Start",
+   "explanation": "[C-FINANCIAL-LEASING-CONSORTIUM ¶1] In leasing, the revenue MUST be taxed on a cash basis, as received: operating lease instalments at the rate for renting the asset, under the real estate regime for real estate; the sale of an asset under operating lease at the rate for selling it, under the real estate regime for real estate; financial lease instalments, measured at present value at the rate of the contract's financial charges, at the rate of this regime; and the guaranteed residual value paid on exercising the purchase option, even in instalments, at the rate for selling the asset, under the real estate regime for real estate and under the general rules otherwise. The residual value taxed MUST be at least the acquisition cost of the leased asset, whatever the contract says, also when the asset is sold to a third party; when the contractual residual value is below that cost, the rate of financial charges MUST be recalculated so that the residual value taxed equals the cost; and the financial lease instalments and the residual value taxed MUST add up to all the lessor received for the lease and the sale over the … (continued in the RFC; clauses: C-FINANCIAL-LEASING-CONSORTIUM ¶1)",
+   "sublabel": "cash basis, when received",
+   "drilldowns": [
+    {
+     "href": "base-financeira.html",
+     "label": "Financial base flow"
+    }
+   ]
+  },
+  {
+   "id": "qg",
+   "lane": "le",
+   "col": 1,
+   "type": "security",
+   "label": "Sale of collateral?",
+   "explanation": "[C-FINANCIAL-LEASING-CONSORTIUM ¶2] In consortium administration, the base MUST be all the fees, commissions and charges, with their surcharges, fines and interest, under a consortium group contract, as paid, and the administrator MAY deduct the consortium intermediation services proven by valid documents and individualized per operation; when the member is a regular-regime taxpayer, the deduction MUST depend on identifying that member in the administrator's periodic reports, and without it the administrator MAY take credit on the part of the intermediation not deducted. Acquisitions with a consortium credit letter MUST follow the general rules or the regime of the goods or services acquired, real estate included, and the administrator MUST NOT be liable for their taxes. When a member's guarantee is enforced for the group, the consolidation of ownership by the group MUST NOT be taxed; the group's sale MUST NOT be taxed when the member is not a taxpayer, and MUST be taxed under the rules the member would follow when it is; the buyer MUST be treated as buying from the member; and the administrator MUST be taxed … (continued in the RFC; clauses: C-FINANCIAL-LEASING-CONSORTIUM ¶2)",
+   "sublabel": "foreclosed member's goods"
+  },
+  {
+   "id": "qc",
+   "lane": "le",
+   "col": 2,
+   "type": "security",
+   "label": "Consortium?",
+   "explanation": "[C-FINANCIAL-LEASING-CONSORTIUM ¶2-3] In consortium administration, the base MUST be all the fees, commissions and charges, with their surcharges, fines and interest, under a consortium group contract, as paid, and the administrator MAY deduct the consortium intermediation services proven by valid documents and individualized per operation; when the member is a regular-regime taxpayer, the deduction MUST depend on identifying that member in the administrator's periodic reports, and without it the administrator MAY take credit on the part of the intermediation not deducted. Acquisitions with a consortium credit letter MUST follow the general rules or the regime of the goods or services acquired, real estate included, and the administrator MUST NOT be liable for their taxes. When a member's guarantee is enforced for the group, the consolidation of ownership by the group MUST NOT be taxed; the group's sale MUST NOT be taxed when the member is not a taxpayer, and MUST be taxed under the rules the member would follow when it is; the buyer MUST be treated as buying from the member; and the administrator MUST be taxed … (continued in the RFC; clauses: C-FINANCIAL-LEASING-CONSORTIUM ¶2-3)",
+   "sublabel": "administration or brokerage"
+  },
+  {
+   "id": "ql",
+   "lane": "le",
+   "col": 3,
+   "type": "security",
+   "label": "Finance lease?",
+   "explanation": "[C-FINANCIAL-LEASING-CONSORTIUM ¶1] In leasing, the revenue MUST be taxed on a cash basis, as received: operating lease instalments at the rate for renting the asset, under the real estate regime for real estate; the sale of an asset under operating lease at the rate for selling it, under the real estate regime for real estate; financial lease instalments, measured at present value at the rate of the contract's financial charges, at the rate of this regime; and the guaranteed residual value paid on exercising the purchase option, even in instalments, at the rate for selling the asset, under the real estate regime for real estate and under the general rules otherwise. The residual value taxed MUST be at least the acquisition cost of the leased asset, whatever the contract says, also when the asset is sold to a third party; when the contractual residual value is below that cost, the rate of financial charges MUST be recalculated so that the residual value taxed equals the cost; and the financial lease instalments and the residual value taxed MUST add up to all the lessor received for the lease and the sale over the … (continued in the RFC; clauses: C-FINANCIAL-LEASING-CONSORTIUM ¶1)",
+   "sublabel": "finance lease"
+  },
+  {
+   "id": "xo",
+   "lane": "le",
+   "col": 4,
+   "type": "external",
+   "label": "Operating lease",
+   "explanation": "[C-FINANCIAL-LEASING-CONSORTIUM ¶1] In leasing, the revenue MUST be taxed on a cash basis, as received: operating lease instalments at the rate for renting the asset, under the real estate regime for real estate; the sale of an asset under operating lease at the rate for selling it, under the real estate regime for real estate; financial lease instalments, measured at present value at the rate of the contract's financial charges, at the rate of this regime; and the guaranteed residual value paid on exercising the purchase option, even in instalments, at the rate for selling the asset, under the real estate regime for real estate and under the general rules otherwise. The residual value taxed MUST be at least the acquisition cost of the leased asset, whatever the contract says, also when the asset is sold to a third party; when the contractual residual value is below that cost, the rate of financial charges MUST be recalculated so that the residual value taxed equals the cost; and the financial lease instalments and the residual value taxed MUST add up to all the lessor received for the lease and the sale over the … (continued in the RFC; clauses: C-FINANCIAL-LEASING-CONSORTIUM ¶1)",
+   "sublabel": "rental rate of the goods",
+   "drilldowns": [
+    {
+     "href": "calculo.html",
+     "label": "General calculation flow"
+    },
+    {
+     "href": "imoveis.html",
+     "label": "Real estate flow"
+    }
+   ]
+  },
+  {
+   "id": "xg",
+   "lane": "le",
+   "col": 1,
+   "type": "external",
+   "label": "Goods sold flow",
+   "explanation": "[C-FINANCIAL-LEASING-CONSORTIUM ¶2] In consortium administration, the base MUST be all the fees, commissions and charges, with their surcharges, fines and interest, under a consortium group contract, as paid, and the administrator MAY deduct the consortium intermediation services proven by valid documents and individualized per operation; when the member is a regular-regime taxpayer, the deduction MUST depend on identifying that member in the administrator's periodic reports, and without it the administrator MAY take credit on the part of the intermediation not deducted. Acquisitions with a consortium credit letter MUST follow the general rules or the regime of the goods or services acquired, real estate included, and the administrator MUST NOT be liable for their taxes. When a member's guarantee is enforced for the group, the consolidation of ownership by the group MUST NOT be taxed; the group's sale MUST NOT be taxed when the member is not a taxpayer, and MUST be taxed under the rules the member would follow when it is; the buyer MUST be treated as buying from the member; and the administrator MUST be taxed … (continued in the RFC; clauses: C-FINANCIAL-LEASING-CONSORTIUM ¶2)",
+   "sublabel": "as if the member sold",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "calculo.html",
+     "label": "General calculation flow"
+    },
+    {
+     "href": "imoveis.html",
+     "label": "Real estate flow"
+    }
+   ]
+  },
+  {
+   "id": "qi",
+   "lane": "le",
+   "col": 2,
+   "type": "security",
+   "label": "Intermediation?",
+   "explanation": "[C-FINANCIAL-LEASING-CONSORTIUM ¶3] Consortium intermediation MUST be taxed on the value of the operation at the rates of consortium administration, or under Simples Nacional when the intermediary is in it and has not opted for the regular regime. Regular-regime buyers that the intermediary identifies MUST be able to take credit at the CBS and IBS the intermediary paid.",
+   "sublabel": "consortium brokerage",
+   "yOffset": 110
+  },
+  {
+   "id": "bi",
+   "lane": "le",
+   "col": 1,
+   "type": "backend",
+   "label": "Intermediation amount",
+   "explanation": "[C-FINANCIAL-LEASING-CONSORTIUM ¶3] Consortium intermediation MUST be taxed on the value of the operation at the rates of consortium administration, or under Simples Nacional when the intermediary is in it and has not opted for the regular regime. Regular-regime buyers that the intermediary identifies MUST be able to take credit at the CBS and IBS the intermediary paid.",
+   "sublabel": "administration rate",
+   "yOffset": 220
+  },
+  {
+   "id": "ba",
+   "lane": "le",
+   "col": 2,
+   "type": "backend",
+   "label": "Fees − intermediation",
+   "explanation": "[C-FINANCIAL-LEASING-CONSORTIUM ¶2] In consortium administration, the base MUST be all the fees, commissions and charges, with their surcharges, fines and interest, under a consortium group contract, as paid, and the administrator MAY deduct the consortium intermediation services proven by valid documents and individualized per operation; when the member is a regular-regime taxpayer, the deduction MUST depend on identifying that member in the administrator's periodic reports, and without it the administrator MAY take credit on the part of the intermediation not deducted. Acquisitions with a consortium credit letter MUST follow the general rules or the regime of the goods or services acquired, real estate included, and the administrator MUST NOT be liable for their taxes. When a member's guarantee is enforced for the group, the consolidation of ownership by the group MUST NOT be taxed; the group's sale MUST NOT be taxed when the member is not a taxpayer, and MUST be taxed under the rules the member would follow when it is; the buyer MUST be treated as buying from the member; and the administrator MUST be taxed … (continued in the RFC; clauses: C-FINANCIAL-LEASING-CONSORTIUM ¶2)",
+   "sublabel": "fees, fines and interest paid",
+   "yOffset": 220
+  },
+  {
+   "id": "cc",
+   "lane": "le",
+   "col": 2,
+   "type": "frontend",
+   "label": "Continue",
+   "explanation": "[C-FINANCIAL-SCOPE ¶5] Unless this regime provides otherwise, the CBS and IBS rates MUST be nationally uniform, their sum MUST be the one the law sets for each year from 2027 to 2033 and the 2033 one from 2034, and it MUST be split between CBS and the State, district and municipal IBS in proportion to their reference rates, as the authorities publish. The rates MUST apply to the value of the services excluding CBS, IBS and ISS; for financial services on which ISS is levied, their sum MUST be reduced, from 2027 to 2032, by the percentage points the law sets for each year. The buyer's credits on financial services, where this regime allows them, MUST be taken on the information the suppliers report to the tax authorities.",
+   "sublabel": "Financial flow",
+   "yOffset": 330,
+   "drilldowns": [
+    {
+     "href": "financeiro.html",
+     "label": "Financial flow"
+    }
+   ]
+  },
+  {
+   "id": "qv",
+   "lane": "le",
+   "col": 3,
+   "type": "security",
+   "label": "Purchase option?",
+   "explanation": "[C-FINANCIAL-LEASING-CONSORTIUM ¶1] In leasing, the revenue MUST be taxed on a cash basis, as received: operating lease instalments at the rate for renting the asset, under the real estate regime for real estate; the sale of an asset under operating lease at the rate for selling it, under the real estate regime for real estate; financial lease instalments, measured at present value at the rate of the contract's financial charges, at the rate of this regime; and the guaranteed residual value paid on exercising the purchase option, even in instalments, at the rate for selling the asset, under the real estate regime for real estate and under the general rules otherwise. The residual value taxed MUST be at least the acquisition cost of the leased asset, whatever the contract says, also when the asset is sold to a third party; when the contractual residual value is below that cost, the rate of financial charges MUST be recalculated so that the residual value taxed equals the cost; and the financial lease instalments and the residual value taxed MUST add up to all the lessor received for the lease and the sale over the … (continued in the RFC; clauses: C-FINANCIAL-LEASING-CONSORTIUM ¶1)",
+   "sublabel": "guaranteed residual value",
+   "yOffset": 110
+  },
+  {
+   "id": "xv",
+   "lane": "le",
+   "col": 4,
+   "type": "external",
+   "label": "Sale at the VRG",
+   "explanation": "[C-FINANCIAL-LEASING-CONSORTIUM ¶1] In leasing, the revenue MUST be taxed on a cash basis, as received: operating lease instalments at the rate for renting the asset, under the real estate regime for real estate; the sale of an asset under operating lease at the rate for selling it, under the real estate regime for real estate; financial lease instalments, measured at present value at the rate of the contract's financial charges, at the rate of this regime; and the guaranteed residual value paid on exercising the purchase option, even in instalments, at the rate for selling the asset, under the real estate regime for real estate and under the general rules otherwise. The residual value taxed MUST be at least the acquisition cost of the leased asset, whatever the contract says, also when the asset is sold to a third party; when the contractual residual value is below that cost, the rate of financial charges MUST be recalculated so that the residual value taxed equals the cost; and the financial lease instalments and the residual value taxed MUST add up to all the lessor received for the lease and the sale over the … (continued in the RFC; clauses: C-FINANCIAL-LEASING-CONSORTIUM ¶1)",
+   "sublabel": "sale rate of the goods",
+   "yOffset": 220,
+   "drilldowns": [
+    {
+     "href": "calculo.html",
+     "label": "General calculation flow"
+    },
+    {
+     "href": "imoveis.html",
+     "label": "Real estate flow"
+    }
+   ]
+  },
+  {
+   "id": "bp",
+   "lane": "le",
+   "col": 3,
+   "type": "backend",
+   "label": "Instalment at present value",
+   "explanation": "[C-FINANCIAL-LEASING-CONSORTIUM ¶1] In leasing, the revenue MUST be taxed on a cash basis, as received: operating lease instalments at the rate for renting the asset, under the real estate regime for real estate; the sale of an asset under operating lease at the rate for selling it, under the real estate regime for real estate; financial lease instalments, measured at present value at the rate of the contract's financial charges, at the rate of this regime; and the guaranteed residual value paid on exercising the purchase option, even in instalments, at the rate for selling the asset, under the real estate regime for real estate and under the general rules otherwise. The residual value taxed MUST be at least the acquisition cost of the leased asset, whatever the contract says, also when the asset is sold to a third party; when the contractual residual value is below that cost, the rate of financial charges MUST be recalculated so that the residual value taxed equals the cost; and the financial lease instalments and the residual value taxed MUST add up to all the lessor received for the lease and the sale over the … (continued in the RFC; clauses: C-FINANCIAL-LEASING-CONSORTIUM ¶1)",
+   "sublabel": "contract charges",
+   "yOffset": 220
+  },
+  {
+   "id": "cl",
+   "lane": "le",
+   "col": 3,
+   "type": "frontend",
+   "label": "Continue",
+   "explanation": "[C-FINANCIAL-SCOPE ¶5] Unless this regime provides otherwise, the CBS and IBS rates MUST be nationally uniform, their sum MUST be the one the law sets for each year from 2027 to 2033 and the 2033 one from 2034, and it MUST be split between CBS and the State, district and municipal IBS in proportion to their reference rates, as the authorities publish. The rates MUST apply to the value of the services excluding CBS, IBS and ISS; for financial services on which ISS is levied, their sum MUST be reduced, from 2027 to 2032, by the percentage points the law sets for each year. The buyer's credits on financial services, where this regime allows them, MUST be taken on the information the suppliers report to the tax authorities.",
+   "sublabel": "Financial flow",
+   "yOffset": 330,
+   "drilldowns": [
+    {
+     "href": "financeiro.html",
+     "label": "Financial flow"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "qg",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "qg",
+   "to": "qc",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e2",
+   "from": "qc",
+   "to": "ql",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e3",
+   "from": "ql",
+   "to": "xo",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "qg",
+   "to": "xg",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e5",
+   "from": "qc",
+   "to": "qi",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e6",
+   "from": "qi",
+   "to": "bi",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e7",
+   "from": "qi",
+   "to": "ba",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e8",
+   "from": "bi",
+   "to": "cc",
+   "role": "main"
+  },
+  {
+   "id": "e9",
+   "from": "ba",
+   "to": "cc",
+   "role": "main"
+  },
+  {
+   "id": "e10",
+   "from": "ql",
+   "to": "qv",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e11",
+   "from": "qv",
+   "to": "xv",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e12",
+   "from": "qv",
+   "to": "bp",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e13",
+   "from": "bp",
+   "to": "cl",
+   "role": "main"
+  }
+ ]
+}

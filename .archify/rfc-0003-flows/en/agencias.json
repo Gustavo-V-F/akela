@@ -1,0 +1,171 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · Travel agencies flow",
+  "locale": "en",
+  "quality_profile": "showcase",
+  "output": ".archify/rfc-0003-flows/en/agencias.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "ag",
+   "label": "Intermediation by travel agencies"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "q1",
+  "b1",
+  "b2",
+  "a1",
+  "c1",
+  "cr"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "ag",
+   "col": 0,
+   "type": "frontend",
+   "label": "Start",
+   "explanation": "[C-TOURISM-AGENCIES ¶1] In the intermediation of tourist services by a tourism agency, the base MUST be the total amount charged to the user, including all the goods and services provided through the agency, its margin and other charges, plus the other amounts, commissions and incentives third parties pay for the agency's work, minus the amounts passed on to the suppliers intermediated, as shown by the document supporting the agency operation; the documents of the suppliers intermediated MUST reference the agency's document, and the value of intermediating services to be supplied abroad, expressed in foreign currency, MUST be converted at the closing exchange rate the Banco Central do Brasil publishes for the day before the document's issue. The rate MUST be that of hotel services.",
+   "sublabel": "travel intermediation",
+   "drilldowns": [
+    {
+     "href": "especificos.html",
+     "label": "Specific regimes flow"
+    }
+   ]
+  },
+  {
+   "id": "q1",
+   "lane": "ag",
+   "col": 1,
+   "type": "security",
+   "label": "Service abroad?",
+   "explanation": "[C-TOURISM-AGENCIES ¶1] In the intermediation of tourist services by a tourism agency, the base MUST be the total amount charged to the user, including all the goods and services provided through the agency, its margin and other charges, plus the other amounts, commissions and incentives third parties pay for the agency's work, minus the amounts passed on to the suppliers intermediated, as shown by the document supporting the agency operation; the documents of the suppliers intermediated MUST reference the agency's document, and the value of intermediating services to be supplied abroad, expressed in foreign currency, MUST be converted at the closing exchange rate the Banco Central do Brasil publishes for the day before the document's issue. The rate MUST be that of hotel services.",
+   "sublabel": "amount in foreign currency"
+  },
+  {
+   "id": "cv",
+   "lane": "ag",
+   "col": 1,
+   "type": "backend",
+   "label": "Convert to reais",
+   "explanation": "[C-TOURISM-AGENCIES ¶1] In the intermediation of tourist services by a tourism agency, the base MUST be the total amount charged to the user, including all the goods and services provided through the agency, its margin and other charges, plus the other amounts, commissions and incentives third parties pay for the agency's work, minus the amounts passed on to the suppliers intermediated, as shown by the document supporting the agency operation; the documents of the suppliers intermediated MUST reference the agency's document, and the value of intermediating services to be supplied abroad, expressed in foreign currency, MUST be converted at the closing exchange rate the Banco Central do Brasil publishes for the day before the document's issue. The rate MUST be that of hotel services.",
+   "sublabel": "Central Bank rate, previous day",
+   "yOffset": 110
+  },
+  {
+   "id": "b1",
+   "lane": "ag",
+   "col": 2,
+   "type": "backend",
+   "label": "Total amount charged",
+   "explanation": "[C-TOURISM-AGENCIES ¶1] In the intermediation of tourist services by a tourism agency, the base MUST be the total amount charged to the user, including all the goods and services provided through the agency, its margin and other charges, plus the other amounts, commissions and incentives third parties pay for the agency's work, minus the amounts passed on to the suppliers intermediated, as shown by the document supporting the agency operation; the documents of the suppliers intermediated MUST reference the agency's document, and the value of intermediating services to be supplied abroad, expressed in foreign currency, MUST be converted at the closing exchange rate the Banco Central do Brasil publishes for the day before the document's issue. The rate MUST be that of hotel services.",
+   "sublabel": "margin, commissions and incentives"
+  },
+  {
+   "id": "b2",
+   "lane": "ag",
+   "col": 3,
+   "type": "backend",
+   "label": "Less transfers",
+   "explanation": "[C-TOURISM-AGENCIES ¶1] In the intermediation of tourist services by a tourism agency, the base MUST be the total amount charged to the user, including all the goods and services provided through the agency, its margin and other charges, plus the other amounts, commissions and incentives third parties pay for the agency's work, minus the amounts passed on to the suppliers intermediated, as shown by the document supporting the agency operation; the documents of the suppliers intermediated MUST reference the agency's document, and the value of intermediating services to be supplied abroad, expressed in foreign currency, MUST be converted at the closing exchange rate the Banco Central do Brasil publishes for the day before the document's issue. The rate MUST be that of hotel services.",
+   "sublabel": "documents cite the agency's"
+  },
+  {
+   "id": "a1",
+   "lane": "ag",
+   "col": 4,
+   "type": "backend",
+   "label": "Hotel rate",
+   "explanation": "[C-TOURISM-AGENCIES ¶1-2] In the intermediation of tourist services by a tourism agency, the base MUST be the total amount charged to the user, including all the goods and services provided through the agency, its margin and other charges, plus the other amounts, commissions and incentives third parties pay for the agency's work, minus the amounts passed on to the suppliers intermediated, as shown by the document supporting the agency operation; the documents of the suppliers intermediated MUST reference the agency's document, and the value of intermediating services to be supplied abroad, expressed in foreign currency, MUST be converted at the closing exchange rate the Banco Central do Brasil publishes for the day before the document's issue. The rate MUST be that of hotel services. The buyer MUST be able to take credit on the agency's intermediation service. The agency MUST take credit on its acquisitions, except on the amounts deducted from its base.",
+   "sublabel": "buyer with credit"
+  },
+  {
+   "id": "c1",
+   "lane": "ag",
+   "col": 5,
+   "type": "backend",
+   "label": "Agency credit",
+   "explanation": "[C-TOURISM-AGENCIES ¶2] The buyer MUST be able to take credit on the agency's intermediation service. The agency MUST take credit on its acquisitions, except on the amounts deducted from its base.",
+   "sublabel": "except deducted amounts"
+  },
+  {
+   "id": "cr",
+   "lane": "ag",
+   "col": 5,
+   "type": "frontend",
+   "label": "Continue",
+   "explanation": "[C-TOURISM-AGENCIES ¶2] The buyer MUST be able to take credit on the agency's intermediation service. The agency MUST take credit on its acquisitions, except on the amounts deducted from its base.",
+   "sublabel": "Regular regime flow",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "regular.html",
+     "label": "Regular regime flow"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "q1",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "q1",
+   "to": "b1",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e2",
+   "from": "b1",
+   "to": "b2",
+   "role": "main"
+  },
+  {
+   "id": "e3",
+   "from": "b2",
+   "to": "a1",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "a1",
+   "to": "c1",
+   "role": "main"
+  },
+  {
+   "id": "e5",
+   "from": "c1",
+   "to": "cr",
+   "role": "main"
+  },
+  {
+   "id": "e6",
+   "from": "q1",
+   "to": "cv",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e7",
+   "from": "cv",
+   "to": "b1",
+   "role": "main",
+   "toSide": "bottom"
+  }
+ ]
+}

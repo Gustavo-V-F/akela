@@ -12,41 +12,21 @@
  },
  "lanes": [
   {
-   "id": "e",
-   "label": "1. Regime and date"
-  },
-  {
-   "id": "ev",
-   "label": "2. Decision and event"
-  },
-  {
-   "id": "per",
-   "label": "3. Period close"
-  },
-  {
-   "id": "v",
-   "label": "4. Regime and sale type"
-  },
-  {
-   "id": "item",
-   "label": "5. Item taxes"
-  },
-  {
-   "id": "fim",
-   "label": "6. Close the item"
+   "id": "reg",
+   "label": "Date and regime"
   }
  ],
  "mainPath": [
   "s0",
-  "r1",
-  "a1",
-  "a2",
-  "a3"
+  "d1",
+  "q1",
+  "q2",
+  "r2"
  ],
  "nodes": [
   {
    "id": "s0",
-   "lane": "e",
+   "lane": "reg",
    "col": 0,
    "type": "frontend",
    "label": "Start",
@@ -54,1024 +34,145 @@
    "sublabel": "a Location's operation"
   },
   {
-   "id": "r1",
-   "lane": "e",
-   "col": 1,
-   "type": "backend",
-   "label": "Registered regime",
-   "explanation": "[C-SIMPLES-ELIGIBILITY ¶1] A microenterprise or small company whose gross revenue in the calendar year does not exceed the limit the law sets, that is not barred by its activity, its partners or its legal form as the law sets, and that has opted for Simples Nacional for the year MUST pay its taxes under [[RFC-0003:C-SIMPLES-CALCULATION]], the limit being proportional to the months of activity in the year it starts. Gross revenue MUST be the proceeds of sales and services and the result of operations on behalf of others, excluding returns, cancellations and unconditional discounts, as the Simples Nacional law defines it, and revenue from exports MAY count against a separate limit as that law provides. [C-MEI ¶1] An individual entrepreneur whose gross revenue in the calendar year does not exceed the MEI limit the law sets, proportional to the months of activity in the year it starts, who carries on only the activities the CGSN allows, has at most the number of employees the law allows and has opted for MEI, MUST pay a fixed monthly amount made of the social security contribution, at the percentage of the minimum wage the law sets or … (continued in the RFC)",
-   "sublabel": "MEI, Simples or regular"
-  },
-  {
-   "id": "a1",
-   "lane": "e",
-   "col": 2,
-   "type": "security",
-   "label": "Date ≥ 2027?",
-   "explanation": "[C-EFFECTIVE-DATING ¶3] A calculation whose taxable event date falls before 2027-01-01 MUST be refused, with a message saying that the date is not supported, except the PIS/Pasep and Cofins of [[RFC-0003:C-PIS-COFINS-RECEIPTS]], whose fiscal data valid on that taxable event date MUST be available.",
-   "sublabel": "taxable event or period"
-  },
-  {
-   "id": "a1q",
-   "lane": "e",
-   "col": 2,
-   "type": "security",
-   "label": "Cash receipt?",
-   "explanation": "[C-EFFECTIVE-DATING ¶3] A calculation whose taxable event date falls before 2027-01-01 MUST be refused, with a message saying that the date is not supported, except the PIS/Pasep and Cofins of [[RFC-0003:C-PIS-COFINS-RECEIPTS]], whose fiscal data valid on that taxable event date MUST be available. [C-PIS-COFINS-RECEIPTS ¶1] For an operation up to 2026-12-31, including one whose taxable event had begun but was not complete on 2025-01-16 (a pending taxable event under the Código Tributário Nacional, art. 105), on which PIS/Pasep and Cofins were due as the revenue was received (cash basis), each receipt from 2027-01-01 MUST be charged PIS/Pasep and Cofins and MUST NOT be charged CBS. Their base, rates and regime (cumulative, non-cumulative, single-phase or the unified payment of a real-estate development under the special tax regime) MUST be those in force on the date the revenue was earned on the accrual basis, which is the taxable event of those contributions. Under the non-cumulative regime, the credits of those contributions attributable to the operation MUST be deducted from the PIS/Pasep and Cofins due on each receipt only in … (continued in the RFC)",
-   "sublabel": "operation by 2026",
-   "yOffset": 110
-  },
-  {
-   "id": "a1p",
-   "lane": "e",
-   "col": 2,
-   "type": "external",
-   "label": "PIS/Cofins",
-   "explanation": "[C-PIS-COFINS-RECEIPTS ¶1] For an operation up to 2026-12-31, including one whose taxable event had begun but was not complete on 2025-01-16 (a pending taxable event under the Código Tributário Nacional, art. 105), on which PIS/Pasep and Cofins were due as the revenue was received (cash basis), each receipt from 2027-01-01 MUST be charged PIS/Pasep and Cofins and MUST NOT be charged CBS. Their base, rates and regime (cumulative, non-cumulative, single-phase or the unified payment of a real-estate development under the special tax regime) MUST be those in force on the date the revenue was earned on the accrual basis, which is the taxable event of those contributions. Under the non-cumulative regime, the credits of those contributions attributable to the operation MUST be deducted from the PIS/Pasep and Cofins due on each receipt only in proportion to the revenue received. The operation MUST be recorded with its accrual date, its regime, the revenue still to be received on 2026-12-31 and, when it has one, the access key of its fiscal document; a receipt without such a record MUST be refused, naming the missing data.",
-   "sublabel": "on receipt",
-   "yOffset": 220,
-   "drilldowns": [
-    {
-     "href": "pis-cofins-receipts.html",
-     "label": "PIS/Cofins on receipts"
-    }
-   ]
-  },
-  {
-   "id": "a1x",
-   "lane": "e",
-   "col": 3,
-   "type": "external",
-   "label": "Refused",
-   "explanation": "[C-EFFECTIVE-DATING ¶3] A calculation whose taxable event date falls before 2027-01-01 MUST be refused, with a message saying that the date is not supported, except the PIS/Pasep and Cofins of [[RFC-0003:C-PIS-COFINS-RECEIPTS]], whose fiscal data valid on that taxable event date MUST be available.",
-   "sublabel": "unsupported date",
-   "yOffset": 220
-  },
-  {
-   "id": "a2",
-   "lane": "e",
-   "col": 3,
-   "type": "security",
-   "label": "Data for the date?",
-   "explanation": "[C-EFFECTIVE-DATING ¶4] When fiscal data a calculation needs is not available for its date, the calculation MUST be refused and MUST name the missing data. It MUST NOT use fiscal data valid on any other date instead. [C-WORKED-CASES ¶3] Fiscal data for a changed rule or classification MUST NOT be used in a calculation until its worked cases match.",
-   "sublabel": "with worked case"
-  },
-  {
-   "id": "a2x",
-   "lane": "e",
-   "col": 3,
-   "type": "external",
-   "label": "Refused",
-   "explanation": "[C-EFFECTIVE-DATING ¶4] When fiscal data a calculation needs is not available for its date, the calculation MUST be refused and MUST name the missing data. It MUST NOT use fiscal data valid on any other date instead.",
-   "sublabel": "names the missing data",
-   "yOffset": 110
-  },
-  {
-   "id": "a3",
-   "lane": "e",
-   "col": 4,
-   "type": "security",
-   "label": "Valid code?",
-   "explanation": "[C-CLASSIFICATION] Each item of an operation MUST carry, for CBS and IBS, the tax situation code (CST) and the tax classification code (cClassTrib) of the national table valid on its taxable event date, and, when it is subject to IS, the CST and cClassTrib of IS. The classification MUST determine the treatment of the item: its kind of rate, its rate reductions, deferral, presumed credits, and whether the buyer may take credit. A classification whose entry in the national table restricts it to listed NCM or NBS codes MUST be refused for an item whose NCM or NBS is not among them.",
-   "sublabel": "CST, cClassTrib, NCM"
-  },
-  {
-   "id": "a3x",
-   "lane": "e",
-   "col": 4,
-   "type": "external",
-   "label": "Refused",
-   "explanation": "[C-CLASSIFICATION ¶2] The classification MUST determine the treatment of the item: its kind of rate, its rate reductions, deferral, presumed credits, and whether the buyer may take credit. A classification whose entry in the national table restricts it to listed NCM or NBS codes MUST be refused for an item whose NCM or NBS is not among them.",
-   "sublabel": "code not listed",
-   "yOffset": 110
-  },
-  {
-   "id": "a4",
-   "lane": "ev",
-   "col": 0,
-   "type": "security",
-   "label": "Decision recorded?",
-   "explanation": "[C-CONTESTED-RULES] Where the tax authorities and taxpayers or the courts read a rule differently, the calculation MUST follow, by default, the reading the competent tax authority has published in a regulation, a normative act or a binding ruling, and, where it has published none, the reading that results in the larger amount of tax. A Location MAY record a court decision, an administrative decision or a binding ruling that grants it a different reading, with its reference, the taxes, operations and Locations it covers, and the period in which it applies. The calculation MUST follow the recorded reading for the taxable events within that scope and period, and MUST return to the default once the decision is reversed or its period ends. Every result calculated under a recorded decision MUST identify that decision.",
-   "sublabel": "judicial or administrative"
-  },
-  {
-   "id": "a4x",
-   "lane": "ev",
-   "col": 0,
-   "type": "backend",
-   "label": "Use the decision",
-   "explanation": "[C-CONTESTED-RULES ¶2] A Location MAY record a court decision, an administrative decision or a binding ruling that grants it a different reading, with its reference, the taxes, operations and Locations it covers, and the period in which it applies. The calculation MUST follow the recorded reading for the taxable events within that scope and period, and MUST return to the default once the decision is reversed or its period ends. Every result calculated under a recorded decision MUST identify that decision.",
-   "sublabel": "flags in the result",
-   "yOffset": 110
-  },
-  {
-   "id": "e1",
-   "lane": "ev",
+   "id": "d1",
+   "lane": "reg",
    "col": 1,
    "type": "security",
-   "label": "Sale or shipment?",
+   "label": "From 2027?",
+   "explanation": "[C-EFFECTIVE-DATING ¶3] A calculation whose taxable event date falls before 2027-01-01 MUST be refused, with a message saying that the date is not supported, except the PIS/Pasep and Cofins of [[RFC-0003:C-PIS-COFINS-RECEIPTS]], whose fiscal data valid on that taxable event date MUST be available.",
+   "sublabel": "date of taxable event"
+  },
+  {
+   "id": "q1",
+   "lane": "reg",
+   "col": 2,
+   "type": "security",
+   "label": "Is a MEI?",
+   "explanation": "[C-MEI ¶1] An individual entrepreneur whose gross revenue in the calendar year does not exceed the MEI limit the law sets, proportional to the months of activity in the year it starts, who carries on only the activities the CGSN allows, has at most the number of employees the law allows and has opted for MEI, MUST pay a fixed monthly amount made of the social security contribution, at the percentage of the minimum wage the law sets or the higher percentage it sets for the MEI autonomous cargo carrier, and of the ICMS, ISS, IBS and CBS amounts the law sets for its activities, as effective-dated data. It MUST NOT calculate those taxes per operation, but MUST pay outside the fixed amount the taxes [[RFC-0003:C-SIMPLES-OUTSIDE]] places there, such as on imports. For an employee, it MUST pay the employer contribution at the percentage the law sets on the wage and withhold the employee's contribution.",
+   "sublabel": "MEI member"
+  },
+  {
+   "id": "q2",
+   "lane": "reg",
+   "col": 3,
+   "type": "security",
+   "label": "Simples member?",
+   "explanation": "[C-SIMPLES-ELIGIBILITY ¶1] A microenterprise or small company whose gross revenue in the calendar year does not exceed the limit the law sets, that is not barred by its activity, its partners or its legal form as the law sets, and that has opted for Simples Nacional for the year MUST pay its taxes under [[RFC-0003:C-SIMPLES-CALCULATION]], the limit being proportional to the months of activity in the year it starts. Gross revenue MUST be the proceeds of sales and services and the result of operations on behalf of others, excluding returns, cancellations and unconditional discounts, as the Simples Nacional law defines it, and revenue from exports MAY count against a separate limit as that law provides.",
+   "sublabel": "ME or EPP in Simples Nacional"
+  },
+  {
+   "id": "r2",
+   "lane": "reg",
+   "col": 4,
+   "type": "external",
+   "label": "Regular regime flow",
    "explanation": "[C-CBS-IBS-INCIDENCE ¶1] CBS and IBS MUST be calculated on every onerous operation with goods or services, that is, every supply with consideration, including sale, exchange, giving in payment and any other disposal, lease, licensing, concession, assignment, onerous loan, donation with consideration for the donor, onerous creation of rights in rem, leasing and the provision of services. Operations with goods cover movable and immovable, tangible and intangible goods, rights included, and their lease and temporary assignment; energy with economic value counts as a tangible good; every other operation is an operation with services. An operation of a taxpayer MUST be taxed whatever its legal form, its validity or its profit, including operations with non-current assets and operations outside the taxpayer's usual activity. The acquisitions and supplies of an individual taxpayer that are unrelated to the individual's economic activity MUST follow the rules for non-taxpayers.",
-   "sublabel": "good, service, lease…"
-  },
-  {
-   "id": "e2",
-   "lane": "ev",
-   "col": 2,
-   "type": "security",
-   "label": "Purchase received?",
-   "explanation": "[C-CBS-IBS-CREDITS ¶1] A regular-regime taxpayer MUST take CBS and IBS credit on each of its acquisitions once the CBS and IBS debts of the acquisition are extinguished by any of the modalities of [[RFC-0003:C-CBS-IBS-PAYMENT]], except acquisitions for personal use ([[RFC-0003:C-CBS-IBS-PERSONAL-USE]]) and the other cases the law excludes. The credit MUST equal the CBS and the IBS shown on a valid electronic fiscal document of the acquisition and extinguished, or the presumed credit the law grants. CBS and IBS credits MUST be kept apart: a CBS credit MUST NOT offset an IBS debt, nor an IBS credit a CBS debt. Until split payment or payment by the buyer is in operation, the credit MUST depend only on the correct CBS and IBS being shown on the acquisition document, not on the extinction of the debt. In the acquisition of fuels under their specific regime, the credit MUST equal the CBS and IBS on the document, without proof of extinction.",
-   "sublabel": "Location is the buyer"
-  },
-  {
-   "id": "e2x",
-   "lane": "ev",
-   "col": 2,
-   "type": "external",
-   "label": "Purchase credits",
-   "explanation": "[C-CBS-IBS-CREDITS ¶1] A regular-regime taxpayer MUST take CBS and IBS credit on each of its acquisitions once the CBS and IBS debts of the acquisition are extinguished by any of the modalities of [[RFC-0003:C-CBS-IBS-PAYMENT]], except acquisitions for personal use ([[RFC-0003:C-CBS-IBS-PERSONAL-USE]]) and the other cases the law excludes. The credit MUST equal the CBS and the IBS shown on a valid electronic fiscal document of the acquisition and extinguished, or the presumed credit the law grants. CBS and IBS credits MUST be kept apart: a CBS credit MUST NOT offset an IBS debt, nor an IBS credit a CBS debt. Until split payment or payment by the buyer is in operation, the credit MUST depend only on the correct CBS and IBS being shown on the acquisition document, not on the extinction of the debt. In the acquisition of fuels under their specific regime, the credit MUST equal the CBS and IBS on the document, without proof of extinction.",
-   "sublabel": "and withholding",
-   "yOffset": 110,
+   "sublabel": "Lucro Real or Presumido",
    "drilldowns": [
     {
-     "href": "purchase-credits.html",
-     "label": "Purchase credits"
+     "href": "regular.html",
+     "label": "Regular regime flow"
     }
    ]
   },
   {
-   "id": "e3",
-   "lane": "ev",
-   "col": 3,
-   "type": "security",
-   "label": "Later event?",
-   "explanation": "[C-CBS-IBS-CREDITS ¶5-8] The buyer MUST reverse the credit when the goods acquired perish, deteriorate, or are stolen, robbed or lost; for fixed assets stolen or robbed, in proportion to the remaining useful life by the depreciation rates the regulation sets. The reversal MUST be stated per tax and linked to the acquisition it reverses; when the acquisition of the goods cannot be identified, the reversal MUST take the acquisitions from the most recent backwards, within the quantities on their documents. The reversal of a credit wrongly taken in an earlier period MUST bear the late-payment additions from the date the credit was taken. In the return or cancellation of an operation whose buyer is not a regular-regime taxpayer, the regular-regime supplier MUST take credit, or reverse the debit, for the debits of the original operation. When the buyer is a regular-regime taxpayer, the buyer MUST constitute a debit or reverse the credit and the supplier MUST take credit or reverse the debit, as the regulation sets. An amount collected by split payment and transferred back to the supplier on a return or cancellation MUST NOT give credit … (continued in the RFC)",
-   "sublabel": "return, loss, correction"
-  },
-  {
-   "id": "e3x",
-   "lane": "ev",
-   "col": 3,
+   "id": "ax",
+   "lane": "reg",
+   "col": 1,
    "type": "external",
-   "label": "Adjustments",
-   "explanation": "[C-CBS-IBS-CREDITS ¶5-8] The buyer MUST reverse the credit when the goods acquired perish, deteriorate, or are stolen, robbed or lost; for fixed assets stolen or robbed, in proportion to the remaining useful life by the depreciation rates the regulation sets. The reversal MUST be stated per tax and linked to the acquisition it reverses; when the acquisition of the goods cannot be identified, the reversal MUST take the acquisitions from the most recent backwards, within the quantities on their documents. The reversal of a credit wrongly taken in an earlier period MUST bear the late-payment additions from the date the credit was taken. In the return or cancellation of an operation whose buyer is not a regular-regime taxpayer, the regular-regime supplier MUST take credit, or reverse the debit, for the debits of the original operation. When the buyer is a regular-regime taxpayer, the buyer MUST constitute a debit or reverse the credit and the supplier MUST take credit or reverse the debit, as the regulation sets. An amount collected by split payment and transferred back to the supplier on a return or cancellation MUST NOT give credit … (continued in the RFC)",
-   "sublabel": "of the original operation",
-   "yOffset": 110,
+   "label": "Operations until 2026 flow",
+   "explanation": "[C-PIS-COFINS-RECEIPTS ¶1] For an operation up to 2026-12-31, including one whose taxable event had begun but was not complete on 2025-01-16 (a pending taxable event under the Código Tributário Nacional, art. 105), on which PIS/Pasep and Cofins were due as the revenue was received (cash basis), each receipt from 2027-01-01 MUST be charged PIS/Pasep and Cofins and MUST NOT be charged CBS. Their base, rates and regime (cumulative, non-cumulative, single-phase or the unified payment of a real-estate development under the special tax regime) MUST be those in force on the date the revenue was earned on the accrual basis, which is the taxable event of those contributions. Under the non-cumulative regime, the credits of those contributions attributable to the operation MUST be deducted from the PIS/Pasep and Cofins due on each receipt only in proportion to the revenue received. The operation MUST be recorded with its accrual date, its regime, the revenue still to be received on 2026-12-31 and, when it has one, the access key of its fiscal document; a receipt without such a record MUST be refused, naming the missing data.",
+   "sublabel": "receipts from 2027",
+   "yOffset": 160,
    "drilldowns": [
     {
-     "href": "later-events.html",
-     "label": "Later events"
+     "href": "anterior-2027.html",
+     "label": "Operations until 2026 flow"
     }
    ]
   },
   {
-   "id": "e4",
-   "lane": "ev",
-   "col": 4,
-   "type": "security",
-   "label": "Period end?",
-   "explanation": "[C-CBS-IBS-SETTLEMENT ¶2] The CBS and IBS settlement MUST be monthly and MUST consolidate the operations of all of the taxpayer's establishments, with all of its regular-regime debits and credits, including those of the differentiated and specific regimes, except where the law provides otherwise.",
-   "sublabel": "month or year"
-  },
-  {
-   "id": "e4x",
-   "lane": "ev",
-   "col": 4,
-   "type": "external",
-   "label": "Nothing to compute",
-   "explanation": "[C-SCOPE ¶1] This RFC specifies how Akela's Brazil fiscal module calculates the taxes of a taxpayer from the facts its activity provides: which taxes and contributions apply, and the base, rate and amount of each, for every taxable event on or after 2027-01-01, and for the PIS/Pasep and Cofins due from that date on earlier taxable events ([[RFC-0003:C-PIS-COFINS-RECEIPTS]]).",
-   "sublabel": "other event",
-   "yOffset": 110
-  },
-  {
-   "id": "v1",
-   "lane": "v",
-   "col": 0,
-   "type": "database",
-   "label": "Step 1 regime",
-   "explanation": "[C-SIMPLES-ELIGIBILITY ¶1] A microenterprise or small company whose gross revenue in the calendar year does not exceed the limit the law sets, that is not barred by its activity, its partners or its legal form as the law sets, and that has opted for Simples Nacional for the year MUST pay its taxes under [[RFC-0003:C-SIMPLES-CALCULATION]], the limit being proportional to the months of activity in the year it starts. Gross revenue MUST be the proceeds of sales and services and the result of operations on behalf of others, excluding returns, cancellations and unconditional discounts, as the Simples Nacional law defines it, and revenue from exports MAY count against a separate limit as that law provides. [C-MEI ¶1] An individual entrepreneur whose gross revenue in the calendar year does not exceed the MEI limit the law sets, proportional to the months of activity in the year it starts, who carries on only the activities the CGSN allows, has at most the number of employees the law allows and has opted for MEI, MUST pay a fixed monthly amount made of the social security contribution, at the percentage of the minimum wage the law sets or … (continued in the RFC)",
-   "sublabel": "already answered"
-  },
-  {
-   "id": "v1m",
-   "lane": "v",
-   "col": 0,
+   "id": "m2",
+   "lane": "reg",
+   "col": 2,
    "type": "external",
    "label": "MEI flow",
    "explanation": "[C-MEI ¶1] An individual entrepreneur whose gross revenue in the calendar year does not exceed the MEI limit the law sets, proportional to the months of activity in the year it starts, who carries on only the activities the CGSN allows, has at most the number of employees the law allows and has opted for MEI, MUST pay a fixed monthly amount made of the social security contribution, at the percentage of the minimum wage the law sets or the higher percentage it sets for the MEI autonomous cargo carrier, and of the ICMS, ISS, IBS and CBS amounts the law sets for its activities, as effective-dated data. It MUST NOT calculate those taxes per operation, but MUST pay outside the fixed amount the taxes [[RFC-0003:C-SIMPLES-OUTSIDE]] places there, such as on imports. For an employee, it MUST pay the employer contribution at the percentage the law sets on the wage and withhold the employee's contribution.",
-   "sublabel": "fixed monthly amount",
-   "yOffset": 110,
+   "yOffset": 160,
    "drilldowns": [
     {
      "href": "mei.html",
-     "label": "MEI"
+     "label": "MEI flow"
     }
    ]
   },
   {
-   "id": "v1s",
-   "lane": "v",
-   "col": 0,
+   "id": "n2",
+   "lane": "reg",
+   "col": 3,
    "type": "external",
    "label": "Simples flow",
-   "explanation": "[C-SIMPLES-CALCULATION ¶1] The single monthly payment (DAS) MUST be, for each activity, the month's gross revenue from that activity multiplied by its effective rate: the nominal rate of the bracket of the gross revenue of the twelve months before the month calculated (RBT12) in that activity's annex applied to RBT12, minus that bracket's deduction, divided by RBT12. In the first month of activity, RBT12 MUST be the month's revenue times twelve and, in the following months until twelve months of activity, the average monthly revenue of the months of activity before the month calculated, times twelve. The annex MUST be Annex I for trading, Annex II for industry, and Annex III, IV or V for services as the law classifies them, the services the law lists going to Annex III when the payroll of the last twelve months, with its charges, reaches the share of RBT12 the law sets (factor R), and to Annex V otherwise.",
-   "sublabel": "DAS and what stays out",
-   "yOffset": -110,
+   "explanation": "[C-SIMPLES-ELIGIBILITY ¶1] A microenterprise or small company whose gross revenue in the calendar year does not exceed the limit the law sets, that is not barred by its activity, its partners or its legal form as the law sets, and that has opted for Simples Nacional for the year MUST pay its taxes under [[RFC-0003:C-SIMPLES-CALCULATION]], the limit being proportional to the months of activity in the year it starts. Gross revenue MUST be the proceeds of sales and services and the result of operations on behalf of others, excluding returns, cancellations and unconditional discounts, as the Simples Nacional law defines it, and revenue from exports MAY count against a separate limit as that law provides.",
+   "yOffset": 160,
    "drilldowns": [
     {
      "href": "simples.html",
-     "label": "Simples Nacional"
+     "label": "Simples flow"
     }
    ]
-  },
-  {
-   "id": "v2",
-   "lane": "v",
-   "col": 1,
-   "type": "security",
-   "label": "Specific regime?",
-   "explanation": "[C-SPECIFIC-COMMON ¶3] Operations, imports and exports of suppliers under a specific regime that the regime does not cover MUST follow the general rules, and so MUST every matter a specific regime does not expressly govern. Financial services and health plans acquired by the União, the States, the Distrito Federal and the municipalities MUST follow the rules of [[RFC-0003:C-GOVERNMENT-PURCHASES]] for acquisitions by the direct administration, autarchies and public foundations.",
-   "sublabel": "financial, real estate, ZFM…"
-  },
-  {
-   "id": "v2x",
-   "lane": "v",
-   "col": 1,
-   "type": "external",
-   "label": "Regime flow",
-   "explanation": "[C-SPECIFIC-COMMON ¶3] Operations, imports and exports of suppliers under a specific regime that the regime does not cover MUST follow the general rules, and so MUST every matter a specific regime does not expressly govern. Financial services and health plans acquired by the União, the States, the Distrito Federal and the municipalities MUST follow the rules of [[RFC-0003:C-GOVERNMENT-PURCHASES]] for acquisitions by the direct administration, autarchies and public foundations.",
-   "sublabel": "own rules",
-   "yOffset": 110,
-   "drilldowns": [
-    {
-     "href": "financial-services.html",
-     "label": "Financial and health"
-    },
-    {
-     "href": "real-estate.html",
-     "label": "Real estate"
-    },
-    {
-     "href": "other-specific-regimes.html",
-     "label": "Other specific regimes"
-    },
-    {
-     "href": "zfm.html",
-     "label": "ZFM and ALC"
-    }
-   ]
-  },
-  {
-   "id": "v3",
-   "lane": "v",
-   "col": 2,
-   "type": "security",
-   "label": "Foreign trade?",
-   "explanation": "[C-CBS-IBS-IMPORTS ¶1] CBS and IBS MUST be calculated on every import of goods or services, by any person or entity, registered or not, whatever its purpose. Except where this clause or a specific regime provides otherwise, imports MUST follow the rules for onerous operations. [C-CBS-IBS-EXPORTS ¶1] Exports of goods and services MUST be immune, and the exporter MUST keep the credits on its acquisitions, subject to the restrictions of [[RFC-0003:C-CBS-IBS-CREDITS]].",
-   "sublabel": "imports or exports"
-  },
-  {
-   "id": "v3x",
-   "lane": "v",
-   "col": 2,
-   "type": "external",
-   "label": "Foreign trade flow",
-   "explanation": "[C-CBS-IBS-IMPORTS ¶1] CBS and IBS MUST be calculated on every import of goods or services, by any person or entity, registered or not, whatever its purpose. Except where this clause or a specific regime provides otherwise, imports MUST follow the rules for onerous operations.",
-   "sublabel": "all customs taxes",
-   "yOffset": 110,
-   "drilldowns": [
-    {
-     "href": "foreign-trade.html",
-     "label": "Foreign trade"
-    }
-   ]
-  },
-  {
-   "id": "v4",
-   "lane": "v",
-   "col": 3,
-   "type": "security",
-   "label": "Asset for the term?",
-   "explanation": "[C-USED-CAPITAL-GOODS ¶1] This clause covers the sale of used machinery, vehicles and equipment acquired up to 2032-12-31 with a proper fiscal document and held in the seller's fixed assets for more than the period the law sets.",
-   "sublabel": "sale of used capital good"
-  },
-  {
-   "id": "v4x",
-   "lane": "v",
-   "col": 3,
-   "type": "external",
-   "label": "Used good flow",
-   "explanation": "[C-USED-CAPITAL-GOODS ¶1] This clause covers the sale of used machinery, vehicles and equipment acquired up to 2032-12-31 with a proper fiscal document and held in the seller's fixed assets for more than the period the law sets.",
-   "sublabel": "reduction by net value",
-   "yOffset": 110,
-   "drilldowns": [
-    {
-     "href": "used-capital-goods.html",
-     "label": "Used capital good"
-    }
-   ]
-  },
-  {
-   "id": "b1",
-   "lane": "item",
-   "col": 0,
-   "type": "backend",
-   "label": "CBS and IBS",
-   "explanation": "[C-CBS-IBS-INCIDENCE ¶1] CBS and IBS MUST be calculated on every onerous operation with goods or services, that is, every supply with consideration, including sale, exchange, giving in payment and any other disposal, lease, licensing, concession, assignment, onerous loan, donation with consideration for the donor, onerous creation of rights in rem, leasing and the provision of services. Operations with goods cover movable and immovable, tangible and intangible goods, rights included, and their lease and temporary assignment; energy with economic value counts as a tangible good; every other operation is an operation with services. An operation of a taxpayer MUST be taxed whatever its legal form, its validity or its profit, including operations with non-current assets and operations outside the taxpayer's usual activity. The acquisitions and supplies of an individual taxpayer that are unrelated to the individual's economic activity MUST follow the rules for non-taxpayers.",
-   "sublabel": "incidence, base, rate",
-   "drilldowns": [
-    {
-     "href": "cbs-ibs-general.html",
-     "label": "CBS and IBS"
-    }
-   ]
-  },
-  {
-   "id": "b2",
-   "lane": "item",
-   "col": 1,
-   "type": "security",
-   "label": "Benefit on the list?",
-   "explanation": "[C-DIFFERENTIATED-GENERAL ¶3] The goods and services of a differentiated regime that the law lists by NCM or NBS MUST be identified by those codes, through the classification of [[RFC-0003:C-CLASSIFICATION]]; a condition the law adds to the code, such as a registration with a public body or the kind of buyer, MUST be a fact required for the reduction, and the reduction MUST NOT apply when that fact is missing.",
-   "sublabel": "zero, 60%, 30%…"
-  },
-  {
-   "id": "b2x",
-   "lane": "item",
-   "col": 1,
-   "type": "backend",
-   "label": "Apply the benefit",
-   "explanation": "[C-CBS-IBS-INCIDENCE ¶5] When more than one of the following applies to the same operation, the first in this order MUST prevail: zero rate; suspension that converts into zero rate; exemption; deferral; any other rate reduction. When more than one rate reduction applies, the largest MUST prevail, unless the law expressly provides that they add up. Immunity and non-incidence MUST prevail over all of them.",
-   "sublabel": "precedence",
-   "yOffset": 110,
-   "drilldowns": [
-    {
-     "href": "differentiated-regimes.html",
-     "label": "Differentiated regimes"
-    }
-   ]
-  },
-  {
-   "id": "b3",
-   "lane": "item",
-   "col": 2,
-   "type": "security",
-   "label": "IS good?",
-   "explanation": "[C-IS-INCIDENCE ¶1] IS MUST be calculated on the production, extraction, trading or import of the goods classified in the NCM codes, mineral coal and the services listed in LC 214/2025 Annex XVII, being vehicles; vessels and aircraft; smoking products; alcoholic beverages; sugary drinks; mineral goods; and prognostic contests and fantasy sports. Smoking products and alcoholic beverages MUST be subject to IS only when in primary packaging, the one in direct contact with the product and intended for the final consumer.",
-   "sublabel": "vehicles, tobacco, drinks, minerals…"
-  },
-  {
-   "id": "b3x",
-   "lane": "item",
-   "col": 2,
-   "type": "backend",
-   "label": "Compute IS",
-   "explanation": "[C-IS-INCIDENCE ¶2] IS MUST be levied only once on each good or service, and MUST NOT give or take any credit. Its taxable event date MUST be: the first supply of the good on any account, including through the onerous operations of [[RFC-0003:C-CBS-IBS-INCIDENCE]]; the purchase at a public auction; the transfer free of charge of a good the taxpayer produced; the manufacturer's incorporation of the good into its fixed assets; the extraction of a mineral good; the manufacturer's consumption of the good; the supply or the payment of the service, whichever comes first; or the import of the good or service.",
-   "sublabel": "only once",
-   "yOffset": -110,
-   "drilldowns": [
-    {
-     "href": "is.html",
-     "label": "Imposto Seletivo"
-    }
-   ]
-  },
-  {
-   "id": "b4",
-   "lane": "item",
-   "col": 3,
-   "type": "security",
-   "label": "Listed service?",
-   "explanation": "[C-ISS-INCIDENCE ¶1] Until 2032-12-31, ISS MUST be calculated on the provision of the services in the list annexed to the ISS law, even when they are not the provider's main activity and whatever name is given to them, including services provided with public goods and services exploited under authorization, permission or concession and paid by the end user through a tariff, price or toll, and services coming from abroad or begun abroad. The services in that list MUST NOT be subject to ICMS, even when they involve the supply of goods, except where the list provides otherwise ([[RFC-0003:C-ICMS-INCIDENCE]]); the licensing and assignment of use of software MUST be subject to ISS, as the courts have settled.",
-   "sublabel": "LC 116"
-  },
-  {
-   "id": "b4s",
-   "lane": "item",
-   "col": 3,
-   "type": "backend",
-   "label": "ISS until 2032",
-   "explanation": "[C-ISS-INCIDENCE ¶1] Until 2032-12-31, ISS MUST be calculated on the provision of the services in the list annexed to the ISS law, even when they are not the provider's main activity and whatever name is given to them, including services provided with public goods and services exploited under authorization, permission or concession and paid by the end user through a tariff, price or toll, and services coming from abroad or begun abroad. The services in that list MUST NOT be subject to ICMS, even when they involve the supply of goods, except where the list provides otherwise ([[RFC-0003:C-ICMS-INCIDENCE]]); the licensing and assignment of use of software MUST be subject to ISS, as the courts have settled.",
-   "sublabel": "coexists with IBS",
-   "yOffset": 110,
-   "drilldowns": [
-    {
-     "href": "iss.html",
-     "label": "ISS"
-    }
-   ]
-  },
-  {
-   "id": "b4i",
-   "lane": "item",
-   "col": 4,
-   "type": "backend",
-   "label": "ICMS until 2032",
-   "explanation": "[C-ICMS-INCIDENCE ¶1] Until 2032-12-31, ICMS MUST be calculated on: operations involving the circulation of goods, including the supply of food and drink by bars, restaurants and similar establishments; interstate and intermunicipal transport services of people, goods or valuables, by any means; onerous communication services by any means; the supply of goods together with services outside the municipalities' taxing power, on the whole amount; the supply of goods together with services subject to ISS, on the goods, when the ISS law expressly subjects those goods to ICMS; the entry of goods or assets imported from abroad by any person, taxpayer or not, whatever their purpose; services provided abroad or begun abroad; and the entry into a UF, from another UF, of petroleum, its lubricants and fuels, and of electricity, when not intended for trading or industrialization. Whether an operation is taxed MUST NOT depend on its legal form.",
-   "sublabel": "coexists with IBS",
-   "drilldowns": [
-    {
-     "href": "icms.html",
-     "label": "ICMS"
-    }
-   ]
-  },
-  {
-   "id": "b5",
-   "lane": "item",
-   "col": 5,
-   "type": "security",
-   "label": "Manufactured?",
-   "explanation": "[C-IPI-SCOPE ¶1] From 2027-01-01, IPI MUST be calculated only on products whose rate the law keeps above zero: products made outside the Zona Franca de Manaus of the kinds whose industrialization is incentivized there, except those the União lists with a zero rate under [[RFC-0003:C-ZFM]], and the goods without a national similar and the products industrialized in the ZFM with a positive rate, for which [[RFC-0003:C-ZFM]] sets the rate. Every other product MUST have a zero IPI rate, which, with the product's classification in the IPI table (TIPI), MUST still be provided in the result.",
-   "sublabel": "IPI kept"
-  },
-  {
-   "id": "b5x",
-   "lane": "item",
-   "col": 5,
-   "type": "backend",
-   "label": "Compute IPI",
-   "explanation": "[C-IPI-CALCULATION] IPI MUST be levied on industrialized products, national or foreign, at the customs clearance of imported products and at the exit from an industrial establishment or from an establishment treated as industrial, industrialization being any operation that changes the nature, working, finish, presentation or purpose of a product or improves it for consumption, such as transformation, processing, assembly, packaging and renovation, except the operations the IPI regulation (RIPI) excludes. The taxpayer MUST be the importer, the industrial establishment, the establishments RIPI treats as industrial, and the buyer at auction of seized or abandoned products. The IPI base MUST be: in imports, the customs value plus import duty and the exchange charges the importer pays; in the exit from the establishment, the value of the operation, including the freight and other charges billed to the buyer that RIPI includes, under [[RFC-0003:C-CONTESTED-RULES]], and excluding unconditional discounts, as the courts have settled; never below the minimum base RIPI sets, by reference to the wholesale or retail price, in exits to related … (continued in the RFC)",
-   "sublabel": "or zero by TIPI",
-   "yOffset": -110,
-   "drilldowns": [
-    {
-     "href": "ipi.html",
-     "label": "IPI"
-    }
-   ]
-  },
-  {
-   "id": "f1",
-   "lane": "fim",
-   "col": 0,
-   "type": "security",
-   "label": "Utility bill?",
-   "explanation": "[C-CASHBACK ¶1] The personal refund of CBS and IBS to individuals of low-income families (cashback) is calculated and paid by the tax authorities; for the household supply of electricity, water, sewage and piped gas and for telecommunications services, it MUST instead be granted on the bill, as the regulation sets, on only one bill per measurement period for the supply at the family's residence, except for mobile telephony, and so MUST it for other supplies billed at fixed intervals when the regulation provides.",
-   "sublabel": "power, water, gas, telecom"
-  },
-  {
-   "id": "f1x",
-   "lane": "fim",
-   "col": 0,
-   "type": "backend",
-   "label": "Cashback",
-   "explanation": "[C-CASHBACK ¶1] The personal refund of CBS and IBS to individuals of low-income families (cashback) is calculated and paid by the tax authorities; for the household supply of electricity, water, sewage and piped gas and for telecommunications services, it MUST instead be granted on the bill, as the regulation sets, on only one bill per measurement period for the supply at the family's residence, except for mobile telephony, and so MUST it for other supplies billed at fixed intervals when the regulation provides.",
-   "sublabel": "low income",
-   "yOffset": -110,
-   "drilldowns": [
-    {
-     "href": "cashback.html",
-     "label": "Cashback"
-    }
-   ]
-  },
-  {
-   "id": "f2",
-   "lane": "fim",
-   "col": 1,
-   "type": "backend",
-   "label": "Round",
-   "explanation": "[C-ROUNDING] Every amount and value base in a result MUST be rounded to 2 decimal places, and every percentage rate to 4, when first calculated, and the rounded number MUST be used thereafter. A quantity base MUST keep the precision of the document's quantity, and a specific rate per unit of measure the precision of its fiscal data. Each tax amount MUST be the base times its rate, rounded to 2 decimal places; the IBS amount of an item MUST be the sum of its UF amount and its municipal amount, each the base times its own rate, rounded, and each total of an operation MUST equal the sum of the corresponding amounts of its items. Ties MUST be rounded to the even digit (ABNT NBR 5891), as the Receita Federal reference calculators do.",
-   "sublabel": "2 places, half to even"
-  },
-  {
-   "id": "f3",
-   "lane": "fim",
-   "col": 2,
-   "type": "database",
-   "label": "Item result",
-   "explanation": "[C-EFFECTIVE-DATING ¶5-7] The same facts with the same fiscal data MUST give the same result. A change to fiscal data MUST NOT change the result stored for an operation already calculated. Fiscal data MUST be available at the Location, so that a calculation needs no internet.",
-   "sublabel": "fixed, repeatable, offline"
-  },
-  {
-   "id": "p1",
-   "lane": "per",
-   "col": 0,
-   "type": "security",
-   "label": "Consolidation complete?",
-   "explanation": "[C-CONSOLIDATED-RESULTS] A result that consolidates more than one establishment of a taxpayer, such as the CBS and IBS settlement, ICMS offsets between establishments, IRPJ and CSLL, and the Simples Nacional revenue limits, MUST use the operations of every Location of the same taxpayer, identified by its CNPJ root or its CPF. When the operations of any of those Locations for the period are not available, that result MUST be refused, naming the missing Locations. A result for a single operation MUST NOT depend on other Locations.",
-   "sublabel": "all Locations"
-  },
-  {
-   "id": "p1x",
-   "lane": "per",
-   "col": 0,
-   "type": "external",
-   "label": "Refused",
-   "explanation": "[C-CONSOLIDATED-RESULTS] A result that consolidates more than one establishment of a taxpayer, such as the CBS and IBS settlement, ICMS offsets between establishments, IRPJ and CSLL, and the Simples Nacional revenue limits, MUST use the operations of every Location of the same taxpayer, identified by its CNPJ root or its CPF. When the operations of any of those Locations for the period are not available, that result MUST be refused, naming the missing Locations. A result for a single operation MUST NOT depend on other Locations.",
-   "sublabel": "names missing Locations",
-   "yOffset": 110
-  },
-  {
-   "id": "p2",
-   "lane": "per",
-   "col": 1,
-   "type": "backend",
-   "label": "Settlement",
-   "explanation": "[C-CBS-IBS-SETTLEMENT] A taxpayer that has not opted for Simples Nacional or MEI MUST be under the regular regime of CBS and IBS, which includes the differentiated and specific regimes. A Simples Nacional taxpayer MAY opt to pay CBS and IBS under the regular regime. A taxpayer that received a refund of CBS or IBS credits in the current or the previous calendar year MUST NOT leave the regular regime, whether by opting for Simples Nacional or MEI or by giving up any other optional entry into the regular regime. The CBS and IBS settlement MUST be monthly and MUST consolidate the operations of all of the taxpayer's establishments, with all of its regular-regime debits and credits, including those of the differentiated and specific regimes, except where the law provides otherwise. For each period, the balance of CBS and the balance of IBS MUST each be: the debits of the taxable events of the period; minus the credits taken in the period, presumed credits included, and the balance to recover carried from earlier periods and not used or refunded; plus or minus the adjustments the regulation allows, including the reversal of credits taken … (continued in the RFC)",
-   "sublabel": "CBS, IBS, ICMS, ISS",
-   "drilldowns": [
-    {
-     "href": "settlement.html",
-     "label": "Period settlement"
-    }
-   ]
-  },
-  {
-   "id": "p3",
-   "lane": "per",
-   "col": 2,
-   "type": "backend",
-   "label": "Income and payroll",
-   "explanation": "[C-IRPJ-CSLL-REGIMES ¶1] A legal entity outside Simples Nacional MUST calculate IRPJ and CSLL under Lucro Real, Lucro Presumido or Lucro Arbitrado. Lucro Real MUST apply to the entities the law obliges, such as those whose revenue exceeds the limit the law sets, financial institutions, those with profits, income or capital gains from abroad and those enjoying benefits the law conditions on it; the others MAY opt for Lucro Presumido by paying the first quota of the tax due for the first quarter, the option holding for the whole calendar year. Lucro Arbitrado MUST apply when the authority arbitrates the profit, and the taxpayer MAY opt for it, knowing its gross revenue, in the cases the law allows. [C-PAYROLL-CONTRIBUTIONS ¶1] An employer MUST calculate, for each month and for the thirteenth salary separately: the employer contribution at the rate the law sets on the remuneration paid or due to employees and casual workers and on the remuneration paid to individual contributors, with the additional rate the law sets for financial institutions; the occupational-risk contribution at the rate the law sets for the risk of its main … (continued in the RFC)",
-   "sublabel": "IRPJ, CSLL, INSS, FGTS",
-   "drilldowns": [
-    {
-     "href": "income-payroll.html",
-     "label": "Income and payroll"
-    }
-   ]
-  },
-  {
-   "id": "p4",
-   "lane": "per",
-   "col": 3,
-   "type": "security",
-   "label": "First of 2027?",
-   "explanation": "[C-PIS-COFINS-CREDIT-BALANCE ¶1] PIS/Pasep and Cofins credits, presumed ones included, not taken or not used by the extinction of those contributions MUST remain valid, within the period they had for use, when they are recorded in the bookkeeping of those contributions. They MUST be usable to offset CBS, and MAY be refunded or offset against other federal taxes when they meet the requirements those contributions' law set for it on the extinction date, under the conditions and limits for federal taxes in force on the date of the request.",
-   "sublabel": "2026 balances"
-  },
-  {
-   "id": "p4x",
-   "lane": "per",
-   "col": 3,
-   "type": "backend",
-   "label": "PIS/Cofins credits",
-   "explanation": "[C-PIS-COFINS-CREDIT-BALANCE ¶1] PIS/Pasep and Cofins credits, presumed ones included, not taken or not used by the extinction of those contributions MUST remain valid, within the period they had for use, when they are recorded in the bookkeeping of those contributions. They MUST be usable to offset CBS, and MAY be refunded or offset against other federal taxes when they meet the requirements those contributions' law set for it on the extinction date, under the conditions and limits for federal taxes in force on the date of the request.",
-   "sublabel": "offsets CBS",
-   "yOffset": 110,
-   "drilldowns": [
-    {
-     "href": "pis-cofins-credits.html",
-     "label": "PIS/Cofins credits"
-    }
-   ]
-  },
-  {
-   "id": "p5",
-   "lane": "per",
-   "col": 4,
-   "type": "security",
-   "label": "End of 2032?",
-   "explanation": "[C-ICMS-TRANSITION ¶1] The ICMS credit balances existing on 2032-12-31 that the UF law then in force admits, that come from operations up to that date, that are regularly recorded in the establishment's bookkeeping, even when recorded later, and that have not been used MUST be calculated per establishment and kept apart, the credits on fixed assets in their remaining monthly fractions and the other credits as one balance, updated by the IPCA from December 2032 as of 2033-02-01. The request for their recognition MUST be filed within the period the law sets from 2033-01-01, and, for credits on fixed assets entered from 2029-01-01, in the same settlement period in which the credit starts to be taken. Once the UF recognizes a balance, expressly, tacitly at the end of the period the law sets for its decision, or through a final administrative or court decision, the balance MUST be used against ICMS debts by agreement with the UF, or against the IBS due, the fixed-asset credits over their remaining fractions and the other credits in the number of equal monthly instalments the law sets, starting in the month after the CGIBS receives it. A … (continued in the RFC)",
-   "sublabel": "ICMS balances"
-  },
-  {
-   "id": "p5x",
-   "lane": "per",
-   "col": 4,
-   "type": "backend",
-   "label": "Balances to IBS",
-   "explanation": "[C-ICMS-TRANSITION ¶1] The ICMS credit balances existing on 2032-12-31 that the UF law then in force admits, that come from operations up to that date, that are regularly recorded in the establishment's bookkeeping, even when recorded later, and that have not been used MUST be calculated per establishment and kept apart, the credits on fixed assets in their remaining monthly fractions and the other credits as one balance, updated by the IPCA from December 2032 as of 2033-02-01. The request for their recognition MUST be filed within the period the law sets from 2033-01-01, and, for credits on fixed assets entered from 2029-01-01, in the same settlement period in which the credit starts to be taken. Once the UF recognizes a balance, expressly, tacitly at the end of the period the law sets for its decision, or through a final administrative or court decision, the balance MUST be used against ICMS debts by agreement with the UF, or against the IBS due, the fixed-asset credits over their remaining fractions and the other credits in the number of equal monthly instalments the law sets, starting in the month after the CGIBS receives it. A … (continued in the RFC)",
-   "sublabel": "in installments",
-   "yOffset": -110,
-   "drilldowns": [
-    {
-     "href": "icms-end.html",
-     "label": "End of ICMS"
-    }
-   ]
-  },
-  {
-   "id": "p6",
-   "lane": "per",
-   "col": 5,
-   "type": "database",
-   "label": "Payment slips",
-   "explanation": "[C-CBS-IBS-SETTLEMENT ¶3] For each period, the balance of CBS and the balance of IBS MUST each be: the debits of the taxable events of the period; minus the credits taken in the period, presumed credits included, and the balance to recover carried from earlier periods and not used or refunded; plus or minus the adjustments the regulation allows, including the reversal of credits taken in earlier periods; minus the debits of the period extinguished by split payment, by payment by the buyer or by payment by a liable party. A positive balance MUST be a balance to pay, due on the date the regulation sets. A negative balance MUST be a balance to recover, which the taxpayer MAY ask to be refunded, in whole or in part; the part not refunded MUST remain a credit for later periods.",
-   "sublabel": "or balance to recover"
   }
  ],
  "edges": [
   {
    "id": "e0",
    "from": "s0",
-   "to": "r1",
+   "to": "d1",
    "role": "main"
   },
   {
    "id": "e1",
-   "from": "r1",
-   "to": "a1",
+   "from": "d1",
+   "to": "q1",
+   "label": "yes",
    "role": "main"
   },
   {
    "id": "e2",
-   "from": "a1",
-   "to": "a1q",
+   "from": "q1",
+   "to": "q2",
    "label": "no",
-   "role": "branch",
-   "variant": "dashed"
+   "role": "main"
   },
   {
    "id": "e3",
-   "from": "a1q",
-   "to": "a1p",
-   "label": "yes",
-   "role": "branch",
-   "variant": "dashed"
+   "from": "q2",
+   "to": "r2",
+   "label": "no",
+   "role": "main"
   },
   {
    "id": "e4",
-   "from": "a1q",
-   "to": "a1x",
+   "from": "d1",
+   "to": "ax",
    "label": "no",
    "role": "branch",
    "variant": "dashed"
   },
   {
    "id": "e5",
-   "from": "a1",
-   "to": "a2",
+   "from": "q1",
+   "to": "m2",
    "label": "yes",
-   "role": "main"
+   "role": "branch",
+   "variant": "dashed"
   },
   {
    "id": "e6",
-   "from": "a2",
-   "to": "a2x",
-   "label": "no",
-   "role": "branch",
-   "variant": "dashed"
-  },
-  {
-   "id": "e7",
-   "from": "a2",
-   "to": "a3",
-   "label": "yes",
-   "role": "main"
-  },
-  {
-   "id": "e8",
-   "from": "a3",
-   "to": "a3x",
-   "label": "no",
-   "role": "branch",
-   "variant": "dashed"
-  },
-  {
-   "id": "e9",
-   "from": "a3",
-   "to": "a4",
-   "label": "yes",
-   "role": "main"
-  },
-  {
-   "id": "e10",
-   "from": "a4",
-   "to": "a4x",
+   "from": "q2",
+   "to": "n2",
    "label": "yes",
    "role": "branch",
    "variant": "dashed"
-  },
-  {
-   "id": "e11",
-   "from": "a4x",
-   "to": "e1",
-   "role": "main",
-   "toSide": "bottom"
-  },
-  {
-   "id": "e12",
-   "from": "a4",
-   "to": "e1",
-   "label": "no",
-   "role": "main"
-  },
-  {
-   "id": "e13",
-   "from": "e1",
-   "to": "v1",
-   "label": "yes",
-   "role": "main"
-  },
-  {
-   "id": "e14",
-   "from": "e1",
-   "to": "e2",
-   "label": "no",
-   "role": "main"
-  },
-  {
-   "id": "e15",
-   "from": "e2",
-   "to": "e2x",
-   "label": "yes",
-   "role": "branch",
-   "variant": "dashed"
-  },
-  {
-   "id": "e16",
-   "from": "e2",
-   "to": "e3",
-   "label": "no",
-   "role": "main"
-  },
-  {
-   "id": "e17",
-   "from": "e3",
-   "to": "e3x",
-   "label": "yes",
-   "role": "branch",
-   "variant": "dashed"
-  },
-  {
-   "id": "e18",
-   "from": "e3",
-   "to": "e4",
-   "label": "no",
-   "role": "main"
-  },
-  {
-   "id": "e19",
-   "from": "e4",
-   "to": "p1",
-   "label": "yes",
-   "role": "main"
-  },
-  {
-   "id": "e20",
-   "from": "e4",
-   "to": "e4x",
-   "label": "no",
-   "role": "branch",
-   "variant": "dashed"
-  },
-  {
-   "id": "e21",
-   "from": "v1",
-   "to": "v1m",
-   "label": "MEI",
-   "role": "branch",
-   "variant": "dashed"
-  },
-  {
-   "id": "e22",
-   "from": "v1",
-   "to": "v1s",
-   "label": "Simples",
-   "role": "branch",
-   "variant": "dashed"
-  },
-  {
-   "id": "e23",
-   "from": "v1",
-   "to": "v2",
-   "label": "regular",
-   "role": "main"
-  },
-  {
-   "id": "e24",
-   "from": "v2",
-   "to": "v2x",
-   "label": "yes",
-   "role": "branch",
-   "variant": "dashed"
-  },
-  {
-   "id": "e25",
-   "from": "v2",
-   "to": "v3",
-   "label": "no",
-   "role": "main"
-  },
-  {
-   "id": "e26",
-   "from": "v3",
-   "to": "v3x",
-   "label": "yes",
-   "role": "branch",
-   "variant": "dashed"
-  },
-  {
-   "id": "e27",
-   "from": "v3",
-   "to": "v4",
-   "label": "no",
-   "role": "main"
-  },
-  {
-   "id": "e28",
-   "from": "v4",
-   "to": "v4x",
-   "label": "yes",
-   "role": "branch",
-   "variant": "dashed"
-  },
-  {
-   "id": "e29",
-   "from": "v4",
-   "to": "b1",
-   "label": "no",
-   "role": "main"
-  },
-  {
-   "id": "e30",
-   "from": "b1",
-   "to": "b2",
-   "role": "main"
-  },
-  {
-   "id": "e31",
-   "from": "b2",
-   "to": "b2x",
-   "label": "yes",
-   "role": "branch",
-   "variant": "dashed"
-  },
-  {
-   "id": "e32",
-   "from": "b2x",
-   "to": "b3",
-   "role": "main",
-   "toSide": "bottom"
-  },
-  {
-   "id": "e33",
-   "from": "b2",
-   "to": "b3",
-   "label": "no",
-   "role": "main"
-  },
-  {
-   "id": "e34",
-   "from": "b3",
-   "to": "b3x",
-   "label": "yes",
-   "role": "branch",
-   "variant": "dashed"
-  },
-  {
-   "id": "e35",
-   "from": "b3x",
-   "to": "b4",
-   "role": "main",
-   "toSide": "top"
-  },
-  {
-   "id": "e36",
-   "from": "b3",
-   "to": "b4",
-   "label": "no",
-   "role": "main"
-  },
-  {
-   "id": "e37",
-   "from": "b4",
-   "to": "b4s",
-   "label": "yes",
-   "role": "branch",
-   "variant": "dashed"
-  },
-  {
-   "id": "e38",
-   "from": "b4",
-   "to": "b4i",
-   "label": "no",
-   "role": "main"
-  },
-  {
-   "id": "e39",
-   "from": "b4s",
-   "to": "b5",
-   "role": "main",
-   "toSide": "bottom"
-  },
-  {
-   "id": "e40",
-   "from": "b4i",
-   "to": "b5",
-   "role": "main"
-  },
-  {
-   "id": "e41",
-   "from": "b5",
-   "to": "b5x",
-   "label": "yes",
-   "role": "branch",
-   "variant": "dashed"
-  },
-  {
-   "id": "e42",
-   "from": "b5",
-   "to": "f1",
-   "label": "no",
-   "role": "main"
-  },
-  {
-   "id": "e43",
-   "from": "b5x",
-   "to": "f1",
-   "role": "main"
-  },
-  {
-   "id": "e44",
-   "from": "f1",
-   "to": "f1x",
-   "label": "yes",
-   "role": "branch",
-   "variant": "dashed"
-  },
-  {
-   "id": "e45",
-   "from": "f1x",
-   "to": "f2",
-   "role": "main",
-   "toSide": "top"
-  },
-  {
-   "id": "e46",
-   "from": "f1",
-   "to": "f2",
-   "label": "no",
-   "role": "main"
-  },
-  {
-   "id": "e47",
-   "from": "f2",
-   "to": "f3",
-   "role": "main"
-  },
-  {
-   "id": "e48",
-   "from": "p1",
-   "to": "p1x",
-   "label": "no",
-   "role": "branch",
-   "variant": "dashed"
-  },
-  {
-   "id": "e49",
-   "from": "p1",
-   "to": "p2",
-   "label": "yes",
-   "role": "main"
-  },
-  {
-   "id": "e50",
-   "from": "p2",
-   "to": "p3",
-   "role": "main"
-  },
-  {
-   "id": "e51",
-   "from": "p3",
-   "to": "p4",
-   "role": "main"
-  },
-  {
-   "id": "e52",
-   "from": "p4",
-   "to": "p4x",
-   "label": "yes",
-   "role": "branch",
-   "variant": "dashed"
-  },
-  {
-   "id": "e53",
-   "from": "p4x",
-   "to": "p5",
-   "role": "main",
-   "toSide": "bottom"
-  },
-  {
-   "id": "e54",
-   "from": "p4",
-   "to": "p5",
-   "label": "no",
-   "role": "main"
-  },
-  {
-   "id": "e55",
-   "from": "p5",
-   "to": "p5x",
-   "label": "yes",
-   "role": "branch",
-   "variant": "dashed"
-  },
-  {
-   "id": "e56",
-   "from": "p5x",
-   "to": "p6",
-   "role": "main",
-   "toSide": "top"
-  },
-  {
-   "id": "e57",
-   "from": "p5",
-   "to": "p6",
-   "label": "no",
-   "role": "main"
   }
  ]
 }

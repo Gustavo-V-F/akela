@@ -1,0 +1,433 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · Exports flow (CBS and IBS)",
+  "locale": "en",
+  "quality_profile": "showcase",
+  "output": ".archify/rfc-0003-flows/en/exportacao.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "ex",
+   "label": "CBS and IBS on exports"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "q1",
+  "q2",
+  "q3",
+  "q4",
+  "im"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "ex",
+   "col": 0,
+   "type": "frontend",
+   "label": "Start",
+   "explanation": "[C-CBS-IBS-EXPORTS ¶1] Exports of goods and services MUST be immune, and the exporter MUST keep the credits on its acquisitions, subject to the restrictions of [[RFC-0003:C-CBS-IBS-CREDITS]].",
+   "sublabel": "sale abroad",
+   "drilldowns": [
+    {
+     "href": "exterior.html",
+     "label": "Foreign trade flow"
+    }
+   ]
+  },
+  {
+   "id": "q1",
+   "lane": "ex",
+   "col": 1,
+   "type": "security",
+   "label": "Tangible good?",
+   "explanation": "[C-CBS-IBS-EXPORTS ¶2-3] An export of a service or an intangible good, rights included, MUST be a supply to a resident abroad that is consumed abroad: when the place of the operation is not in Brazil under LC 214/2025 art. 11, items II to IX, or otherwise when both the buyer and the recipient reside abroad. A service to a resident abroad MUST also be an export when it relates to real estate located abroad, or to movable goods that enter Brazil for the service and return abroad after it within the period the regulation sets. The following MUST also be exports when linked directly and only to the export of tangible goods or to their delivery abroad: intermediation in the distribution of goods abroad (agent's commission); cargo insurance; customs clearance; storage; road, rail, air, waterway or multimodal cargo transport; cargo and container handling; unitization and de-unitization of cargo; documentary consolidation and deconsolidation of cargo; cargo transport agency; express shipments; weighing and measuring of cargo; cargo refrigeration; operating lease or rental of containers; and installation, assembly and training in … (continued in the RFC; clauses: C-CBS-IBS-EXPORTS ¶2-3)",
+   "sublabel": "physical goods"
+  },
+  {
+   "id": "q2",
+   "lane": "ex",
+   "col": 2,
+   "type": "security",
+   "label": "To an exporting company?",
+   "explanation": "[C-CBS-IBS-EXPORTS ¶5] The supply of tangible goods for the specific purpose of export to a trading company qualified by the tax authorities as the law requires, being goods sent for export shipment or to a customs area on the trading company's behalf with no other commercial or industrial operation in between, MUST have its CBS and IBS suspended, and the suspension MUST convert into zero rate when the goods are exported within the period the law sets. Sending the goods elsewhere on the trading company's behalf to form lots before export clearance, and transshipment, transfer and storage the same trading company contracts up to the place of shipment under the same fiscal document, MUST NOT end the export purpose, nor interrupt the export period. Returning the goods to the supplier within that period MUST NOT make the suspended taxes due. The trading company MUST pay the suspended CBS and IBS, as of the original taxable event and with late-payment additions when it pays spontaneously, when the export does not take place within the period the law sets from the supplier's document, or the goods are redirected to the domestic … (continued in the RFC; clauses: C-CBS-IBS-EXPORTS ¶5)",
+   "sublabel": "qualified trading exporter"
+  },
+  {
+   "id": "su",
+   "lane": "ex",
+   "col": 2,
+   "type": "backend",
+   "label": "Suspension",
+   "explanation": "[C-CBS-IBS-EXPORTS ¶5] The supply of tangible goods for the specific purpose of export to a trading company qualified by the tax authorities as the law requires, being goods sent for export shipment or to a customs area on the trading company's behalf with no other commercial or industrial operation in between, MUST have its CBS and IBS suspended, and the suspension MUST convert into zero rate when the goods are exported within the period the law sets. Sending the goods elsewhere on the trading company's behalf to form lots before export clearance, and transshipment, transfer and storage the same trading company contracts up to the place of shipment under the same fiscal document, MUST NOT end the export purpose, nor interrupt the export period. Returning the goods to the supplier within that period MUST NOT make the suspended taxes due. The trading company MUST pay the suspended CBS and IBS, as of the original taxable event and with late-payment additions when it pays spontaneously, when the export does not take place within the period the law sets from the supplier's document, or the goods are redirected to the domestic … (continued in the RFC; clauses: C-CBS-IBS-EXPORTS ¶5)",
+   "sublabel": "zero if exported; else it pays",
+   "yOffset": -110
+  },
+  {
+   "id": "f2",
+   "lane": "ex",
+   "col": 2,
+   "type": "frontend",
+   "label": "End",
+   "explanation": "[C-CBS-IBS-EXPORTS ¶5] The supply of tangible goods for the specific purpose of export to a trading company qualified by the tax authorities as the law requires, being goods sent for export shipment or to a customs area on the trading company's behalf with no other commercial or industrial operation in between, MUST have its CBS and IBS suspended, and the suspension MUST convert into zero rate when the goods are exported within the period the law sets. Sending the goods elsewhere on the trading company's behalf to form lots before export clearance, and transshipment, transfer and storage the same trading company contracts up to the place of shipment under the same fiscal document, MUST NOT end the export purpose, nor interrupt the export period. Returning the goods to the supplier within that period MUST NOT make the suspended taxes due. The trading company MUST pay the suspended CBS and IBS, as of the original taxable event and with late-payment additions when it pays spontaneously, when the export does not take place within the period the law sets from the supplier's document, or the goods are redirected to the domestic … (continued in the RFC; clauses: C-CBS-IBS-EXPORTS ¶5)",
+   "yOffset": -220
+  },
+  {
+   "id": "q3",
+   "lane": "ex",
+   "col": 3,
+   "type": "security",
+   "label": "Farm goods to industry?",
+   "explanation": "[C-CBS-IBS-EXPORTS ¶6] The supply of unprocessed agricultural products to a regular-regime taxpayer that industrializes for export, whose export revenue in the number of previous calendar years the law sets exceeded the share of its total revenue the law sets and that meets the other requirements the law sets for trading companies, MUST also have its CBS and IBS suspended. The buyer MUST pay the suspended CBS and IBS, with late-payment additions, when within the period the law sets from the supplier's document the products are not industrialized, or the products resulting from them are neither exported nor sold in Brazil with tax.",
+   "sublabel": "qualified exporter"
+  },
+  {
+   "id": "sa",
+   "lane": "ex",
+   "col": 3,
+   "type": "backend",
+   "label": "Suspension",
+   "explanation": "[C-CBS-IBS-EXPORTS ¶6] The supply of unprocessed agricultural products to a regular-regime taxpayer that industrializes for export, whose export revenue in the number of previous calendar years the law sets exceeded the share of its total revenue the law sets and that meets the other requirements the law sets for trading companies, MUST also have its CBS and IBS suspended. The buyer MUST pay the suspended CBS and IBS, with late-payment additions, when within the period the law sets from the supplier's document the products are not industrialized, or the products resulting from them are neither exported nor sold in Brazil with tax.",
+   "sublabel": "buyer pays if not exported",
+   "yOffset": -110
+  },
+  {
+   "id": "f3",
+   "lane": "ex",
+   "col": 3,
+   "type": "frontend",
+   "label": "End",
+   "explanation": "[C-CBS-IBS-EXPORTS ¶6] The supply of unprocessed agricultural products to a regular-regime taxpayer that industrializes for export, whose export revenue in the number of previous calendar years the law sets exceeded the share of its total revenue the law sets and that meets the other requirements the law sets for trading companies, MUST also have its CBS and IBS suspended. The buyer MUST pay the suspended CBS and IBS, with late-payment additions, when within the period the law sets from the supplier's document the products are not industrialized, or the products resulting from them are neither exported nor sold in Brazil with tax.",
+   "yOffset": -220
+  },
+  {
+   "id": "q4",
+   "lane": "ex",
+   "col": 4,
+   "type": "security",
+   "label": "Export proven?",
+   "explanation": "[C-CBS-IBS-EXPORTS ¶3-4] Exports of tangible goods without leaving Brazil MUST be immune when the goods are: wholly incorporated into goods of the foreign buyer temporarily in Brazil, including under temporary admission by a third party; delivered to a public body of the direct administration, an autarchy or a public foundation under a contract from an international tender; delivered to a body of the Ministry of Defence for incorporation into a defence product built in Brazil under an international agreement; delivered to a Brazilian company authorized to run a duty-free shop; aircraft industrialized in Brazil, sold to a company based abroad and delivered to a scheduled air transport provider based in Brazil; delivered for incorporation into a vessel or platform, or its modules, under construction or conversion for a company based abroad and later used in oil and gas exploration, development and production; or destined only for those oil and gas activities and sold to a company based abroad, even through a third party in Brazil. When an export of tangible goods, with or without leaving Brazil, is not proven within the … (continued in the RFC; clauses: C-CBS-IBS-EXPORTS ¶3-4)",
+   "sublabel": "in time, with or without exit"
+  },
+  {
+   "id": "im",
+   "lane": "ex",
+   "col": 5,
+   "type": "database",
+   "label": "Immune, with credit",
+   "explanation": "[C-CBS-IBS-EXPORTS ¶1] Exports of goods and services MUST be immune, and the exporter MUST keep the credits on its acquisitions, subject to the restrictions of [[RFC-0003:C-CBS-IBS-CREDITS]].",
+   "sublabel": "exporter keeps credits"
+  },
+  {
+   "id": "f5",
+   "lane": "ex",
+   "col": 5,
+   "type": "frontend",
+   "label": "End",
+   "explanation": "[C-CBS-IBS-EXPORTS ¶1] Exports of goods and services MUST be immune, and the exporter MUST keep the credits on its acquisitions, subject to the restrictions of [[RFC-0003:C-CBS-IBS-CREDITS]].",
+   "yOffset": -110
+  },
+  {
+   "id": "qr",
+   "lane": "ex",
+   "col": 4,
+   "type": "security",
+   "label": "Returned in time?",
+   "explanation": "[C-CBS-IBS-EXPORTS ¶4] When an export of tangible goods, with or without leaving Brazil, is not proven within the period the law sets from the issue of its document, as extended where the regulation allows, the operation MUST be treated as onerous and its CBS and IBS, including those of the linked supplies above, MUST be due from the exporter with late-payment additions. They MUST NOT be due when the goods are returned to the sender within that period; the return MAY be symbolic when the goods stay in the customs area or at the place of shipment and are redirected to another recipient, proven by the cancelled commercial invoice and a new export document from the sender. Goods for use or consumption on board aircraft in international traffic and fuel supplied to such aircraft MUST follow [[RFC-0003:C-CUSTOMS-REGIMES]].",
+   "sublabel": "to the sender",
+   "yOffset": 110
+  },
+  {
+   "id": "rr",
+   "lane": "ex",
+   "col": 5,
+   "type": "database",
+   "label": "No CBS and IBS",
+   "explanation": "[C-CBS-IBS-EXPORTS ¶4] When an export of tangible goods, with or without leaving Brazil, is not proven within the period the law sets from the issue of its document, as extended where the regulation allows, the operation MUST be treated as onerous and its CBS and IBS, including those of the linked supplies above, MUST be due from the exporter with late-payment additions. They MUST NOT be due when the goods are returned to the sender within that period; the return MAY be symbolic when the goods stay in the customs area or at the place of shipment and are redirected to another recipient, proven by the cancelled commercial invoice and a new export document from the sender. Goods for use or consumption on board aircraft in international traffic and fuel supplied to such aircraft MUST follow [[RFC-0003:C-CUSTOMS-REGIMES]].",
+   "sublabel": "return, even symbolic",
+   "yOffset": 110
+  },
+  {
+   "id": "f6",
+   "lane": "ex",
+   "col": 5,
+   "type": "frontend",
+   "label": "End",
+   "explanation": "[C-CBS-IBS-EXPORTS ¶4] When an export of tangible goods, with or without leaving Brazil, is not proven within the period the law sets from the issue of its document, as extended where the regulation allows, the operation MUST be treated as onerous and its CBS and IBS, including those of the linked supplies above, MUST be due from the exporter with late-payment additions. They MUST NOT be due when the goods are returned to the sender within that period; the return MAY be symbolic when the goods stay in the customs area or at the place of shipment and are redirected to another recipient, proven by the cancelled commercial invoice and a new export document from the sender. Goods for use or consumption on board aircraft in international traffic and fuel supplied to such aircraft MUST follow [[RFC-0003:C-CUSTOMS-REGIMES]].",
+   "yOffset": 220
+  },
+  {
+   "id": "on",
+   "lane": "ex",
+   "col": 4,
+   "type": "backend",
+   "label": "Taxed operation",
+   "explanation": "[C-CBS-IBS-EXPORTS ¶4] When an export of tangible goods, with or without leaving Brazil, is not proven within the period the law sets from the issue of its document, as extended where the regulation allows, the operation MUST be treated as onerous and its CBS and IBS, including those of the linked supplies above, MUST be due from the exporter with late-payment additions. They MUST NOT be due when the goods are returned to the sender within that period; the return MAY be symbolic when the goods stay in the customs area or at the place of shipment and are redirected to another recipient, proven by the cancelled commercial invoice and a new export document from the sender. Goods for use or consumption on board aircraft in international traffic and fuel supplied to such aircraft MUST follow [[RFC-0003:C-CUSTOMS-REGIMES]].",
+   "sublabel": "exporter pays with additions",
+   "yOffset": 220
+  },
+  {
+   "id": "cr",
+   "lane": "ex",
+   "col": 4,
+   "type": "frontend",
+   "label": "Continue",
+   "explanation": "[C-CBS-IBS-EXPORTS ¶4] When an export of tangible goods, with or without leaving Brazil, is not proven within the period the law sets from the issue of its document, as extended where the regulation allows, the operation MUST be treated as onerous and its CBS and IBS, including those of the linked supplies above, MUST be due from the exporter with late-payment additions. They MUST NOT be due when the goods are returned to the sender within that period; the return MAY be symbolic when the goods stay in the customs area or at the place of shipment and are redirected to another recipient, proven by the cancelled commercial invoice and a new export document from the sender. Goods for use or consumption on board aircraft in international traffic and fuel supplied to such aircraft MUST follow [[RFC-0003:C-CUSTOMS-REGIMES]].",
+   "sublabel": "Regular regime flow",
+   "yOffset": 330,
+   "drilldowns": [
+    {
+     "href": "regular.html",
+     "label": "Regular regime flow"
+    }
+   ]
+  },
+  {
+   "id": "qs",
+   "lane": "ex",
+   "col": 1,
+   "type": "security",
+   "label": "Consumed abroad?",
+   "explanation": "[C-CBS-IBS-EXPORTS ¶2] An export of a service or an intangible good, rights included, MUST be a supply to a resident abroad that is consumed abroad: when the place of the operation is not in Brazil under LC 214/2025 art. 11, items II to IX, or otherwise when both the buyer and the recipient reside abroad. A service to a resident abroad MUST also be an export when it relates to real estate located abroad, or to movable goods that enter Brazil for the service and return abroad after it within the period the regulation sets. The following MUST also be exports when linked directly and only to the export of tangible goods or to their delivery abroad: intermediation in the distribution of goods abroad (agent's commission); cargo insurance; customs clearance; storage; road, rail, air, waterway or multimodal cargo transport; cargo and container handling; unitization and de-unitization of cargo; documentary consolidation and deconsolidation of cargo; cargo transport agency; express shipments; weighing and measuring of cargo; cargo refrigeration; operating lease or rental of containers; and installation, assembly and training in the … (continued in the RFC; clauses: C-CBS-IBS-EXPORTS ¶2)",
+   "sublabel": "or linked to a goods export",
+   "yOffset": 110
+  },
+  {
+   "id": "r1",
+   "lane": "ex",
+   "col": 1,
+   "type": "backend",
+   "label": "Not an export",
+   "explanation": "[C-CBS-IBS-EXPORTS ¶2] An export of a service or an intangible good, rights included, MUST be a supply to a resident abroad that is consumed abroad: when the place of the operation is not in Brazil under LC 214/2025 art. 11, items II to IX, or otherwise when both the buyer and the recipient reside abroad. A service to a resident abroad MUST also be an export when it relates to real estate located abroad, or to movable goods that enter Brazil for the service and return abroad after it within the period the regulation sets. The following MUST also be exports when linked directly and only to the export of tangible goods or to their delivery abroad: intermediation in the distribution of goods abroad (agent's commission); cargo insurance; customs clearance; storage; road, rail, air, waterway or multimodal cargo transport; cargo and container handling; unitization and de-unitization of cargo; documentary consolidation and deconsolidation of cargo; cargo transport agency; express shipments; weighing and measuring of cargo; cargo refrigeration; operating lease or rental of containers; and installation, assembly and training in the … (continued in the RFC; clauses: C-CBS-IBS-EXPORTS ¶2)",
+   "sublabel": "domestic operation",
+   "yOffset": 220
+  },
+  {
+   "id": "g1",
+   "lane": "ex",
+   "col": 1,
+   "type": "external",
+   "label": "General calculation flow",
+   "explanation": "[C-CBS-IBS-EXPORTS ¶2] An export of a service or an intangible good, rights included, MUST be a supply to a resident abroad that is consumed abroad: when the place of the operation is not in Brazil under LC 214/2025 art. 11, items II to IX, or otherwise when both the buyer and the recipient reside abroad. A service to a resident abroad MUST also be an export when it relates to real estate located abroad, or to movable goods that enter Brazil for the service and return abroad after it within the period the regulation sets. The following MUST also be exports when linked directly and only to the export of tangible goods or to their delivery abroad: intermediation in the distribution of goods abroad (agent's commission); cargo insurance; customs clearance; storage; road, rail, air, waterway or multimodal cargo transport; cargo and container handling; unitization and de-unitization of cargo; documentary consolidation and deconsolidation of cargo; cargo transport agency; express shipments; weighing and measuring of cargo; cargo refrigeration; operating lease or rental of containers; and installation, assembly and training in the … (continued in the RFC; clauses: C-CBS-IBS-EXPORTS ¶2)",
+   "sublabel": "date, place, base and rate",
+   "yOffset": 330,
+   "drilldowns": [
+    {
+     "href": "calculo.html",
+     "label": "General calculation flow"
+    }
+   ]
+  },
+  {
+   "id": "qp",
+   "lane": "ex",
+   "col": 2,
+   "type": "security",
+   "label": "Part in Brazil?",
+   "explanation": "[C-CBS-IBS-EXPORTS ¶2] An export of a service or an intangible good, rights included, MUST be a supply to a resident abroad that is consumed abroad: when the place of the operation is not in Brazil under LC 214/2025 art. 11, items II to IX, or otherwise when both the buyer and the recipient reside abroad. A service to a resident abroad MUST also be an export when it relates to real estate located abroad, or to movable goods that enter Brazil for the service and return abroad after it within the period the regulation sets. The following MUST also be exports when linked directly and only to the export of tangible goods or to their delivery abroad: intermediation in the distribution of goods abroad (agent's commission); cargo insurance; customs clearance; storage; road, rail, air, waterway or multimodal cargo transport; cargo and container handling; unitization and de-unitization of cargo; documentary consolidation and deconsolidation of cargo; cargo transport agency; express shipments; weighing and measuring of cargo; cargo refrigeration; operating lease or rental of containers; and installation, assembly and training in the … (continued in the RFC; clauses: C-CBS-IBS-EXPORTS ¶2)",
+   "sublabel": "performance or consumption",
+   "yOffset": 110
+  },
+  {
+   "id": "pa",
+   "lane": "ex",
+   "col": 2,
+   "type": "backend",
+   "label": "Only the foreign part",
+   "explanation": "[C-CBS-IBS-EXPORTS ¶2] An export of a service or an intangible good, rights included, MUST be a supply to a resident abroad that is consumed abroad: when the place of the operation is not in Brazil under LC 214/2025 art. 11, items II to IX, or otherwise when both the buyer and the recipient reside abroad. A service to a resident abroad MUST also be an export when it relates to real estate located abroad, or to movable goods that enter Brazil for the service and return abroad after it within the period the regulation sets. The following MUST also be exports when linked directly and only to the export of tangible goods or to their delivery abroad: intermediation in the distribution of goods abroad (agent's commission); cargo insurance; customs clearance; storage; road, rail, air, waterway or multimodal cargo transport; cargo and container handling; unitization and de-unitization of cargo; documentary consolidation and deconsolidation of cargo; cargo transport agency; express shipments; weighing and measuring of cargo; cargo refrigeration; operating lease or rental of containers; and installation, assembly and training in the … (continued in the RFC; clauses: C-CBS-IBS-EXPORTS ¶2)",
+   "sublabel": "the rest is domestic",
+   "yOffset": 220
+  },
+  {
+   "id": "is",
+   "lane": "ex",
+   "col": 3,
+   "type": "database",
+   "label": "Immune, with credit",
+   "explanation": "[C-CBS-IBS-EXPORTS ¶1-2] Exports of goods and services MUST be immune, and the exporter MUST keep the credits on its acquisitions, subject to the restrictions of [[RFC-0003:C-CBS-IBS-CREDITS]]. An export of a service or an intangible good, rights included, MUST be a supply to a resident abroad that is consumed abroad: when the place of the operation is not in Brazil under LC 214/2025 art. 11, items II to IX, or otherwise when both the buyer and the recipient reside abroad. A service to a resident abroad MUST also be an export when it relates to real estate located abroad, or to movable goods that enter Brazil for the service and return abroad after it within the period the regulation sets. The following MUST also be exports when linked directly and only to the export of tangible goods or to their delivery abroad: intermediation in the distribution of goods abroad (agent's commission); cargo insurance; customs clearance; storage; road, rail, air, waterway or multimodal cargo transport; cargo and container handling; unitization and de-unitization of cargo; documentary consolidation and deconsolidation of cargo; cargo … (continued in the RFC; clauses: C-CBS-IBS-EXPORTS ¶1-2)",
+   "sublabel": "whoever does not export pays",
+   "yOffset": 110
+  },
+  {
+   "id": "f4",
+   "lane": "ex",
+   "col": 3,
+   "type": "frontend",
+   "label": "End",
+   "explanation": "[C-CBS-IBS-EXPORTS ¶1] Exports of goods and services MUST be immune, and the exporter MUST keep the credits on its acquisitions, subject to the restrictions of [[RFC-0003:C-CBS-IBS-CREDITS]].",
+   "yOffset": 220
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "q1",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "q1",
+   "to": "q2",
+   "label": "yes",
+   "role": "main"
+  },
+  {
+   "id": "e2",
+   "from": "q2",
+   "to": "q3",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e3",
+   "from": "q3",
+   "to": "q4",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "q4",
+   "to": "im",
+   "label": "yes",
+   "role": "main"
+  },
+  {
+   "id": "e5",
+   "from": "im",
+   "to": "f5",
+   "role": "main"
+  },
+  {
+   "id": "e6",
+   "from": "q2",
+   "to": "su",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e7",
+   "from": "su",
+   "to": "f2",
+   "role": "main"
+  },
+  {
+   "id": "e8",
+   "from": "q3",
+   "to": "sa",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e9",
+   "from": "sa",
+   "to": "f3",
+   "role": "main"
+  },
+  {
+   "id": "e10",
+   "from": "q4",
+   "to": "qr",
+   "label": "no",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e11",
+   "from": "qr",
+   "to": "rr",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e12",
+   "from": "rr",
+   "to": "f6",
+   "role": "main"
+  },
+  {
+   "id": "e13",
+   "from": "qr",
+   "to": "on",
+   "label": "no",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e14",
+   "from": "on",
+   "to": "cr",
+   "role": "main"
+  },
+  {
+   "id": "e15",
+   "from": "q1",
+   "to": "qs",
+   "label": "no",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e16",
+   "from": "qs",
+   "to": "r1",
+   "label": "no",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e17",
+   "from": "r1",
+   "to": "g1",
+   "role": "main"
+  },
+  {
+   "id": "e18",
+   "from": "qs",
+   "to": "qp",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e19",
+   "from": "qp",
+   "to": "is",
+   "label": "no",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e20",
+   "from": "qp",
+   "to": "pa",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e21",
+   "from": "pa",
+   "to": "is",
+   "role": "main",
+   "fromSide": "right",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e22",
+   "from": "is",
+   "to": "f4",
+   "role": "main"
+  }
+ ]
+}

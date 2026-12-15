@@ -1,0 +1,246 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · Simples ICMS outside the DAS flow",
+  "locale": "en",
+  "quality_profile": "showcase",
+  "output": ".archify/rfc-0003-flows/en/icms-simples.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "is",
+   "label": "Simples ICMS paid outside the DAS"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "q_doc",
+  "q_ter",
+  "q_st",
+  "q_uf",
+  "c0"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "is",
+   "col": 0,
+   "type": "frontend",
+   "label": "Start",
+   "explanation": "[C-SIMPLES-OUTSIDE ¶2] The ICMS cases MUST include: the ICMS on operations and services under tax substitution, single-stage taxation or advance payment closing the taxation, for the goods and services LC 123/2006 and the UFs' agreements list for Simples Nacional companies, including the ICMS it owes as a substitute ([[RFC-0003:C-ICMS-SUBSTITUTION]], [[RFC-0003:C-ICMS-FUELS]]); the ICMS owed by a third party that the state law makes it liable for; the ICMS on the entry into the UF of petroleum, including lubricants and fuels derived from it, and of electricity, when not intended for resale or industrialization, except the fuels taxed once under [[RFC-0003:C-ICMS-FUELS]]; the ICMS on imports, at customs clearance; the ICMS on acquiring or keeping in stock goods without a fiscal document, and on operations or services without one; the advance payment a UF requires on acquisitions from another UF, either closing the taxation or, without closing it, as the difference between the internal and the interstate rate with no value-added margin (MVA); and, on its other acquisitions from another UF, except the fuels taxed once under … (continued in the RFC; clauses: C-SIMPLES-OUTSIDE ¶2)",
+   "sublabel": "Special ICMS in Simples",
+   "drilldowns": [
+    {
+     "href": "fora-das.html",
+     "label": "Outside the DAS flow"
+    }
+   ]
+  },
+  {
+   "id": "q_doc",
+   "lane": "is",
+   "col": 1,
+   "type": "security",
+   "label": "No fiscal document?",
+   "explanation": "[C-SIMPLES-OUTSIDE ¶2] The ICMS cases MUST include: the ICMS on operations and services under tax substitution, single-stage taxation or advance payment closing the taxation, for the goods and services LC 123/2006 and the UFs' agreements list for Simples Nacional companies, including the ICMS it owes as a substitute ([[RFC-0003:C-ICMS-SUBSTITUTION]], [[RFC-0003:C-ICMS-FUELS]]); the ICMS owed by a third party that the state law makes it liable for; the ICMS on the entry into the UF of petroleum, including lubricants and fuels derived from it, and of electricity, when not intended for resale or industrialization, except the fuels taxed once under [[RFC-0003:C-ICMS-FUELS]]; the ICMS on imports, at customs clearance; the ICMS on acquiring or keeping in stock goods without a fiscal document, and on operations or services without one; the advance payment a UF requires on acquisitions from another UF, either closing the taxation or, without closing it, as the difference between the internal and the interstate rate with no value-added margin (MVA); and, on its other acquisitions from another UF, except the fuels taxed once under … (continued in the RFC; clauses: C-SIMPLES-OUTSIDE ¶2)",
+   "sublabel": "purchase, stock or sale"
+  },
+  {
+   "id": "r_doc",
+   "lane": "is",
+   "col": 1,
+   "type": "database",
+   "label": "ICMS without document",
+   "explanation": "[C-SIMPLES-OUTSIDE ¶2] The ICMS cases MUST include: the ICMS on operations and services under tax substitution, single-stage taxation or advance payment closing the taxation, for the goods and services LC 123/2006 and the UFs' agreements list for Simples Nacional companies, including the ICMS it owes as a substitute ([[RFC-0003:C-ICMS-SUBSTITUTION]], [[RFC-0003:C-ICMS-FUELS]]); the ICMS owed by a third party that the state law makes it liable for; the ICMS on the entry into the UF of petroleum, including lubricants and fuels derived from it, and of electricity, when not intended for resale or industrialization, except the fuels taxed once under [[RFC-0003:C-ICMS-FUELS]]; the ICMS on imports, at customs clearance; the ICMS on acquiring or keeping in stock goods without a fiscal document, and on operations or services without one; the advance payment a UF requires on acquisitions from another UF, either closing the taxation or, without closing it, as the difference between the internal and the interstate rate with no value-added margin (MVA); and, on its other acquisitions from another UF, except the fuels taxed once under … (continued in the RFC; clauses: C-SIMPLES-OUTSIDE ¶2)",
+   "sublabel": "UF rules, outside the DAS",
+   "yOffset": 110
+  },
+  {
+   "id": "c_doc",
+   "lane": "is",
+   "col": 1,
+   "type": "frontend",
+   "label": "Continue",
+   "explanation": "[C-SIMPLES-OUTSIDE ¶2] The ICMS cases MUST include: the ICMS on operations and services under tax substitution, single-stage taxation or advance payment closing the taxation, for the goods and services LC 123/2006 and the UFs' agreements list for Simples Nacional companies, including the ICMS it owes as a substitute ([[RFC-0003:C-ICMS-SUBSTITUTION]], [[RFC-0003:C-ICMS-FUELS]]); the ICMS owed by a third party that the state law makes it liable for; the ICMS on the entry into the UF of petroleum, including lubricants and fuels derived from it, and of electricity, when not intended for resale or industrialization, except the fuels taxed once under [[RFC-0003:C-ICMS-FUELS]]; the ICMS on imports, at customs clearance; the ICMS on acquiring or keeping in stock goods without a fiscal document, and on operations or services without one; the advance payment a UF requires on acquisitions from another UF, either closing the taxation or, without closing it, as the difference between the internal and the interstate rate with no value-added margin (MVA); and, on its other acquisitions from another UF, except the fuels taxed once under … (continued in the RFC; clauses: C-SIMPLES-OUTSIDE ¶2)",
+   "sublabel": "Outside the DAS flow",
+   "yOffset": 220,
+   "drilldowns": [
+    {
+     "href": "fora-das.html",
+     "label": "Outside the DAS flow"
+    }
+   ]
+  },
+  {
+   "id": "q_ter",
+   "lane": "is",
+   "col": 2,
+   "type": "security",
+   "label": "Liable for a third party?",
+   "explanation": "[C-SIMPLES-OUTSIDE ¶2] The ICMS cases MUST include: the ICMS on operations and services under tax substitution, single-stage taxation or advance payment closing the taxation, for the goods and services LC 123/2006 and the UFs' agreements list for Simples Nacional companies, including the ICMS it owes as a substitute ([[RFC-0003:C-ICMS-SUBSTITUTION]], [[RFC-0003:C-ICMS-FUELS]]); the ICMS owed by a third party that the state law makes it liable for; the ICMS on the entry into the UF of petroleum, including lubricants and fuels derived from it, and of electricity, when not intended for resale or industrialization, except the fuels taxed once under [[RFC-0003:C-ICMS-FUELS]]; the ICMS on imports, at customs clearance; the ICMS on acquiring or keeping in stock goods without a fiscal document, and on operations or services without one; the advance payment a UF requires on acquisitions from another UF, either closing the taxation or, without closing it, as the difference between the internal and the interstate rate with no value-added margin (MVA); and, on its other acquisitions from another UF, except the fuels taxed once under … (continued in the RFC; clauses: C-SIMPLES-OUTSIDE ¶2)",
+   "sublabel": "per the UF law"
+  },
+  {
+   "id": "r_ter",
+   "lane": "is",
+   "col": 2,
+   "type": "backend",
+   "label": "Third party's ICMS",
+   "explanation": "[C-SIMPLES-OUTSIDE ¶2] The ICMS cases MUST include: the ICMS on operations and services under tax substitution, single-stage taxation or advance payment closing the taxation, for the goods and services LC 123/2006 and the UFs' agreements list for Simples Nacional companies, including the ICMS it owes as a substitute ([[RFC-0003:C-ICMS-SUBSTITUTION]], [[RFC-0003:C-ICMS-FUELS]]); the ICMS owed by a third party that the state law makes it liable for; the ICMS on the entry into the UF of petroleum, including lubricants and fuels derived from it, and of electricity, when not intended for resale or industrialization, except the fuels taxed once under [[RFC-0003:C-ICMS-FUELS]]; the ICMS on imports, at customs clearance; the ICMS on acquiring or keeping in stock goods without a fiscal document, and on operations or services without one; the advance payment a UF requires on acquisitions from another UF, either closing the taxation or, without closing it, as the difference between the internal and the interstate rate with no value-added margin (MVA); and, on its other acquisitions from another UF, except the fuels taxed once under … (continued in the RFC; clauses: C-SIMPLES-OUTSIDE ¶2)",
+   "sublabel": "paid outside the DAS",
+   "yOffset": 110
+  },
+  {
+   "id": "q_st",
+   "lane": "is",
+   "col": 3,
+   "type": "security",
+   "label": "Substitute on sale?",
+   "explanation": "[C-SIMPLES-OUTSIDE ¶2] The ICMS cases MUST include: the ICMS on operations and services under tax substitution, single-stage taxation or advance payment closing the taxation, for the goods and services LC 123/2006 and the UFs' agreements list for Simples Nacional companies, including the ICMS it owes as a substitute ([[RFC-0003:C-ICMS-SUBSTITUTION]], [[RFC-0003:C-ICMS-FUELS]]); the ICMS owed by a third party that the state law makes it liable for; the ICMS on the entry into the UF of petroleum, including lubricants and fuels derived from it, and of electricity, when not intended for resale or industrialization, except the fuels taxed once under [[RFC-0003:C-ICMS-FUELS]]; the ICMS on imports, at customs clearance; the ICMS on acquiring or keeping in stock goods without a fiscal document, and on operations or services without one; the advance payment a UF requires on acquisitions from another UF, either closing the taxation or, without closing it, as the difference between the internal and the interstate rate with no value-added margin (MVA); and, on its other acquisitions from another UF, except the … (continued in the RFC; clauses: C-SIMPLES-OUTSIDE ¶2, C-ICMS-SUBSTITUTION ¶1)",
+   "sublabel": "ST, single-stage or advance payment"
+  },
+  {
+   "id": "r_st",
+   "lane": "is",
+   "col": 3,
+   "type": "backend",
+   "label": "Withholds the ICMS-ST",
+   "explanation": "[C-SIMPLES-OUTSIDE ¶2] The ICMS cases MUST include: the ICMS on operations and services under tax substitution, single-stage taxation or advance payment closing the taxation, for the goods and services LC 123/2006 and the UFs' agreements list for Simples Nacional companies, including the ICMS it owes as a substitute ([[RFC-0003:C-ICMS-SUBSTITUTION]], [[RFC-0003:C-ICMS-FUELS]]); the ICMS owed by a third party that the state law makes it liable for; the ICMS on the entry into the UF of petroleum, including lubricants and fuels derived from it, and of electricity, when not intended for resale or industrialization, except the fuels taxed once under [[RFC-0003:C-ICMS-FUELS]]; the ICMS on imports, at customs clearance; the ICMS on acquiring or keeping in stock goods without a fiscal document, and on operations or services without one; the advance payment a UF requires on acquisitions from another UF, either closing the taxation or, without closing it, as the difference between the internal and the interstate rate with no value-added margin (MVA); and, on its other acquisitions from another UF, except the … (continued in the RFC; clauses: C-SIMPLES-OUTSIDE ¶2, C-ICMS-SUBSTITUTION ¶1-2)",
+   "sublabel": "base with the UF's MVA",
+   "yOffset": -110
+  },
+  {
+   "id": "q_uf",
+   "lane": "is",
+   "col": 4,
+   "type": "security",
+   "label": "Purchase from another UF?",
+   "explanation": "[C-SIMPLES-OUTSIDE ¶2] The ICMS cases MUST include: the ICMS on operations and services under tax substitution, single-stage taxation or advance payment closing the taxation, for the goods and services LC 123/2006 and the UFs' agreements list for Simples Nacional companies, including the ICMS it owes as a substitute ([[RFC-0003:C-ICMS-SUBSTITUTION]], [[RFC-0003:C-ICMS-FUELS]]); the ICMS owed by a third party that the state law makes it liable for; the ICMS on the entry into the UF of petroleum, including lubricants and fuels derived from it, and of electricity, when not intended for resale or industrialization, except the fuels taxed once under [[RFC-0003:C-ICMS-FUELS]]; the ICMS on imports, at customs clearance; the ICMS on acquiring or keeping in stock goods without a fiscal document, and on operations or services without one; the advance payment a UF requires on acquisitions from another UF, either closing the taxation or, without closing it, as the difference between the internal and the interstate rate with no value-added margin (MVA); and, on its other acquisitions from another UF, except the fuels taxed once under … (continued in the RFC; clauses: C-SIMPLES-OUTSIDE ¶2)",
+   "sublabel": "entry into the UF's territory"
+  },
+  {
+   "id": "x_uf",
+   "lane": "is",
+   "col": 4,
+   "type": "external",
+   "label": "Purchase from another UF flow",
+   "explanation": "[C-SIMPLES-OUTSIDE ¶2] The ICMS cases MUST include: the ICMS on operations and services under tax substitution, single-stage taxation or advance payment closing the taxation, for the goods and services LC 123/2006 and the UFs' agreements list for Simples Nacional companies, including the ICMS it owes as a substitute ([[RFC-0003:C-ICMS-SUBSTITUTION]], [[RFC-0003:C-ICMS-FUELS]]); the ICMS owed by a third party that the state law makes it liable for; the ICMS on the entry into the UF of petroleum, including lubricants and fuels derived from it, and of electricity, when not intended for resale or industrialization, except the fuels taxed once under [[RFC-0003:C-ICMS-FUELS]]; the ICMS on imports, at customs clearance; the ICMS on acquiring or keeping in stock goods without a fiscal document, and on operations or services without one; the advance payment a UF requires on acquisitions from another UF, either closing the taxation or, without closing it, as the difference between the internal and the interstate rate with no value-added margin (MVA); and, on its other acquisitions from another UF, except the fuels taxed once under … (continued in the RFC; clauses: C-SIMPLES-OUTSIDE ¶2)",
+   "sublabel": "advance payment or difference",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "icms-simples-uf.html",
+     "label": "Purchase from another UF flow"
+    }
+   ]
+  },
+  {
+   "id": "c0",
+   "lane": "is",
+   "col": 5,
+   "type": "frontend",
+   "label": "Continue",
+   "explanation": "[C-SIMPLES-OUTSIDE ¶2] The ICMS cases MUST include: the ICMS on operations and services under tax substitution, single-stage taxation or advance payment closing the taxation, for the goods and services LC 123/2006 and the UFs' agreements list for Simples Nacional companies, including the ICMS it owes as a substitute ([[RFC-0003:C-ICMS-SUBSTITUTION]], [[RFC-0003:C-ICMS-FUELS]]); the ICMS owed by a third party that the state law makes it liable for; the ICMS on the entry into the UF of petroleum, including lubricants and fuels derived from it, and of electricity, when not intended for resale or industrialization, except the fuels taxed once under [[RFC-0003:C-ICMS-FUELS]]; the ICMS on imports, at customs clearance; the ICMS on acquiring or keeping in stock goods without a fiscal document, and on operations or services without one; the advance payment a UF requires on acquisitions from another UF, either closing the taxation or, without closing it, as the difference between the internal and the interstate rate with no value-added margin (MVA); and, on its other acquisitions from another UF, except the fuels taxed once under … (continued in the RFC; clauses: C-SIMPLES-OUTSIDE ¶2)",
+   "sublabel": "Outside the DAS flow",
+   "drilldowns": [
+    {
+     "href": "fora-das.html",
+     "label": "Outside the DAS flow"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "q_doc",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "q_doc",
+   "to": "q_ter",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e2",
+   "from": "q_ter",
+   "to": "q_st",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e3",
+   "from": "q_st",
+   "to": "q_uf",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "q_uf",
+   "to": "c0",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e5",
+   "from": "q_doc",
+   "to": "r_doc",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e6",
+   "from": "r_doc",
+   "to": "c_doc",
+   "role": "main"
+  },
+  {
+   "id": "e7",
+   "from": "q_ter",
+   "to": "r_ter",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e8",
+   "from": "r_ter",
+   "to": "q_st",
+   "role": "main",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e9",
+   "from": "q_st",
+   "to": "r_st",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e10",
+   "from": "r_st",
+   "to": "q_uf",
+   "role": "main",
+   "toSide": "top"
+  },
+  {
+   "id": "e11",
+   "from": "q_uf",
+   "to": "x_uf",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  }
+ ]
+}

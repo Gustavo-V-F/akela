@@ -1,0 +1,228 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · Foreign trade flow (CBS and IBS)",
+  "locale": "en",
+  "quality_profile": "showcase",
+  "output": ".archify/rfc-0003-flows/en/exterior.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "ce",
+   "label": "Imports, exports, customs regimes and ZPE"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "q1",
+  "q2",
+  "q3",
+  "q4",
+  "xib"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "ce",
+   "col": 0,
+   "type": "frontend",
+   "label": "Start",
+   "explanation": "[C-CBS-IBS-IMPORTS ¶1] CBS and IBS MUST be calculated on every import of goods or services, by any person or entity, registered or not, whatever its purpose. Except where this clause or a specific regime provides otherwise, imports MUST follow the rules for onerous operations. [C-CBS-IBS-EXPORTS ¶1] Exports of goods and services MUST be immune, and the exporter MUST keep the credits on its acquisitions, subject to the restrictions of [[RFC-0003:C-CBS-IBS-CREDITS]].",
+   "sublabel": "operation abroad",
+   "drilldowns": [
+    {
+     "href": "cbs-ibs.html",
+     "label": "CBS and IBS flow"
+    }
+   ]
+  },
+  {
+   "id": "q1",
+   "lane": "ce",
+   "col": 1,
+   "type": "security",
+   "label": "Company in a ZPE?",
+   "explanation": "[C-EXPORT-PROCESSING-ZONES ¶1] A company authorized to operate in an export processing zone MUST have CBS and IBS suspended on its imports and domestic acquisitions of: new or used machines, apparatus, instruments and equipment needed for its activities and incorporated into its fixed assets, used goods only when imported as an industrial set paid in as capital; and raw materials, intermediate products and packaging fully used in producing the final product for export, electricity from renewable sources counting as raw material, also for service companies in the zone. The same MUST apply to these acquisitions between companies authorized to operate in such zones.",
+   "sublabel": "authorised to operate in the zone"
+  },
+  {
+   "id": "xz",
+   "lane": "ce",
+   "col": 1,
+   "type": "external",
+   "label": "ZPE flow",
+   "explanation": "[C-EXPORT-PROCESSING-ZONES ¶1-4] A company authorized to operate in an export processing zone MUST have CBS and IBS suspended on its imports and domestic acquisitions of: new or used machines, apparatus, instruments and equipment needed for its activities and incorporated into its fixed assets, used goods only when imported as an industrial set paid in as capital; and raw materials, intermediate products and packaging fully used in producing the final product for export, electricity from renewable sources counting as raw material, also for service companies in the zone. The same MUST apply to these acquisitions between companies authorized to operate in such zones. The suspension on fixed assets MUST convert into zero rate after the period the law sets from the taxable event. When the goods are used otherwise, or resold before that conversion, the company MUST pay the suspended CBS and IBS with late-payment additions from the taxable events, as taxpayer on imports and as liable party on domestic acquisitions. The suspension on raw materials, intermediate products and packaging MUST convert into zero rate on the … (continued in the RFC; clauses: C-EXPORT-PROCESSING-ZONES ¶1-4)",
+   "sublabel": "suspension and zero rate",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "zpe.html",
+     "label": "ZPE flow"
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "lane": "ce",
+   "col": 2,
+   "type": "security",
+   "label": "Customs regime?",
+   "explanation": "[C-CUSTOMS-REGIMES ¶1] The CBS and IBS on the import of tangible goods MUST be suspended while the goods are under a special customs regime of transit, of warehousing, of temporary stay in or temporary exit from Brazil, or of inward processing (aperfeiçoamento, which includes Recof), as the customs law governs each regime. Goods admitted to the certified customs warehouse regime MUST instead be treated as exported. The CBS and IBS on the import of goods under the duty-free shop regime MUST also be suspended, and so MUST those on a domestic acquisition under that regime that is not an export under [[RFC-0003:C-CBS-IBS-EXPORTS]]; a delivery to a Brazilian company authorized to run a duty-free shop MUST be an immune export. The CBS and IBS on the supply of goods for use or consumption on board aircraft only in international traffic bound abroad, delivered in a customs primary zone or a bonded organized port area, MUST be suspended until the export customs clearance is formalized, when that supply MUST be an export. A suspension under a special customs regime MUST convert into zero rate when the goods are destroyed under customs … (continued in the RFC; clauses: C-CUSTOMS-REGIMES ¶1)",
+   "sublabel": "transit, warehouse, drawback…"
+  },
+  {
+   "id": "xr",
+   "lane": "ce",
+   "col": 2,
+   "type": "external",
+   "label": "Customs regimes flow",
+   "explanation": "[C-CUSTOMS-REGIMES ¶1-7] The CBS and IBS on the import of tangible goods MUST be suspended while the goods are under a special customs regime of transit, of warehousing, of temporary stay in or temporary exit from Brazil, or of inward processing (aperfeiçoamento, which includes Recof), as the customs law governs each regime. Goods admitted to the certified customs warehouse regime MUST instead be treated as exported. The CBS and IBS on the import of goods under the duty-free shop regime MUST also be suspended, and so MUST those on a domestic acquisition under that regime that is not an export under [[RFC-0003:C-CBS-IBS-EXPORTS]]; a delivery to a Brazilian company authorized to run a duty-free shop MUST be an immune export. The CBS and IBS on the supply of goods for use or consumption on board aircraft only in international traffic bound abroad, delivered in a customs primary zone or a bonded organized port area, MUST be suspended until the export customs clearance is formalized, when that supply MUST be an export. A suspension under a special customs regime MUST convert into zero rate when the goods are destroyed under … (continued in the RFC; clauses: C-CUSTOMS-REGIMES ¶1-7)",
+   "sublabel": "suspension and exit from regime",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "aduaneiros.html",
+     "label": "Customs regimes flow"
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "lane": "ce",
+   "col": 3,
+   "type": "security",
+   "label": "Import?",
+   "explanation": "[C-CBS-IBS-IMPORTS ¶1] CBS and IBS MUST be calculated on every import of goods or services, by any person or entity, registered or not, whatever its purpose. Except where this clause or a specific regime provides otherwise, imports MUST follow the rules for onerous operations.",
+   "sublabel": "entry into Brazil"
+  },
+  {
+   "id": "xe",
+   "lane": "ce",
+   "col": 3,
+   "type": "external",
+   "label": "Exports flow",
+   "explanation": "[C-CBS-IBS-EXPORTS ¶1-6] Exports of goods and services MUST be immune, and the exporter MUST keep the credits on its acquisitions, subject to the restrictions of [[RFC-0003:C-CBS-IBS-CREDITS]]. An export of a service or an intangible good, rights included, MUST be a supply to a resident abroad that is consumed abroad: when the place of the operation is not in Brazil under LC 214/2025 art. 11, items II to IX, or otherwise when both the buyer and the recipient reside abroad. A service to a resident abroad MUST also be an export when it relates to real estate located abroad, or to movable goods that enter Brazil for the service and return abroad after it within the period the regulation sets. The following MUST also be exports when linked directly and only to the export of tangible goods or to their delivery abroad: intermediation in the distribution of goods abroad (agent's commission); cargo insurance; customs clearance; storage; road, rail, air, waterway or multimodal cargo transport; cargo and container handling; unitization and de-unitization of cargo; documentary consolidation and deconsolidation of cargo; cargo … (continued in the RFC; clauses: C-CBS-IBS-EXPORTS ¶1-6)",
+   "sublabel": "immunity and suspensions",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "exportacao.html",
+     "label": "Exports flow"
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "lane": "ce",
+   "col": 4,
+   "type": "security",
+   "label": "Tangible good?",
+   "explanation": "[C-CBS-IBS-IMPORTS ¶2-3] An import of a service or an intangible good, rights included, MUST be a supply by a resident abroad that is consumed in Brazil, even when supplied abroad: when the place of the operation is in Brazil under LC 214/2025 art. 11, items II to IX, or otherwise when the buyer or the recipient resides in Brazil. A service by a resident abroad MUST also be an import when it is performed in Brazil, relates to real estate or movable goods located in Brazil, or relates to movable goods sent abroad for the service and returned after it. When consumption is partly in Brazil and partly abroad, only the part consumed in Brazil MUST be an import. Services and intangible goods whose value is in the customs value of imported tangible goods MUST be taxed with those goods. For these imports, the taxable event date and the base MUST be those of a supply in Brazil, and the rates those of the same supply in Brazil, with the IBS rates of the place of the operation or, failing one, of the buyer's or recipient's main domicile. The buyer MUST be the taxpayer, or the recipient when the buyer resides abroad, and a … (continued in the RFC; clauses: C-CBS-IBS-IMPORTS ¶2-3)",
+   "sublabel": "physical goods"
+  },
+  {
+   "id": "xs",
+   "lane": "ce",
+   "col": 4,
+   "type": "external",
+   "label": "Imported services flow",
+   "explanation": "[C-CBS-IBS-IMPORTS ¶2] An import of a service or an intangible good, rights included, MUST be a supply by a resident abroad that is consumed in Brazil, even when supplied abroad: when the place of the operation is in Brazil under LC 214/2025 art. 11, items II to IX, or otherwise when the buyer or the recipient resides in Brazil. A service by a resident abroad MUST also be an import when it is performed in Brazil, relates to real estate or movable goods located in Brazil, or relates to movable goods sent abroad for the service and returned after it. When consumption is partly in Brazil and partly abroad, only the part consumed in Brazil MUST be an import. Services and intangible goods whose value is in the customs value of imported tangible goods MUST be taxed with those goods. For these imports, the taxable event date and the base MUST be those of a supply in Brazil, and the rates those of the same supply in Brazil, with the IBS rates of the place of the operation or, failing one, of the buyer's or recipient's main domicile. The buyer MUST be the taxpayer, or the recipient when the buyer resides abroad, and a regular-regime … (continued in the RFC; clauses: C-CBS-IBS-IMPORTS ¶2)",
+   "sublabel": "and intangibles",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "importacao-servicos.html",
+     "label": "Imported services and intangibles flow"
+    }
+   ]
+  },
+  {
+   "id": "xib",
+   "lane": "ce",
+   "col": 5,
+   "type": "external",
+   "label": "Goods import flow",
+   "explanation": "[C-CBS-IBS-IMPORTS ¶3-6] The taxable event of an import of tangible goods MUST be their entry into Brazil, and its date MUST be: the clearance of goods declared for consumption, including goods under a suspensive regime and goods in international parcels or carried by travellers under the common regime; the clearance of goods under temporary admission for economic use; and the assessment of the tax, for: baggage, accompanied or not; goods recorded in a manifest or an equivalent declaration whose loss the customs authority has found, except mail bags and international postal parcels; and goods imported without an import declaration. The following MUST NOT be taxable events: goods returning to Brazil because they were sent on consignment and not sold in time, were returned for a technical defect, repair or replacement, or returned because of changes in the importing country's import system, war, public calamity or other reasons beyond the exporter's control; goods correctly described in the transport documents that arrive by a proven shipping error and are re-sent or returned abroad; identical goods, in the same quantity and … (continued in the RFC; clauses: C-CBS-IBS-IMPORTS ¶3-6)",
+   "sublabel": "entry, base and payment",
+   "drilldowns": [
+    {
+     "href": "importacao-bens.html",
+     "label": "Tangible goods import flow"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "q1",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "q1",
+   "to": "q2",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e2",
+   "from": "q2",
+   "to": "q3",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e3",
+   "from": "q3",
+   "to": "q4",
+   "label": "yes",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "q4",
+   "to": "xib",
+   "label": "yes",
+   "role": "main"
+  },
+  {
+   "id": "e5",
+   "from": "q1",
+   "to": "xz",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e6",
+   "from": "q2",
+   "to": "xr",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e7",
+   "from": "q3",
+   "to": "xe",
+   "label": "no",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e8",
+   "from": "q4",
+   "to": "xs",
+   "label": "no",
+   "role": "branch",
+   "variant": "dashed"
+  }
+ ]
+}

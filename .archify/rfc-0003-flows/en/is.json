@@ -2,7 +2,7 @@
  "schema_version": 2,
  "diagram_type": "workflow",
  "meta": {
-  "title": "RFC-0003 · Imposto Seletivo: how much and when",
+  "title": "RFC-0003 · Imposto Seletivo flow",
   "locale": "en",
   "quality_profile": "showcase",
   "output": ".archify/rfc-0003-flows/en/is.html",
@@ -13,345 +13,327 @@
  },
  "lanes": [
   {
-   "id": "ini",
-   "label": "1. IS levied?"
-  },
-  {
-   "id": "imp",
-   "label": "2. Imports"
-  },
-  {
-   "id": "int",
-   "label": "3. Domestic operation"
+   "id": "is",
+   "label": "Imposto Seletivo, from 2027"
   }
  ],
  "mainPath": [
   "s0",
-  "q2",
-  "q3",
-  "q6"
+  "q_lst",
+  "q_nao",
+  "q_imp",
+  "fg",
+  "base"
  ],
  "nodes": [
   {
    "id": "s0",
-   "lane": "ini",
+   "lane": "is",
    "col": 0,
    "type": "frontend",
    "label": "Start",
    "explanation": "[C-IS-INCIDENCE ¶1] IS MUST be calculated on the production, extraction, trading or import of the goods classified in the NCM codes, mineral coal and the services listed in LC 214/2025 Annex XVII, being vehicles; vessels and aircraft; smoking products; alcoholic beverages; sugary drinks; mineral goods; and prognostic contests and fantasy sports. Smoking products and alcoholic beverages MUST be subject to IS only when in primary packaging, the one in direct contact with the product and intended for the final consumer.",
-   "sublabel": "listed good, domestic",
+   "sublabel": "harmful goods or service",
    "drilldowns": [
     {
-     "href": "rfc-0003.html",
-     "label": "Overview"
-    },
-    {
-     "href": "simples.html",
-     "label": "Simples Nacional"
-    },
-    {
-     "href": "foreign-trade.html",
-     "label": "Mineral export"
+     "href": "regular.html",
+     "label": "Regular regime flow"
     }
    ]
   },
   {
-   "id": "sI",
-   "lane": "imp",
-   "col": 0,
-   "type": "frontend",
-   "label": "Start: import",
-   "explanation": "[C-IS-IMPORTS ¶1] On the import of tangible goods, IS MUST follow the taxable event, the taxable event date, the non-incidence cases and the taxpayers of the CBS and IBS on imports ([[RFC-0003:C-CBS-IBS-IMPORTS]]), with the rates the ordinary law sets for imports. Under an ad valorem rate, the base MUST be the customs value plus import duty, and, for smoking products, the larger of that and their reference value. IS on imports MUST be paid at the registration of the import declaration.",
-   "sublabel": "listed good, no customs regime",
-   "drilldowns": [
-    {
-     "href": "foreign-trade.html",
-     "label": "Foreign trade"
-    }
-   ]
-  },
-  {
-   "id": "q2",
-   "lane": "ini",
+   "id": "q_lst",
+   "lane": "is",
    "col": 1,
    "type": "security",
-   "label": "Final packaging?",
+   "label": "Annex XVII item?",
    "explanation": "[C-IS-INCIDENCE ¶1] IS MUST be calculated on the production, extraction, trading or import of the goods classified in the NCM codes, mineral coal and the services listed in LC 214/2025 Annex XVII, being vehicles; vessels and aircraft; smoking products; alcoholic beverages; sugary drinks; mineral goods; and prognostic contests and fantasy sports. Smoking products and alcoholic beverages MUST be subject to IS only when in primary packaging, the one in direct contact with the product and intended for the final consumer.",
-   "sublabel": "tobacco and alcohol only"
+   "sublabel": "vehicle, drinks, tobacco, mineral…"
   },
   {
-   "id": "x2",
-   "lane": "ini",
+   "id": "r_lst",
+   "lane": "is",
    "col": 1,
-   "type": "external",
-   "label": "No IS",
-   "explanation": "[C-IS-INCIDENCE ¶1] IS MUST be calculated on the production, extraction, trading or import of the goods classified in the NCM codes, mineral coal and the services listed in LC 214/2025 Annex XVII, being vehicles; vessels and aircraft; smoking products; alcoholic beverages; sugary drinks; mineral goods; and prognostic contests and fantasy sports. Smoking products and alcoholic beverages MUST be subject to IS only when in primary packaging, the one in direct contact with the product and intended for the final consumer.",
-   "sublabel": "bulk → CBS/IBS only",
-   "yOffset": 120
-  },
-  {
-   "id": "q3",
-   "lane": "ini",
-   "col": 2,
-   "type": "security",
-   "label": "Excluded from IS?",
-   "explanation": "[C-IS-INCIDENCE ¶3] IS MUST NOT be levied on operations with electricity and telecommunications, on the goods and services whose CBS and IBS rates are reduced under the differentiated regimes the Constitution allows, or on exports; but IS on the extraction of mineral goods MUST be levied whatever their destination. Exports MUST include the supply of goods for use or consumption on board vessels or aircraft in international traffic paid in convertible currency, for sale by duty-free shops under their regime, to a qualified trading company with the specific purpose of export when shipped directly from the manufacturer to boarding or to a customs area on its behalf, and to customs areas or other places where export clearance takes place.",
-   "sublabel": "energy, telecom, reduced"
-  },
-  {
-   "id": "x3",
-   "lane": "ini",
-   "col": 2,
-   "type": "external",
-   "label": "No IS",
-   "explanation": "[C-IS-INCIDENCE ¶3] IS MUST NOT be levied on operations with electricity and telecommunications, on the goods and services whose CBS and IBS rates are reduced under the differentiated regimes the Constitution allows, or on exports; but IS on the extraction of mineral goods MUST be levied whatever their destination. Exports MUST include the supply of goods for use or consumption on board vessels or aircraft in international traffic paid in convertible currency, for sale by duty-free shops under their regime, to a qualified trading company with the specific purpose of export when shipped directly from the manufacturer to boarding or to a customs area on its behalf, and to customs areas or other places where export clearance takes place.",
-   "sublabel": "excluded → CBS/IBS only",
-   "yOffset": 120
-  },
-  {
-   "id": "q6",
-   "lane": "ini",
-   "col": 3,
-   "type": "security",
-   "label": "1st taxable event?",
-   "explanation": "[C-IS-INCIDENCE ¶2] IS MUST be levied only once on each good or service, and MUST NOT give or take any credit. Its taxable event date MUST be: the first supply of the good on any account, including through the onerous operations of [[RFC-0003:C-CBS-IBS-INCIDENCE]]; the purchase at a public auction; the transfer free of charge of a good the taxpayer produced; the manufacturer's incorporation of the good into its fixed assets; the extraction of a mineral good; the manufacturer's consumption of the good; the supply or the payment of the service, whichever comes first; or the import of the good or service.",
-   "sublabel": "IS levied only once"
-  },
-  {
-   "id": "x6",
-   "lane": "ini",
-   "col": 3,
-   "type": "external",
-   "label": "No IS: already paid",
-   "explanation": "[C-IS-INCIDENCE ¶2] IS MUST be levied only once on each good or service, and MUST NOT give or take any credit. Its taxable event date MUST be: the first supply of the good on any account, including through the onerous operations of [[RFC-0003:C-CBS-IBS-INCIDENCE]]; the purchase at a public auction; the transfer free of charge of a good the taxpayer produced; the manufacturer's incorporation of the good into its fixed assets; the extraction of a mineral good; the manufacturer's consumption of the good; the supply or the payment of the service, whichever comes first; or the import of the good or service.",
-   "sublabel": "resale doesn't pay again",
-   "yOffset": 120
-  },
-  {
-   "id": "i3",
-   "lane": "imp",
-   "col": 1,
-   "type": "backend",
-   "label": "Customs base",
-   "explanation": "[C-IS-IMPORTS ¶1] On the import of tangible goods, IS MUST follow the taxable event, the taxable event date, the non-incidence cases and the taxpayers of the CBS and IBS on imports ([[RFC-0003:C-CBS-IBS-IMPORTS]]), with the rates the ordinary law sets for imports. Under an ad valorem rate, the base MUST be the customs value plus import duty, and, for smoking products, the larger of that and their reference value. IS on imports MUST be paid at the registration of the import declaration.",
-   "sublabel": "customs value + II"
-  },
-  {
-   "id": "i4",
-   "lane": "imp",
-   "col": 2,
-   "type": "backend",
-   "label": "Rate",
-   "explanation": "[C-IS-IMPORTS ¶1] On the import of tangible goods, IS MUST follow the taxable event, the taxable event date, the non-incidence cases and the taxpayers of the CBS and IBS on imports ([[RFC-0003:C-CBS-IBS-IMPORTS]]), with the rates the ordinary law sets for imports. Under an ad valorem rate, the base MUST be the customs value plus import duty, and, for smoking products, the larger of that and their reference value. IS on imports MUST be paid at the registration of the import declaration. [C-IS-BASE-RATES ¶3] The IS rates MUST be those the ordinary law sets: for vehicles, graded by the criteria the law lists; for vessels and aircraft, possibly graded by environmental sustainability and possibly zero for zero-emission or highly efficient ones; for smoking products of NCM heading 24.02 and for alcoholic beverages, an ad valorem rate plus a specific rate, the specific rate for beverages applying to the alcohol content times the volume, and possibly for other smoking products; and for extracted mineral goods, never above the maximum the law sets. Specific rates MUST be updated once a year by the IPCA as the ordinary law provides. The IS … (continued in the RFC)",
-   "sublabel": "tobacco: larger base"
-  },
-  {
-   "id": "i5",
-   "lane": "imp",
-   "col": 3,
    "type": "database",
-   "label": "IS paid on registration",
-   "explanation": "[C-IS-IMPORTS ¶1] On the import of tangible goods, IS MUST follow the taxable event, the taxable event date, the non-incidence cases and the taxpayers of the CBS and IBS on imports ([[RFC-0003:C-CBS-IBS-IMPORTS]]), with the rates the ordinary law sets for imports. Under an ad valorem rate, the base MUST be the customs value plus import duty, and, for smoking products, the larger of that and their reference value. IS on imports MUST be paid at the registration of the import declaration.",
-   "sublabel": "from the import declaration"
+   "label": "No IS",
+   "explanation": "[C-IS-INCIDENCE ¶1] IS MUST be calculated on the production, extraction, trading or import of the goods classified in the NCM codes, mineral coal and the services listed in LC 214/2025 Annex XVII, being vehicles; vessels and aircraft; smoking products; alcoholic beverages; sugary drinks; mineral goods; and prognostic contests and fantasy sports. Smoking products and alcoholic beverages MUST be subject to IS only when in primary packaging, the one in direct contact with the product and intended for the final consumer.",
+   "sublabel": "tobacco and drinks only in primary packaging",
+   "yOffset": -110
   },
   {
-   "id": "d1",
-   "lane": "int",
-   "col": 0,
-   "type": "backend",
-   "label": "Taxpayer",
-   "explanation": "[C-IS-TAXPAYERS-PAYMENT ¶1] The IS taxpayer MUST be: the manufacturer, on the first supply, on the incorporation of the good into its fixed assets, on its transfer free of charge and on its consumption; the importer, on the entry of the goods into Brazil; the buyer at an auction; the producer that extracts a mineral good; and the supplier of prognostic contests and fantasy sports, even when resident abroad. The IS MUST also be due, as liable party, from: the carrier of taxed products it carries without fiscal documents proving their origin; the holder of taxed products held for sale or industrialization without such documents; and the owner, holder or carrier of domestic products that left the manufacturer immune for export and are found in Brazil otherwise than in the transit cases [[RFC-0003:C-IS-INCIDENCE]] lists; the manufacturer that contributed to the last case MUST be jointly liable.",
-   "sublabel": "manufacturer, extractor…"
-  },
-  {
-   "id": "d2",
-   "lane": "int",
+   "id": "c_lst",
+   "lane": "is",
    "col": 1,
-   "type": "security",
-   "label": "Specific rate?",
-   "explanation": "[C-IS-BASE-RATES ¶3] The IS rates MUST be those the ordinary law sets: for vehicles, graded by the criteria the law lists; for vessels and aircraft, possibly graded by environmental sustainability and possibly zero for zero-emission or highly efficient ones; for smoking products of NCM heading 24.02 and for alcoholic beverages, an ad valorem rate plus a specific rate, the specific rate for beverages applying to the alcohol content times the volume, and possibly for other smoking products; and for extracted mineral goods, never above the maximum the law sets. Specific rates MUST be updated once a year by the IPCA as the ordinary law provides. The IS rate MUST be zero on vehicles for buyers whose right to the zero CBS and IBS rate of [[RFC-0003:C-PASSENGER-CARS-ZERO]] the Receita Federal has recognized, under the same rules, including the interval between uses and the early sale, and, for people with disabilities, only for a car whose consumer price, with the taxes that would apply without the reductions, does not exceed the limit the law sets for IS, and then on the whole value of the operation; and on natural gas the buyer or … (continued in the RFC)",
-   "sublabel": "tobacco 24.02, drinks"
+   "type": "frontend",
+   "label": "Continue",
+   "explanation": "[C-IS-INCIDENCE ¶1] IS MUST be calculated on the production, extraction, trading or import of the goods classified in the NCM codes, mineral coal and the services listed in LC 214/2025 Annex XVII, being vehicles; vessels and aircraft; smoking products; alcoholic beverages; sugary drinks; mineral goods; and prognostic contests and fantasy sports. Smoking products and alcoholic beverages MUST be subject to IS only when in primary packaging, the one in direct contact with the product and intended for the final consumer.",
+   "sublabel": "Regular regime flow",
+   "yOffset": -220,
+   "drilldowns": [
+    {
+     "href": "regular.html",
+     "label": "Regular regime flow"
+    }
+   ]
   },
   {
-   "id": "dq",
-   "lane": "int",
-   "col": 1,
-   "type": "backend",
-   "label": "Base = quantity",
-   "explanation": "[C-IS-BASE-RATES ¶1-2] The IS base MUST be: the sale value, in trading; the auction price, in a purchase at auction; the reference value the União's act sets, in a transfer free of charge, in the consumption of the good, in the extraction of a mineral good, and in the trading and import of smoking products, for which it takes the retail price into account; the book value at which the manufacturer incorporates the good into its fixed assets; for prognostic contests, the entity's own revenue as [[RFC-0003:C-PROGNOSTIC-CONTESTS]] defines it; and the market value in any other case. Where a specific rate applies, the base MUST be the quantity in its unit of measure. For goods at an ad valorem rate, the sale value MUST be the whole amount charged on any account, with the same items as the CBS and IBS base, and MUST exclude the CBS, IBS and IS of the operation, IPI, the public-lighting contribution (COSIP), and the unconditional discounts and bonuses shown on the document and not depending on a later event, and, until 2032-12-31, the ICMS and ISS. Under a specific rate, goods given as a bonus MUST be counted in the quantity. In a sale … (continued in the RFC)",
-   "sublabel": "bonus goods count",
-   "yOffset": 120
-  },
-  {
-   "id": "d3",
-   "lane": "int",
+   "id": "q_nao",
+   "lane": "is",
    "col": 2,
-   "type": "backend",
-   "label": "Base per event",
-   "explanation": "[C-IS-BASE-RATES ¶1-2] The IS base MUST be: the sale value, in trading; the auction price, in a purchase at auction; the reference value the União's act sets, in a transfer free of charge, in the consumption of the good, in the extraction of a mineral good, and in the trading and import of smoking products, for which it takes the retail price into account; the book value at which the manufacturer incorporates the good into its fixed assets; for prognostic contests, the entity's own revenue as [[RFC-0003:C-PROGNOSTIC-CONTESTS]] defines it; and the market value in any other case. Where a specific rate applies, the base MUST be the quantity in its unit of measure. For goods at an ad valorem rate, the sale value MUST be the whole amount charged on any account, with the same items as the CBS and IBS base, and MUST exclude the CBS, IBS and IS of the operation, IPI, the public-lighting contribution (COSIP), and the unconditional discounts and bonuses shown on the document and not depending on a later event, and, until 2032-12-31, the ICMS and ISS. Under a specific rate, goods given as a bonus MUST be counted in the quantity. In a sale … (continued in the RFC)",
-   "sublabel": "sale, auction, reference…"
+   "type": "security",
+   "label": "Non-incidence?",
+   "explanation": "[C-IS-INCIDENCE ¶3] IS MUST NOT be levied on operations with electricity and telecommunications, on the goods and services whose CBS and IBS rates are reduced under the differentiated regimes the Constitution allows, or on exports; but IS on the extraction of mineral goods MUST be levied whatever their destination. Exports MUST include the supply of goods for use or consumption on board vessels or aircraft in international traffic paid in convertible currency, for sale by duty-free shops under their regime, to a qualified trading company with the specific purpose of export when shipped directly from the manufacturer to boarding or to a customs area on its behalf, and to customs areas or other places where export clearance takes place. [C-IS-TAXPAYERS-PAYMENT ¶2] IS MUST NOT be levied on the supply of goods for the specific purpose of export to a trading company qualified as [[RFC-0003:C-CBS-IBS-EXPORTS]] requires; the trading company MUST pay the IS not paid on that supply, as of the original taxable event and with late-payment additions, in the same cases in which it must pay the suspended CBS and IBS.",
+   "sublabel": "export, energy, telecom…"
   },
   {
-   "id": "d4",
-   "lane": "int",
+   "id": "r_nao",
+   "lane": "is",
+   "col": 2,
+   "type": "database",
+   "label": "No IS",
+   "explanation": "[C-IS-INCIDENCE ¶3] IS MUST NOT be levied on operations with electricity and telecommunications, on the goods and services whose CBS and IBS rates are reduced under the differentiated regimes the Constitution allows, or on exports; but IS on the extraction of mineral goods MUST be levied whatever their destination. Exports MUST include the supply of goods for use or consumption on board vessels or aircraft in international traffic paid in convertible currency, for sale by duty-free shops under their regime, to a qualified trading company with the specific purpose of export when shipped directly from the manufacturer to boarding or to a customs area on its behalf, and to customs areas or other places where export clearance takes place. [C-IS-TAXPAYERS-PAYMENT ¶2] IS MUST NOT be levied on the supply of goods for the specific purpose of export to a trading company qualified as [[RFC-0003:C-CBS-IBS-EXPORTS]] requires; the trading company MUST pay the IS not paid on that supply, as of the original taxable event and with late-payment additions, in the same cases in which it must pay the suspended CBS and IBS.",
+   "sublabel": "mineral extraction always pays",
+   "yOffset": -110
+  },
+  {
+   "id": "c_nao",
+   "lane": "is",
+   "col": 2,
+   "type": "frontend",
+   "label": "Continue",
+   "explanation": "[C-IS-INCIDENCE ¶3] IS MUST NOT be levied on operations with electricity and telecommunications, on the goods and services whose CBS and IBS rates are reduced under the differentiated regimes the Constitution allows, or on exports; but IS on the extraction of mineral goods MUST be levied whatever their destination. Exports MUST include the supply of goods for use or consumption on board vessels or aircraft in international traffic paid in convertible currency, for sale by duty-free shops under their regime, to a qualified trading company with the specific purpose of export when shipped directly from the manufacturer to boarding or to a customs area on its behalf, and to customs areas or other places where export clearance takes place.",
+   "sublabel": "Regular regime flow",
+   "yOffset": -220,
+   "drilldowns": [
+    {
+     "href": "regular.html",
+     "label": "Regular regime flow"
+    }
+   ]
+  },
+  {
+   "id": "q_imp",
+   "lane": "is",
    "col": 3,
+   "type": "security",
+   "label": "Import?",
+   "explanation": "[C-IS-IMPORTS ¶1] On the import of tangible goods, IS MUST follow the taxable event, the taxable event date, the non-incidence cases and the taxpayers of the CBS and IBS on imports ([[RFC-0003:C-CBS-IBS-IMPORTS]]), with the rates the ordinary law sets for imports. Under an ad valorem rate, the base MUST be the customs value plus import duty, and, for smoking products, the larger of that and their reference value. IS on imports MUST be paid at the registration of the import declaration.",
+   "sublabel": "of tangible goods"
+  },
+  {
+   "id": "x_imp",
+   "lane": "is",
+   "col": 3,
+   "type": "external",
+   "label": "IS on imports flow",
+   "explanation": "[C-IS-IMPORTS ¶1-2] On the import of tangible goods, IS MUST follow the taxable event, the taxable event date, the non-incidence cases and the taxpayers of the CBS and IBS on imports ([[RFC-0003:C-CBS-IBS-IMPORTS]]), with the rates the ordinary law sets for imports. Under an ad valorem rate, the base MUST be the customs value plus import duty, and, for smoking products, the larger of that and their reference value. IS on imports MUST be paid at the registration of the import declaration. IS on imports MUST be suspended under the special customs regimes and in the export processing zones as the CBS and IBS are ([[RFC-0003:C-CUSTOMS-REGIMES]], [[RFC-0003:C-REPETRO]], [[RFC-0003:C-EXPORT-PROCESSING-ZONES]]), the suspension covering, for duty-free shops, domestic acquisitions too, and being partial, in proportion to the time in Brazil, for goods admitted temporarily for economic use. Travellers' and crew members' baggage under the special taxation regime and international parcels under the simplified taxation regime MUST be exempt.",
+   "sublabel": "pays on registering the declaration",
+   "yOffset": -110,
+   "drilldowns": [
+    {
+     "href": "is-importacao.html",
+     "label": "IS on imports flow"
+    }
+   ]
+  },
+  {
+   "id": "fg",
+   "lane": "is",
+   "col": 4,
+   "type": "backend",
+   "label": "Taxable event",
+   "explanation": "[C-IS-INCIDENCE ¶2] IS MUST be levied only once on each good or service, and MUST NOT give or take any credit. Its taxable event date MUST be: the first supply of the good on any account, including through the onerous operations of [[RFC-0003:C-CBS-IBS-INCIDENCE]]; the purchase at a public auction; the transfer free of charge of a good the taxpayer produced; the manufacturer's incorporation of the good into its fixed assets; the extraction of a mineral good; the manufacturer's consumption of the good; the supply or the payment of the service, whichever comes first; or the import of the good or service. [C-IS-TAXPAYERS-PAYMENT ¶1] The IS taxpayer MUST be: the manufacturer, on the first supply, on the incorporation of the good into its fixed assets, on its transfer free of charge and on its consumption; the importer, on the entry of the goods into Brazil; the buyer at an auction; the producer that extracts a mineral good; and the supplier of prognostic contests and fantasy sports, even when resident abroad. The IS MUST also be due, as liable party, from: the carrier of taxed products it carries without … (continued in the RFC; clauses: C-IS-INCIDENCE ¶2, C-IS-TAXPAYERS-PAYMENT ¶1)",
+   "sublabel": "once: 1st supply…"
+  },
+  {
+   "id": "base",
+   "lane": "is",
+   "col": 5,
+   "type": "backend",
+   "label": "Tax base",
+   "explanation": "[C-IS-BASE-RATES ¶1-2] The IS base MUST be: the sale value, in trading; the auction price, in a purchase at auction; the reference value the União's act sets, in a transfer free of charge, in the consumption of the good, in the extraction of a mineral good, and in the trading and import of smoking products, for which it takes the retail price into account; the book value at which the manufacturer incorporates the good into its fixed assets; for prognostic contests, the entity's own revenue as [[RFC-0003:C-PROGNOSTIC-CONTESTS]] defines it; and the market value in any other case. Where a specific rate applies, the base MUST be the quantity in its unit of measure. For goods at an ad valorem rate, the sale value MUST be the whole amount charged on any account, with the same items as the CBS and IBS base, and MUST exclude the CBS, IBS and IS of the operation, IPI, the public-lighting contribution (COSIP), and the unconditional discounts and bonuses shown on the document and not depending on a later event, and, until 2032-12-31, the ICMS and ISS. Under a specific rate, goods given as a bonus MUST be counted in the quantity. In a … (continued in the RFC; clauses: C-IS-BASE-RATES ¶1-2)",
+   "sublabel": "sale, reference or market"
+  },
+  {
+   "id": "q_zero",
+   "lane": "is",
+   "col": 5,
    "type": "security",
    "label": "Zero rate?",
-   "explanation": "[C-IS-BASE-RATES ¶3] The IS rates MUST be those the ordinary law sets: for vehicles, graded by the criteria the law lists; for vessels and aircraft, possibly graded by environmental sustainability and possibly zero for zero-emission or highly efficient ones; for smoking products of NCM heading 24.02 and for alcoholic beverages, an ad valorem rate plus a specific rate, the specific rate for beverages applying to the alcohol content times the volume, and possibly for other smoking products; and for extracted mineral goods, never above the maximum the law sets. Specific rates MUST be updated once a year by the IPCA as the ordinary law provides. The IS rate MUST be zero on vehicles for buyers whose right to the zero CBS and IBS rate of [[RFC-0003:C-PASSENGER-CARS-ZERO]] the Receita Federal has recognized, under the same rules, including the interval between uses and the early sale, and, for people with disabilities, only for a car whose consumer price, with the taxes that would apply without the reductions, does not exceed the limit the law sets for IS, and then on the whole value of the operation; and on natural gas the buyer or … (continued in the RFC)",
-   "sublabel": "taxi/PwD, natural gas input"
+   "explanation": "[C-IS-BASE-RATES ¶3] The IS rates MUST be those the ordinary law sets: for vehicles, graded by the criteria the law lists; for vessels and aircraft, possibly graded by environmental sustainability and possibly zero for zero-emission or highly efficient ones; for smoking products of NCM heading 24.02 and for alcoholic beverages, an ad valorem rate plus a specific rate, the specific rate for beverages applying to the alcohol content times the volume, and possibly for other smoking products; and for extracted mineral goods, never above the maximum the law sets. Specific rates MUST be updated once a year by the IPCA as the ordinary law provides. The IS rate MUST be zero on vehicles for buyers whose right to the zero CBS and IBS rate of [[RFC-0003:C-PASSENGER-CARS-ZERO]] the Receita Federal has recognized, under the same rules, including the interval between uses and the early sale, and, for people with disabilities, only for a car whose consumer price, with the taxes that would apply without the reductions, does not exceed the limit the law sets for IS, and then on the whole value of the operation; and on natural gas the buyer or … (continued in the RFC; clauses: C-IS-BASE-RATES ¶3)",
+   "sublabel": "exempt car, gas input…",
+   "yOffset": 110
   },
   {
-   "id": "dz",
-   "lane": "int",
-   "col": 3,
-   "type": "external",
-   "label": "IS zero",
-   "explanation": "[C-IS-BASE-RATES ¶3] The IS rates MUST be those the ordinary law sets: for vehicles, graded by the criteria the law lists; for vessels and aircraft, possibly graded by environmental sustainability and possibly zero for zero-emission or highly efficient ones; for smoking products of NCM heading 24.02 and for alcoholic beverages, an ad valorem rate plus a specific rate, the specific rate for beverages applying to the alcohol content times the volume, and possibly for other smoking products; and for extracted mineral goods, never above the maximum the law sets. Specific rates MUST be updated once a year by the IPCA as the ordinary law provides. The IS rate MUST be zero on vehicles for buyers whose right to the zero CBS and IBS rate of [[RFC-0003:C-PASSENGER-CARS-ZERO]] the Receita Federal has recognized, under the same rules, including the interval between uses and the early sale, and, for people with disabilities, only for a car whose consumer price, with the taxes that would apply without the reductions, does not exceed the limit the law sets for IS, and then on the whole value of the operation; and on natural gas the buyer or … (continued in the RFC)",
-   "sublabel": "diverted gas pays later",
-   "yOffset": -120
-  },
-  {
-   "id": "d5",
-   "lane": "int",
-   "col": 4,
-   "type": "database",
-   "label": "IS due",
-   "explanation": "[C-IS-INCIDENCE ¶2] IS MUST be levied only once on each good or service, and MUST NOT give or take any credit. Its taxable event date MUST be: the first supply of the good on any account, including through the onerous operations of [[RFC-0003:C-CBS-IBS-INCIDENCE]]; the purchase at a public auction; the transfer free of charge of a good the taxpayer produced; the manufacturer's incorporation of the good into its fixed assets; the extraction of a mineral good; the manufacturer's consumption of the good; the supply or the payment of the service, whichever comes first; or the import of the good or service. [C-IS-BASE-RATES ¶2] For goods at an ad valorem rate, the sale value MUST be the whole amount charged on any account, with the same items as the CBS and IBS base, and MUST exclude the CBS, IBS and IS of the operation, IPI, the public-lighting contribution (COSIP), and the unconditional discounts and bonuses shown on the document and not depending on a later event, and, until 2032-12-31, the ICMS and ISS. Under a specific rate, goods given as a bonus MUST be counted in the quantity. In a sale between related parties at an ad valorem … (continued in the RFC)",
-   "sublabel": "no credit; return deducts"
-  },
-  {
-   "id": "d6",
-   "lane": "int",
+   "id": "zr",
+   "lane": "is",
    "col": 5,
    "type": "database",
+   "label": "IS zero",
+   "explanation": "[C-IS-BASE-RATES ¶3] The IS rates MUST be those the ordinary law sets: for vehicles, graded by the criteria the law lists; for vessels and aircraft, possibly graded by environmental sustainability and possibly zero for zero-emission or highly efficient ones; for smoking products of NCM heading 24.02 and for alcoholic beverages, an ad valorem rate plus a specific rate, the specific rate for beverages applying to the alcohol content times the volume, and possibly for other smoking products; and for extracted mineral goods, never above the maximum the law sets. Specific rates MUST be updated once a year by the IPCA as the ordinary law provides. The IS rate MUST be zero on vehicles for buyers whose right to the zero CBS and IBS rate of [[RFC-0003:C-PASSENGER-CARS-ZERO]] the Receita Federal has recognized, under the same rules, including the interval between uses and the early sale, and, for people with disabilities, only for a car whose consumer price, with the taxes that would apply without the reductions, does not exceed the limit the law sets for IS, and then on the whole value of the operation; and on natural gas the buyer or … (continued in the RFC; clauses: C-IS-BASE-RATES ¶3)",
+   "sublabel": "other gas use pays later",
+   "yOffset": 220
+  },
+  {
+   "id": "c_zr",
+   "lane": "is",
+   "col": 4,
+   "type": "frontend",
+   "label": "Continue",
+   "explanation": "[C-IS-BASE-RATES ¶3] The IS rates MUST be those the ordinary law sets: for vehicles, graded by the criteria the law lists; for vessels and aircraft, possibly graded by environmental sustainability and possibly zero for zero-emission or highly efficient ones; for smoking products of NCM heading 24.02 and for alcoholic beverages, an ad valorem rate plus a specific rate, the specific rate for beverages applying to the alcohol content times the volume, and possibly for other smoking products; and for extracted mineral goods, never above the maximum the law sets. Specific rates MUST be updated once a year by the IPCA as the ordinary law provides. The IS rate MUST be zero on vehicles for buyers whose right to the zero CBS and IBS rate of [[RFC-0003:C-PASSENGER-CARS-ZERO]] the Receita Federal has recognized, under the same rules, including the interval between uses and the early sale, and, for people with disabilities, only for a car whose consumer price, with the taxes that would apply without the reductions, does not exceed the limit the law sets for IS, and then on the whole value of the operation; and on natural gas the buyer or … (continued in the RFC; clauses: C-IS-BASE-RATES ¶3)",
+   "sublabel": "Regular regime flow",
+   "yOffset": 220,
+   "drilldowns": [
+    {
+     "href": "regular.html",
+     "label": "Regular regime flow"
+    }
+   ]
+  },
+  {
+   "id": "aliq",
+   "lane": "is",
+   "col": 4,
+   "type": "backend",
+   "label": "Rate set by law",
+   "explanation": "[C-IS-BASE-RATES ¶3] The IS rates MUST be those the ordinary law sets: for vehicles, graded by the criteria the law lists; for vessels and aircraft, possibly graded by environmental sustainability and possibly zero for zero-emission or highly efficient ones; for smoking products of NCM heading 24.02 and for alcoholic beverages, an ad valorem rate plus a specific rate, the specific rate for beverages applying to the alcohol content times the volume, and possibly for other smoking products; and for extracted mineral goods, never above the maximum the law sets. Specific rates MUST be updated once a year by the IPCA as the ordinary law provides. The IS rate MUST be zero on vehicles for buyers whose right to the zero CBS and IBS rate of [[RFC-0003:C-PASSENGER-CARS-ZERO]] the Receita Federal has recognized, under the same rules, including the interval between uses and the early sale, and, for people with disabilities, only for a car whose consumer price, with the taxes that would apply without the reductions, does not exceed the limit the law sets for IS, and then on the whole value of the operation; and on natural gas the buyer or … (continued in the RFC; clauses: C-IS-BASE-RATES ¶3)",
+   "sublabel": "ad valorem and/or specific",
+   "yOffset": 110
+  },
+  {
+   "id": "apu",
+   "lane": "is",
+   "col": 3,
+   "type": "backend",
    "label": "Monthly settlement",
+   "explanation": "[C-IS-TAXPAYERS-PAYMENT ¶3] The IS settlement MUST be monthly and consolidate all of the taxpayer's establishments, with payment centralized in one establishment by the due date the regulation sets, and MAY be made by split payment where the regulation provides. [C-IS-INCIDENCE ¶2] IS MUST be levied only once on each good or service, and MUST NOT give or take any credit. Its taxable event date MUST be: the first supply of the good on any account, including through the onerous operations of [[RFC-0003:C-CBS-IBS-INCIDENCE]]; the purchase at a public auction; the transfer free of charge of a good the taxpayer produced; the manufacturer's incorporation of the good into its fixed assets; the extraction of a mineral good; the manufacturer's consumption of the good; the supply or the payment of the service, whichever comes first; or the import of the good or service.",
+   "sublabel": "centralised, no credits",
+   "yOffset": 110
+  },
+  {
+   "id": "cont",
+   "lane": "is",
+   "col": 2,
+   "type": "frontend",
+   "label": "Continue",
    "explanation": "[C-IS-TAXPAYERS-PAYMENT ¶3] The IS settlement MUST be monthly and consolidate all of the taxpayer's establishments, with payment centralized in one establishment by the due date the regulation sets, and MAY be made by split payment where the regulation provides.",
-   "sublabel": "centralized; split optional"
+   "sublabel": "Regular regime flow",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "regular.html",
+     "label": "Regular regime flow"
+    }
+   ]
   }
  ],
  "edges": [
   {
    "id": "e0",
-   "from": "q2",
-   "to": "x2",
-   "label": "no, bulk",
-   "role": "branch",
-   "variant": "dashed"
+   "from": "s0",
+   "to": "q_lst",
+   "role": "main"
   },
   {
    "id": "e1",
-   "from": "q2",
-   "to": "q3",
-   "label": "yes / other goods",
+   "from": "q_lst",
+   "to": "q_nao",
+   "label": "yes",
    "role": "main"
   },
   {
    "id": "e2",
-   "from": "q6",
-   "to": "x6",
+   "from": "q_nao",
+   "to": "q_imp",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e3",
+   "from": "q_imp",
+   "to": "fg",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "fg",
+   "to": "base",
+   "role": "main"
+  },
+  {
+   "id": "e5",
+   "from": "q_lst",
+   "to": "r_lst",
    "label": "no",
    "role": "branch",
    "variant": "dashed"
   },
   {
-   "id": "e3",
-   "from": "q6",
-   "to": "d1",
-   "label": "yes",
-   "role": "main"
-  },
-  {
-   "id": "e4",
-   "from": "i3",
-   "to": "i4",
-   "role": "main"
-  },
-  {
-   "id": "e5",
-   "from": "i4",
-   "to": "i5",
-   "role": "main"
-  },
-  {
    "id": "e6",
-   "from": "d1",
-   "to": "d2",
+   "from": "r_lst",
+   "to": "c_lst",
    "role": "main"
   },
   {
    "id": "e7",
-   "from": "d2",
-   "to": "dq",
+   "from": "q_nao",
+   "to": "r_nao",
    "label": "yes",
    "role": "branch",
    "variant": "dashed"
   },
   {
    "id": "e8",
-   "from": "d2",
-   "to": "d3",
-   "label": "no, ad valorem",
+   "from": "r_nao",
+   "to": "c_nao",
    "role": "main"
   },
   {
    "id": "e9",
-   "from": "dq",
-   "to": "d4",
-   "role": "main",
-   "toSide": "bottom"
+   "from": "q_imp",
+   "to": "x_imp",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
   },
   {
    "id": "e10",
-   "from": "d3",
-   "to": "d4",
+   "from": "base",
+   "to": "q_zero",
    "role": "main"
   },
   {
    "id": "e11",
-   "from": "d4",
-   "to": "dz",
+   "from": "q_zero",
+   "to": "zr",
    "label": "yes",
    "role": "branch",
    "variant": "dashed"
   },
   {
    "id": "e12",
-   "from": "d4",
-   "to": "d5",
-   "label": "no",
+   "from": "zr",
+   "to": "c_zr",
    "role": "main"
   },
   {
    "id": "e13",
-   "from": "d5",
-   "to": "d6",
-   "role": "main"
-  },
-  {
-   "id": "e14",
-   "from": "s0",
-   "to": "q2",
-   "role": "main"
-  },
-  {
-   "id": "e15",
-   "from": "q3",
-   "to": "x3",
-   "label": "yes",
-   "role": "branch",
-   "variant": "dashed"
-  },
-  {
-   "id": "e16",
-   "from": "q3",
-   "to": "q6",
+   "from": "q_zero",
+   "to": "aliq",
    "label": "no",
    "role": "main"
   },
   {
-   "id": "e17",
-   "from": "sI",
-   "to": "i3",
+   "id": "e14",
+   "from": "aliq",
+   "to": "apu",
+   "role": "main"
+  },
+  {
+   "id": "e15",
+   "from": "apu",
+   "to": "cont",
    "role": "main"
   }
  ]

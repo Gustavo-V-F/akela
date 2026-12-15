@@ -1,0 +1,224 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · Credit flow",
+  "locale": "en",
+  "quality_profile": "showcase",
+  "output": ".archify/rfc-0003-flows/en/credito.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "cr",
+   "label": "Credit, FX, securities, securitisation and factoring"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "qg",
+  "qc",
+  "qs",
+  "b1",
+  "cont"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "cr",
+   "col": 0,
+   "type": "frontend",
+   "label": "Start",
+   "explanation": "[C-FINANCIAL-CREDIT ¶1] In credit, exchange and securities operations, the base MUST be their revenue, which excludes the principal of credit operations and, for sales of securities, is the difference between the sale value and the acquisition cost, including exchange variations when the result follows a foreign currency and the revenues and expenses of derivatives the entity contracts. The base MUST be reduced by: financial expenses of raising funds, principal excluded; exchange expenses of exchange operations; losses on securities operations; financial charges recognized as expenses on the entity's own debt instruments, even when booked in equity, but not on equity instruments, and added back when reversed; losses on receiving credits from these operations and on assigning them or granting discounts, when at market value and under the income tax deductibility rules for periods from 2027-01-01; and expenses with investment advisers, securities consultants and correspondents registered with the Banco Central do Brasil, when they are not the entity's employees or directors. Fair value revenues and expenses above the yield of … (continued in the RFC; clauses: C-FINANCIAL-CREDIT ¶1)",
+   "sublabel": "financial supplier's operation",
+   "drilldowns": [
+    {
+     "href": "base-financeira.html",
+     "label": "Financial base flow"
+    }
+   ]
+  },
+  {
+   "id": "qg",
+   "lane": "cr",
+   "col": 1,
+   "type": "security",
+   "label": "Sale of collateral?",
+   "explanation": "[C-FINANCIAL-CREDIT ¶4] When a creditor under this regime sells movable or immovable goods given to it as a guarantee whose ownership it consolidated or received in payment of the debt, the consolidation MUST NOT be taxed; the sale MUST NOT be taxed when the guarantor is not a CBS and IBS taxpayer, and MUST be taxed under the rules that would apply if the guarantor sold the goods when it is; the buyer MUST be treated as if it bought from the guarantor; and any amount above the debt returned to the guarantor MUST be computed on the sale value net of CBS and IBS.",
+   "sublabel": "goods taken over or given in payment"
+  },
+  {
+   "id": "qc",
+   "lane": "cr",
+   "col": 2,
+   "type": "security",
+   "label": "Cooperative and member?",
+   "explanation": "[C-FINANCIAL-CREDIT ¶1] In credit, exchange and securities operations, the base MUST be their revenue, which excludes the principal of credit operations and, for sales of securities, is the difference between the sale value and the acquisition cost, including exchange variations when the result follows a foreign currency and the revenues and expenses of derivatives the entity contracts. The base MUST be reduced by: financial expenses of raising funds, principal excluded; exchange expenses of exchange operations; losses on securities operations; financial charges recognized as expenses on the entity's own debt instruments, even when booked in equity, but not on equity instruments, and added back when reversed; losses on receiving credits from these operations and on assigning them or granting discounts, when at market value and under the income tax deductibility rules for periods from 2027-01-01; and expenses with investment advisers, securities consultants and correspondents registered with the Banco Central do Brasil, when they are not the entity's employees or directors. Fair value revenues and expenses above the yield of … (continued in the RFC; clauses: C-FINANCIAL-CREDIT ¶1)",
+   "sublabel": "own or public funds"
+  },
+  {
+   "id": "qs",
+   "lane": "cr",
+   "col": 3,
+   "type": "security",
+   "label": "Securitisation or factoring?",
+   "explanation": "[C-FINANCIAL-CREDIT ¶2] In securitization and factoring, and for a credit rights investment fund (FIDC) that settles commercial receivables early by discounting trade bills, promissory notes, cheques and similar instruments and is not classified as an investment entity, the base MUST be the discount applied in the early settlement, minus the funding expenses and the securitization expenses (issue, distribution, custody, bookkeeping, registration, preparation and formalization of documents, administration of the separate estate, and fiduciary, collection and rating agents) not provided by the entity's employees or directors, and minus the losses on receiving or assigning the credits and on granting discounts at market value, carried to later periods when they exceed the period's taxable amounts. In a securitization with a fiduciary regime over the credit rights and their guarantees, the discount, funding expenses, securitization expenses and losses MUST enter the base only when and in the proportion that any of them or their balances are transferred to the securitization company's own equity. Fees and commissions related to … (continued in the RFC; clauses: C-FINANCIAL-CREDIT ¶2)",
+   "sublabel": "or FIDC discounting receivables"
+  },
+  {
+   "id": "b1",
+   "lane": "cr",
+   "col": 4,
+   "type": "backend",
+   "label": "Revenue − funding cost",
+   "explanation": "[C-FINANCIAL-CREDIT ¶1] In credit, exchange and securities operations, the base MUST be their revenue, which excludes the principal of credit operations and, for sales of securities, is the difference between the sale value and the acquisition cost, including exchange variations when the result follows a foreign currency and the revenues and expenses of derivatives the entity contracts. The base MUST be reduced by: financial expenses of raising funds, principal excluded; exchange expenses of exchange operations; losses on securities operations; financial charges recognized as expenses on the entity's own debt instruments, even when booked in equity, but not on equity instruments, and added back when reversed; losses on receiving credits from these operations and on assigning them or granting discounts, when at market value and under the income tax deductibility rules for periods from 2027-01-01; and expenses with investment advisers, securities consultants and correspondents registered with the Banco Central do Brasil, when they are not the entity's employees or directors. Fair value revenues and expenses above the yield of … (continued in the RFC; clauses: C-FINANCIAL-CREDIT ¶1)",
+   "sublabel": "no principal; securities: sale − cost"
+  },
+  {
+   "id": "cont",
+   "lane": "cr",
+   "col": 5,
+   "type": "frontend",
+   "label": "Continue",
+   "explanation": "[C-FINANCIAL-SCOPE ¶5] Unless this regime provides otherwise, the CBS and IBS rates MUST be nationally uniform, their sum MUST be the one the law sets for each year from 2027 to 2033 and the 2033 one from 2034, and it MUST be split between CBS and the State, district and municipal IBS in proportion to their reference rates, as the authorities publish. The rates MUST apply to the value of the services excluding CBS, IBS and ISS; for financial services on which ISS is levied, their sum MUST be reduced, from 2027 to 2032, by the percentage points the law sets for each year. The buyer's credits on financial services, where this regime allows them, MUST be taken on the information the suppliers report to the tax authorities.",
+   "sublabel": "Financial flow",
+   "drilldowns": [
+    {
+     "href": "financeiro.html",
+     "label": "Financial flow"
+    }
+   ]
+  },
+  {
+   "id": "xg",
+   "lane": "cr",
+   "col": 1,
+   "type": "external",
+   "label": "Goods sold flow",
+   "explanation": "[C-FINANCIAL-CREDIT ¶4] When a creditor under this regime sells movable or immovable goods given to it as a guarantee whose ownership it consolidated or received in payment of the debt, the consolidation MUST NOT be taxed; the sale MUST NOT be taxed when the guarantor is not a CBS and IBS taxpayer, and MUST be taxed under the rules that would apply if the guarantor sold the goods when it is; the buyer MUST be treated as if it bought from the guarantor; and any amount above the debt returned to the guarantor MUST be computed on the sale value net of CBS and IBS.",
+   "sublabel": "as if the guarantor sold",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "calculo.html",
+     "label": "General calculation flow"
+    },
+    {
+     "href": "imoveis.html",
+     "label": "Real estate flow"
+    }
+   ]
+  },
+  {
+   "id": "nc",
+   "lane": "cr",
+   "col": 2,
+   "type": "backend",
+   "label": "Not revenue",
+   "explanation": "[C-FINANCIAL-CREDIT ¶1] In credit, exchange and securities operations, the base MUST be their revenue, which excludes the principal of credit operations and, for sales of securities, is the difference between the sale value and the acquisition cost, including exchange variations when the result follows a foreign currency and the revenues and expenses of derivatives the entity contracts. The base MUST be reduced by: financial expenses of raising funds, principal excluded; exchange expenses of exchange operations; losses on securities operations; financial charges recognized as expenses on the entity's own debt instruments, even when booked in equity, but not on equity instruments, and added back when reversed; losses on receiving credits from these operations and on assigning them or granting discounts, when at market value and under the income tax deductibility rules for periods from 2027-01-01; and expenses with investment advisers, securities consultants and correspondents registered with the Banco Central do Brasil, when they are not the entity's employees or directors. Fair value revenues and expenses above the yield of … (continued in the RFC; clauses: C-FINANCIAL-CREDIT ¶1)",
+   "sublabel": "no funding deduction",
+   "yOffset": 110
+  },
+  {
+   "id": "cont2",
+   "lane": "cr",
+   "col": 2,
+   "type": "frontend",
+   "label": "Continue",
+   "explanation": "[C-FINANCIAL-SCOPE ¶5] Unless this regime provides otherwise, the CBS and IBS rates MUST be nationally uniform, their sum MUST be the one the law sets for each year from 2027 to 2033 and the 2033 one from 2034, and it MUST be split between CBS and the State, district and municipal IBS in proportion to their reference rates, as the authorities publish. The rates MUST apply to the value of the services excluding CBS, IBS and ISS; for financial services on which ISS is levied, their sum MUST be reduced, from 2027 to 2032, by the percentage points the law sets for each year. The buyer's credits on financial services, where this regime allows them, MUST be taken on the information the suppliers report to the tax authorities.",
+   "sublabel": "Financial flow",
+   "yOffset": 220,
+   "drilldowns": [
+    {
+     "href": "financeiro.html",
+     "label": "Financial flow"
+    }
+   ]
+  },
+  {
+   "id": "bs",
+   "lane": "cr",
+   "col": 3,
+   "type": "backend",
+   "label": "Discount − expenses",
+   "explanation": "[C-FINANCIAL-CREDIT ¶2] In securitization and factoring, and for a credit rights investment fund (FIDC) that settles commercial receivables early by discounting trade bills, promissory notes, cheques and similar instruments and is not classified as an investment entity, the base MUST be the discount applied in the early settlement, minus the funding expenses and the securitization expenses (issue, distribution, custody, bookkeeping, registration, preparation and formalization of documents, administration of the separate estate, and fiduciary, collection and rating agents) not provided by the entity's employees or directors, and minus the losses on receiving or assigning the credits and on granting discounts at market value, carried to later periods when they exceed the period's taxable amounts. In a securitization with a fiduciary regime over the credit rights and their guarantees, the discount, funding expenses, securitization expenses and losses MUST enter the base only when and in the proportion that any of them or their balances are transferred to the securitization company's own equity. Fees and commissions related to … (continued in the RFC; clauses: C-FINANCIAL-CREDIT ¶2)",
+   "sublabel": "fees and commissions, no deduction",
+   "yOffset": 110
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "qg",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "qg",
+   "to": "qc",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e2",
+   "from": "qc",
+   "to": "qs",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e3",
+   "from": "qs",
+   "to": "b1",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "b1",
+   "to": "cont",
+   "role": "main"
+  },
+  {
+   "id": "e5",
+   "from": "qg",
+   "to": "xg",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e6",
+   "from": "qc",
+   "to": "nc",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e7",
+   "from": "nc",
+   "to": "cont2",
+   "role": "main"
+  },
+  {
+   "id": "e8",
+   "from": "qs",
+   "to": "bs",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e9",
+   "from": "bs",
+   "to": "cont",
+   "role": "main",
+   "toSide": "bottom"
+  }
+ ]
+}

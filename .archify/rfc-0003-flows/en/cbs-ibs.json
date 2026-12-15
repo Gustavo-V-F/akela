@@ -1,0 +1,257 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · CBS and IBS flow",
+  "locale": "en",
+  "quality_profile": "showcase",
+  "output": ".archify/rfc-0003-flows/en/cbs-ibs.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "ci",
+   "label": "CBS and IBS of each item, regular regime"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "suj",
+  "c1",
+  "q1",
+  "q2",
+  "q3"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "ci",
+   "col": 0,
+   "type": "frontend",
+   "label": "Start",
+   "explanation": "[C-CBS-IBS-SETTLEMENT ¶1] A taxpayer that has not opted for Simples Nacional or MEI MUST be under the regular regime of CBS and IBS, which includes the differentiated and specific regimes. A Simples Nacional taxpayer MAY opt to pay CBS and IBS under the regular regime. A taxpayer that received a refund of CBS or IBS credits in the current or the previous calendar year MUST NOT leave the regular regime, whether by opting for Simples Nacional or MEI or by giving up any other optional entry into the regular regime.",
+   "sublabel": "operation item, from 2027",
+   "drilldowns": [
+    {
+     "href": "regular.html",
+     "label": "Regular regime flow"
+    }
+   ]
+  },
+  {
+   "id": "suj",
+   "lane": "ci",
+   "col": 1,
+   "type": "backend",
+   "label": "Taxable person",
+   "explanation": "[C-CBS-IBS-TAXPAYERS ¶1-6] The taxpayer of CBS and IBS MUST be: the supplier that carries out operations in an economic activity, habitually or in a volume that characterizes an economic activity, or professionally, even in an unregulated profession; the buyer, even when not a taxpayer otherwise, of seized or abandoned goods in a public tender or of goods in a judicial auction; the importer; and anyone else the law names. The following MUST NOT be taxpayers unless they opt for the regular regime where the law allows: building condominiums; consortia of companies (Lei 6.404/1976, art. 278); silent partnerships (sociedade em conta de participação); the nanoentrepreneur, an individual who has not joined MEI and whose gross revenue is below the share of the MEI revenue limit the law sets, counting as revenue, for individuals who drive passengers or deliver goods, even through a digital platform, the share of the gross monthly amount received the law sets; the investment funds the law excludes (LC 214/2025, art. 26, §§5-A to 8-A); the rural producer and the autonomous cargo carrier under their own rules; nonprofit self-managed … (continued in the RFC; clauses: C-CBS-IBS-TAXPAYERS ¶1-6)",
+   "sublabel": "taxpayer or liable party",
+   "drilldowns": [
+    {
+     "href": "sujeito.html",
+     "label": "Taxable person flow"
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "lane": "ci",
+   "col": 2,
+   "type": "backend",
+   "label": "Classify the item",
+   "explanation": "[C-CLASSIFICATION ¶1-2] Each item of an operation MUST carry, for CBS and IBS, the tax situation code (CST) and the tax classification code (cClassTrib) of the national table valid on its taxable event date, and, when it is subject to IS, the CST and cClassTrib of IS. The classification MUST determine the treatment of the item: its kind of rate, its rate reductions, deferral, presumed credits, and whether the buyer may take credit. A classification whose entry in the national table restricts it to listed NCM or NBS codes MUST be refused for an item whose NCM or NBS is not among them.",
+   "sublabel": "CST and cClassTrib from the national table"
+  },
+  {
+   "id": "q1",
+   "lane": "ci",
+   "col": 3,
+   "type": "security",
+   "label": "Applies?",
+   "explanation": "[C-CBS-IBS-INCIDENCE ¶1-2] CBS and IBS MUST be calculated on every onerous operation with goods or services, that is, every supply with consideration, including sale, exchange, giving in payment and any other disposal, lease, licensing, concession, assignment, onerous loan, donation with consideration for the donor, onerous creation of rights in rem, leasing and the provision of services. Operations with goods cover movable and immovable, tangible and intangible goods, rights included, and their lease and temporary assignment; energy with economic value counts as a tangible good; every other operation is an operation with services. An operation of a taxpayer MUST be taxed whatever its legal form, its validity or its profit, including operations with non-current assets and operations outside the taxpayer's usual activity. The acquisitions and supplies of an individual taxpayer that are unrelated to the individual's economic activity MUST follow the rules for non-taxpayers. A supply free of charge or below market value MUST be taxed on the market value when it is: goods or services the taxpayer acquired with CBS and IBS … (continued in the RFC; clauses: C-CBS-IBS-INCIDENCE ¶1-2)",
+   "sublabel": "onerous or taxed free supply"
+  },
+  {
+   "id": "q2",
+   "lane": "ci",
+   "col": 4,
+   "type": "security",
+   "label": "Abroad?",
+   "explanation": "[C-CBS-IBS-IMPORTS ¶1] CBS and IBS MUST be calculated on every import of goods or services, by any person or entity, registered or not, whatever its purpose. Except where this clause or a specific regime provides otherwise, imports MUST follow the rules for onerous operations. [C-CBS-IBS-EXPORTS ¶1] Exports of goods and services MUST be immune, and the exporter MUST keep the credits on its acquisitions, subject to the restrictions of [[RFC-0003:C-CBS-IBS-CREDITS]].",
+   "sublabel": "import or export"
+  },
+  {
+   "id": "q3",
+   "lane": "ci",
+   "col": 5,
+   "type": "security",
+   "label": "Immune?",
+   "explanation": "[C-CBS-IBS-IMMUNITIES ¶1-3] The immunity of exports is specified in [[RFC-0003:C-CBS-IBS-EXPORTS]]. Supplies MUST also be immune when made by: the União, the States, the Distrito Federal and the municipalities, their autarchies and the foundations they set up and maintain, and the public company that provides postal services, only in operations related to their essential purposes or arising from them, and never in operations of economic activities under the rules for private enterprises or in which the user pays a price or tariff; religious entities and temples of any cult, being nonprofit private legal entities whose purpose is to profess and practise a religion, and the nonprofit welfare organizations they maintain that supply goods and services in social assistance without discrimination or requirement of any kind; and political parties with their institutes and foundations, workers' unions, and nonprofit education and social welfare institutions, when they meet all the requirements of the Código Tributário Nacional, art. 14. Supplies MUST also be immune when they are of: books, newspapers, periodicals and the paper … (continued in the RFC; clauses: C-CBS-IBS-IMMUNITIES ¶1-3)",
+   "sublabel": "immune entity or goods"
+  },
+  {
+   "id": "e1",
+   "lane": "ci",
+   "col": 5,
+   "type": "external",
+   "label": "Item treatment",
+   "explanation": "[C-CLASSIFICATION ¶2] The classification MUST determine the treatment of the item: its kind of rate, its rate reductions, deferral, presumed credits, and whether the buyer may take credit. A classification whose entry in the national table restricts it to listed NCM or NBS codes MUST be refused for an item whose NCM or NBS is not among them.",
+   "sublabel": "specific, ZFM, differentiated or general",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "tratamento.html",
+     "label": "Item treatment flow"
+    }
+   ]
+  },
+  {
+   "id": "x1",
+   "lane": "ci",
+   "col": 3,
+   "type": "database",
+   "label": "No CBS and IBS",
+   "explanation": "[C-CBS-IBS-INCIDENCE ¶1-2] CBS and IBS MUST be calculated on every onerous operation with goods or services, that is, every supply with consideration, including sale, exchange, giving in payment and any other disposal, lease, licensing, concession, assignment, onerous loan, donation with consideration for the donor, onerous creation of rights in rem, leasing and the provision of services. Operations with goods cover movable and immovable, tangible and intangible goods, rights included, and their lease and temporary assignment; energy with economic value counts as a tangible good; every other operation is an operation with services. An operation of a taxpayer MUST be taxed whatever its legal form, its validity or its profit, including operations with non-current assets and operations outside the taxpayer's usual activity. The acquisitions and supplies of an individual taxpayer that are unrelated to the individual's economic activity MUST follow the rules for non-taxpayers. A supply free of charge or below market value MUST be taxed on the market value when it is: goods or services the taxpayer acquired with CBS and IBS … (continued in the RFC; clauses: C-CBS-IBS-INCIDENCE ¶1-2)",
+   "sublabel": "outside the tax",
+   "yOffset": -110
+  },
+  {
+   "id": "c_x1",
+   "lane": "ci",
+   "col": 3,
+   "type": "frontend",
+   "label": "Continue",
+   "explanation": "[C-CBS-IBS-SETTLEMENT ¶1] A taxpayer that has not opted for Simples Nacional or MEI MUST be under the regular regime of CBS and IBS, which includes the differentiated and specific regimes. A Simples Nacional taxpayer MAY opt to pay CBS and IBS under the regular regime. A taxpayer that received a refund of CBS or IBS credits in the current or the previous calendar year MUST NOT leave the regular regime, whether by opting for Simples Nacional or MEI or by giving up any other optional entry into the regular regime.",
+   "sublabel": "Regular regime flow",
+   "yOffset": -220,
+   "drilldowns": [
+    {
+     "href": "regular.html",
+     "label": "Regular regime flow"
+    }
+   ]
+  },
+  {
+   "id": "x2",
+   "lane": "ci",
+   "col": 4,
+   "type": "external",
+   "label": "Foreign trade flow",
+   "explanation": "[C-CBS-IBS-IMPORTS ¶1] CBS and IBS MUST be calculated on every import of goods or services, by any person or entity, registered or not, whatever its purpose. Except where this clause or a specific regime provides otherwise, imports MUST follow the rules for onerous operations. [C-CBS-IBS-EXPORTS ¶1] Exports of goods and services MUST be immune, and the exporter MUST keep the credits on its acquisitions, subject to the restrictions of [[RFC-0003:C-CBS-IBS-CREDITS]]. [C-CUSTOMS-REGIMES ¶1] The CBS and IBS on the import of tangible goods MUST be suspended while the goods are under a special customs regime of transit, of warehousing, of temporary stay in or temporary exit from Brazil, or of inward processing (aperfeiçoamento, which includes Recof), as the customs law governs each regime. Goods admitted to the certified customs warehouse regime MUST instead be treated as exported. The CBS and IBS on the import of goods under the duty-free shop regime MUST also be suspended, and so MUST those on a domestic acquisition under that regime that is not an export … (continued in the RFC; clauses: C-CBS-IBS-IMPORTS ¶1, C-CBS-IBS-EXPORTS ¶1, C-CUSTOMS-REGIMES ¶1, C-EXPORT-PROCESSING-ZONES ¶1)",
+   "sublabel": "includes customs regimes and ZPE",
+   "yOffset": -110,
+   "drilldowns": [
+    {
+     "href": "exterior.html",
+     "label": "Foreign trade flow"
+    }
+   ]
+  },
+  {
+   "id": "x3",
+   "lane": "ci",
+   "col": 5,
+   "type": "database",
+   "label": "Immune",
+   "explanation": "[C-CBS-IBS-IMMUNITIES ¶1-3] The immunity of exports is specified in [[RFC-0003:C-CBS-IBS-EXPORTS]]. Supplies MUST also be immune when made by: the União, the States, the Distrito Federal and the municipalities, their autarchies and the foundations they set up and maintain, and the public company that provides postal services, only in operations related to their essential purposes or arising from them, and never in operations of economic activities under the rules for private enterprises or in which the user pays a price or tariff; religious entities and temples of any cult, being nonprofit private legal entities whose purpose is to profess and practise a religion, and the nonprofit welfare organizations they maintain that supply goods and services in social assistance without discrimination or requirement of any kind; and political parties with their institutes and foundations, workers' unions, and nonprofit education and social welfare institutions, when they meet all the requirements of the Código Tributário Nacional, art. 14. Supplies MUST also be immune when they are of: books, newspapers, periodicals and the paper … (continued in the RFC; clauses: C-CBS-IBS-IMMUNITIES ¶1-3)",
+   "sublabel": "no CBS and IBS",
+   "yOffset": -110
+  },
+  {
+   "id": "c_x3",
+   "lane": "ci",
+   "col": 5,
+   "type": "frontend",
+   "label": "Continue",
+   "explanation": "[C-CBS-IBS-SETTLEMENT ¶1] A taxpayer that has not opted for Simples Nacional or MEI MUST be under the regular regime of CBS and IBS, which includes the differentiated and specific regimes. A Simples Nacional taxpayer MAY opt to pay CBS and IBS under the regular regime. A taxpayer that received a refund of CBS or IBS credits in the current or the previous calendar year MUST NOT leave the regular regime, whether by opting for Simples Nacional or MEI or by giving up any other optional entry into the regular regime.",
+   "sublabel": "Regular regime flow",
+   "yOffset": -220,
+   "drilldowns": [
+    {
+     "href": "regular.html",
+     "label": "Regular regime flow"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "suj",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "suj",
+   "to": "c1",
+   "role": "main"
+  },
+  {
+   "id": "e2",
+   "from": "c1",
+   "to": "q1",
+   "role": "main"
+  },
+  {
+   "id": "e3",
+   "from": "q1",
+   "to": "q2",
+   "label": "yes",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "q2",
+   "to": "q3",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e5",
+   "from": "q3",
+   "to": "e1",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e6",
+   "from": "q1",
+   "to": "x1",
+   "label": "no",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e7",
+   "from": "x1",
+   "to": "c_x1",
+   "role": "main"
+  },
+  {
+   "id": "e8",
+   "from": "q2",
+   "to": "x2",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e9",
+   "from": "q3",
+   "to": "x3",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e10",
+   "from": "x3",
+   "to": "c_x3",
+   "role": "main"
+  }
+ ]
+}

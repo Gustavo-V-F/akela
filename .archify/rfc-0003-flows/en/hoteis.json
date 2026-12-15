@@ -1,0 +1,141 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · Hotels and parks flow",
+  "locale": "en",
+  "quality_profile": "showcase",
+  "output": ".archify/rfc-0003-flows/en/hoteis.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "ho",
+   "label": "Hotels, amusement and theme parks"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "q1",
+  "b1",
+  "a1",
+  "cr"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "ho",
+   "col": 0,
+   "type": "frontend",
+   "label": "Start",
+   "explanation": "[C-HOTELS-PARKS ¶1] Hotel services, amusement parks and theme parks MUST be taxed under this specific regime. Hotel services MUST be the supply of temporary lodging, with the other services included in the price of the stay, in units for the exclusive use of guests in an establishment intended for it, or in a furnished residential property even if not for the guests' exclusive use; the division of the building into units with different owners MUST NOT change this when their only use is lodging. An amusement park MUST be a permanent or travelling establishment whose essential activity is offering attractions to entertain people enjoyed in person where offered, and a theme park an amusement park inspired by a historical, cultural, ethnographic, recreational or environmental theme.",
+   "sublabel": "lodging, amusement or theme park",
+   "drilldowns": [
+    {
+     "href": "especificos.html",
+     "label": "Specific regimes flow"
+    },
+    {
+     "href": "imoveis.html",
+     "label": "Real estate flow"
+    }
+   ]
+  },
+  {
+   "id": "q1",
+   "lane": "ho",
+   "col": 1,
+   "type": "security",
+   "label": "Food or beverage?",
+   "explanation": "[C-HOTELS-PARKS ¶2] The base MUST be the value of the operation. Food and beverages supplied by these establishments MUST follow the bars and restaurants regime. The CBS and IBS rates MUST be reduced by the percentage the law sets. The suppliers MUST take credit on their acquisitions, and the buyers of these services MUST NOT take credit.",
+   "sublabel": "served by the hotel or park"
+  },
+  {
+   "id": "b1",
+   "lane": "ho",
+   "col": 2,
+   "type": "backend",
+   "label": "Operation value",
+   "explanation": "[C-HOTELS-PARKS ¶2] The base MUST be the value of the operation. Food and beverages supplied by these establishments MUST follow the bars and restaurants regime. The CBS and IBS rates MUST be reduced by the percentage the law sets. The suppliers MUST take credit on their acquisitions, and the buyers of these services MUST NOT take credit.",
+   "sublabel": "daily rate with services included"
+  },
+  {
+   "id": "a1",
+   "lane": "ho",
+   "col": 3,
+   "type": "backend",
+   "label": "Reduced rate",
+   "explanation": "[C-HOTELS-PARKS ¶2] The base MUST be the value of the operation. Food and beverages supplied by these establishments MUST follow the bars and restaurants regime. The CBS and IBS rates MUST be reduced by the percentage the law sets. The suppliers MUST take credit on their acquisitions, and the buyers of these services MUST NOT take credit.",
+   "sublabel": "buyer gets no credit"
+  },
+  {
+   "id": "cr",
+   "lane": "ho",
+   "col": 4,
+   "type": "frontend",
+   "label": "Continue",
+   "explanation": "[C-HOTELS-PARKS ¶2] The base MUST be the value of the operation. Food and beverages supplied by these establishments MUST follow the bars and restaurants regime. The CBS and IBS rates MUST be reduced by the percentage the law sets. The suppliers MUST take credit on their acquisitions, and the buyers of these services MUST NOT take credit.",
+   "sublabel": "Regular regime flow",
+   "drilldowns": [
+    {
+     "href": "regular.html",
+     "label": "Regular regime flow"
+    }
+   ]
+  },
+  {
+   "id": "x1",
+   "lane": "ho",
+   "col": 1,
+   "type": "external",
+   "label": "Bars and restaurants flow",
+   "explanation": "[C-HOTELS-PARKS ¶2] The base MUST be the value of the operation. Food and beverages supplied by these establishments MUST follow the bars and restaurants regime. The CBS and IBS rates MUST be reduced by the percentage the law sets. The suppliers MUST take credit on their acquisitions, and the buyers of these services MUST NOT take credit. [C-BARS-RESTAURANTS ¶1] The supply of food and non-alcoholic beverages prepared at the establishment by bars and restaurants, snack bars, pastry shops, bakeries, tea houses, juice bars, sweet and savoury shops, cafés, ice-cream parlours and similar establishments MUST be taxed under this specific regime, except industrialized non-alcoholic beverages, even when prepared together with others at the establishment. The regime MUST NOT apply to: food supplied to a company under contract, classified in NBS 1.0301.31.00, 1.0301.32.00 or 1.0301.39.00, or supplied by a company classified in CNAE 5620-1/01; food products and non-alcoholic beverages bought from third parties and not prepared at the establishment; and alcoholic beverages, even when prepared there.",
+   "sublabel": "bar rules",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "bares.html",
+     "label": "Bars and restaurants flow"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "q1",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "q1",
+   "to": "b1",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e2",
+   "from": "b1",
+   "to": "a1",
+   "role": "main"
+  },
+  {
+   "id": "e3",
+   "from": "a1",
+   "to": "cr",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "q1",
+   "to": "x1",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  }
+ ]
+}

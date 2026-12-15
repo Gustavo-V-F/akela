@@ -1,0 +1,393 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · Farm inputs deferral flow",
+  "locale": "en",
+  "quality_profile": "showcase",
+  "output": ".archify/rfc-0003-flows/en/diferimento.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "df",
+   "label": "CBS and IBS deferral on farm and aquaculture inputs"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "q0",
+  "q1",
+  "d1",
+  "c1"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "df",
+   "col": 0,
+   "type": "frontend",
+   "label": "Start",
+   "explanation": "[C-AGRICULTURAL-INPUTS-DEFERRAL ¶1] The payment of the CBS and IBS on the agricultural and aquaculture inputs of item 9 of [[RFC-0003:C-REDUCTION-60]] MUST be deferred on: their supply by a regular-regime taxpayer to a regular-regime taxpayer; their import by a regular-regime taxpayer; and their supply by a regular-regime taxpayer to, or their import by, a rural producer that is not a taxpayer, only on the share of the inputs the producer uses to produce goods sold to buyers entitled to the presumed credit of [[RFC-0003:C-RURAL-PRODUCER]].",
+   "sublabel": "farm or aquaculture input",
+   "drilldowns": [
+    {
+     "href": "diferenciados.html",
+     "label": "Differentiated regimes flow"
+    },
+    {
+     "href": "cooperativas.html",
+     "label": "Cooperatives flow"
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "lane": "df",
+   "col": 1,
+   "type": "security",
+   "label": "Bought with deferral?",
+   "explanation": "[C-AGRICULTURAL-INPUTS-DEFERRAL ¶2] Between regular-regime taxpayers, the deferral MUST end when the supply of the input, or of the product made from it, is not covered by the deferral, is exempt, untaxed, suspended or zero-rated, or is made without a fiscal document. The taxpayer that carries out the operation ending the deferral MUST pay the deferred CBS and IBS, even when that operation is not taxed, under the rules of a taxed operation, except that they MUST NOT be charged when that operation is exempt, untaxed, suspended or zero-rated and the law allows credit on it.",
+   "sublabel": "resale of the input or product"
+  },
+  {
+   "id": "qe",
+   "lane": "df",
+   "col": 1,
+   "type": "security",
+   "label": "Sale outside the deferral?",
+   "explanation": "[C-AGRICULTURAL-INPUTS-DEFERRAL ¶2] Between regular-regime taxpayers, the deferral MUST end when the supply of the input, or of the product made from it, is not covered by the deferral, is exempt, untaxed, suspended or zero-rated, or is made without a fiscal document. The taxpayer that carries out the operation ending the deferral MUST pay the deferred CBS and IBS, even when that operation is not taxed, under the rules of a taxed operation, except that they MUST NOT be charged when that operation is exempt, untaxed, suspended or zero-rated and the law allows credit on it.",
+   "sublabel": "exempt, zero, suspended or no invoice",
+   "yOffset": -110
+  },
+  {
+   "id": "qc",
+   "lane": "df",
+   "col": 1,
+   "type": "security",
+   "label": "Law grants credit on sale?",
+   "explanation": "[C-AGRICULTURAL-INPUTS-DEFERRAL ¶2] Between regular-regime taxpayers, the deferral MUST end when the supply of the input, or of the product made from it, is not covered by the deferral, is exempt, untaxed, suspended or zero-rated, or is made without a fiscal document. The taxpayer that carries out the operation ending the deferral MUST pay the deferred CBS and IBS, even when that operation is not taxed, under the rules of a taxed operation, except that they MUST NOT be charged when that operation is exempt, untaxed, suspended or zero-rated and the law allows credit on it.",
+   "sublabel": "exempt, zero or suspended",
+   "yOffset": -220
+  },
+  {
+   "id": "rn",
+   "lane": "df",
+   "col": 2,
+   "type": "backend",
+   "label": "Deferred tax not charged",
+   "explanation": "[C-AGRICULTURAL-INPUTS-DEFERRAL ¶2] Between regular-regime taxpayers, the deferral MUST end when the supply of the input, or of the product made from it, is not covered by the deferral, is exempt, untaxed, suspended or zero-rated, or is made without a fiscal document. The taxpayer that carries out the operation ending the deferral MUST pay the deferred CBS and IBS, even when that operation is not taxed, under the rules of a taxed operation, except that they MUST NOT be charged when that operation is exempt, untaxed, suspended or zero-rated and the law allows credit on it.",
+   "sublabel": "law grants credit on sale",
+   "yOffset": -220
+  },
+  {
+   "id": "xn",
+   "lane": "df",
+   "col": 2,
+   "type": "external",
+   "label": "General calculation flow",
+   "explanation": "[C-AGRICULTURAL-INPUTS-DEFERRAL ¶2] Between regular-regime taxpayers, the deferral MUST end when the supply of the input, or of the product made from it, is not covered by the deferral, is exempt, untaxed, suspended or zero-rated, or is made without a fiscal document. The taxpayer that carries out the operation ending the deferral MUST pay the deferred CBS and IBS, even when that operation is not taxed, under the rules of a taxed operation, except that they MUST NOT be charged when that operation is exempt, untaxed, suspended or zero-rated and the law allows credit on it.",
+   "sublabel": "date, place, base and rate",
+   "yOffset": -330,
+   "drilldowns": [
+    {
+     "href": "calculo.html",
+     "label": "General calculation flow"
+    }
+   ]
+  },
+  {
+   "id": "pd",
+   "lane": "df",
+   "col": 0,
+   "type": "backend",
+   "label": "Pays the deferred tax",
+   "explanation": "[C-AGRICULTURAL-INPUTS-DEFERRAL ¶2-3] Between regular-regime taxpayers, the deferral MUST end when the supply of the input, or of the product made from it, is not covered by the deferral, is exempt, untaxed, suspended or zero-rated, or is made without a fiscal document. The taxpayer that carries out the operation ending the deferral MUST pay the deferred CBS and IBS, even when that operation is not taxed, under the rules of a taxed operation, except that they MUST NOT be charged when that operation is exempt, untaxed, suspended or zero-rated and the law allows credit on it. The result MUST carry the deferred CBS and IBS of each item apart from the amounts due. When the deferral ends between regular-regime taxpayers through a later operation not covered by it, the taxpayer that ends it MUST pay the deferred amount as an adjustment in the assessment of the period in which it ends, at the rate in force on the taxable event of the deferred operation, unless the law allows the supplier credit on it. The deferral to a rural producer that is not a taxpayer MUST depend on the producer's declaration that the inputs will … (continued in the RFC; clauses: C-AGRICULTURAL-INPUTS-DEFERRAL ¶2-3)",
+   "sublabel": "adjustment in the period's settlement",
+   "yOffset": -220
+  },
+  {
+   "id": "cp",
+   "lane": "df",
+   "col": 0,
+   "type": "frontend",
+   "label": "Continue",
+   "explanation": "[C-AGRICULTURAL-INPUTS-DEFERRAL ¶3] The result MUST carry the deferred CBS and IBS of each item apart from the amounts due. When the deferral ends between regular-regime taxpayers through a later operation not covered by it, the taxpayer that ends it MUST pay the deferred amount as an adjustment in the assessment of the period in which it ends, at the rate in force on the taxable event of the deferred operation, unless the law allows the supplier credit on it. The deferral to a rural producer that is not a taxpayer MUST depend on the producer's declaration that the inputs will be used to produce goods for buyers entitled to the presumed credit, and the producer MUST pay the deferred tax with legal charges from the taxable event when it uses them otherwise.",
+   "sublabel": "Regular regime flow",
+   "yOffset": -330,
+   "drilldowns": [
+    {
+     "href": "regular.html",
+     "label": "Regular regime flow"
+    }
+   ]
+  },
+  {
+   "id": "q1",
+   "lane": "df",
+   "col": 2,
+   "type": "security",
+   "label": "Regular buyer?",
+   "explanation": "[C-AGRICULTURAL-INPUTS-DEFERRAL ¶1] The payment of the CBS and IBS on the agricultural and aquaculture inputs of item 9 of [[RFC-0003:C-REDUCTION-60]] MUST be deferred on: their supply by a regular-regime taxpayer to a regular-regime taxpayer; their import by a regular-regime taxpayer; and their supply by a regular-regime taxpayer to, or their import by, a rural producer that is not a taxpayer, only on the share of the inputs the producer uses to produce goods sold to buyers entitled to the presumed credit of [[RFC-0003:C-RURAL-PRODUCER]].",
+   "sublabel": "sale or import"
+  },
+  {
+   "id": "d1",
+   "lane": "df",
+   "col": 3,
+   "type": "backend",
+   "label": "Defer CBS and IBS",
+   "explanation": "[C-AGRICULTURAL-INPUTS-DEFERRAL ¶1] The payment of the CBS and IBS on the agricultural and aquaculture inputs of item 9 of [[RFC-0003:C-REDUCTION-60]] MUST be deferred on: their supply by a regular-regime taxpayer to a regular-regime taxpayer; their import by a regular-regime taxpayer; and their supply by a regular-regime taxpayer to, or their import by, a rural producer that is not a taxpayer, only on the share of the inputs the producer uses to produce goods sold to buyers entitled to the presumed credit of [[RFC-0003:C-RURAL-PRODUCER]]. [C-AGRICULTURAL-INPUTS-DEFERRAL ¶3] The result MUST carry the deferred CBS and IBS of each item apart from the amounts due. When the deferral ends between regular-regime taxpayers through a later operation not covered by it, the taxpayer that ends it MUST pay the deferred amount as an adjustment in the assessment of the period in which it ends, at the rate in force on the taxable event of the deferred operation, unless the law allows the supplier credit on it. The deferral to a rural producer that is not a taxpayer MUST depend on the … (continued in the RFC; clauses: C-AGRICULTURAL-INPUTS-DEFERRAL ¶1, C-AGRICULTURAL-INPUTS-DEFERRAL ¶3)",
+   "sublabel": "deferred amount apart"
+  },
+  {
+   "id": "c1",
+   "lane": "df",
+   "col": 4,
+   "type": "frontend",
+   "label": "Continue",
+   "explanation": "[C-AGRICULTURAL-INPUTS-DEFERRAL ¶3] The result MUST carry the deferred CBS and IBS of each item apart from the amounts due. When the deferral ends between regular-regime taxpayers through a later operation not covered by it, the taxpayer that ends it MUST pay the deferred amount as an adjustment in the assessment of the period in which it ends, at the rate in force on the taxable event of the deferred operation, unless the law allows the supplier credit on it. The deferral to a rural producer that is not a taxpayer MUST depend on the producer's declaration that the inputs will be used to produce goods for buyers entitled to the presumed credit, and the producer MUST pay the deferred tax with legal charges from the taxable event when it uses them otherwise.",
+   "sublabel": "Regular regime flow",
+   "drilldowns": [
+    {
+     "href": "regular.html",
+     "label": "Regular regime flow"
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "lane": "df",
+   "col": 2,
+   "type": "security",
+   "label": "Non-taxpayer producer?",
+   "explanation": "[C-AGRICULTURAL-INPUTS-DEFERRAL ¶1] The payment of the CBS and IBS on the agricultural and aquaculture inputs of item 9 of [[RFC-0003:C-REDUCTION-60]] MUST be deferred on: their supply by a regular-regime taxpayer to a regular-regime taxpayer; their import by a regular-regime taxpayer; and their supply by a regular-regime taxpayer to, or their import by, a rural producer that is not a taxpayer, only on the share of the inputs the producer uses to produce goods sold to buyers entitled to the presumed credit of [[RFC-0003:C-RURAL-PRODUCER]].",
+   "sublabel": "sells to buyers with presumed credit",
+   "yOffset": 110
+  },
+  {
+   "id": "q3",
+   "lane": "df",
+   "col": 3,
+   "type": "security",
+   "label": "Declared the use?",
+   "explanation": "[C-AGRICULTURAL-INPUTS-DEFERRAL ¶3] The result MUST carry the deferred CBS and IBS of each item apart from the amounts due. When the deferral ends between regular-regime taxpayers through a later operation not covered by it, the taxpayer that ends it MUST pay the deferred amount as an adjustment in the assessment of the period in which it ends, at the rate in force on the taxable event of the deferred operation, unless the law allows the supplier credit on it. The deferral to a rural producer that is not a taxpayer MUST depend on the producer's declaration that the inputs will be used to produce goods for buyers entitled to the presumed credit, and the producer MUST pay the deferred tax with legal charges from the taxable event when it uses them otherwise.",
+   "sublabel": "production for those buyers",
+   "yOffset": 110
+  },
+  {
+   "id": "d2",
+   "lane": "df",
+   "col": 4,
+   "type": "backend",
+   "label": "Defer the share",
+   "explanation": "[C-AGRICULTURAL-INPUTS-DEFERRAL ¶1] The payment of the CBS and IBS on the agricultural and aquaculture inputs of item 9 of [[RFC-0003:C-REDUCTION-60]] MUST be deferred on: their supply by a regular-regime taxpayer to a regular-regime taxpayer; their import by a regular-regime taxpayer; and their supply by a regular-regime taxpayer to, or their import by, a rural producer that is not a taxpayer, only on the share of the inputs the producer uses to produce goods sold to buyers entitled to the presumed credit of [[RFC-0003:C-RURAL-PRODUCER]]. [C-AGRICULTURAL-INPUTS-DEFERRAL ¶3-4] The result MUST carry the deferred CBS and IBS of each item apart from the amounts due. When the deferral ends between regular-regime taxpayers through a later operation not covered by it, the taxpayer that ends it MUST pay the deferred amount as an adjustment in the assessment of the period in which it ends, at the rate in force on the taxable event of the deferred operation, unless the law allows the supplier credit on it. The deferral to a rural producer that is not a taxpayer MUST depend on the … (continued in the RFC; clauses: C-AGRICULTURAL-INPUTS-DEFERRAL ¶1, C-AGRICULTURAL-INPUTS-DEFERRAL ¶3-4)",
+   "sublabel": "pays if used otherwise",
+   "yOffset": 110
+  },
+  {
+   "id": "f2",
+   "lane": "df",
+   "col": 4,
+   "type": "frontend",
+   "label": "End",
+   "explanation": "[C-AGRICULTURAL-INPUTS-DEFERRAL ¶4] For a rural producer that is not a taxpayer, the deferral MUST end through the reduction of the presumed credit its buyers take, as [[RFC-0003:C-RURAL-PRODUCER]] specifies.",
+   "yOffset": 220
+  },
+  {
+   "id": "r3",
+   "lane": "df",
+   "col": 3,
+   "type": "backend",
+   "label": "No deferral",
+   "explanation": "[C-AGRICULTURAL-INPUTS-DEFERRAL ¶3] The result MUST carry the deferred CBS and IBS of each item apart from the amounts due. When the deferral ends between regular-regime taxpayers through a later operation not covered by it, the taxpayer that ends it MUST pay the deferred amount as an adjustment in the assessment of the period in which it ends, at the rate in force on the taxable event of the deferred operation, unless the law allows the supplier credit on it. The deferral to a rural producer that is not a taxpayer MUST depend on the producer's declaration that the inputs will be used to produce goods for buyers entitled to the presumed credit, and the producer MUST pay the deferred tax with legal charges from the taxable event when it uses them otherwise.",
+   "sublabel": "use not declared",
+   "yOffset": 220
+  },
+  {
+   "id": "g3",
+   "lane": "df",
+   "col": 3,
+   "type": "external",
+   "label": "General calculation flow",
+   "explanation": "[C-AGRICULTURAL-INPUTS-DEFERRAL ¶3] The result MUST carry the deferred CBS and IBS of each item apart from the amounts due. When the deferral ends between regular-regime taxpayers through a later operation not covered by it, the taxpayer that ends it MUST pay the deferred amount as an adjustment in the assessment of the period in which it ends, at the rate in force on the taxable event of the deferred operation, unless the law allows the supplier credit on it. The deferral to a rural producer that is not a taxpayer MUST depend on the producer's declaration that the inputs will be used to produce goods for buyers entitled to the presumed credit, and the producer MUST pay the deferred tax with legal charges from the taxable event when it uses them otherwise.",
+   "sublabel": "date, place, base and rate",
+   "yOffset": 330,
+   "drilldowns": [
+    {
+     "href": "calculo.html",
+     "label": "General calculation flow"
+    }
+   ]
+  },
+  {
+   "id": "r2",
+   "lane": "df",
+   "col": 2,
+   "type": "backend",
+   "label": "No deferral",
+   "explanation": "[C-AGRICULTURAL-INPUTS-DEFERRAL ¶1] The payment of the CBS and IBS on the agricultural and aquaculture inputs of item 9 of [[RFC-0003:C-REDUCTION-60]] MUST be deferred on: their supply by a regular-regime taxpayer to a regular-regime taxpayer; their import by a regular-regime taxpayer; and their supply by a regular-regime taxpayer to, or their import by, a rural producer that is not a taxpayer, only on the share of the inputs the producer uses to produce goods sold to buyers entitled to the presumed credit of [[RFC-0003:C-RURAL-PRODUCER]].",
+   "sublabel": "outside the legal cases",
+   "yOffset": 220
+  },
+  {
+   "id": "g2",
+   "lane": "df",
+   "col": 2,
+   "type": "external",
+   "label": "General calculation flow",
+   "explanation": "[C-AGRICULTURAL-INPUTS-DEFERRAL ¶1] The payment of the CBS and IBS on the agricultural and aquaculture inputs of item 9 of [[RFC-0003:C-REDUCTION-60]] MUST be deferred on: their supply by a regular-regime taxpayer to a regular-regime taxpayer; their import by a regular-regime taxpayer; and their supply by a regular-regime taxpayer to, or their import by, a rural producer that is not a taxpayer, only on the share of the inputs the producer uses to produce goods sold to buyers entitled to the presumed credit of [[RFC-0003:C-RURAL-PRODUCER]].",
+   "sublabel": "date, place, base and rate",
+   "yOffset": 330,
+   "drilldowns": [
+    {
+     "href": "calculo.html",
+     "label": "General calculation flow"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "q0",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "q0",
+   "to": "q1",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e2",
+   "from": "q1",
+   "to": "d1",
+   "label": "yes",
+   "role": "main"
+  },
+  {
+   "id": "e3",
+   "from": "d1",
+   "to": "c1",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "q0",
+   "to": "qe",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e5",
+   "from": "qe",
+   "to": "q1",
+   "label": "no",
+   "role": "branch",
+   "variant": "dashed",
+   "toSide": "top",
+   "fromSide": "right"
+  },
+  {
+   "id": "e6",
+   "from": "qe",
+   "to": "qc",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e7",
+   "from": "qc",
+   "to": "rn",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e8",
+   "from": "rn",
+   "to": "xn",
+   "role": "main"
+  },
+  {
+   "id": "e9",
+   "from": "qc",
+   "to": "pd",
+   "label": "no",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e10",
+   "from": "pd",
+   "to": "cp",
+   "role": "main"
+  },
+  {
+   "id": "e11",
+   "from": "q1",
+   "to": "q2",
+   "label": "no",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e12",
+   "from": "q2",
+   "to": "q3",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e13",
+   "from": "q3",
+   "to": "d2",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e14",
+   "from": "d2",
+   "to": "f2",
+   "role": "main"
+  },
+  {
+   "id": "e15",
+   "from": "q3",
+   "to": "r3",
+   "label": "no",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e16",
+   "from": "r3",
+   "to": "g3",
+   "role": "main"
+  },
+  {
+   "id": "e17",
+   "from": "q2",
+   "to": "r2",
+   "label": "no",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e18",
+   "from": "r2",
+   "to": "g2",
+   "role": "main"
+  }
+ ]
+}

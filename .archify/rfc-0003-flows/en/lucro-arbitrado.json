@@ -1,0 +1,171 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · Lucro Arbitrado flow",
+  "locale": "en",
+  "quality_profile": "showcase",
+  "output": ".archify/rfc-0003-flows/en/lucro-arbitrado.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "la",
+   "label": "IRPJ and CSLL under Lucro Arbitrado, quarterly"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "q_rb",
+  "irpj",
+  "csll",
+  "outras",
+  "tax"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "la",
+   "col": 0,
+   "type": "frontend",
+   "label": "Start",
+   "explanation": "[C-LUCRO-ARBITRADO ¶1] Under Lucro Arbitrado, IRPJ and CSLL MUST be calculated per quarter: when the gross revenue is known, the IRPJ on the presumption percentages of [[RFC-0003:C-LUCRO-PRESUMIDO]] increased by the percentage the law sets for arbitration, and the CSLL on the Lucro Presumido percentages, plus, for both, the other revenues and results in full; when the gross revenue is not known, on the alternative bases the law sets, such as multiples of the last profit declared, of assets or of payroll. The rates MUST be those of [[RFC-0003:C-LUCRO-REAL]].",
+   "sublabel": "Lucro Arbitrado",
+   "drilldowns": [
+    {
+     "href": "irpj-csll.html",
+     "label": "IRPJ and CSLL flow"
+    }
+   ]
+  },
+  {
+   "id": "q_rb",
+   "lane": "la",
+   "col": 1,
+   "type": "security",
+   "label": "Gross revenue known?",
+   "explanation": "[C-LUCRO-ARBITRADO ¶1] Under Lucro Arbitrado, IRPJ and CSLL MUST be calculated per quarter: when the gross revenue is known, the IRPJ on the presumption percentages of [[RFC-0003:C-LUCRO-PRESUMIDO]] increased by the percentage the law sets for arbitration, and the CSLL on the Lucro Presumido percentages, plus, for both, the other revenues and results in full; when the gross revenue is not known, on the alternative bases the law sets, such as multiples of the last profit declared, of assets or of payroll. The rates MUST be those of [[RFC-0003:C-LUCRO-REAL]].",
+   "sublabel": "of the quarter"
+  },
+  {
+   "id": "irpj",
+   "lane": "la",
+   "col": 2,
+   "type": "backend",
+   "label": "IRPJ base",
+   "explanation": "[C-LUCRO-ARBITRADO ¶1] Under Lucro Arbitrado, IRPJ and CSLL MUST be calculated per quarter: when the gross revenue is known, the IRPJ on the presumption percentages of [[RFC-0003:C-LUCRO-PRESUMIDO]] increased by the percentage the law sets for arbitration, and the CSLL on the Lucro Presumido percentages, plus, for both, the other revenues and results in full; when the gross revenue is not known, on the alternative bases the law sets, such as multiples of the last profit declared, of assets or of payroll. The rates MUST be those of [[RFC-0003:C-LUCRO-REAL]]. [C-LUCRO-PRESUMIDO ¶1] Under Lucro Presumido, IRPJ and CSLL MUST be calculated per quarter on the sum of: the presumption percentage the law sets for each activity, separately for IRPJ and for CSLL, applied to the quarter's gross revenue from that activity, increased by the percentage the law sets on the part of the year's gross revenue above the annual threshold the law sets, as its regulation apportions that part among the quarters and activities; and, in full, capital gains, financial income and the other revenues and results the law adds. The … (continued in the RFC; clauses: C-LUCRO-ARBITRADO ¶1, C-LUCRO-PRESUMIDO ¶1)",
+   "sublabel": "presumed + increase"
+  },
+  {
+   "id": "csll",
+   "lane": "la",
+   "col": 3,
+   "type": "backend",
+   "label": "CSLL base",
+   "explanation": "[C-LUCRO-ARBITRADO ¶1] Under Lucro Arbitrado, IRPJ and CSLL MUST be calculated per quarter: when the gross revenue is known, the IRPJ on the presumption percentages of [[RFC-0003:C-LUCRO-PRESUMIDO]] increased by the percentage the law sets for arbitration, and the CSLL on the Lucro Presumido percentages, plus, for both, the other revenues and results in full; when the gross revenue is not known, on the alternative bases the law sets, such as multiples of the last profit declared, of assets or of payroll. The rates MUST be those of [[RFC-0003:C-LUCRO-REAL]].",
+   "sublabel": "presumed percentages"
+  },
+  {
+   "id": "outras",
+   "lane": "la",
+   "col": 4,
+   "type": "backend",
+   "label": "Plus other revenues",
+   "explanation": "[C-LUCRO-ARBITRADO ¶1] Under Lucro Arbitrado, IRPJ and CSLL MUST be calculated per quarter: when the gross revenue is known, the IRPJ on the presumption percentages of [[RFC-0003:C-LUCRO-PRESUMIDO]] increased by the percentage the law sets for arbitration, and the CSLL on the Lucro Presumido percentages, plus, for both, the other revenues and results in full; when the gross revenue is not known, on the alternative bases the law sets, such as multiples of the last profit declared, of assets or of payroll. The rates MUST be those of [[RFC-0003:C-LUCRO-REAL]].",
+   "sublabel": "and results, in full"
+  },
+  {
+   "id": "alt",
+   "lane": "la",
+   "col": 2,
+   "type": "backend",
+   "label": "Alternative bases",
+   "explanation": "[C-LUCRO-ARBITRADO ¶1] Under Lucro Arbitrado, IRPJ and CSLL MUST be calculated per quarter: when the gross revenue is known, the IRPJ on the presumption percentages of [[RFC-0003:C-LUCRO-PRESUMIDO]] increased by the percentage the law sets for arbitration, and the CSLL on the Lucro Presumido percentages, plus, for both, the other revenues and results in full; when the gross revenue is not known, on the alternative bases the law sets, such as multiples of the last profit declared, of assets or of payroll. The rates MUST be those of [[RFC-0003:C-LUCRO-REAL]].",
+   "sublabel": "prior profit, assets, payroll…",
+   "yOffset": 110
+  },
+  {
+   "id": "tax",
+   "lane": "la",
+   "col": 5,
+   "type": "backend",
+   "label": "IRPJ + surcharge and CSLL",
+   "explanation": "[C-LUCRO-ARBITRADO ¶1] Under Lucro Arbitrado, IRPJ and CSLL MUST be calculated per quarter: when the gross revenue is known, the IRPJ on the presumption percentages of [[RFC-0003:C-LUCRO-PRESUMIDO]] increased by the percentage the law sets for arbitration, and the CSLL on the Lucro Presumido percentages, plus, for both, the other revenues and results in full; when the gross revenue is not known, on the alternative bases the law sets, such as multiples of the last profit declared, of assets or of payroll. The rates MUST be those of [[RFC-0003:C-LUCRO-REAL]]. [C-LUCRO-REAL ¶2] IRPJ MUST be the rate the law sets plus the additional rate on the part of the profit above the monthly threshold the law sets multiplied by the months of the period, and CSLL the rate the law sets for the taxpayer's activity. The IRPJ due MUST be reduced by the incentives the law allows within its limits, and both taxes by the amounts withheld from the taxpayer and the estimates paid. Interest on equity MUST be deductible within the limits the law sets. ICMS benefits received as investment subsidies MUST be taxed and MUST give the tax … (continued in the RFC; clauses: C-LUCRO-ARBITRADO ¶1, C-LUCRO-REAL ¶2)",
+   "sublabel": "Lucro Real rates"
+  },
+  {
+   "id": "c0",
+   "lane": "la",
+   "col": 5,
+   "type": "frontend",
+   "label": "Continue",
+   "explanation": "[C-LUCRO-ARBITRADO ¶1] Under Lucro Arbitrado, IRPJ and CSLL MUST be calculated per quarter: when the gross revenue is known, the IRPJ on the presumption percentages of [[RFC-0003:C-LUCRO-PRESUMIDO]] increased by the percentage the law sets for arbitration, and the CSLL on the Lucro Presumido percentages, plus, for both, the other revenues and results in full; when the gross revenue is not known, on the alternative bases the law sets, such as multiples of the last profit declared, of assets or of payroll. The rates MUST be those of [[RFC-0003:C-LUCRO-REAL]].",
+   "sublabel": "Regular regime flow",
+   "yOffset": -110,
+   "drilldowns": [
+    {
+     "href": "regular.html",
+     "label": "Regular regime flow"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "q_rb",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "q_rb",
+   "to": "irpj",
+   "label": "yes",
+   "role": "main"
+  },
+  {
+   "id": "e2",
+   "from": "irpj",
+   "to": "csll",
+   "role": "main"
+  },
+  {
+   "id": "e3",
+   "from": "csll",
+   "to": "outras",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "outras",
+   "to": "tax",
+   "role": "main"
+  },
+  {
+   "id": "e5",
+   "from": "q_rb",
+   "to": "alt",
+   "label": "no",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e6",
+   "from": "alt",
+   "to": "tax",
+   "role": "main",
+   "toSide": "bottom",
+   "fromSide": "right"
+  },
+  {
+   "id": "e7",
+   "from": "tax",
+   "to": "c0",
+   "role": "main"
+  }
+ ]
+}

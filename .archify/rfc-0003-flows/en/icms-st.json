@@ -1,0 +1,466 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · ICMS tax substitution flow",
+  "locale": "en",
+  "quality_profile": "showcase",
+  "output": ".archify/rfc-0003-flows/en/icms-st.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "st",
+   "label": "ICMS by tax substitution (ICMS-ST)"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "q0",
+  "q1",
+  "q4",
+  "q5",
+  "b2"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "st",
+   "col": 0,
+   "type": "frontend",
+   "label": "Start",
+   "explanation": "[C-ICMS-SUBSTITUTION ¶1] Where the UF law, for the goods, services and operations it lists, makes a taxpayer or a depositary liable for the ICMS on previous, concurrent or later operations or services, including the rate difference owed by a taxpayer recipient in another UF, that substitute MUST calculate and pay that ICMS; in interstate operations, this MUST apply only under an agreement among the UFs concerned. The entry of the goods into the acquirer's establishment, or into another it indicates, MUST also count as a taxable event for the substitution.",
+   "sublabel": "goods or service with ST in the UF",
+   "drilldowns": [
+    {
+     "href": "icms.html",
+     "label": "ICMS flow"
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "lane": "st",
+   "col": 1,
+   "type": "security",
+   "label": "Is the substitute?",
+   "explanation": "[C-ICMS-SUBSTITUTION ¶1] Where the UF law, for the goods, services and operations it lists, makes a taxpayer or a depositary liable for the ICMS on previous, concurrent or later operations or services, including the rate difference owed by a taxpayer recipient in another UF, that substitute MUST calculate and pay that ICMS; in interstate operations, this MUST apply only under an agreement among the UFs concerned. The entry of the goods into the acquirer's establishment, or into another it indicates, MUST also count as a taxable event for the substitution.",
+   "sublabel": "liable under the UF law"
+  },
+  {
+   "id": "qr",
+   "lane": "st",
+   "col": 1,
+   "type": "security",
+   "label": "Sale differs from presumed?",
+   "explanation": "[C-ICMS-SUBSTITUTION ¶5] The ICMS by substitution in interstate operations MUST be due on the day the agreement sets in the month after the exit when the substitute is registered in the destination UF, at the exit when it is not, and on the day the agreement sets in the second month after the exit for a registered Simples Nacional substitute. The substituted taxpayer MUST have refunded the ICMS paid by substitution for a presumed taxable event that does not occur, including goods later sent to another UF; the UF MAY have that refund made through a document issued in the name of a supplier registered as substitute; and, where the actual sale value to the final consumer differs from the presumed base, the difference MUST be calculated, as a refund when lower and, where the UF law requires, as a complement when higher. A refund request not decided within the period the law sets MAY be credited by the taxpayer, updated as the tax is, and MUST be reversed with the legal additions if finally denied. The documents of later operations MUST carry the ICMS retained earlier where the UF law requires, and the calculation MUST keep that … (continued in the RFC; clauses: C-ICMS-SUBSTITUTION ¶5)",
+   "sublabel": "or event that did not occur",
+   "yOffset": 110
+  },
+  {
+   "id": "rr",
+   "lane": "st",
+   "col": 1,
+   "type": "backend",
+   "label": "Refund or top up",
+   "explanation": "[C-ICMS-SUBSTITUTION ¶5] The ICMS by substitution in interstate operations MUST be due on the day the agreement sets in the month after the exit when the substitute is registered in the destination UF, at the exit when it is not, and on the day the agreement sets in the second month after the exit for a registered Simples Nacional substitute. The substituted taxpayer MUST have refunded the ICMS paid by substitution for a presumed taxable event that does not occur, including goods later sent to another UF; the UF MAY have that refund made through a document issued in the name of a supplier registered as substitute; and, where the actual sale value to the final consumer differs from the presumed base, the difference MUST be calculated, as a refund when lower and, where the UF law requires, as a complement when higher. A refund request not decided within the period the law sets MAY be credited by the taxpayer, updated as the tax is, and MUST be reversed with the legal additions if finally denied. The documents of later operations MUST carry the ICMS retained earlier where the UF law requires, and the calculation MUST keep that … (continued in the RFC; clauses: C-ICMS-SUBSTITUTION ¶5)",
+   "sublabel": "unanswered request becomes credit",
+   "yOffset": 220
+  },
+  {
+   "id": "cr",
+   "lane": "st",
+   "col": 1,
+   "type": "frontend",
+   "label": "Continue",
+   "explanation": "[C-ICMS-SUBSTITUTION ¶5] The ICMS by substitution in interstate operations MUST be due on the day the agreement sets in the month after the exit when the substitute is registered in the destination UF, at the exit when it is not, and on the day the agreement sets in the second month after the exit for a registered Simples Nacional substitute. The substituted taxpayer MUST have refunded the ICMS paid by substitution for a presumed taxable event that does not occur, including goods later sent to another UF; the UF MAY have that refund made through a document issued in the name of a supplier registered as substitute; and, where the actual sale value to the final consumer differs from the presumed base, the difference MUST be calculated, as a refund when lower and, where the UF law requires, as a complement when higher. A refund request not decided within the period the law sets MAY be credited by the taxpayer, updated as the tax is, and MUST be reversed with the legal additions if finally denied. The documents of later operations MUST carry the ICMS retained earlier where the UF law requires, and the calculation MUST keep that … (continued in the RFC; clauses: C-ICMS-SUBSTITUTION ¶5)",
+   "sublabel": "ICMS settlement flow",
+   "yOffset": 330,
+   "drilldowns": [
+    {
+     "href": "icms-apuracao.html",
+     "label": "ICMS settlement flow"
+    }
+   ]
+  },
+  {
+   "id": "dc",
+   "lane": "st",
+   "col": 0,
+   "type": "backend",
+   "label": "No new ICMS",
+   "explanation": "[C-ICMS-SUBSTITUTION ¶5] The ICMS by substitution in interstate operations MUST be due on the day the agreement sets in the month after the exit when the substitute is registered in the destination UF, at the exit when it is not, and on the day the agreement sets in the second month after the exit for a registered Simples Nacional substitute. The substituted taxpayer MUST have refunded the ICMS paid by substitution for a presumed taxable event that does not occur, including goods later sent to another UF; the UF MAY have that refund made through a document issued in the name of a supplier registered as substitute; and, where the actual sale value to the final consumer differs from the presumed base, the difference MUST be calculated, as a refund when lower and, where the UF law requires, as a complement when higher. A refund request not decided within the period the law sets MAY be credited by the taxpayer, updated as the tax is, and MUST be reversed with the legal additions if finally denied. The documents of later operations MUST carry the ICMS retained earlier where the UF law requires, and the calculation MUST keep that … (continued in the RFC; clauses: C-ICMS-SUBSTITUTION ¶5)",
+   "sublabel": "document cites amount withheld",
+   "yOffset": 110
+  },
+  {
+   "id": "cd",
+   "lane": "st",
+   "col": 0,
+   "type": "frontend",
+   "label": "Continue",
+   "explanation": "[C-ICMS-SUBSTITUTION ¶5] The ICMS by substitution in interstate operations MUST be due on the day the agreement sets in the month after the exit when the substitute is registered in the destination UF, at the exit when it is not, and on the day the agreement sets in the second month after the exit for a registered Simples Nacional substitute. The substituted taxpayer MUST have refunded the ICMS paid by substitution for a presumed taxable event that does not occur, including goods later sent to another UF; the UF MAY have that refund made through a document issued in the name of a supplier registered as substitute; and, where the actual sale value to the final consumer differs from the presumed base, the difference MUST be calculated, as a refund when lower and, where the UF law requires, as a complement when higher. A refund request not decided within the period the law sets MAY be credited by the taxpayer, updated as the tax is, and MUST be reversed with the legal additions if finally denied. The documents of later operations MUST carry the ICMS retained earlier where the UF law requires, and the calculation MUST keep that … (continued in the RFC; clauses: C-ICMS-SUBSTITUTION ¶5)",
+   "sublabel": "ICMS settlement flow",
+   "yOffset": 220,
+   "drilldowns": [
+    {
+     "href": "icms-apuracao.html",
+     "label": "ICMS settlement flow"
+    }
+   ]
+  },
+  {
+   "id": "q1",
+   "lane": "st",
+   "col": 2,
+   "type": "security",
+   "label": "Interstate?",
+   "explanation": "[C-ICMS-SUBSTITUTION ¶1] Where the UF law, for the goods, services and operations it lists, makes a taxpayer or a depositary liable for the ICMS on previous, concurrent or later operations or services, including the rate difference owed by a taxpayer recipient in another UF, that substitute MUST calculate and pay that ICMS; in interstate operations, this MUST apply only under an agreement among the UFs concerned. The entry of the goods into the acquirer's establishment, or into another it indicates, MUST also count as a taxable event for the substitution.",
+   "sublabel": "to another UF"
+  },
+  {
+   "id": "q2",
+   "lane": "st",
+   "col": 2,
+   "type": "security",
+   "label": "Agreement between UFs?",
+   "explanation": "[C-ICMS-SUBSTITUTION ¶1] Where the UF law, for the goods, services and operations it lists, makes a taxpayer or a depositary liable for the ICMS on previous, concurrent or later operations or services, including the rate difference owed by a taxpayer recipient in another UF, that substitute MUST calculate and pay that ICMS; in interstate operations, this MUST apply only under an agreement among the UFs concerned. The entry of the goods into the acquirer's establishment, or into another it indicates, MUST also count as a taxable event for the substitution.",
+   "sublabel": "protocol or convênio",
+   "yOffset": -110
+  },
+  {
+   "id": "ns",
+   "lane": "st",
+   "col": 1,
+   "type": "backend",
+   "label": "No ST",
+   "explanation": "[C-ICMS-SUBSTITUTION ¶1] Where the UF law, for the goods, services and operations it lists, makes a taxpayer or a depositary liable for the ICMS on previous, concurrent or later operations or services, including the rate difference owed by a taxpayer recipient in another UF, that substitute MUST calculate and pay that ICMS; in interstate operations, this MUST apply only under an agreement among the UFs concerned. The entry of the goods into the acquirer's establishment, or into another it indicates, MUST also count as a taxable event for the substitution.",
+   "sublabel": "Normal ICMS on the operation",
+   "yOffset": -110
+  },
+  {
+   "id": "cn",
+   "lane": "st",
+   "col": 1,
+   "type": "frontend",
+   "label": "Continue",
+   "explanation": "[C-ICMS-SUBSTITUTION ¶1] Where the UF law, for the goods, services and operations it lists, makes a taxpayer or a depositary liable for the ICMS on previous, concurrent or later operations or services, including the rate difference owed by a taxpayer recipient in another UF, that substitute MUST calculate and pay that ICMS; in interstate operations, this MUST apply only under an agreement among the UFs concerned. The entry of the goods into the acquirer's establishment, or into another it indicates, MUST also count as a taxable event for the substitution.",
+   "sublabel": "ICMS settlement flow",
+   "yOffset": -220,
+   "drilldowns": [
+    {
+     "href": "icms-apuracao.html",
+     "label": "ICMS settlement flow"
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "lane": "st",
+   "col": 3,
+   "type": "security",
+   "label": "Agreement exception?",
+   "explanation": "[C-ICMS-SUBSTITUTION ¶4] Unless the agreement provides otherwise, substitution MUST NOT apply to interstate operations: to an industrial establishment that manufactures the same goods; in transfers between establishments of the sender, except to a retail establishment; to an industrial establishment that uses the goods as raw material, intermediate product or packaging and does not trade them; to an establishment that its UF makes the substitute for the internal operation; and with goods made at a non-relevant industrial scale, as the agreement defines. In those cases, except the last, the recipient MUST be the liable party unless its UF law provides otherwise. The destination UF MAY still apply substitution between interdependent companies, except to retail.",
+   "sublabel": "manufacturer, transfer, input…",
+   "yOffset": -110
+  },
+  {
+   "id": "dr",
+   "lane": "st",
+   "col": 3,
+   "type": "backend",
+   "label": "Recipient is liable",
+   "explanation": "[C-ICMS-SUBSTITUTION ¶4] Unless the agreement provides otherwise, substitution MUST NOT apply to interstate operations: to an industrial establishment that manufactures the same goods; in transfers between establishments of the sender, except to a retail establishment; to an industrial establishment that uses the goods as raw material, intermediate product or packaging and does not trade them; to an establishment that its UF makes the substitute for the internal operation; and with goods made at a non-relevant industrial scale, as the agreement defines. In those cases, except the last, the recipient MUST be the liable party unless its UF law provides otherwise. The destination UF MAY still apply substitution between interdependent companies, except to retail.",
+   "sublabel": "unless UF law",
+   "yOffset": -220
+  },
+  {
+   "id": "cdr",
+   "lane": "st",
+   "col": 3,
+   "type": "frontend",
+   "label": "Continue",
+   "explanation": "[C-ICMS-SUBSTITUTION ¶4] Unless the agreement provides otherwise, substitution MUST NOT apply to interstate operations: to an industrial establishment that manufactures the same goods; in transfers between establishments of the sender, except to a retail establishment; to an industrial establishment that uses the goods as raw material, intermediate product or packaging and does not trade them; to an establishment that its UF makes the substitute for the internal operation; and with goods made at a non-relevant industrial scale, as the agreement defines. In those cases, except the last, the recipient MUST be the liable party unless its UF law provides otherwise. The destination UF MAY still apply substitution between interdependent companies, except to retail.",
+   "sublabel": "ICMS settlement flow",
+   "yOffset": -330,
+   "drilldowns": [
+    {
+     "href": "icms-apuracao.html",
+     "label": "ICMS settlement flow"
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "lane": "st",
+   "col": 3,
+   "type": "security",
+   "label": "Earlier operation?",
+   "explanation": "[C-ICMS-SUBSTITUTION ¶2] For previous or concurrent operations, the base MUST be the value of the substituted taxpayer's operation or service, and the liable party MUST pay the ICMS at the entry or receipt of the goods, assets or service, at its own later exit even when exempt or untaxed, or at any exit or event that prevents the event that triggers the payment.",
+   "sublabel": "prior or concurrent"
+  },
+  {
+   "id": "ba",
+   "lane": "st",
+   "col": 4,
+   "type": "backend",
+   "label": "Substituted amount",
+   "explanation": "[C-ICMS-SUBSTITUTION ¶2] For previous or concurrent operations, the base MUST be the value of the substituted taxpayer's operation or service, and the liable party MUST pay the ICMS at the entry or receipt of the goods, assets or service, at its own later exit even when exempt or untaxed, or at any exit or event that prevents the event that triggers the payment.",
+   "sublabel": "pays on entry or on sale",
+   "yOffset": -110
+  },
+  {
+   "id": "ca",
+   "lane": "st",
+   "col": 4,
+   "type": "frontend",
+   "label": "Continue",
+   "explanation": "[C-ICMS-SUBSTITUTION ¶2] For previous or concurrent operations, the base MUST be the value of the substituted taxpayer's operation or service, and the liable party MUST pay the ICMS at the entry or receipt of the goods, assets or service, at its own later exit even when exempt or untaxed, or at any exit or event that prevents the event that triggers the payment.",
+   "sublabel": "ICMS settlement flow",
+   "yOffset": -220,
+   "drilldowns": [
+    {
+     "href": "icms-apuracao.html",
+     "label": "ICMS settlement flow"
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "lane": "st",
+   "col": 4,
+   "type": "security",
+   "label": "For use or consumption?",
+   "explanation": "[C-ICMS-SUBSTITUTION ¶3] For later operations, the base MUST be the final consumer price, single or maximum, that a public body sets; where there is none, as the destination UF's law defines, the weighted average final consumer price (PMPF), the final consumer price the manufacturer or importer suggests, or the sum of the substitute's or intermediate substituted taxpayer's own price, the insurance, freight and other charges billed or transferable to the buyer, and the value-added margin (MVA) the destination UF or the agreement sets, with any adjustment of that margin they provide for interstate operations; and, for goods under substitution that a taxpayer buys from another UF for its use, consumption or fixed assets, the value of the interstate operation plus the ICMS corresponding to the difference between the destination internal rate and the interstate rate. The ICMS by substitution MUST be the destination UF's internal rate applied to that base minus the ICMS on the substitute's own operation; for a Simples Nacional substitute, the amount deducted MUST be the interstate rate applied to its operation, and, in a transfer … (continued in the RFC; clauses: C-ICMS-SUBSTITUTION ¶3)",
+   "sublabel": "bought from another UF"
+  },
+  {
+   "id": "bu",
+   "lane": "st",
+   "col": 4,
+   "type": "backend",
+   "label": "Amount + difference",
+   "explanation": "[C-ICMS-SUBSTITUTION ¶3] For later operations, the base MUST be the final consumer price, single or maximum, that a public body sets; where there is none, as the destination UF's law defines, the weighted average final consumer price (PMPF), the final consumer price the manufacturer or importer suggests, or the sum of the substitute's or intermediate substituted taxpayer's own price, the insurance, freight and other charges billed or transferable to the buyer, and the value-added margin (MVA) the destination UF or the agreement sets, with any adjustment of that margin they provide for interstate operations; and, for goods under substitution that a taxpayer buys from another UF for its use, consumption or fixed assets, the value of the interstate operation plus the ICMS corresponding to the difference between the destination internal rate and the interstate rate. The ICMS by substitution MUST be the destination UF's internal rate applied to that base minus the ICMS on the substitute's own operation; for a Simples Nacional substitute, the amount deducted MUST be the interstate rate applied to its operation, and, in a transfer … (continued in the RFC; clauses: C-ICMS-SUBSTITUTION ¶3)",
+   "sublabel": "internal − interstate rate",
+   "yOffset": 110
+  },
+  {
+   "id": "b2",
+   "lane": "st",
+   "col": 5,
+   "type": "backend",
+   "label": "Final price or MVA",
+   "explanation": "[C-ICMS-SUBSTITUTION ¶3] For later operations, the base MUST be the final consumer price, single or maximum, that a public body sets; where there is none, as the destination UF's law defines, the weighted average final consumer price (PMPF), the final consumer price the manufacturer or importer suggests, or the sum of the substitute's or intermediate substituted taxpayer's own price, the insurance, freight and other charges billed or transferable to the buyer, and the value-added margin (MVA) the destination UF or the agreement sets, with any adjustment of that margin they provide for interstate operations; and, for goods under substitution that a taxpayer buys from another UF for its use, consumption or fixed assets, the value of the interstate operation plus the ICMS corresponding to the difference between the destination internal rate and the interstate rate. The ICMS by substitution MUST be the destination UF's internal rate applied to that base minus the ICMS on the substitute's own operation; for a Simples Nacional substitute, the amount deducted MUST be the interstate rate applied to its operation, and, in a transfer … (continued in the RFC; clauses: C-ICMS-SUBSTITUTION ¶3)",
+   "sublabel": "fixed, PMPF or suggested"
+  },
+  {
+   "id": "sv",
+   "lane": "st",
+   "col": 5,
+   "type": "backend",
+   "label": "Internal − own ICMS",
+   "explanation": "[C-ICMS-SUBSTITUTION ¶3] For later operations, the base MUST be the final consumer price, single or maximum, that a public body sets; where there is none, as the destination UF's law defines, the weighted average final consumer price (PMPF), the final consumer price the manufacturer or importer suggests, or the sum of the substitute's or intermediate substituted taxpayer's own price, the insurance, freight and other charges billed or transferable to the buyer, and the value-added margin (MVA) the destination UF or the agreement sets, with any adjustment of that margin they provide for interstate operations; and, for goods under substitution that a taxpayer buys from another UF for its use, consumption or fixed assets, the value of the interstate operation plus the ICMS corresponding to the difference between the destination internal rate and the interstate rate. The ICMS by substitution MUST be the destination UF's internal rate applied to that base minus the ICMS on the substitute's own operation; for a Simples Nacional substitute, the amount deducted MUST be the interstate rate applied to its operation, and, in a transfer … (continued in the RFC; clauses: C-ICMS-SUBSTITUTION ¶3)",
+   "sublabel": "Simples deducts the interstate rate",
+   "yOffset": 110
+  },
+  {
+   "id": "pz",
+   "lane": "st",
+   "col": 5,
+   "type": "backend",
+   "label": "Convênio deadline",
+   "explanation": "[C-ICMS-SUBSTITUTION ¶5] The ICMS by substitution in interstate operations MUST be due on the day the agreement sets in the month after the exit when the substitute is registered in the destination UF, at the exit when it is not, and on the day the agreement sets in the second month after the exit for a registered Simples Nacional substitute. The substituted taxpayer MUST have refunded the ICMS paid by substitution for a presumed taxable event that does not occur, including goods later sent to another UF; the UF MAY have that refund made through a document issued in the name of a supplier registered as substitute; and, where the actual sale value to the final consumer differs from the presumed base, the difference MUST be calculated, as a refund when lower and, where the UF law requires, as a complement when higher. A refund request not decided within the period the law sets MAY be credited by the taxpayer, updated as the tax is, and MUST be reversed with the legal additions if finally denied. The documents of later operations MUST carry the ICMS retained earlier where the UF law requires, and the calculation MUST keep that … (continued in the RFC; clauses: C-ICMS-SUBSTITUTION ¶5)",
+   "sublabel": "on sale, if not registered",
+   "yOffset": 220
+  },
+  {
+   "id": "cp",
+   "lane": "st",
+   "col": 5,
+   "type": "frontend",
+   "label": "Continue",
+   "explanation": "[C-ICMS-SUBSTITUTION ¶5] The ICMS by substitution in interstate operations MUST be due on the day the agreement sets in the month after the exit when the substitute is registered in the destination UF, at the exit when it is not, and on the day the agreement sets in the second month after the exit for a registered Simples Nacional substitute. The substituted taxpayer MUST have refunded the ICMS paid by substitution for a presumed taxable event that does not occur, including goods later sent to another UF; the UF MAY have that refund made through a document issued in the name of a supplier registered as substitute; and, where the actual sale value to the final consumer differs from the presumed base, the difference MUST be calculated, as a refund when lower and, where the UF law requires, as a complement when higher. A refund request not decided within the period the law sets MAY be credited by the taxpayer, updated as the tax is, and MUST be reversed with the legal additions if finally denied. The documents of later operations MUST carry the ICMS retained earlier where the UF law requires, and the calculation MUST keep that … (continued in the RFC; clauses: C-ICMS-SUBSTITUTION ¶5)",
+   "sublabel": "ICMS settlement flow",
+   "yOffset": 330,
+   "drilldowns": [
+    {
+     "href": "icms-apuracao.html",
+     "label": "ICMS settlement flow"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "q0",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "q0",
+   "to": "q1",
+   "label": "yes",
+   "role": "main"
+  },
+  {
+   "id": "e2",
+   "from": "q1",
+   "to": "q4",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e3",
+   "from": "q4",
+   "to": "q5",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "q5",
+   "to": "b2",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e5",
+   "from": "b2",
+   "to": "sv",
+   "role": "main"
+  },
+  {
+   "id": "e6",
+   "from": "sv",
+   "to": "pz",
+   "role": "main"
+  },
+  {
+   "id": "e7",
+   "from": "pz",
+   "to": "cp",
+   "role": "main"
+  },
+  {
+   "id": "e8",
+   "from": "q0",
+   "to": "qr",
+   "label": "no",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e9",
+   "from": "qr",
+   "to": "rr",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e10",
+   "from": "rr",
+   "to": "cr",
+   "role": "main"
+  },
+  {
+   "id": "e11",
+   "from": "qr",
+   "to": "dc",
+   "label": "no",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e12",
+   "from": "dc",
+   "to": "cd",
+   "role": "main"
+  },
+  {
+   "id": "e13",
+   "from": "q1",
+   "to": "q2",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e14",
+   "from": "q2",
+   "to": "ns",
+   "label": "no",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e15",
+   "from": "ns",
+   "to": "cn",
+   "role": "main"
+  },
+  {
+   "id": "e16",
+   "from": "q2",
+   "to": "q3",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e17",
+   "from": "q3",
+   "to": "dr",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e18",
+   "from": "dr",
+   "to": "cdr",
+   "role": "main"
+  },
+  {
+   "id": "e19",
+   "from": "q3",
+   "to": "q4",
+   "label": "no",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e20",
+   "from": "q4",
+   "to": "ba",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e21",
+   "from": "ba",
+   "to": "ca",
+   "role": "main"
+  },
+  {
+   "id": "e22",
+   "from": "q5",
+   "to": "bu",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e23",
+   "from": "bu",
+   "to": "sv",
+   "role": "main"
+  }
+ ]
+}

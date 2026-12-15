@@ -1,0 +1,309 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · ISS place flow",
+  "locale": "en",
+  "quality_profile": "showcase",
+  "output": ".archify/rfc-0003-flows/en/iss-local.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "lc",
+   "label": "Municipality where ISS is due"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "q_ext",
+  "q_rede",
+  "q_item",
+  "est",
+  "q_min"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "lc",
+   "col": 0,
+   "type": "frontend",
+   "label": "Start",
+   "explanation": "[C-ISS-PLACE ¶1] ISS MUST be due at the provider's establishment, the place where it carries on the activity of providing services, permanently or temporarily, as an economic or professional unit, whatever its name, or, without an establishment, at its domicile, except where the ISS law sets the place: of the customer's or intermediary's establishment, or of its domicile when it has none, for services from abroad; of the installation, for the assignment of scaffolding, stages, roofing and other temporary structures (list item 3.05); of the execution of the work, for civil construction (7.02), for the supervision of engineering, architecture and urban planning works (7.19) and for intramunicipal towing, cranes and lifting (14.14); of the demolition (7.04); of the buildings, roads, bridges, ports and similar works repaired or renovated (7.05); of the execution, for waste sweeping, collection, treatment, recycling and disposal (7.09), for the cleaning and upkeep of public ways, buildings, chimneys, pools, parks and gardens (7.10), for decoration, gardening and tree cutting (7.11), for effluent control and treatment (7.12), for … (continued in the RFC; clauses: C-ISS-PLACE ¶1)",
+   "sublabel": "service with ISS",
+   "drilldowns": [
+    {
+     "href": "iss.html",
+     "label": "ISS flow"
+    }
+   ]
+  },
+  {
+   "id": "q_ext",
+   "lane": "lc",
+   "col": 1,
+   "type": "security",
+   "label": "Service from abroad?",
+   "explanation": "[C-ISS-PLACE ¶1] ISS MUST be due at the provider's establishment, the place where it carries on the activity of providing services, permanently or temporarily, as an economic or professional unit, whatever its name, or, without an establishment, at its domicile, except where the ISS law sets the place: of the customer's or intermediary's establishment, or of its domicile when it has none, for services from abroad; of the installation, for the assignment of scaffolding, stages, roofing and other temporary structures (list item 3.05); of the execution of the work, for civil construction (7.02), for the supervision of engineering, architecture and urban planning works (7.19) and for intramunicipal towing, cranes and lifting (14.14); of the demolition (7.04); of the buildings, roads, bridges, ports and similar works repaired or renovated (7.05); of the execution, for waste sweeping, collection, treatment, recycling and disposal (7.09), for the cleaning and upkeep of public ways, buildings, chimneys, pools, parks and gardens (7.10), for decoration, gardening and tree cutting (7.11), for effluent control and treatment (7.12), for … (continued in the RFC; clauses: C-ISS-PLACE ¶1)",
+   "sublabel": "or started abroad"
+  },
+  {
+   "id": "r_ext",
+   "lane": "lc",
+   "col": 1,
+   "type": "backend",
+   "label": "Customer's place",
+   "explanation": "[C-ISS-PLACE ¶1] ISS MUST be due at the provider's establishment, the place where it carries on the activity of providing services, permanently or temporarily, as an economic or professional unit, whatever its name, or, without an establishment, at its domicile, except where the ISS law sets the place: of the customer's or intermediary's establishment, or of its domicile when it has none, for services from abroad; of the installation, for the assignment of scaffolding, stages, roofing and other temporary structures (list item 3.05); of the execution of the work, for civil construction (7.02), for the supervision of engineering, architecture and urban planning works (7.19) and for intramunicipal towing, cranes and lifting (14.14); of the demolition (7.04); of the buildings, roads, bridges, ports and similar works repaired or renovated (7.05); of the execution, for waste sweeping, collection, treatment, recycling and disposal (7.09), for the cleaning and upkeep of public ways, buildings, chimneys, pools, parks and gardens (7.10), for decoration, gardening and tree cutting (7.11), for effluent control and treatment (7.12), for … (continued in the RFC; clauses: C-ISS-PLACE ¶1)",
+   "sublabel": "establishment or domicile",
+   "yOffset": 110
+  },
+  {
+   "id": "c_ext",
+   "lane": "lc",
+   "col": 1,
+   "type": "frontend",
+   "label": "Continue",
+   "explanation": "[C-ISS-PLACE ¶1] ISS MUST be due at the provider's establishment, the place where it carries on the activity of providing services, permanently or temporarily, as an economic or professional unit, whatever its name, or, without an establishment, at its domicile, except where the ISS law sets the place: of the customer's or intermediary's establishment, or of its domicile when it has none, for services from abroad; of the installation, for the assignment of scaffolding, stages, roofing and other temporary structures (list item 3.05); of the execution of the work, for civil construction (7.02), for the supervision of engineering, architecture and urban planning works (7.19) and for intramunicipal towing, cranes and lifting (14.14); of the demolition (7.04); of the buildings, roads, bridges, ports and similar works repaired or renovated (7.05); of the execution, for waste sweeping, collection, treatment, recycling and disposal (7.09), for the cleaning and upkeep of public ways, buildings, chimneys, pools, parks and gardens (7.10), for decoration, gardening and tree cutting (7.11), for effluent control and treatment (7.12), for … (continued in the RFC; clauses: C-ISS-PLACE ¶1)",
+   "sublabel": "ISS flow",
+   "yOffset": 220,
+   "drilldowns": [
+    {
+     "href": "iss.html",
+     "label": "ISS flow"
+    }
+   ]
+  },
+  {
+   "id": "q_rede",
+   "lane": "lc",
+   "col": 2,
+   "type": "security",
+   "label": "Several municipalities?",
+   "explanation": "[C-ISS-PLACE ¶1] ISS MUST be due at the provider's establishment, the place where it carries on the activity of providing services, permanently or temporarily, as an economic or professional unit, whatever its name, or, without an establishment, at its domicile, except where the ISS law sets the place: of the customer's or intermediary's establishment, or of its domicile when it has none, for services from abroad; of the installation, for the assignment of scaffolding, stages, roofing and other temporary structures (list item 3.05); of the execution of the work, for civil construction (7.02), for the supervision of engineering, architecture and urban planning works (7.19) and for intramunicipal towing, cranes and lifting (14.14); of the demolition (7.04); of the buildings, roads, bridges, ports and similar works repaired or renovated (7.05); of the execution, for waste sweeping, collection, treatment, recycling and disposal (7.09), for the cleaning and upkeep of public ways, buildings, chimneys, pools, parks and gardens (7.10), for decoration, gardening and tree cutting (7.11), for effluent control and treatment (7.12), for … (continued in the RFC; clauses: C-ISS-PLACE ¶1)",
+   "sublabel": "roads and poles (3.04), toll (22.01)"
+  },
+  {
+   "id": "r_rede",
+   "lane": "lc",
+   "col": 2,
+   "type": "backend",
+   "label": "Split by municipality",
+   "explanation": "[C-ISS-PLACE ¶1] ISS MUST be due at the provider's establishment, the place where it carries on the activity of providing services, permanently or temporarily, as an economic or professional unit, whatever its name, or, without an establishment, at its domicile, except where the ISS law sets the place: of the customer's or intermediary's establishment, or of its domicile when it has none, for services from abroad; of the installation, for the assignment of scaffolding, stages, roofing and other temporary structures (list item 3.05); of the execution of the work, for civil construction (7.02), for the supervision of engineering, architecture and urban planning works (7.19) and for intramunicipal towing, cranes and lifting (14.14); of the demolition (7.04); of the buildings, roads, bridges, ports and similar works repaired or renovated (7.05); of the execution, for waste sweeping, collection, treatment, recycling and disposal (7.09), for the cleaning and upkeep of public ways, buildings, chimneys, pools, parks and gardens (7.10), for decoration, gardening and tree cutting (7.11), for effluent control and treatment (7.12), for … (continued in the RFC; clauses: C-ISS-PLACE ¶1)",
+   "sublabel": "by length or number of poles",
+   "yOffset": 110
+  },
+  {
+   "id": "c_rede",
+   "lane": "lc",
+   "col": 2,
+   "type": "frontend",
+   "label": "Continue",
+   "explanation": "[C-ISS-PLACE ¶1] ISS MUST be due at the provider's establishment, the place where it carries on the activity of providing services, permanently or temporarily, as an economic or professional unit, whatever its name, or, without an establishment, at its domicile, except where the ISS law sets the place: of the customer's or intermediary's establishment, or of its domicile when it has none, for services from abroad; of the installation, for the assignment of scaffolding, stages, roofing and other temporary structures (list item 3.05); of the execution of the work, for civil construction (7.02), for the supervision of engineering, architecture and urban planning works (7.19) and for intramunicipal towing, cranes and lifting (14.14); of the demolition (7.04); of the buildings, roads, bridges, ports and similar works repaired or renovated (7.05); of the execution, for waste sweeping, collection, treatment, recycling and disposal (7.09), for the cleaning and upkeep of public ways, buildings, chimneys, pools, parks and gardens (7.10), for decoration, gardening and tree cutting (7.11), for effluent control and treatment (7.12), for … (continued in the RFC; clauses: C-ISS-PLACE ¶1)",
+   "sublabel": "ISS flow",
+   "yOffset": 220,
+   "drilldowns": [
+    {
+     "href": "iss.html",
+     "label": "ISS flow"
+    }
+   ]
+  },
+  {
+   "id": "q_item",
+   "lane": "lc",
+   "col": 3,
+   "type": "security",
+   "label": "Item with its own place?",
+   "explanation": "[C-ISS-PLACE ¶1] ISS MUST be due at the provider's establishment, the place where it carries on the activity of providing services, permanently or temporarily, as an economic or professional unit, whatever its name, or, without an establishment, at its domicile, except where the ISS law sets the place: of the customer's or intermediary's establishment, or of its domicile when it has none, for services from abroad; of the installation, for the assignment of scaffolding, stages, roofing and other temporary structures (list item 3.05); of the execution of the work, for civil construction (7.02), for the supervision of engineering, architecture and urban planning works (7.19) and for intramunicipal towing, cranes and lifting (14.14); of the demolition (7.04); of the buildings, roads, bridges, ports and similar works repaired or renovated (7.05); of the execution, for waste sweeping, collection, treatment, recycling and disposal (7.09), for the cleaning and upkeep of public ways, buildings, chimneys, pools, parks and gardens (7.10), for decoration, gardening and tree cutting (7.11), for effluent control and treatment (7.12), for … (continued in the RFC; clauses: C-ISS-PLACE ¶1)",
+   "sublabel": "works, performance, port (20.01)…"
+  },
+  {
+   "id": "r_item",
+   "lane": "lc",
+   "col": 3,
+   "type": "backend",
+   "label": "Item place",
+   "explanation": "[C-ISS-PLACE ¶1] ISS MUST be due at the provider's establishment, the place where it carries on the activity of providing services, permanently or temporarily, as an economic or professional unit, whatever its name, or, without an establishment, at its domicile, except where the ISS law sets the place: of the customer's or intermediary's establishment, or of its domicile when it has none, for services from abroad; of the installation, for the assignment of scaffolding, stages, roofing and other temporary structures (list item 3.05); of the execution of the work, for civil construction (7.02), for the supervision of engineering, architecture and urban planning works (7.19) and for intramunicipal towing, cranes and lifting (14.14); of the demolition (7.04); of the buildings, roads, bridges, ports and similar works repaired or renovated (7.05); of the execution, for waste sweeping, collection, treatment, recycling and disposal (7.09), for the cleaning and upkeep of public ways, buildings, chimneys, pools, parks and gardens (7.10), for decoration, gardening and tree cutting (7.11), for effluent control and treatment (7.12), for … (continued in the RFC; clauses: C-ISS-PLACE ¶1)",
+   "sublabel": "performance, installation, goods…",
+   "yOffset": 110
+  },
+  {
+   "id": "c_item",
+   "lane": "lc",
+   "col": 3,
+   "type": "frontend",
+   "label": "Continue",
+   "explanation": "[C-ISS-PLACE ¶1] ISS MUST be due at the provider's establishment, the place where it carries on the activity of providing services, permanently or temporarily, as an economic or professional unit, whatever its name, or, without an establishment, at its domicile, except where the ISS law sets the place: of the customer's or intermediary's establishment, or of its domicile when it has none, for services from abroad; of the installation, for the assignment of scaffolding, stages, roofing and other temporary structures (list item 3.05); of the execution of the work, for civil construction (7.02), for the supervision of engineering, architecture and urban planning works (7.19) and for intramunicipal towing, cranes and lifting (14.14); of the demolition (7.04); of the buildings, roads, bridges, ports and similar works repaired or renovated (7.05); of the execution, for waste sweeping, collection, treatment, recycling and disposal (7.09), for the cleaning and upkeep of public ways, buildings, chimneys, pools, parks and gardens (7.10), for decoration, gardening and tree cutting (7.11), for effluent control and treatment (7.12), for … (continued in the RFC; clauses: C-ISS-PLACE ¶1)",
+   "sublabel": "ISS flow",
+   "yOffset": 220,
+   "drilldowns": [
+    {
+     "href": "iss.html",
+     "label": "ISS flow"
+    }
+   ]
+  },
+  {
+   "id": "est",
+   "lane": "lc",
+   "col": 4,
+   "type": "backend",
+   "label": "Provider's establishment",
+   "explanation": "[C-ISS-PLACE ¶1-2] ISS MUST be due at the provider's establishment, the place where it carries on the activity of providing services, permanently or temporarily, as an economic or professional unit, whatever its name, or, without an establishment, at its domicile, except where the ISS law sets the place: of the customer's or intermediary's establishment, or of its domicile when it has none, for services from abroad; of the installation, for the assignment of scaffolding, stages, roofing and other temporary structures (list item 3.05); of the execution of the work, for civil construction (7.02), for the supervision of engineering, architecture and urban planning works (7.19) and for intramunicipal towing, cranes and lifting (14.14); of the demolition (7.04); of the buildings, roads, bridges, ports and similar works repaired or renovated (7.05); of the execution, for waste sweeping, collection, treatment, recycling and disposal (7.09), for the cleaning and upkeep of public ways, buildings, chimneys, pools, parks and gardens (7.10), for decoration, gardening and tree cutting (7.11), for effluent control and treatment (7.12), for … (continued in the RFC; clauses: C-ISS-PLACE ¶1-2)",
+   "sublabel": "or domicile; plans, cards…"
+  },
+  {
+   "id": "q_min",
+   "lane": "lc",
+   "col": 5,
+   "type": "security",
+   "label": "Burden below the minimum?",
+   "explanation": "[C-ISS-PLACE ¶1] ISS MUST be due at the provider's establishment, the place where it carries on the activity of providing services, permanently or temporarily, as an economic or professional unit, whatever its name, or, without an establishment, at its domicile, except where the ISS law sets the place: of the customer's or intermediary's establishment, or of its domicile when it has none, for services from abroad; of the installation, for the assignment of scaffolding, stages, roofing and other temporary structures (list item 3.05); of the execution of the work, for civil construction (7.02), for the supervision of engineering, architecture and urban planning works (7.19) and for intramunicipal towing, cranes and lifting (14.14); of the demolition (7.04); of the buildings, roads, bridges, ports and similar works repaired or renovated (7.05); of the execution, for waste sweeping, collection, treatment, recycling and disposal (7.09), for the cleaning and upkeep of public ways, buildings, chimneys, pools, parks and gardens (7.10), for decoration, gardening and tree cutting (7.11), for effluent control and treatment (7.12), for … (continued in the RFC; clauses: C-ISS-PLACE ¶1)",
+   "sublabel": "benefit below 2%"
+  },
+  {
+   "id": "r_min",
+   "lane": "lc",
+   "col": 5,
+   "type": "backend",
+   "label": "Customer's place",
+   "explanation": "[C-ISS-PLACE ¶1] ISS MUST be due at the provider's establishment, the place where it carries on the activity of providing services, permanently or temporarily, as an economic or professional unit, whatever its name, or, without an establishment, at its domicile, except where the ISS law sets the place: of the customer's or intermediary's establishment, or of its domicile when it has none, for services from abroad; of the installation, for the assignment of scaffolding, stages, roofing and other temporary structures (list item 3.05); of the execution of the work, for civil construction (7.02), for the supervision of engineering, architecture and urban planning works (7.19) and for intramunicipal towing, cranes and lifting (14.14); of the demolition (7.04); of the buildings, roads, bridges, ports and similar works repaired or renovated (7.05); of the execution, for waste sweeping, collection, treatment, recycling and disposal (7.09), for the cleaning and upkeep of public ways, buildings, chimneys, pools, parks and gardens (7.10), for decoration, gardening and tree cutting (7.11), for effluent control and treatment (7.12), for … (continued in the RFC; clauses: C-ISS-PLACE ¶1)",
+   "sublabel": "establishment or domicile",
+   "yOffset": -110
+  },
+  {
+   "id": "c_min",
+   "lane": "lc",
+   "col": 5,
+   "type": "frontend",
+   "label": "Continue",
+   "explanation": "[C-ISS-PLACE ¶1] ISS MUST be due at the provider's establishment, the place where it carries on the activity of providing services, permanently or temporarily, as an economic or professional unit, whatever its name, or, without an establishment, at its domicile, except where the ISS law sets the place: of the customer's or intermediary's establishment, or of its domicile when it has none, for services from abroad; of the installation, for the assignment of scaffolding, stages, roofing and other temporary structures (list item 3.05); of the execution of the work, for civil construction (7.02), for the supervision of engineering, architecture and urban planning works (7.19) and for intramunicipal towing, cranes and lifting (14.14); of the demolition (7.04); of the buildings, roads, bridges, ports and similar works repaired or renovated (7.05); of the execution, for waste sweeping, collection, treatment, recycling and disposal (7.09), for the cleaning and upkeep of public ways, buildings, chimneys, pools, parks and gardens (7.10), for decoration, gardening and tree cutting (7.11), for effluent control and treatment (7.12), for … (continued in the RFC; clauses: C-ISS-PLACE ¶1)",
+   "sublabel": "ISS flow",
+   "yOffset": -220,
+   "drilldowns": [
+    {
+     "href": "iss.html",
+     "label": "ISS flow"
+    }
+   ]
+  },
+  {
+   "id": "c0",
+   "lane": "lc",
+   "col": 5,
+   "type": "frontend",
+   "label": "Continue",
+   "explanation": "[C-ISS-PLACE ¶1-2] ISS MUST be due at the provider's establishment, the place where it carries on the activity of providing services, permanently or temporarily, as an economic or professional unit, whatever its name, or, without an establishment, at its domicile, except where the ISS law sets the place: of the customer's or intermediary's establishment, or of its domicile when it has none, for services from abroad; of the installation, for the assignment of scaffolding, stages, roofing and other temporary structures (list item 3.05); of the execution of the work, for civil construction (7.02), for the supervision of engineering, architecture and urban planning works (7.19) and for intramunicipal towing, cranes and lifting (14.14); of the demolition (7.04); of the buildings, roads, bridges, ports and similar works repaired or renovated (7.05); of the execution, for waste sweeping, collection, treatment, recycling and disposal (7.09), for the cleaning and upkeep of public ways, buildings, chimneys, pools, parks and gardens (7.10), for decoration, gardening and tree cutting (7.11), for effluent control and treatment (7.12), for … (continued in the RFC; clauses: C-ISS-PLACE ¶1-2)",
+   "sublabel": "ISS flow",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "iss.html",
+     "label": "ISS flow"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "q_ext",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "q_ext",
+   "to": "q_rede",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e2",
+   "from": "q_rede",
+   "to": "q_item",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e3",
+   "from": "q_item",
+   "to": "est",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "est",
+   "to": "q_min",
+   "role": "main"
+  },
+  {
+   "id": "e5",
+   "from": "q_ext",
+   "to": "r_ext",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e6",
+   "from": "r_ext",
+   "to": "c_ext",
+   "role": "main"
+  },
+  {
+   "id": "e7",
+   "from": "q_rede",
+   "to": "r_rede",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e8",
+   "from": "r_rede",
+   "to": "c_rede",
+   "role": "main"
+  },
+  {
+   "id": "e9",
+   "from": "q_item",
+   "to": "r_item",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e10",
+   "from": "r_item",
+   "to": "c_item",
+   "role": "main"
+  },
+  {
+   "id": "e11",
+   "from": "q_min",
+   "to": "r_min",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e12",
+   "from": "r_min",
+   "to": "c_min",
+   "role": "main"
+  },
+  {
+   "id": "e13",
+   "from": "q_min",
+   "to": "c0",
+   "label": "no",
+   "role": "branch",
+   "variant": "dashed"
+  }
+ ]
+}

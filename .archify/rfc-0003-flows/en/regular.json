@@ -1,0 +1,364 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · Regular regime flow",
+  "locale": "en",
+  "quality_profile": "showcase",
+  "output": ".archify/rfc-0003-flows/en/regular.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "reg",
+   "label": "Regular regime from 2027"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "c1",
+  "q2",
+  "q3",
+  "q4",
+  "q6"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "reg",
+   "col": 0,
+   "type": "frontend",
+   "label": "Start",
+   "explanation": "[C-CBS-IBS-SETTLEMENT ¶1] A taxpayer that has not opted for Simples Nacional or MEI MUST be under the regular regime of CBS and IBS, which includes the differentiated and specific regimes. A Simples Nacional taxpayer MAY opt to pay CBS and IBS under the regular regime. A taxpayer that received a refund of CBS or IBS credits in the current or the previous calendar year MUST NOT leave the regular regime, whether by opting for Simples Nacional or MEI or by giving up any other optional entry into the regular regime.",
+   "sublabel": "regular regime, from 2027",
+   "drilldowns": [
+    {
+     "href": "rfc-0003.html",
+     "label": "Overview"
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "lane": "reg",
+   "col": 1,
+   "type": "backend",
+   "label": "CBS and IBS",
+   "explanation": "[C-CBS-IBS-INCIDENCE ¶1] CBS and IBS MUST be calculated on every onerous operation with goods or services, that is, every supply with consideration, including sale, exchange, giving in payment and any other disposal, lease, licensing, concession, assignment, onerous loan, donation with consideration for the donor, onerous creation of rights in rem, leasing and the provision of services. Operations with goods cover movable and immovable, tangible and intangible goods, rights included, and their lease and temporary assignment; energy with economic value counts as a tangible good; every other operation is an operation with services. An operation of a taxpayer MUST be taxed whatever its legal form, its validity or its profit, including operations with non-current assets and operations outside the taxpayer's usual activity. The acquisitions and supplies of an individual taxpayer that are unrelated to the individual's economic activity MUST follow the rules for non-taxpayers. [C-SPECIFIC-COMMON ¶1] The settlement of the financial services, health plan and prognostic contest regimes MUST be monthly. When the … (continued in the RFC; clauses: C-CBS-IBS-INCIDENCE ¶1, C-SPECIFIC-COMMON ¶1)",
+   "sublabel": "general or specific regime",
+   "drilldowns": [
+    {
+     "href": "cbs-ibs.html",
+     "label": "CBS and IBS flow"
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "lane": "reg",
+   "col": 2,
+   "type": "security",
+   "label": "Has ICMS?",
+   "explanation": "[C-ICMS-INCIDENCE ¶1] Until 2032-12-31, ICMS MUST be calculated on: operations involving the circulation of goods, including the supply of food and drink by bars, restaurants and similar establishments; interstate and intermunicipal transport services of people, goods or valuables, by any means; onerous communication services by any means; the supply of goods together with services outside the municipalities' taxing power, on the whole amount; the supply of goods together with services subject to ISS, on the goods, when the ISS law expressly subjects those goods to ICMS; the entry of goods or assets imported from abroad by any person, taxpayer or not, whatever their purpose; services provided abroad or begun abroad; and the entry into a UF, from another UF, of petroleum, its lubricants and fuels, and of electricity, when not intended for trading or industrialization. Whether an operation is taxed MUST NOT depend on its legal form. [C-ICMS-TRANSITION ¶1] The ICMS credit balances existing on 2032-12-31 that the UF law then in force admits, that come from operations up to that date, that are regularly … (continued in the RFC; clauses: C-ICMS-INCIDENCE ¶1, C-ICMS-TRANSITION ¶1)",
+   "sublabel": "until 2032"
+  },
+  {
+   "id": "q3",
+   "lane": "reg",
+   "col": 3,
+   "type": "security",
+   "label": "Has ISS?",
+   "explanation": "[C-ISS-INCIDENCE ¶1] Until 2032-12-31, ISS MUST be calculated on the provision of the services in the list annexed to the ISS law, even when they are not the provider's main activity and whatever name is given to them, including services provided with public goods and services exploited under authorization, permission or concession and paid by the end user through a tariff, price or toll, and services coming from abroad or begun abroad. The services in that list MUST NOT be subject to ICMS, even when they involve the supply of goods, except where the list provides otherwise ([[RFC-0003:C-ICMS-INCIDENCE]]); the licensing and assignment of use of software MUST be subject to ISS, as the courts have settled.",
+   "sublabel": "until 2032"
+  },
+  {
+   "id": "q4",
+   "lane": "reg",
+   "col": 4,
+   "type": "security",
+   "label": "Has IPI?",
+   "explanation": "[C-IPI-SCOPE ¶1] From 2027-01-01, IPI MUST be calculated only on products whose rate the law keeps above zero: products made outside the Zona Franca de Manaus of the kinds whose industrialization is incentivized there, except those the União lists with a zero rate under [[RFC-0003:C-ZFM]], and the goods without a national similar and the products industrialized in the ZFM with a positive rate, for which [[RFC-0003:C-ZFM]] sets the rate. Every other product MUST have a zero IPI rate, which, with the product's classification in the IPI table (TIPI), MUST still be provided in the result. [C-IPI-CALCULATION ¶1] IPI MUST be levied on industrialized products, national or foreign, at the customs clearance of imported products and at the exit from an industrial establishment or from an establishment treated as industrial, industrialization being any operation that changes the nature, working, finish, presentation or purpose of a product or improves it for consumption, such as transformation, processing, assembly, packaging and renovation, except the operations the IPI regulation (RIPI) excludes. The taxpayer MUST be … (continued in the RFC; clauses: C-IPI-SCOPE ¶1, C-IPI-CALCULATION ¶1)",
+   "sublabel": "manufactured product"
+  },
+  {
+   "id": "q6",
+   "lane": "reg",
+   "col": 5,
+   "type": "security",
+   "label": "Has IS?",
+   "explanation": "[C-IS-INCIDENCE ¶1] IS MUST be calculated on the production, extraction, trading or import of the goods classified in the NCM codes, mineral coal and the services listed in LC 214/2025 Annex XVII, being vehicles; vessels and aircraft; smoking products; alcoholic beverages; sugary drinks; mineral goods; and prognostic contests and fantasy sports. Smoking products and alcoholic beverages MUST be subject to IS only when in primary packaging, the one in direct contact with the product and intended for the final consumer.",
+   "sublabel": "harmful goods or service"
+  },
+  {
+   "id": "q5",
+   "lane": "reg",
+   "col": 5,
+   "type": "security",
+   "label": "Other taxes?",
+   "explanation": "[C-SCOPE ¶1] This RFC specifies how Akela's Brazil fiscal module calculates the taxes of a taxpayer from the facts its activity provides: which taxes and contributions apply, and the base, rate and amount of each, for every taxable event on or after 2027-01-01, and for the PIS/Pasep and Cofins due from that date on earlier taxable events ([[RFC-0003:C-PIS-COFINS-RECEIPTS]]).",
+   "sublabel": "withholdings, payroll, abroad…",
+   "yOffset": -220
+  },
+  {
+   "id": "b5",
+   "lane": "reg",
+   "col": 4,
+   "type": "backend",
+   "label": "Other taxes flow",
+   "explanation": "[C-SCOPE ¶1] This RFC specifies how Akela's Brazil fiscal module calculates the taxes of a taxpayer from the facts its activity provides: which taxes and contributions apply, and the base, rate and amount of each, for every taxable event on or after 2027-01-01, and for the PIS/Pasep and Cofins due from that date on earlier taxable events ([[RFC-0003:C-PIS-COFINS-RECEIPTS]]).",
+   "yOffset": -220,
+   "drilldowns": [
+    {
+     "href": "outros.html",
+     "label": "Other taxes"
+    }
+   ]
+  },
+  {
+   "id": "e1",
+   "lane": "reg",
+   "col": 5,
+   "type": "backend",
+   "label": "Period's IRPJ and CSLL",
+   "explanation": "[C-IRPJ-CSLL-REGIMES ¶1] A legal entity outside Simples Nacional MUST calculate IRPJ and CSLL under Lucro Real, Lucro Presumido or Lucro Arbitrado. Lucro Real MUST apply to the entities the law obliges, such as those whose revenue exceeds the limit the law sets, financial institutions, those with profits, income or capital gains from abroad and those enjoying benefits the law conditions on it; the others MAY opt for Lucro Presumido by paying the first quota of the tax due for the first quarter, the option holding for the whole calendar year. Lucro Arbitrado MUST apply when the authority arbitrates the profit, and the taxpayer MAY opt for it, knowing its gross revenue, in the cases the law allows.",
+   "sublabel": "Lucro Real, Presumido or Arbitrado",
+   "yOffset": -440,
+   "drilldowns": [
+    {
+     "href": "irpj-csll.html",
+     "label": "IRPJ and CSLL flow"
+    }
+   ]
+  },
+  {
+   "id": "ap",
+   "lane": "reg",
+   "col": 5,
+   "type": "backend",
+   "label": "CBS and IBS settlement",
+   "explanation": "[C-CBS-IBS-SETTLEMENT ¶2-3] The CBS and IBS settlement MUST be monthly and MUST consolidate the operations of all of the taxpayer's establishments, with all of its regular-regime debits and credits, including those of the differentiated and specific regimes, except where the law provides otherwise. For each period, the balance of CBS and the balance of IBS MUST each be: the debits of the taxable events of the period; minus the credits taken in the period, presumed credits included, and the balance to recover carried from earlier periods and not used or refunded; plus or minus the adjustments the regulation allows, including the reversal of credits taken in earlier periods; minus the debits of the period extinguished by split payment, by payment by the buyer or by payment by a liable party. A positive balance MUST be a balance to pay, due on the date the regulation sets. A negative balance MUST be a balance to recover, which the taxpayer MAY ask to be refunded, in whole or in part; the part not refunded MUST remain a credit for later periods. [C-CBS-IBS-PAYMENT ¶1] The CBS and IBS debts of an … (continued in the RFC; clauses: C-CBS-IBS-SETTLEMENT ¶2-3, C-CBS-IBS-PAYMENT ¶1)",
+   "sublabel": "monthly: debits − credits",
+   "yOffset": -330,
+   "drilldowns": [
+    {
+     "href": "apuracao.html",
+     "label": "CBS and IBS settlement flow"
+    }
+   ]
+  },
+  {
+   "id": "fim",
+   "lane": "reg",
+   "col": 5,
+   "type": "frontend",
+   "label": "End",
+   "explanation": "[C-IRPJ-CSLL-REGIMES ¶1] A legal entity outside Simples Nacional MUST calculate IRPJ and CSLL under Lucro Real, Lucro Presumido or Lucro Arbitrado. Lucro Real MUST apply to the entities the law obliges, such as those whose revenue exceeds the limit the law sets, financial institutions, those with profits, income or capital gains from abroad and those enjoying benefits the law conditions on it; the others MAY opt for Lucro Presumido by paying the first quota of the tax due for the first quarter, the option holding for the whole calendar year. Lucro Arbitrado MUST apply when the authority arbitrates the profit, and the taxpayer MAY opt for it, knowing its gross revenue, in the cases the law allows.",
+   "yOffset": -550
+  },
+  {
+   "id": "b2",
+   "lane": "reg",
+   "col": 2,
+   "type": "backend",
+   "label": "ICMS",
+   "explanation": "[C-ICMS-INCIDENCE ¶1] Until 2032-12-31, ICMS MUST be calculated on: operations involving the circulation of goods, including the supply of food and drink by bars, restaurants and similar establishments; interstate and intermunicipal transport services of people, goods or valuables, by any means; onerous communication services by any means; the supply of goods together with services outside the municipalities' taxing power, on the whole amount; the supply of goods together with services subject to ISS, on the goods, when the ISS law expressly subjects those goods to ICMS; the entry of goods or assets imported from abroad by any person, taxpayer or not, whatever their purpose; services provided abroad or begun abroad; and the entry into a UF, from another UF, of petroleum, its lubricants and fuels, and of electricity, when not intended for trading or industrialization. Whether an operation is taxed MUST NOT depend on its legal form.",
+   "sublabel": "ICMS rules",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "icms.html",
+     "label": "ICMS flow"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "lane": "reg",
+   "col": 3,
+   "type": "backend",
+   "label": "ISS",
+   "explanation": "[C-ISS-INCIDENCE ¶1] Until 2032-12-31, ISS MUST be calculated on the provision of the services in the list annexed to the ISS law, even when they are not the provider's main activity and whatever name is given to them, including services provided with public goods and services exploited under authorization, permission or concession and paid by the end user through a tariff, price or toll, and services coming from abroad or begun abroad. The services in that list MUST NOT be subject to ICMS, even when they involve the supply of goods, except where the list provides otherwise ([[RFC-0003:C-ICMS-INCIDENCE]]); the licensing and assignment of use of software MUST be subject to ISS, as the courts have settled.",
+   "sublabel": "ISS rules",
+   "yOffset": -110,
+   "drilldowns": [
+    {
+     "href": "iss.html",
+     "label": "ISS flow"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "lane": "reg",
+   "col": 4,
+   "type": "backend",
+   "label": "IPI",
+   "explanation": "[C-IPI-CALCULATION ¶1] IPI MUST be levied on industrialized products, national or foreign, at the customs clearance of imported products and at the exit from an industrial establishment or from an establishment treated as industrial, industrialization being any operation that changes the nature, working, finish, presentation or purpose of a product or improves it for consumption, such as transformation, processing, assembly, packaging and renovation, except the operations the IPI regulation (RIPI) excludes. The taxpayer MUST be the importer, the industrial establishment, the establishments RIPI treats as industrial, and the buyer at auction of seized or abandoned products.",
+   "sublabel": "IPI rules",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "ipi.html",
+     "label": "IPI flow"
+    }
+   ]
+  },
+  {
+   "id": "b6",
+   "lane": "reg",
+   "col": 5,
+   "type": "backend",
+   "label": "IS",
+   "explanation": "[C-IS-INCIDENCE ¶1] IS MUST be calculated on the production, extraction, trading or import of the goods classified in the NCM codes, mineral coal and the services listed in LC 214/2025 Annex XVII, being vehicles; vessels and aircraft; smoking products; alcoholic beverages; sugary drinks; mineral goods; and prognostic contests and fantasy sports. Smoking products and alcoholic beverages MUST be subject to IS only when in primary packaging, the one in direct contact with the product and intended for the final consumer.",
+   "sublabel": "IS rules",
+   "yOffset": -110,
+   "drilldowns": [
+    {
+     "href": "is.html",
+     "label": "Imposto Seletivo flow"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "c1",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "c1",
+   "to": "q2",
+   "role": "main"
+  },
+  {
+   "id": "e2",
+   "from": "q2",
+   "to": "q3",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e3",
+   "from": "q3",
+   "to": "q4",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "q4",
+   "to": "q6",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e5",
+   "from": "q6",
+   "to": "q5",
+   "label": "no",
+   "role": "main",
+   "fromSide": "right",
+   "toSide": "right"
+  },
+  {
+   "id": "e6",
+   "from": "q5",
+   "to": "b5",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e7",
+   "from": "b5",
+   "to": "ap",
+   "role": "main",
+   "fromSide": "top",
+   "toSide": "left"
+  },
+  {
+   "id": "e8",
+   "from": "ap",
+   "to": "e1",
+   "role": "main"
+  },
+  {
+   "id": "e9",
+   "from": "e1",
+   "to": "fim",
+   "role": "main"
+  },
+  {
+   "id": "e10",
+   "from": "q5",
+   "to": "ap",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e11",
+   "from": "q2",
+   "to": "b2",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e12",
+   "from": "b2",
+   "to": "q3",
+   "role": "main",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e13",
+   "from": "q3",
+   "to": "b3",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e14",
+   "from": "b3",
+   "to": "q4",
+   "role": "main",
+   "toSide": "top"
+  },
+  {
+   "id": "e15",
+   "from": "q4",
+   "to": "b4",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e16",
+   "from": "b4",
+   "to": "q6",
+   "role": "main",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e17",
+   "from": "q6",
+   "to": "b6",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e18",
+   "from": "b6",
+   "to": "q5",
+   "role": "main"
+  }
+ ]
+}
