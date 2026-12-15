@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akela · initial conditions form (example)</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:36rem;margin:2rem auto;padding:0 1rem;line-height:1.5}
+.page{border:1px solid #ccc;border-radius:.5rem;padding:1rem 1.25rem}
+.step{font-size:.85rem;color:#666}
+label{display:block;margin:.4rem 0}
+input[type=date]{font-size:1rem;padding:.3rem}
+button{font-size:1rem;margin:1rem .5rem 0 0;padding:.4rem .9rem}
+.error{color:#b00020}
+</style>
+</head>
+<body>
+<p><a href="index.html">← RFC-0003 tax flows</a></p>
+<h1 id="title"></h1>
+<p id="intro"></p>
+<form id="form" class="page" novalidate></form>
+<script type="module">
+// Example only: a paginated form whose pages and result come from a small XState machine.
+import { createMachine, createActor, assign } from 'https://esm.sh/xstate@5.33.5';
+
+const lang = new URLSearchParams(location.search).get('lang') === 'pt-br' ? 'pt-br' : 'en';
+const T = {
+  en: {
+    title: 'Initial conditions (example)', intro: 'Answer one page at a time; the next page depends on the answers.',
+    step: 'Page', back: 'Back', next: 'Next', restart: 'Start again', required: 'Answer this page to continue.',
+    date: 'Operation date', regime: 'Tax regime of the issuer',
+    regimes: {mei: 'MEI', simples: 'Simples Nacional (ME or EPP)', regular: 'Lucro Real, Presumido or Arbitrado'},
+    excess: 'Revenue of the year against the MEI limit',
+    excesses: {within: 'Within the limit', small: 'Above it by up to 20%', large: 'Above it by more than 20%'},
+    result: 'Result', open: 'Open the flow',
+    results: {
+      before: ['Operation until 2026', 'PIS and Cofins, ICMS, ISS and IPI under the rules before 2027.', 'anterior-2027.html'],
+      mei: ['MEI fixed monthly amount', 'Fixed DAS (INSS, ICMS, ISS, IBS and CBS); no tax per invoice, except the taxes outside the DAS.', 'mei.html'],
+      meiSmall: ['DAS on the excess', 'Pays the Simples Nacional single payment on the excess and leaves MEI next year.', 'mei.html'],
+      meiLarge: ['Retroactive Simples Nacional', 'Pays the single payment on the whole revenue since the start of the year and leaves MEI.', 'simples.html'],
+      simples: ['Simples Nacional', 'Single payment (DAS) per month, plus the taxes outside the DAS.', 'simples.html'],
+      regular: ['Regular regime', 'CBS and IBS per item, plus the other taxes and IRPJ and CSLL.', 'regular.html'],
+    },
+  },
+  'pt-br': {
+    title: 'Condições iniciais (exemplo)', intro: 'Responda uma página por vez; a página seguinte depende das respostas.',
+    step: 'Página', back: 'Voltar', next: 'Próximo', restart: 'Recomeçar', required: 'Responda esta página para continuar.',
+    date: 'Data da operação', regime: 'Regime tributário do emitente',
+    regimes: {mei: 'MEI', simples: 'Simples Nacional (ME ou EPP)', regular: 'Lucro Real, Presumido ou Arbitrado'},
+    excess: 'Receita do ano em relação ao limite do MEI',
+    excesses: {within: 'Dentro do limite', small: 'Acima em até 20%', large: 'Acima em mais de 20%'},
+    result: 'Resultado', open: 'Abrir o fluxo',
+    results: {
+      before: ['Operação até 2026', 'PIS e Cofins, ICMS, ISS e IPI pelas regras anteriores a 2027.', 'anterior-2027.html'],
+      mei: ['Valor fixo mensal do MEI', 'DAS fixo (INSS, ICMS, ISS, IBS e CBS); nada por nota, exceto os tributos fora do DAS.', 'mei.html'],
+      meiSmall: ['DAS no excesso', 'Paga o DAS do Simples Nacional sobre o excesso e sai do MEI no ano seguinte.', 'mei.html'],
+      meiLarge: ['Simples Nacional retroativo', 'Paga o DAS sobre toda a receita desde o início do ano e sai do MEI.', 'simples.html'],
+      simples: ['Simples Nacional', 'DAS mensal, mais os tributos fora do DAS.', 'simples.html'],
+      regular: ['Regime regular', 'CBS e IBS por item, mais os outros tributos e o IRPJ e a CSLL.', 'regular.html'],
+    },
+  },
+}[lang];
+
+const machine = createMachine({
+  context: {date: '', regime: '', excess: ''},
+  initial: 'date',
+  states: {
+    date: {on: {NEXT: [
+      {guard: ({event}) => event.value < '2027-01-01', target: 'before', actions: assign({date: ({event}) => event.value})},
+      {target: 'regime', actions: assign({date: ({event}) => event.value})}]}},
+    regime: {on: {BACK: 'date', NEXT: [
+      {guard: ({event}) => event.value === 'mei', target: 'excess', actions: assign({regime: ({event}) => event.value})},
+      {guard: ({event}) => event.value === 'simples', target: 'simples', actions: assign({regime: ({event}) => event.value})},
+      {target: 'regular', actions: assign({regime: ({event}) => event.value})}]}},
+    excess: {on: {BACK: 'regime', NEXT: [
+      {guard: ({event}) => event.value === 'small', target: 'meiSmall', actions: assign({excess: ({event}) => event.value})},
+      {guard: ({event}) => event.value === 'large', target: 'meiLarge', actions: assign({excess: ({event}) => event.value})},
+      {target: 'mei', actions: assign({excess: ({event}) => event.value})}]}},
+    before: {on: {BACK: 'date'}}, mei: {on: {BACK: 'excess'}}, meiSmall: {on: {BACK: 'excess'}},
+    meiLarge: {on: {BACK: 'excess'}}, simples: {on: {BACK: 'regime'}}, regular: {on: {BACK: 'regime'}},
+  },
+});
+const pages = ['date', 'regime', 'excess'];
+const actor = createActor(machine).start();
+const form = document.getElementById('form');
+document.documentElement.lang = lang === 'en' ? 'en' : 'pt-BR';
+document.getElementById('title').textContent = T.title;
+document.getElementById('intro').textContent = T.intro;
+
+function el(tag, props = {}, ...kids) { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; }
+function choices(name, options, current) {
+  return Object.entries(options).map(([value, text]) =>
+    el('label', {}, el('input', {type: 'radio', name, value, checked: value === current}), ' ', text));
+}
+
+function render() {
+  const {value: page, context} = actor.getSnapshot();
+  form.replaceChildren();
+  const back = el('button', {type: 'button', textContent: T.back, onclick: () => actor.send({type: 'BACK'})});
+  if (pages.includes(page)) {
+    form.append(el('div', {className: 'step', textContent: `${T.step} ${pages.indexOf(page) + 1}`}));
+    if (page === 'date') form.append(el('label', {}, T.date, el('br'), el('input', {type: 'date', name: 'value', value: context.date, required: true})));
+    if (page === 'regime') form.append(el('p', {textContent: T.regime}), ...choices('value', T.regimes, context.regime));
+    if (page === 'excess') form.append(el('p', {textContent: T.excess}), ...choices('value', T.excesses, context.excess));
+    form.append(el('p', {className: 'error', id: 'error'}));
+    if (page !== 'date') form.append(back);
+    form.append(el('button', {type: 'submit', textContent: T.next}));
+  } else {
+    const [title, text, flow] = T.results[page];
+    form.append(el('div', {className: 'step', textContent: T.result}), el('h2', {textContent: title}), el('p', {textContent: text}),
+      el('p', {}, el('a', {href: `${lang}/${flow}`, textContent: T.open})), back,
+      el('button', {type: 'button', textContent: T.restart, onclick: () => location.reload()}));
+  }
+}
+
+form.onsubmit = e => {
+  e.preventDefault();
+  const value = new FormData(form).get('value');
+  if (!value) { document.getElementById('error').textContent = T.required; return; }
+  actor.send({type: 'NEXT', value});
+};
+actor.subscribe(render);
+render();
+</script>
+</body>
+</html>
