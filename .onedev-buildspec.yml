@@ -599,20 +599,6 @@ jobs:
     useTTY: false
     condition: SUCCESSFUL
     optional: false
-  - type: CommandStep
-    name: build Stately Sketch into public/sketch
-    runInContainer: true
-    image: node:22-bookworm
-    interpreter:
-      type: PosixInterpreter
-      shell: sh
-      commands: |
-        set -eu
-        SKETCH_BASE=/akela/~sites/public/sketch/ timeout 1500 ci/sketch/build.sh public/sketch
-    runAs: 0:0
-    useTTY: false
-    condition: SUCCESSFUL
-    optional: false
   - type: PublishSiteStep
     name: publish the site
     sourcePath: public
@@ -622,11 +608,11 @@ jobs:
   triggers:
   - type: BranchUpdateTrigger
     branches: main
-    paths: .archify/rfc-0003-flows/** examples/xstate/** ci/sketch/** .onedev-buildspec.yml
+    paths: .archify/rfc-0003-flows/** examples/xstate/** .onedev-buildspec.yml
     userMatch: anyone
   retryCondition: never
   maxAttempts: 3
   retryDelay: 30
   includeUpstreamWhenRebuild: false
   includeDownstreamWhenRebuild: false
-  timeout: 1800
+  timeout: 600
