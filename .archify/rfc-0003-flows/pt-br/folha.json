@@ -1,0 +1,312 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · Fluxo da folha no regime regular",
+  "locale": "pt-BR",
+  "quality_profile": "showcase",
+  "output": ".archify/rfc-0003-flows/pt-br/folha.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "fo",
+   "label": "Contribuições sobre a folha, por mês e 13º"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "q_ceb",
+  "q_sub",
+  "pat",
+  "ret",
+  "fgts"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "fo",
+   "col": 0,
+   "type": "frontend",
+   "label": "Início",
+   "explanation": "[C-PAYROLL-CONTRIBUTIONS ¶1] An employer MUST calculate, for each month and for the thirteenth salary separately: the employer contribution at the rate the law sets on the remuneration paid or due to employees and casual workers and on the remuneration paid to individual contributors, with the additional rate the law sets for financial institutions; the occupational-risk contribution at the rate the law sets for the risk of its main activity, multiplied by its accident prevention factor (FAP); the additional rates the law sets on the remuneration of employees exposed to agents that give right to special retirement; and the contributions to third parties the law sets for its activity code (FPAS), such as the education salary, INCRA and the social and learning services of its sector. It MUST withhold its employees' and casual workers' contribution at the progressive rates the law sets, up to the contribution ceiling. A company, or an entity the law treats as a company such as a building condominium or an association, that hires an MEI for plumbing, electrical, painting, masonry, carpentry or vehicle maintenance or repair … (continua na RFC; cláusulas: C-PAYROLL-CONTRIBUTIONS ¶1)",
+   "sublabel": "empregador do regime regular",
+   "drilldowns": [
+    {
+     "href": "outros.html",
+     "label": "Fluxo de outros tributos"
+    }
+   ]
+  },
+  {
+   "id": "q_ceb",
+   "lane": "fo",
+   "col": 1,
+   "type": "security",
+   "label": "Entidade com CEBAS?",
+   "explanation": "[C-IMMUNE-EXEMPT-ENTITIES ¶1] An entity immune or exempt from IRPJ and CSLL, such as political parties, workers' unions, education and social assistance institutions without profit, religious institutions and the philanthropic, recreational, cultural, scientific and civic associations the law exempts, MUST NOT calculate those taxes while it meets the conditions the law sets, such as not distributing any surplus, applying its resources in Brazil in its purposes and keeping proper books; it MUST still withhold the taxes on the payments it makes under [[RFC-0003:C-IRRF-DOMESTIC]], [[RFC-0003:C-CSLL-WITHHOLDING]], [[RFC-0003:C-SOCIAL-SECURITY-WITHHOLDING]], [[RFC-0003:C-RURAL-WITHHOLDING]] and [[RFC-0003:C-REMITTANCES-ABROAD]]. An entity certified as social assistance under the law (CEBAS) MUST NOT pay the employer contribution, the occupational-risk contribution and the third-party contributions of [[RFC-0003:C-PAYROLL-CONTRIBUTIONS]] while it meets the certificate's conditions.",
+   "sublabel": "assistência social certificada"
+  },
+  {
+   "id": "r_ceb",
+   "lane": "fo",
+   "col": 1,
+   "type": "backend",
+   "label": "Sem patronal nem terceiros",
+   "explanation": "[C-IMMUNE-EXEMPT-ENTITIES ¶1] An entity immune or exempt from IRPJ and CSLL, such as political parties, workers' unions, education and social assistance institutions without profit, religious institutions and the philanthropic, recreational, cultural, scientific and civic associations the law exempts, MUST NOT calculate those taxes while it meets the conditions the law sets, such as not distributing any surplus, applying its resources in Brazil in its purposes and keeping proper books; it MUST still withhold the taxes on the payments it makes under [[RFC-0003:C-IRRF-DOMESTIC]], [[RFC-0003:C-CSLL-WITHHOLDING]], [[RFC-0003:C-SOCIAL-SECURITY-WITHHOLDING]], [[RFC-0003:C-RURAL-WITHHOLDING]] and [[RFC-0003:C-REMITTANCES-ABROAD]]. An entity certified as social assistance under the law (CEBAS) MUST NOT pay the employer contribution, the occupational-risk contribution and the third-party contributions of [[RFC-0003:C-PAYROLL-CONTRIBUTIONS]] while it meets the certificate's conditions.",
+   "sublabel": "nem risco; cumprindo o certificado",
+   "yOffset": 110
+  },
+  {
+   "id": "q_sub",
+   "lane": "fo",
+   "col": 2,
+   "type": "security",
+   "label": "Patronal substituída?",
+   "explanation": "[C-PAYROLL-CONTRIBUTIONS ¶2] A sports association that keeps a professional football team MUST pay, instead of the employer contribution, the percentage the law sets of its revenue from events, sponsorship, advertising and broadcasting, which the payers MUST withhold; rural producers MUST follow [[RFC-0003:C-RURAL-WITHHOLDING]]; companies that pay the contribution on gross revenue MUST follow [[RFC-0003:C-CPRB]]; Simples Nacional companies MUST follow [[RFC-0003:C-SIMPLES-OUTSIDE]], and MEIs MUST follow [[RFC-0003:C-MEI]]; football corporations under the TEF MUST follow [[RFC-0003:C-FOOTBALL-TEF]]; and entities exempt from these contributions MUST follow [[RFC-0003:C-IMMUNE-EXEMPT-ENTITIES]]. [C-CPRB ¶1] A company of the sectors the law lists that has opted, for the calendar year, for the contribution on gross revenue MUST pay the rate the law sets for its activity on its gross revenue, excluding exports, returns, unconditional discounts, the non-cumulative taxes charged separately to the buyer and the other exclusions the law sets, in place of the employer contribution on payroll, the rate … (continua na RFC; cláusulas: C-PAYROLL-CONTRIBUTIONS ¶2, C-CPRB ¶1, C-FOOTBALL-TEF ¶1)",
+   "sublabel": "CPRB, futebol, TEF"
+  },
+  {
+   "id": "r_sub",
+   "lane": "fo",
+   "col": 2,
+   "type": "backend",
+   "label": "Patronal pela receita",
+   "explanation": "[C-PAYROLL-CONTRIBUTIONS ¶2] A sports association that keeps a professional football team MUST pay, instead of the employer contribution, the percentage the law sets of its revenue from events, sponsorship, advertising and broadcasting, which the payers MUST withhold; rural producers MUST follow [[RFC-0003:C-RURAL-WITHHOLDING]]; companies that pay the contribution on gross revenue MUST follow [[RFC-0003:C-CPRB]]; Simples Nacional companies MUST follow [[RFC-0003:C-SIMPLES-OUTSIDE]], and MEIs MUST follow [[RFC-0003:C-MEI]]; football corporations under the TEF MUST follow [[RFC-0003:C-FOOTBALL-TEF]]; and entities exempt from these contributions MUST follow [[RFC-0003:C-IMMUNE-EXEMPT-ENTITIES]]. [C-CPRB ¶1] A company of the sectors the law lists that has opted, for the calendar year, for the contribution on gross revenue MUST pay the rate the law sets for its activity on its gross revenue, excluding exports, returns, unconditional discounts, the non-cumulative taxes charged separately to the buyer and the other exclusions the law sets, in place of the employer contribution on payroll, the rate … (continua na RFC; cláusulas: C-PAYROLL-CONTRIBUTIONS ¶2, C-CPRB ¶1, C-FOOTBALL-TEF ¶1)",
+   "sublabel": "demais conforme a lei",
+   "yOffset": -110
+  },
+  {
+   "id": "pat",
+   "lane": "fo",
+   "col": 3,
+   "type": "backend",
+   "label": "Patronal, risco e terceiros",
+   "explanation": "[C-PAYROLL-CONTRIBUTIONS ¶1] An employer MUST calculate, for each month and for the thirteenth salary separately: the employer contribution at the rate the law sets on the remuneration paid or due to employees and casual workers and on the remuneration paid to individual contributors, with the additional rate the law sets for financial institutions; the occupational-risk contribution at the rate the law sets for the risk of its main activity, multiplied by its accident prevention factor (FAP); the additional rates the law sets on the remuneration of employees exposed to agents that give right to special retirement; and the contributions to third parties the law sets for its activity code (FPAS), such as the education salary, INCRA and the social and learning services of its sector. It MUST withhold its employees' and casual workers' contribution at the progressive rates the law sets, up to the contribution ceiling. A company, or an entity the law treats as a company such as a building condominium or an association, that hires an MEI for plumbing, electrical, painting, masonry, carpentry or vehicle maintenance or repair … (continua na RFC; cláusulas: C-PAYROLL-CONTRIBUTIONS ¶1)",
+   "sublabel": "FAP, aposentadoria especial, FPAS"
+  },
+  {
+   "id": "ret",
+   "lane": "fo",
+   "col": 4,
+   "type": "backend",
+   "label": "Retém dos segurados",
+   "explanation": "[C-PAYROLL-CONTRIBUTIONS ¶1] An employer MUST calculate, for each month and for the thirteenth salary separately: the employer contribution at the rate the law sets on the remuneration paid or due to employees and casual workers and on the remuneration paid to individual contributors, with the additional rate the law sets for financial institutions; the occupational-risk contribution at the rate the law sets for the risk of its main activity, multiplied by its accident prevention factor (FAP); the additional rates the law sets on the remuneration of employees exposed to agents that give right to special retirement; and the contributions to third parties the law sets for its activity code (FPAS), such as the education salary, INCRA and the social and learning services of its sector. It MUST withhold its employees' and casual workers' contribution at the progressive rates the law sets, up to the contribution ceiling. A company, or an entity the law treats as a company such as a building condominium or an association, that hires an MEI for plumbing, electrical, painting, masonry, carpentry or … (continua na RFC; cláusulas: C-PAYROLL-CONTRIBUTIONS ¶1, C-SOCIAL-SECURITY-WITHHOLDING ¶1)",
+   "sublabel": "faixas até o teto"
+  },
+  {
+   "id": "fgts",
+   "lane": "fo",
+   "col": 5,
+   "type": "backend",
+   "label": "FGTS",
+   "explanation": "[C-PAYROLL-CONTRIBUTIONS ¶3] An employer MUST calculate the monthly FGTS deposit at the percentage the law sets on the remuneration paid or due to each employee, the thirteenth salary included, and, on a dismissal the law covers, the deposit the law sets on the balance of the employee's FGTS account.",
+   "sublabel": "mensal e na rescisão"
+  },
+  {
+   "id": "q_mei",
+   "lane": "fo",
+   "col": 5,
+   "type": "security",
+   "label": "Contratou MEI listado?",
+   "explanation": "[C-PAYROLL-CONTRIBUTIONS ¶1] An employer MUST calculate, for each month and for the thirteenth salary separately: the employer contribution at the rate the law sets on the remuneration paid or due to employees and casual workers and on the remuneration paid to individual contributors, with the additional rate the law sets for financial institutions; the occupational-risk contribution at the rate the law sets for the risk of its main activity, multiplied by its accident prevention factor (FAP); the additional rates the law sets on the remuneration of employees exposed to agents that give right to special retirement; and the contributions to third parties the law sets for its activity code (FPAS), such as the education salary, INCRA and the social and learning services of its sector. It MUST withhold its employees' and casual workers' contribution at the progressive rates the law sets, up to the contribution ceiling. A company, or an entity the law treats as a company such as a building condominium or an association, that hires an MEI for plumbing, electrical, painting, masonry, carpentry or vehicle maintenance or repair … (continua na RFC; cláusulas: C-PAYROLL-CONTRIBUTIONS ¶1)",
+   "sublabel": "hidráulica, pintura, veículos…",
+   "yOffset": 220
+  },
+  {
+   "id": "c0",
+   "lane": "fo",
+   "col": 5,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-PAYROLL-CONTRIBUTIONS ¶1] An employer MUST calculate, for each month and for the thirteenth salary separately: the employer contribution at the rate the law sets on the remuneration paid or due to employees and casual workers and on the remuneration paid to individual contributors, with the additional rate the law sets for financial institutions; the occupational-risk contribution at the rate the law sets for the risk of its main activity, multiplied by its accident prevention factor (FAP); the additional rates the law sets on the remuneration of employees exposed to agents that give right to special retirement; and the contributions to third parties the law sets for its activity code (FPAS), such as the education salary, INCRA and the social and learning services of its sector. It MUST withhold its employees' and casual workers' contribution at the progressive rates the law sets, up to the contribution ceiling. A company, or an entity the law treats as a company such as a building condominium or an association, that hires an MEI for plumbing, electrical, painting, masonry, carpentry or vehicle maintenance or repair … (continua na RFC; cláusulas: C-PAYROLL-CONTRIBUTIONS ¶1)",
+   "sublabel": "Fluxo de outros tributos",
+   "yOffset": 330,
+   "drilldowns": [
+    {
+     "href": "outros.html",
+     "label": "Fluxo de outros tributos"
+    }
+   ]
+  },
+  {
+   "id": "q_vin",
+   "lane": "fo",
+   "col": 4,
+   "type": "security",
+   "label": "Vínculo de emprego?",
+   "explanation": "[C-PAYROLL-CONTRIBUTIONS ¶1] An employer MUST calculate, for each month and for the thirteenth salary separately: the employer contribution at the rate the law sets on the remuneration paid or due to employees and casual workers and on the remuneration paid to individual contributors, with the additional rate the law sets for financial institutions; the occupational-risk contribution at the rate the law sets for the risk of its main activity, multiplied by its accident prevention factor (FAP); the additional rates the law sets on the remuneration of employees exposed to agents that give right to special retirement; and the contributions to third parties the law sets for its activity code (FPAS), such as the education salary, INCRA and the social and learning services of its sector. It MUST withhold its employees' and casual workers' contribution at the progressive rates the law sets, up to the contribution ceiling. A company, or an entity the law treats as a company such as a building condominium or an association, that hires an MEI for plumbing, electrical, painting, masonry, carpentry or vehicle maintenance or repair … (continua na RFC; cláusulas: C-PAYROLL-CONTRIBUTIONS ¶1)",
+   "sublabel": "como registrado",
+   "yOffset": 220
+  },
+  {
+   "id": "r_emp",
+   "lane": "fo",
+   "col": 4,
+   "type": "database",
+   "label": "Tratado como empregado",
+   "explanation": "[C-PAYROLL-CONTRIBUTIONS ¶1] An employer MUST calculate, for each month and for the thirteenth salary separately: the employer contribution at the rate the law sets on the remuneration paid or due to employees and casual workers and on the remuneration paid to individual contributors, with the additional rate the law sets for financial institutions; the occupational-risk contribution at the rate the law sets for the risk of its main activity, multiplied by its accident prevention factor (FAP); the additional rates the law sets on the remuneration of employees exposed to agents that give right to special retirement; and the contributions to third parties the law sets for its activity code (FPAS), such as the education salary, INCRA and the social and learning services of its sector. It MUST withhold its employees' and casual workers' contribution at the progressive rates the law sets, up to the contribution ceiling. A company, or an entity the law treats as a company such as a building condominium or an association, that hires an MEI for plumbing, electrical, painting, masonry, carpentry or vehicle maintenance or repair … (continua na RFC; cláusulas: C-PAYROLL-CONTRIBUTIONS ¶1)",
+   "sublabel": "entra na folha",
+   "yOffset": 330
+  },
+  {
+   "id": "c_emp",
+   "lane": "fo",
+   "col": 4,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-PAYROLL-CONTRIBUTIONS ¶1] An employer MUST calculate, for each month and for the thirteenth salary separately: the employer contribution at the rate the law sets on the remuneration paid or due to employees and casual workers and on the remuneration paid to individual contributors, with the additional rate the law sets for financial institutions; the occupational-risk contribution at the rate the law sets for the risk of its main activity, multiplied by its accident prevention factor (FAP); the additional rates the law sets on the remuneration of employees exposed to agents that give right to special retirement; and the contributions to third parties the law sets for its activity code (FPAS), such as the education salary, INCRA and the social and learning services of its sector. It MUST withhold its employees' and casual workers' contribution at the progressive rates the law sets, up to the contribution ceiling. A company, or an entity the law treats as a company such as a building condominium or an association, that hires an MEI for plumbing, electrical, painting, masonry, carpentry or vehicle maintenance or repair … (continua na RFC; cláusulas: C-PAYROLL-CONTRIBUTIONS ¶1)",
+   "sublabel": "Fluxo de outros tributos",
+   "yOffset": 440,
+   "drilldowns": [
+    {
+     "href": "outros.html",
+     "label": "Fluxo de outros tributos"
+    }
+   ]
+  },
+  {
+   "id": "r_mei",
+   "lane": "fo",
+   "col": 3,
+   "type": "database",
+   "label": "Patronal sobre o valor",
+   "explanation": "[C-PAYROLL-CONTRIBUTIONS ¶1] An employer MUST calculate, for each month and for the thirteenth salary separately: the employer contribution at the rate the law sets on the remuneration paid or due to employees and casual workers and on the remuneration paid to individual contributors, with the additional rate the law sets for financial institutions; the occupational-risk contribution at the rate the law sets for the risk of its main activity, multiplied by its accident prevention factor (FAP); the additional rates the law sets on the remuneration of employees exposed to agents that give right to special retirement; and the contributions to third parties the law sets for its activity code (FPAS), such as the education salary, INCRA and the social and learning services of its sector. It MUST withhold its employees' and casual workers' contribution at the progressive rates the law sets, up to the contribution ceiling. A company, or an entity the law treats as a company such as a building condominium or an association, that hires an MEI for plumbing, electrical, painting, masonry, carpentry or vehicle maintenance or repair … (continua na RFC; cláusulas: C-PAYROLL-CONTRIBUTIONS ¶1)",
+   "sublabel": "sem reter do MEI",
+   "yOffset": 220
+  },
+  {
+   "id": "c_mei",
+   "lane": "fo",
+   "col": 2,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-PAYROLL-CONTRIBUTIONS ¶1] An employer MUST calculate, for each month and for the thirteenth salary separately: the employer contribution at the rate the law sets on the remuneration paid or due to employees and casual workers and on the remuneration paid to individual contributors, with the additional rate the law sets for financial institutions; the occupational-risk contribution at the rate the law sets for the risk of its main activity, multiplied by its accident prevention factor (FAP); the additional rates the law sets on the remuneration of employees exposed to agents that give right to special retirement; and the contributions to third parties the law sets for its activity code (FPAS), such as the education salary, INCRA and the social and learning services of its sector. It MUST withhold its employees' and casual workers' contribution at the progressive rates the law sets, up to the contribution ceiling. A company, or an entity the law treats as a company such as a building condominium or an association, that hires an MEI for plumbing, electrical, painting, masonry, carpentry or vehicle maintenance or repair … (continua na RFC; cláusulas: C-PAYROLL-CONTRIBUTIONS ¶1)",
+   "sublabel": "Fluxo de outros tributos",
+   "yOffset": 220,
+   "drilldowns": [
+    {
+     "href": "outros.html",
+     "label": "Fluxo de outros tributos"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "q_ceb",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "q_ceb",
+   "to": "q_sub",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e2",
+   "from": "q_sub",
+   "to": "pat",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e3",
+   "from": "pat",
+   "to": "ret",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "ret",
+   "to": "fgts",
+   "role": "main"
+  },
+  {
+   "id": "e5",
+   "from": "q_ceb",
+   "to": "r_ceb",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e6",
+   "from": "r_ceb",
+   "to": "ret",
+   "role": "main",
+   "toSide": "bottom",
+   "fromSide": "right"
+  },
+  {
+   "id": "e7",
+   "from": "q_sub",
+   "to": "r_sub",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e8",
+   "from": "r_sub",
+   "to": "ret",
+   "role": "main",
+   "toSide": "top",
+   "fromSide": "right"
+  },
+  {
+   "id": "e9",
+   "from": "fgts",
+   "to": "q_mei",
+   "role": "main"
+  },
+  {
+   "id": "e10",
+   "from": "q_mei",
+   "to": "c0",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e11",
+   "from": "q_mei",
+   "to": "q_vin",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e12",
+   "from": "q_vin",
+   "to": "r_emp",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e13",
+   "from": "r_emp",
+   "to": "c_emp",
+   "role": "main"
+  },
+  {
+   "id": "e14",
+   "from": "q_vin",
+   "to": "r_mei",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e15",
+   "from": "r_mei",
+   "to": "c_mei",
+   "role": "main"
+  }
+ ]
+}
