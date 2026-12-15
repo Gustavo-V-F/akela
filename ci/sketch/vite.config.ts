@@ -6,9 +6,9 @@ import { fileURLToPath, URL } from 'node:url';
 import tailwindcss from '@tailwindcss/vite';
 
 // Sketch's own config without the Nitro and Cloudflare plugins, in SPA mode,
-// with relative asset paths so the files work from any folder.
+// served from the URL path in SKETCH_BASE (TanStack Start ignores a relative base).
 export default defineConfig({
-  base: './',
+  base: process.env.SKETCH_BASE,
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
