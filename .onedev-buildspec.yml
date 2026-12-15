@@ -568,3 +568,32 @@ jobs:
   includeUpstreamWhenRebuild: false
   includeDownstreamWhenRebuild: false
   timeout: 900
+- name: publish-flows-site
+  jobExecutor: site-publisher
+  executeInSandbox: false
+  steps:
+  - type: CheckoutStep
+    name: checkout
+    cloneCredential:
+      type: DefaultCredential
+    withLfs: false
+    withSubmodules: false
+    condition: SUCCESSFUL
+    optional: false
+  - type: PublishSiteStep
+    name: publish the RFC-0003 flows
+    sourcePath: .archify/rfc-0003-flows
+    siteFiles: '**'
+    condition: SUCCESSFUL
+    optional: false
+  triggers:
+  - type: BranchUpdateTrigger
+    branches: main
+    paths: .archify/rfc-0003-flows/** .onedev-buildspec.yml
+    userMatch: anyone
+  retryCondition: never
+  maxAttempts: 3
+  retryDelay: 30
+  includeUpstreamWhenRebuild: false
+  includeDownstreamWhenRebuild: false
+  timeout: 600
