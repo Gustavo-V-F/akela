@@ -1,0 +1,192 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · Fluxo da folha no Simples",
+  "locale": "pt-BR",
+  "quality_profile": "showcase",
+  "output": ".archify/rfc-0003-flows/pt-br/folha-simples.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "fs",
+   "label": "Encargos da folha do Simples fora do DAS"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "ret",
+  "fgts",
+  "q_iv",
+  "q_mei",
+  "c0"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "fs",
+   "col": 0,
+   "type": "frontend",
+   "label": "Início",
+   "explanation": "[C-SIMPLES-OUTSIDE ¶1] A Simples Nacional company MUST pay, outside the single payment and under their own rules: IOF; import and export duty; ITR; income tax on financial investments and capital gains, and the income tax it must withhold; the contributions withheld from its employees and individual contributors and, for the activities the law taxes under Annex IV, such as construction, surveillance, cleaning and law services, the employer contribution and the occupational-risk contribution of [[RFC-0003:C-PAYROLL-CONTRIBUTIONS]]: in full on the remuneration of the employees, casual workers and individual contributors recorded as working only in those activities, and, on the remuneration of those recorded as working in those activities together with activities of the other annexes, multiplied by the share of its gross revenue from the Annex IV activities in its total gross revenue in the month or, for the thirteenth salary, in the twelve months before December; the FGTS deposits; IPI, CBS and IBS on imports; CBS and IBS on operations with goods without a fiscal document; the IBS of the Zona Franca de Manaus rule … (continua na RFC; cláusulas: C-SIMPLES-OUTSIDE ¶1)",
+   "sublabel": "sem contribuições a terceiros",
+   "drilldowns": [
+    {
+     "href": "fora-das.html",
+     "label": "Fluxo fora do DAS"
+    }
+   ]
+  },
+  {
+   "id": "ret",
+   "lane": "fs",
+   "col": 1,
+   "type": "backend",
+   "label": "Retém contribuições",
+   "explanation": "[C-SIMPLES-OUTSIDE ¶1] A Simples Nacional company MUST pay, outside the single payment and under their own rules: IOF; import and export duty; ITR; income tax on financial investments and capital gains, and the income tax it must withhold; the contributions withheld from its employees and individual contributors and, for the activities the law taxes under Annex IV, such as construction, surveillance, cleaning and law services, the employer contribution and the occupational-risk contribution of [[RFC-0003:C-PAYROLL-CONTRIBUTIONS]]: in full on the remuneration of the employees, casual workers and individual contributors recorded as working only in those activities, and, on the remuneration of those recorded as working in those activities together with activities of the other annexes, multiplied by the share of its gross revenue from the Annex IV activities in its total gross revenue in the month or, for the thirteenth salary, in the twelve months before December; the FGTS deposits; IPI, CBS and IBS on imports; CBS and IBS on operations with goods without a fiscal document; the IBS of the Zona … (continua na RFC; cláusulas: C-SIMPLES-OUTSIDE ¶1, C-SOCIAL-SECURITY-WITHHOLDING ¶1)",
+   "sublabel": "empregados e individuais"
+  },
+  {
+   "id": "fgts",
+   "lane": "fs",
+   "col": 2,
+   "type": "backend",
+   "label": "FGTS",
+   "explanation": "[C-SIMPLES-OUTSIDE ¶1] A Simples Nacional company MUST pay, outside the single payment and under their own rules: IOF; import and export duty; ITR; income tax on financial investments and capital gains, and the income tax it must withhold; the contributions withheld from its employees and individual contributors and, for the activities the law taxes under Annex IV, such as construction, surveillance, cleaning and law services, the employer contribution and the occupational-risk contribution of [[RFC-0003:C-PAYROLL-CONTRIBUTIONS]]: in full on the remuneration of the employees, casual workers and individual contributors recorded as working only in those activities, and, on the remuneration of those recorded as working in those activities together with activities of the other annexes, multiplied by the share of its gross revenue from the Annex IV activities in its total gross revenue in the month or, for the thirteenth salary, in the twelve months before December; the FGTS deposits; IPI, CBS and IBS on imports; CBS and IBS on operations with goods without a fiscal document; the IBS of the Zona Franca de … (continua na RFC; cláusulas: C-SIMPLES-OUTSIDE ¶1, C-PAYROLL-CONTRIBUTIONS ¶3)",
+   "sublabel": "depósito mensal dos empregados"
+  },
+  {
+   "id": "q_iv",
+   "lane": "fs",
+   "col": 3,
+   "type": "security",
+   "label": "Atividade do Anexo IV?",
+   "explanation": "[C-SIMPLES-OUTSIDE ¶1] A Simples Nacional company MUST pay, outside the single payment and under their own rules: IOF; import and export duty; ITR; income tax on financial investments and capital gains, and the income tax it must withhold; the contributions withheld from its employees and individual contributors and, for the activities the law taxes under Annex IV, such as construction, surveillance, cleaning and law services, the employer contribution and the occupational-risk contribution of [[RFC-0003:C-PAYROLL-CONTRIBUTIONS]]: in full on the remuneration of the employees, casual workers and individual contributors recorded as working only in those activities, and, on the remuneration of those recorded as working in those activities together with activities of the other annexes, multiplied by the share of its gross revenue from the Annex IV activities in its total gross revenue in the month or, for the thirteenth salary, in the twelve months before December; the FGTS deposits; IPI, CBS and IBS on imports; CBS and IBS on operations with goods without a fiscal document; the IBS of the Zona Franca de Manaus rule … (continua na RFC; cláusulas: C-SIMPLES-OUTSIDE ¶1)",
+   "sublabel": "obras, vigilância, limpeza…"
+  },
+  {
+   "id": "iv",
+   "lane": "fs",
+   "col": 3,
+   "type": "backend",
+   "label": "Patronal do Anexo IV",
+   "explanation": "[C-SIMPLES-OUTSIDE ¶1] A Simples Nacional company MUST pay, outside the single payment and under their own rules: IOF; import and export duty; ITR; income tax on financial investments and capital gains, and the income tax it must withhold; the contributions withheld from its employees and individual contributors and, for the activities the law taxes under Annex IV, such as construction, surveillance, cleaning and law services, the employer contribution and the occupational-risk contribution of [[RFC-0003:C-PAYROLL-CONTRIBUTIONS]]: in full on the remuneration of the employees, casual workers and individual contributors recorded as working only in those activities, and, on the remuneration of those recorded as working in those activities together with activities of the other annexes, multiplied by the share of its gross revenue from the Annex IV activities in its total gross revenue in the month or, for the thirteenth salary, in the twelve months before December; the FGTS deposits; IPI, CBS and IBS on imports; CBS and IBS on operations with goods without a fiscal document; the IBS of the Zona Franca de Manaus rule … (continua na RFC; cláusulas: C-SIMPLES-OUTSIDE ¶1)",
+   "sublabel": "integral ou proporcional",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "folha-anexo4.html",
+     "label": "Fluxo do Anexo IV na folha"
+    }
+   ]
+  },
+  {
+   "id": "q_mei",
+   "lane": "fs",
+   "col": 4,
+   "type": "security",
+   "label": "Contratou MEI listado?",
+   "explanation": "[C-PAYROLL-CONTRIBUTIONS ¶1] An employer MUST calculate, for each month and for the thirteenth salary separately: the employer contribution at the rate the law sets on the remuneration paid or due to employees and casual workers and on the remuneration paid to individual contributors, with the additional rate the law sets for financial institutions; the occupational-risk contribution at the rate the law sets for the risk of its main activity, multiplied by its accident prevention factor (FAP); the additional rates the law sets on the remuneration of employees exposed to agents that give right to special retirement; and the contributions to third parties the law sets for its activity code (FPAS), such as the education salary, INCRA and the social and learning services of its sector. It MUST withhold its employees' and casual workers' contribution at the progressive rates the law sets, up to the contribution ceiling. A company, or an entity the law treats as a company such as a building condominium or an association, that hires an MEI for plumbing, electrical, painting, masonry, carpentry or vehicle maintenance or repair … (continua na RFC; cláusulas: C-PAYROLL-CONTRIBUTIONS ¶1)",
+   "sublabel": "hidráulica, pintura, veículos…"
+  },
+  {
+   "id": "mei",
+   "lane": "fs",
+   "col": 4,
+   "type": "backend",
+   "label": "Contratação de MEI",
+   "explanation": "[C-PAYROLL-CONTRIBUTIONS ¶1] An employer MUST calculate, for each month and for the thirteenth salary separately: the employer contribution at the rate the law sets on the remuneration paid or due to employees and casual workers and on the remuneration paid to individual contributors, with the additional rate the law sets for financial institutions; the occupational-risk contribution at the rate the law sets for the risk of its main activity, multiplied by its accident prevention factor (FAP); the additional rates the law sets on the remuneration of employees exposed to agents that give right to special retirement; and the contributions to third parties the law sets for its activity code (FPAS), such as the education salary, INCRA and the social and learning services of its sector. It MUST withhold its employees' and casual workers' contribution at the progressive rates the law sets, up to the contribution ceiling. A company, or an entity the law treats as a company such as a building condominium or an association, that hires an MEI for plumbing, electrical, painting, masonry, carpentry or vehicle maintenance or repair … (continua na RFC; cláusulas: C-PAYROLL-CONTRIBUTIONS ¶1)",
+   "sublabel": "patronal fora ou no DAS",
+   "yOffset": -110,
+   "drilldowns": [
+    {
+     "href": "mei-contratado.html",
+     "label": "Fluxo da contratação de MEI"
+    }
+   ]
+  },
+  {
+   "id": "c0",
+   "lane": "fs",
+   "col": 5,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-SIMPLES-OUTSIDE ¶1] A Simples Nacional company MUST pay, outside the single payment and under their own rules: IOF; import and export duty; ITR; income tax on financial investments and capital gains, and the income tax it must withhold; the contributions withheld from its employees and individual contributors and, for the activities the law taxes under Annex IV, such as construction, surveillance, cleaning and law services, the employer contribution and the occupational-risk contribution of [[RFC-0003:C-PAYROLL-CONTRIBUTIONS]]: in full on the remuneration of the employees, casual workers and individual contributors recorded as working only in those activities, and, on the remuneration of those recorded as working in those activities together with activities of the other annexes, multiplied by the share of its gross revenue from the Annex IV activities in its total gross revenue in the month or, for the thirteenth salary, in the twelve months before December; the FGTS deposits; IPI, CBS and IBS on imports; CBS and IBS on operations with goods without a fiscal document; the IBS of the Zona Franca de Manaus rule … (continua na RFC; cláusulas: C-SIMPLES-OUTSIDE ¶1)",
+   "sublabel": "Fluxo fora do DAS",
+   "drilldowns": [
+    {
+     "href": "fora-das.html",
+     "label": "Fluxo fora do DAS"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "ret",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "ret",
+   "to": "fgts",
+   "role": "main"
+  },
+  {
+   "id": "e2",
+   "from": "fgts",
+   "to": "q_iv",
+   "role": "main"
+  },
+  {
+   "id": "e3",
+   "from": "q_iv",
+   "to": "q_mei",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "q_mei",
+   "to": "c0",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e5",
+   "from": "q_iv",
+   "to": "iv",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e6",
+   "from": "iv",
+   "to": "q_mei",
+   "role": "main",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e7",
+   "from": "q_mei",
+   "to": "mei",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e8",
+   "from": "mei",
+   "to": "c0",
+   "role": "main",
+   "toSide": "top"
+  }
+ ]
+}
