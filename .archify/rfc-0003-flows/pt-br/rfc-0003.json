@@ -79,20 +79,17 @@
    "id": "ax",
    "lane": "reg",
    "col": 1,
-   "type": "database",
-   "label": "Antes de 2027",
-   "explanation": "[C-EFFECTIVE-DATING ¶3] A calculation whose taxable event date falls before 2027-01-01 MUST be refused, with a message saying that the date is not supported, except the PIS/Pasep and Cofins of [[RFC-0003:C-PIS-COFINS-RECEIPTS]], whose fiscal data valid on that taxable event date MUST be available.",
-   "sublabel": "fora deste cálculo",
-   "yOffset": 160
-  },
-  {
-   "id": "fim",
-   "lane": "reg",
-   "col": 1,
-   "type": "frontend",
-   "label": "Fim",
-   "explanation": "[C-SCOPE ¶1] This RFC specifies how Akela's Brazil fiscal module calculates the taxes of a taxpayer from the facts its activity provides: which taxes and contributions apply, and the base, rate and amount of each, for every taxable event on or after 2027-01-01, and for the PIS/Pasep and Cofins due from that date on earlier taxable events ([[RFC-0003:C-PIS-COFINS-RECEIPTS]]).",
-   "yOffset": 270
+   "type": "external",
+   "label": "Fluxo das operações até 2026",
+   "explanation": "[C-PIS-COFINS-RECEIPTS ¶1] For an operation up to 2026-12-31, including one whose taxable event had begun but was not complete on 2025-01-16 (a pending taxable event under the Código Tributário Nacional, art. 105), on which PIS/Pasep and Cofins were due as the revenue was received (cash basis), each receipt from 2027-01-01 MUST be charged PIS/Pasep and Cofins and MUST NOT be charged CBS. Their base, rates and regime (cumulative, non-cumulative, single-phase or the unified payment of a real-estate development under the special tax regime) MUST be those in force on the date the revenue was earned on the accrual basis, which is the taxable event of those contributions. Under the non-cumulative regime, the credits of those contributions attributable to the operation MUST be deducted from the PIS/Pasep and Cofins due on each receipt only in proportion to the revenue received. The operation MUST be recorded with its accrual date, its regime, the revenue still to be received on 2026-12-31 and, when it has one, the access key of its fiscal document; a receipt without such a record MUST be refused, naming the missing data.",
+   "sublabel": "recebimentos a partir de 2027",
+   "yOffset": 160,
+   "drilldowns": [
+    {
+     "href": "anterior-2027.html",
+     "label": "Fluxo das operações até 2026"
+    }
+   ]
   },
   {
    "id": "m2",
@@ -163,12 +160,6 @@
   },
   {
    "id": "e5",
-   "from": "ax",
-   "to": "fim",
-   "role": "main"
-  },
-  {
-   "id": "e6",
    "from": "q1",
    "to": "m2",
    "label": "sim",
@@ -176,7 +167,7 @@
    "variant": "dashed"
   },
   {
-   "id": "e7",
+   "id": "e6",
    "from": "q2",
    "to": "n2",
    "label": "sim",
