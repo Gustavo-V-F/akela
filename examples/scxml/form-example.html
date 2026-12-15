@@ -63,8 +63,10 @@ const T = {
     date: 'Operation date', regime: 'Tax regime', excess: 'Revenue of the year against the MEI limit',
     choose: '— choose —', required: 'Missing answer on page', step: 'Next step', done: 'Final state reached.',
     event: 'step',
-    names: {date: 'Date', regime: 'Regime', excess: 'MEI excess', before: 'Until 2026', simples: 'Simples Nacional', regular: 'Regular regime', mei: 'MEI', meiSmall: 'DAS on the excess', meiLarge: 'Retroactive Simples'},
-    states: {date: 'Is the operation before 2027?', regime: 'Which regime does the issuer use?', excess: 'How does the revenue compare with the MEI limit?'},
+    names: {date: 'Date', regime: 'Regime', excess: 'MEI excess', before: 'Until 2026', simples: 'Simples Nacional', regular: 'Regular regime', meiFlow: 'MEI', mei: 'Fixed amount', meiSmall: 'DAS on the excess', meiLarge: 'Retroactive Simples', meiDone: 'MEI done'},
+    states: {date: 'Is the operation before 2027?', regime: 'Which regime does the issuer use?', excess: 'How does the revenue compare with the MEI limit?',
+      meiFlow: 'MEI subflow: compares the revenue with the MEI limit and ends in one of its three outcomes. When it ends, the chart receives done.state.MEI and goes to “MEI done”.',
+      meiDone: 'Reached after the MEI subflow ends.'},
     regimes: {mei: 'MEI', simples: 'Simples Nacional (ME or EPP)', regular: 'Lucro Real, Presumido or Arbitrado'},
     excesses: {within: 'Within the limit', small: 'Above it by up to 20%', large: 'Above it by more than 20%'},
     results: {
@@ -82,8 +84,10 @@ const T = {
     date: 'Data da operação', regime: 'Regime tributário', excess: 'Receita do ano em relação ao limite do MEI',
     choose: '— escolha —', required: 'Falta resposta na página', step: 'Próximo passo', done: 'Estado final alcançado.',
     event: 'avançar',
-    names: {date: 'Data', regime: 'Regime', excess: 'Excesso do MEI', before: 'Até 2026', simples: 'Simples Nacional', regular: 'Regime regular', mei: 'MEI', meiSmall: 'DAS no excesso', meiLarge: 'Simples retroativo'},
-    states: {date: 'A operação é anterior a 2027?', regime: 'Qual o regime do emitente?', excess: 'Como a receita se compara ao limite do MEI?'},
+    names: {date: 'Data', regime: 'Regime', excess: 'Excesso do MEI', before: 'Até 2026', simples: 'Simples Nacional', regular: 'Regime regular', meiFlow: 'MEI', mei: 'Valor fixo', meiSmall: 'DAS no excesso', meiLarge: 'Simples retroativo', meiDone: 'Fim do MEI'},
+    states: {date: 'A operação é anterior a 2027?', regime: 'Qual o regime do emitente?', excess: 'Como a receita se compara ao limite do MEI?',
+      meiFlow: 'Subfluxo do MEI: compara a receita com o limite do MEI e termina num dos seus três resultados. Ao terminar, o diagrama recebe done.state.MEI e segue para “Fim do MEI”.',
+      meiDone: 'Alcançado quando o subfluxo do MEI termina.'},
     regimes: {mei: 'MEI', simples: 'Simples Nacional (ME ou EPP)', regular: 'Lucro Real, Presumido ou Arbitrado'},
     excesses: {within: 'Dentro do limite', small: 'Acima em até 20%', large: 'Acima em mais de 20%'},
     results: {
@@ -101,13 +105,15 @@ const T = {
 // U+2800 (blank Braille cell) in place of spaces: an id can't hold a space, and scxmljs splits id
 // lists only on real white space. The form's answers replace the <data> values. Each question
 // state sends the step event to itself after 2 seconds; a manual step cancels that timer on exit.
+// The MEI part is a compound state: a subflow with its own initial state and final states. When one
+// of them is entered, the subflow raises done.state.<its id> and the chart leaves it.
 const ID = Object.fromEntries(Object.entries(T.names).map(([key, name]) => [key, name.replaceAll(' ', '⠀')]));
 const KEY = Object.fromEntries(Object.entries(ID).map(([key, id]) => [id, key]));
-const ask = (key, branches) => `  <state id="${ID[key]}">
-    <onentry><send id="next" event="${T.event}" delay="2s"/></onentry>
-    <onexit><cancel sendid="next"/></onexit>
-${branches.map(([cond, to]) => `    <transition event="${T.event}"${cond ? ` cond="${cond}"` : ''} target="${ID[to]}"/>`).join('\n')}
-  </state>`;
+const ask = (key, branches, pad = '  ') => `${pad}<state id="${ID[key]}">
+${pad}  <onentry><send id="next" event="${T.event}" delay="2s"/></onentry>
+${pad}  <onexit><cancel sendid="next"/></onexit>
+${branches.map(([cond, to]) => `${pad}  <transition event="${T.event}"${cond ? ` cond="${cond}"` : ''} target="${ID[to]}"/>`).join('\n')}
+${pad}</state>`;
 const CHART = `<scxml xmlns="http://www.w3.org/2005/07/scxml" version="1.0" datamodel="ecmascript" initial="${ID.date}">
   <datamodel>
     <data id="date" expr="''"/>
@@ -115,9 +121,13 @@ const CHART = `<scxml xmlns="http://www.w3.org/2005/07/scxml" version="1.0" data
     <data id="excess" expr="''"/>
   </datamodel>
 ${ask('date', [["date &lt; '2027-01-01'", 'before'], [null, 'regime']])}
-${ask('regime', [["regime === 'mei'", 'excess'], ["regime === 'simples'", 'simples'], [null, 'regular']])}
-${ask('excess', [["excess === 'small'", 'meiSmall'], ["excess === 'large'", 'meiLarge'], [null, 'mei']])}
-${['before', 'simples', 'regular', 'mei', 'meiSmall', 'meiLarge'].map(key => `  <final id="${ID[key]}"/>`).join('\n')}
+${ask('regime', [["regime === 'mei'", 'meiFlow'], ["regime === 'simples'", 'simples'], [null, 'regular']])}
+  <state id="${ID.meiFlow}" initial="${ID.excess}">
+${ask('excess', [["excess === 'small'", 'meiSmall'], ["excess === 'large'", 'meiLarge'], [null, 'mei']], '    ')}
+${['mei', 'meiSmall', 'meiLarge'].map(key => `    <final id="${ID[key]}"/>`).join('\n')}
+    <transition event="done.state.${ID.meiFlow}" target="${ID.meiDone}"/>
+  </state>
+${['before', 'simples', 'regular', 'meiDone'].map(key => `  <final id="${ID[key]}"/>`).join('\n')}
 </scxml>`;
 
 const $ = s => document.querySelector(s);
@@ -159,11 +169,12 @@ form.onsubmit = e => {
   chart.setAttribute('autostart', 'true');
 };
 
-// Show the outcome when the session reaches a final state.
+// Show the outcome when the session enters a result state. The MEI results are left in the same
+// step that enters them (done.state.MEI), so watch the states entered, not the stable configuration.
 chart.addEventListener('scxml-load', e => {
   const {session} = e.detail;
-  session.addEventListener('macrostep', () => {
-    const key = session.activeStateIds().map(id => KEY[id]).find(k => T.results[k]);
+  session.addEventListener('microstep', ({entered}) => {
+    const key = entered.map(state => KEY[state.id]).find(k => T.results[k]);
     if (!key) return;
     const [title, text] = T.results[key];
     const el = (tag, t) => Object.assign(document.createElement(tag), {textContent: t});
