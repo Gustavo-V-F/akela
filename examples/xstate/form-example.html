@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Akela · initial conditions form (example)</title>
 <style>
-body{font-family:system-ui,sans-serif;max-width:36rem;margin:2rem auto;padding:0 1rem;line-height:1.5}
+body{font-family:system-ui,sans-serif;max-width:52rem;margin:2rem auto;padding:0 1rem;line-height:1.5}
 form{border:1px solid #ccc;border-radius:.5rem;padding:1rem 1.25rem}
 section[hidden]{display:none}
 label{display:block;margin:.4rem 0}
@@ -16,6 +16,16 @@ nav button[aria-current=page]{font-weight:bold;border-width:2px}
 .run{margin-top:1rem;font-size:1rem;padding:.4rem .9rem}
 .error{color:#b00020}
 #result{border:1px solid #ccc;border-radius:.5rem;padding:1rem 1.25rem;margin-top:1rem}
+#map{width:100%;height:auto;margin-top:1rem;border:1px solid #ccc;border-radius:.5rem}
+#map rect{fill:#fff;stroke:#888;stroke-width:1.5}
+#map .visited rect{fill:#e8f0fe;stroke:#1a56db}
+#map .current rect{fill:#1a56db;stroke:#1a56db}
+#map .current text{fill:#fff;font-weight:bold}
+#map text{font-size:13px;text-anchor:middle;dominant-baseline:middle}
+#map line{stroke:#aaa;stroke-width:1.5}
+#map .taken line{stroke:#1a56db;stroke-width:3}
+#map .edge text{font-size:11px;fill:#555}
+#map .taken text{fill:#1a56db;font-weight:bold}
 </style>
 </head>
 <body>
@@ -39,6 +49,7 @@ nav button[aria-current=page]{font-weight:bold;border-width:2px}
   <p class="error" id="error"></p>
   <button class="run" type="submit" data-t="run"></button>
 </form>
+<svg id="map" viewBox="0 0 970 250" role="img"></svg>
 <div id="result" hidden></div>
 <script type="module">
 // Example only: a paginated form collects the initial conditions; a small XState machine
@@ -53,7 +64,9 @@ const T = {
     date: 'Operation date', regime: 'Tax regime', excess: 'Revenue of the year against the MEI limit',
     choose: '— choose —', required: 'Missing answer on page', step: 'Next step', restart: 'Start again', done: 'Final state reached.',
     checks: {date: 'Is the operation before 2027?', regime: 'Which regime does the issuer use?', excess: 'How does the revenue compare with the MEI limit?'},
-    yes: 'yes', no: 'no',
+    yes: 'yes', no: 'no', map: 'State map',
+    names: {date: 'Date', regime: 'Regime', excess: 'MEI excess', before: 'Until 2026', simples: 'Simples Nacional', regular: 'Regular regime', mei: 'MEI', meiSmall: 'DAS on the excess', meiLarge: 'Retroactive Simples'},
+    edges: {before: 'before 2027', regime: 'from 2027', excess: 'MEI', simples: 'Simples', regular: 'other', mei: 'within', meiSmall: 'up to 20%', meiLarge: 'over 20%'},
     regimes: {mei: 'MEI', simples: 'Simples Nacional (ME or EPP)', regular: 'Lucro Real, Presumido or Arbitrado'},
     excesses: {within: 'Within the limit', small: 'Above it by up to 20%', large: 'Above it by more than 20%'},
     results: {
@@ -71,7 +84,9 @@ const T = {
     date: 'Data da operação', regime: 'Regime tributário', excess: 'Receita do ano em relação ao limite do MEI',
     choose: '— escolha —', required: 'Falta resposta na página', step: 'Próximo passo', restart: 'Recomeçar', done: 'Estado final alcançado.',
     checks: {date: 'A operação é anterior a 2027?', regime: 'Qual o regime do emitente?', excess: 'Como a receita se compara ao limite do MEI?'},
-    yes: 'sim', no: 'não',
+    yes: 'sim', no: 'não', map: 'Mapa de estados',
+    names: {date: 'Data', regime: 'Regime', excess: 'Excesso do MEI', before: 'Até 2026', simples: 'Simples Nacional', regular: 'Regime regular', mei: 'MEI', meiSmall: 'DAS no excesso', meiLarge: 'Simples retroativo'},
+    edges: {before: 'antes de 2027', regime: 'a partir de 2027', excess: 'MEI', simples: 'Simples', regular: 'outros', mei: 'dentro', meiSmall: 'até 20%', meiLarge: 'acima de 20%'},
     regimes: {mei: 'MEI', simples: 'Simples Nacional (ME ou EPP)', regular: 'Lucro Real, Presumido ou Arbitrado'},
     excesses: {within: 'Dentro do limite', small: 'Acima em até 20%', large: 'Acima em mais de 20%'},
     results: {
@@ -150,7 +165,45 @@ function answer(state, ctx) {
   return T.excesses[ctx.excess];
 }
 
+// The map is drawn from the machine definition itself; only the positions are fixed here.
+const POS = {date: [85, 50], regime: [325, 50], excess: [725, 50], before: [85, 200], simples: [245, 200],
+  regular: [405, 200], mei: [565, 200], meiSmall: [725, 200], meiLarge: [885, 200]};
+const NS = 'http://www.w3.org/2000/svg';
+function svg(tag, attrs, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (text) e.textContent = text;
+  return e;
+}
+function drawMap(trail) {
+  const map = $('#map'), defs = svg('defs', {});
+  map.replaceChildren(svg('title', {}, T.map), defs);
+  const marker = svg('marker', {id: 'arrow', viewBox: '0 0 10 10', refX: 10, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse'});
+  marker.append(svg('path', {d: 'M0,0 L10,5 L0,10 z', fill: '#888'})); defs.append(marker);
+  const taken = new Set(trail.slice(1).map((s, i) => trail[i] + '>' + s));
+  for (const [from, def] of Object.entries(machine.config.states))
+    for (const t of def.on?.STEP || []) {
+      const [x1, y1] = POS[from], [x2, y2] = POS[t.target];
+      const dx = x2 - x1, dy = y2 - y1;
+      // start and end on the box borders (box 150×44)
+      const k = Math.min(75 / Math.abs(dx || 1e-9), 22 / Math.abs(dy || 1e-9));
+      const g = svg('g', {class: 'edge' + (taken.has(from + '>' + t.target) ? ' taken' : '')});
+      g.append(svg('line', {x1: x1 + dx * k, y1: y1 + dy * k, x2: x2 - dx * k, y2: y2 - dy * k, 'marker-end': 'url(#arrow)'}));
+      g.append(svg('text', {x: (x1 + x2) / 2 + (dy ? 8 : 0), y: (y1 + y2) / 2 - (dy ? 0 : 10), style: dy ? 'text-anchor:start' : ''}, T.edges[t.target]));
+      map.append(g);
+    }
+  const current = trail[trail.length - 1];
+  for (const [name, def] of Object.entries(machine.config.states)) {
+    const [x, y] = POS[name];
+    const cls = [def.type === 'final' ? 'final' : '', trail.includes(name) ? 'visited' : '', name === current ? 'current' : ''].join(' ');
+    const g = svg('g', {class: cls});
+    g.append(svg('rect', {x: x - 75, y: y - 22, width: 150, height: 44, rx: def.type === 'final' ? 22 : 6}), svg('text', {x, y}, T.names[name]));
+    map.append(g);
+  }
+}
+
 function render(snap, trail) {
+  drawMap(trail);
   const el = (tag, text) => Object.assign(document.createElement(tag), {textContent: text});
   const result = $('#result'); result.hidden = false; result.replaceChildren();
   const list = document.createElement('ol');
@@ -169,6 +222,7 @@ function render(snap, trail) {
   result.append(Object.assign(el('button', T.restart), {type: 'button', className: 'run', onclick: () => run(snap.context)}));
 }
 show(1);
+drawMap([]);
 </script>
 </body>
 </html>
