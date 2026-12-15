@@ -1,0 +1,328 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · Fluxo do ICMS monofásico de combustíveis",
+  "locale": "pt-BR",
+  "quality_profile": "showcase",
+  "output": ".archify/rfc-0003-flows/pt-br/icms-monofasico.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "im",
+   "label": "ICMS cobrado uma só vez: gasolina, diesel, GLP e correntes"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "q1",
+  "fg",
+  "al",
+  "q3",
+  "u1"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "im",
+   "col": 0,
+   "type": "frontend",
+   "label": "Início",
+   "explanation": "[C-ICMS-FUELS ¶1] ICMS MUST be levied only once, whatever their purpose, on gasoline and its streams and anhydrous fuel ethanol, on diesel and its streams and biodiesel, and on liquefied petroleum gas, including that derived from natural gas, the streams being the liquid hydrocarbons derived from petroleum or natural gas mechanically blended to produce gasoline or diesel under the ANP's rules. Its rates MUST be specific per unit of measure, uniform nationwide and possibly differentiated per product, as the UFs' agreement sets; its taxpayers MUST be the producer and those treated as producers, including residual producers, mechanical blenders, petrochemical plants and refinery bases, and the importer; and its taxable event MUST be the exit from the taxpayer's establishment or the customs clearance. The UFs' agreement MAY make another taxpayer or a depositary liable for retaining and paying it, including on the biofuel blended later, and later operations MUST NOT be charged again, their documents carrying the ICMS charged earlier where the agreement requires. The non-incidence of interstate operations with fuels for trading or … (continua na RFC; cláusulas: C-ICMS-FUELS ¶1)",
+   "sublabel": "combustível monofásico",
+   "drilldowns": [
+    {
+     "href": "icms.html",
+     "label": "Fluxo do ICMS"
+    }
+   ]
+  },
+  {
+   "id": "q1",
+   "lane": "im",
+   "col": 1,
+   "type": "security",
+   "label": "Produtor ou importador?",
+   "explanation": "[C-ICMS-FUELS ¶1] ICMS MUST be levied only once, whatever their purpose, on gasoline and its streams and anhydrous fuel ethanol, on diesel and its streams and biodiesel, and on liquefied petroleum gas, including that derived from natural gas, the streams being the liquid hydrocarbons derived from petroleum or natural gas mechanically blended to produce gasoline or diesel under the ANP's rules. Its rates MUST be specific per unit of measure, uniform nationwide and possibly differentiated per product, as the UFs' agreement sets; its taxpayers MUST be the producer and those treated as producers, including residual producers, mechanical blenders, petrochemical plants and refinery bases, and the importer; and its taxable event MUST be the exit from the taxpayer's establishment or the customs clearance. The UFs' agreement MAY make another taxpayer or a depositary liable for retaining and paying it, including on the biofuel blended later, and later operations MUST NOT be charged again, their documents carrying the ICMS charged earlier where the agreement requires. The non-incidence of interstate operations with fuels for trading or … (continua na RFC; cláusulas: C-ICMS-FUELS ¶1)",
+   "sublabel": "ou equiparado"
+  },
+  {
+   "id": "fg",
+   "lane": "im",
+   "col": 2,
+   "type": "backend",
+   "label": "Fato gerador",
+   "explanation": "[C-ICMS-FUELS ¶1] ICMS MUST be levied only once, whatever their purpose, on gasoline and its streams and anhydrous fuel ethanol, on diesel and its streams and biodiesel, and on liquefied petroleum gas, including that derived from natural gas, the streams being the liquid hydrocarbons derived from petroleum or natural gas mechanically blended to produce gasoline or diesel under the ANP's rules. Its rates MUST be specific per unit of measure, uniform nationwide and possibly differentiated per product, as the UFs' agreement sets; its taxpayers MUST be the producer and those treated as producers, including residual producers, mechanical blenders, petrochemical plants and refinery bases, and the importer; and its taxable event MUST be the exit from the taxpayer's establishment or the customs clearance. The UFs' agreement MAY make another taxpayer or a depositary liable for retaining and paying it, including on the biofuel blended later, and later operations MUST NOT be charged again, their documents carrying the ICMS charged earlier where the agreement requires. The non-incidence of interstate operations with fuels for trading or … (continua na RFC; cláusulas: C-ICMS-FUELS ¶1)",
+   "sublabel": "saída ou desembaraço"
+  },
+  {
+   "id": "al",
+   "lane": "im",
+   "col": 3,
+   "type": "backend",
+   "label": "Alíquota por unidade",
+   "explanation": "[C-ICMS-FUELS ¶1] ICMS MUST be levied only once, whatever their purpose, on gasoline and its streams and anhydrous fuel ethanol, on diesel and its streams and biodiesel, and on liquefied petroleum gas, including that derived from natural gas, the streams being the liquid hydrocarbons derived from petroleum or natural gas mechanically blended to produce gasoline or diesel under the ANP's rules. Its rates MUST be specific per unit of measure, uniform nationwide and possibly differentiated per product, as the UFs' agreement sets; its taxpayers MUST be the producer and those treated as producers, including residual producers, mechanical blenders, petrochemical plants and refinery bases, and the importer; and its taxable event MUST be the exit from the taxpayer's establishment or the customs clearance. The UFs' agreement MAY make another taxpayer or a depositary liable for retaining and paying it, including on the biofuel blended later, and later operations MUST NOT be charged again, their documents carrying the ICMS charged earlier where the agreement requires. The non-incidence of interstate operations with fuels for trading or … (continua na RFC; cláusulas: C-ICMS-FUELS ¶1)",
+   "sublabel": "uniforme no país"
+  },
+  {
+   "id": "q3",
+   "lane": "im",
+   "col": 4,
+   "type": "security",
+   "label": "Derivado de petróleo?",
+   "explanation": "[C-ICMS-FUELS ¶1] ICMS MUST be levied only once, whatever their purpose, on gasoline and its streams and anhydrous fuel ethanol, on diesel and its streams and biodiesel, and on liquefied petroleum gas, including that derived from natural gas, the streams being the liquid hydrocarbons derived from petroleum or natural gas mechanically blended to produce gasoline or diesel under the ANP's rules. Its rates MUST be specific per unit of measure, uniform nationwide and possibly differentiated per product, as the UFs' agreement sets; its taxpayers MUST be the producer and those treated as producers, including residual producers, mechanical blenders, petrochemical plants and refinery bases, and the importer; and its taxable event MUST be the exit from the taxpayer's establishment or the customs clearance. The UFs' agreement MAY make another taxpayer or a depositary liable for retaining and paying it, including on the biofuel blended later, and later operations MUST NOT be charged again, their documents carrying the ICMS charged earlier where the agreement requires. The non-incidence of interstate operations with fuels for trading or … (continua na RFC; cláusulas: C-ICMS-FUELS ¶1)",
+   "sublabel": "gasolina, diesel, GLP"
+  },
+  {
+   "id": "u1",
+   "lane": "im",
+   "col": 5,
+   "type": "database",
+   "label": "ICMS da UF de consumo",
+   "explanation": "[C-ICMS-FUELS ¶1] ICMS MUST be levied only once, whatever their purpose, on gasoline and its streams and anhydrous fuel ethanol, on diesel and its streams and biodiesel, and on liquefied petroleum gas, including that derived from natural gas, the streams being the liquid hydrocarbons derived from petroleum or natural gas mechanically blended to produce gasoline or diesel under the ANP's rules. Its rates MUST be specific per unit of measure, uniform nationwide and possibly differentiated per product, as the UFs' agreement sets; its taxpayers MUST be the producer and those treated as producers, including residual producers, mechanical blenders, petrochemical plants and refinery bases, and the importer; and its taxable event MUST be the exit from the taxpayer's establishment or the customs clearance. The UFs' agreement MAY make another taxpayer or a depositary liable for retaining and paying it, including on the biofuel blended later, and later operations MUST NOT be charged again, their documents carrying the ICMS charged earlier where the agreement requires. The non-incidence of interstate operations with fuels for trading or … (continua na RFC; cláusulas: C-ICMS-FUELS ¶1)",
+   "sublabel": "sem a imunidade interestadual"
+  },
+  {
+   "id": "c1",
+   "lane": "im",
+   "col": 5,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-ICMS-FUELS ¶1] ICMS MUST be levied only once, whatever their purpose, on gasoline and its streams and anhydrous fuel ethanol, on diesel and its streams and biodiesel, and on liquefied petroleum gas, including that derived from natural gas, the streams being the liquid hydrocarbons derived from petroleum or natural gas mechanically blended to produce gasoline or diesel under the ANP's rules. Its rates MUST be specific per unit of measure, uniform nationwide and possibly differentiated per product, as the UFs' agreement sets; its taxpayers MUST be the producer and those treated as producers, including residual producers, mechanical blenders, petrochemical plants and refinery bases, and the importer; and its taxable event MUST be the exit from the taxpayer's establishment or the customs clearance. The UFs' agreement MAY make another taxpayer or a depositary liable for retaining and paying it, including on the biofuel blended later, and later operations MUST NOT be charged again, their documents carrying the ICMS charged earlier where the agreement requires. The non-incidence of interstate operations with fuels for trading or … (continua na RFC; cláusulas: C-ICMS-FUELS ¶1)",
+   "sublabel": "Fluxo da apuração do ICMS",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "icms-apuracao.html",
+     "label": "Fluxo da apuração do ICMS"
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "lane": "im",
+   "col": 4,
+   "type": "security",
+   "label": "Entre contribuintes?",
+   "explanation": "[C-ICMS-FUELS ¶1] ICMS MUST be levied only once, whatever their purpose, on gasoline and its streams and anhydrous fuel ethanol, on diesel and its streams and biodiesel, and on liquefied petroleum gas, including that derived from natural gas, the streams being the liquid hydrocarbons derived from petroleum or natural gas mechanically blended to produce gasoline or diesel under the ANP's rules. Its rates MUST be specific per unit of measure, uniform nationwide and possibly differentiated per product, as the UFs' agreement sets; its taxpayers MUST be the producer and those treated as producers, including residual producers, mechanical blenders, petrochemical plants and refinery bases, and the importer; and its taxable event MUST be the exit from the taxpayer's establishment or the customs clearance. The UFs' agreement MAY make another taxpayer or a depositary liable for retaining and paying it, including on the biofuel blended later, and later operations MUST NOT be charged again, their documents carrying the ICMS charged earlier where the agreement requires. The non-incidence of interstate operations with fuels for trading or … (continua na RFC; cláusulas: C-ICMS-FUELS ¶1)",
+   "sublabel": "de UFs diferentes",
+   "yOffset": 110
+  },
+  {
+   "id": "rp",
+   "lane": "im",
+   "col": 4,
+   "type": "database",
+   "label": "Repartido",
+   "explanation": "[C-ICMS-FUELS ¶1] ICMS MUST be levied only once, whatever their purpose, on gasoline and its streams and anhydrous fuel ethanol, on diesel and its streams and biodiesel, and on liquefied petroleum gas, including that derived from natural gas, the streams being the liquid hydrocarbons derived from petroleum or natural gas mechanically blended to produce gasoline or diesel under the ANP's rules. Its rates MUST be specific per unit of measure, uniform nationwide and possibly differentiated per product, as the UFs' agreement sets; its taxpayers MUST be the producer and those treated as producers, including residual producers, mechanical blenders, petrochemical plants and refinery bases, and the importer; and its taxable event MUST be the exit from the taxpayer's establishment or the customs clearance. The UFs' agreement MAY make another taxpayer or a depositary liable for retaining and paying it, including on the biofuel blended later, and later operations MUST NOT be charged again, their documents carrying the ICMS charged earlier where the agreement requires. The non-incidence of interstate operations with fuels for trading or … (continua na RFC; cláusulas: C-ICMS-FUELS ¶1)",
+   "sublabel": "entre origem e destino",
+   "yOffset": 220
+  },
+  {
+   "id": "uo",
+   "lane": "im",
+   "col": 3,
+   "type": "database",
+   "label": "ICMS da UF de origem",
+   "explanation": "[C-ICMS-FUELS ¶1] ICMS MUST be levied only once, whatever their purpose, on gasoline and its streams and anhydrous fuel ethanol, on diesel and its streams and biodiesel, and on liquefied petroleum gas, including that derived from natural gas, the streams being the liquid hydrocarbons derived from petroleum or natural gas mechanically blended to produce gasoline or diesel under the ANP's rules. Its rates MUST be specific per unit of measure, uniform nationwide and possibly differentiated per product, as the UFs' agreement sets; its taxpayers MUST be the producer and those treated as producers, including residual producers, mechanical blenders, petrochemical plants and refinery bases, and the importer; and its taxable event MUST be the exit from the taxpayer's establishment or the customs clearance. The UFs' agreement MAY make another taxpayer or a depositary liable for retaining and paying it, including on the biofuel blended later, and later operations MUST NOT be charged again, their documents carrying the ICMS charged earlier where the agreement requires. The non-incidence of interstate operations with fuels for trading or … (continua na RFC; cláusulas: C-ICMS-FUELS ¶1)",
+   "sublabel": "inclui venda a não contribuinte",
+   "yOffset": 110
+  },
+  {
+   "id": "c3",
+   "lane": "im",
+   "col": 3,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-ICMS-FUELS ¶1] ICMS MUST be levied only once, whatever their purpose, on gasoline and its streams and anhydrous fuel ethanol, on diesel and its streams and biodiesel, and on liquefied petroleum gas, including that derived from natural gas, the streams being the liquid hydrocarbons derived from petroleum or natural gas mechanically blended to produce gasoline or diesel under the ANP's rules. Its rates MUST be specific per unit of measure, uniform nationwide and possibly differentiated per product, as the UFs' agreement sets; its taxpayers MUST be the producer and those treated as producers, including residual producers, mechanical blenders, petrochemical plants and refinery bases, and the importer; and its taxable event MUST be the exit from the taxpayer's establishment or the customs clearance. The UFs' agreement MAY make another taxpayer or a depositary liable for retaining and paying it, including on the biofuel blended later, and later operations MUST NOT be charged again, their documents carrying the ICMS charged earlier where the agreement requires. The non-incidence of interstate operations with fuels for trading or … (continua na RFC; cláusulas: C-ICMS-FUELS ¶1)",
+   "sublabel": "Fluxo da apuração do ICMS",
+   "yOffset": 220,
+   "drilldowns": [
+    {
+     "href": "icms-apuracao.html",
+     "label": "Fluxo da apuração do ICMS"
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "lane": "im",
+   "col": 1,
+   "type": "security",
+   "label": "Responsável por convênio?",
+   "explanation": "[C-ICMS-FUELS ¶1] ICMS MUST be levied only once, whatever their purpose, on gasoline and its streams and anhydrous fuel ethanol, on diesel and its streams and biodiesel, and on liquefied petroleum gas, including that derived from natural gas, the streams being the liquid hydrocarbons derived from petroleum or natural gas mechanically blended to produce gasoline or diesel under the ANP's rules. Its rates MUST be specific per unit of measure, uniform nationwide and possibly differentiated per product, as the UFs' agreement sets; its taxpayers MUST be the producer and those treated as producers, including residual producers, mechanical blenders, petrochemical plants and refinery bases, and the importer; and its taxable event MUST be the exit from the taxpayer's establishment or the customs clearance. The UFs' agreement MAY make another taxpayer or a depositary liable for retaining and paying it, including on the biofuel blended later, and later operations MUST NOT be charged again, their documents carrying the ICMS charged earlier where the agreement requires. The non-incidence of interstate operations with fuels for trading or … (continua na RFC; cláusulas: C-ICMS-FUELS ¶1)",
+   "sublabel": "retém o ICMS",
+   "yOffset": 110
+  },
+  {
+   "id": "rt",
+   "lane": "im",
+   "col": 1,
+   "type": "backend",
+   "label": "Reter e pagar",
+   "explanation": "[C-ICMS-FUELS ¶1] ICMS MUST be levied only once, whatever their purpose, on gasoline and its streams and anhydrous fuel ethanol, on diesel and its streams and biodiesel, and on liquefied petroleum gas, including that derived from natural gas, the streams being the liquid hydrocarbons derived from petroleum or natural gas mechanically blended to produce gasoline or diesel under the ANP's rules. Its rates MUST be specific per unit of measure, uniform nationwide and possibly differentiated per product, as the UFs' agreement sets; its taxpayers MUST be the producer and those treated as producers, including residual producers, mechanical blenders, petrochemical plants and refinery bases, and the importer; and its taxable event MUST be the exit from the taxpayer's establishment or the customs clearance. The UFs' agreement MAY make another taxpayer or a depositary liable for retaining and paying it, including on the biofuel blended later, and later operations MUST NOT be charged again, their documents carrying the ICMS charged earlier where the agreement requires. The non-incidence of interstate operations with fuels for trading or … (continua na RFC; cláusulas: C-ICMS-FUELS ¶1)",
+   "sublabel": "inclui biocombustível misturado",
+   "yOffset": 220
+  },
+  {
+   "id": "c5",
+   "lane": "im",
+   "col": 1,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-ICMS-FUELS ¶1] ICMS MUST be levied only once, whatever their purpose, on gasoline and its streams and anhydrous fuel ethanol, on diesel and its streams and biodiesel, and on liquefied petroleum gas, including that derived from natural gas, the streams being the liquid hydrocarbons derived from petroleum or natural gas mechanically blended to produce gasoline or diesel under the ANP's rules. Its rates MUST be specific per unit of measure, uniform nationwide and possibly differentiated per product, as the UFs' agreement sets; its taxpayers MUST be the producer and those treated as producers, including residual producers, mechanical blenders, petrochemical plants and refinery bases, and the importer; and its taxable event MUST be the exit from the taxpayer's establishment or the customs clearance. The UFs' agreement MAY make another taxpayer or a depositary liable for retaining and paying it, including on the biofuel blended later, and later operations MUST NOT be charged again, their documents carrying the ICMS charged earlier where the agreement requires. The non-incidence of interstate operations with fuels for trading or … (continua na RFC; cláusulas: C-ICMS-FUELS ¶1)",
+   "sublabel": "Fluxo da apuração do ICMS",
+   "yOffset": 330,
+   "drilldowns": [
+    {
+     "href": "icms-apuracao.html",
+     "label": "Fluxo da apuração do ICMS"
+    }
+   ]
+  },
+  {
+   "id": "rs",
+   "lane": "im",
+   "col": 2,
+   "type": "database",
+   "label": "Sem ICMS de novo",
+   "explanation": "[C-ICMS-FUELS ¶1] ICMS MUST be levied only once, whatever their purpose, on gasoline and its streams and anhydrous fuel ethanol, on diesel and its streams and biodiesel, and on liquefied petroleum gas, including that derived from natural gas, the streams being the liquid hydrocarbons derived from petroleum or natural gas mechanically blended to produce gasoline or diesel under the ANP's rules. Its rates MUST be specific per unit of measure, uniform nationwide and possibly differentiated per product, as the UFs' agreement sets; its taxpayers MUST be the producer and those treated as producers, including residual producers, mechanical blenders, petrochemical plants and refinery bases, and the importer; and its taxable event MUST be the exit from the taxpayer's establishment or the customs clearance. The UFs' agreement MAY make another taxpayer or a depositary liable for retaining and paying it, including on the biofuel blended later, and later operations MUST NOT be charged again, their documents carrying the ICMS charged earlier where the agreement requires. The non-incidence of interstate operations with fuels for trading or … (continua na RFC; cláusulas: C-ICMS-FUELS ¶1)",
+   "sublabel": "documento cita o ICMS anterior",
+   "yOffset": 110
+  },
+  {
+   "id": "c6",
+   "lane": "im",
+   "col": 2,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-ICMS-FUELS ¶1] ICMS MUST be levied only once, whatever their purpose, on gasoline and its streams and anhydrous fuel ethanol, on diesel and its streams and biodiesel, and on liquefied petroleum gas, including that derived from natural gas, the streams being the liquid hydrocarbons derived from petroleum or natural gas mechanically blended to produce gasoline or diesel under the ANP's rules. Its rates MUST be specific per unit of measure, uniform nationwide and possibly differentiated per product, as the UFs' agreement sets; its taxpayers MUST be the producer and those treated as producers, including residual producers, mechanical blenders, petrochemical plants and refinery bases, and the importer; and its taxable event MUST be the exit from the taxpayer's establishment or the customs clearance. The UFs' agreement MAY make another taxpayer or a depositary liable for retaining and paying it, including on the biofuel blended later, and later operations MUST NOT be charged again, their documents carrying the ICMS charged earlier where the agreement requires. The non-incidence of interstate operations with fuels for trading or … (continua na RFC; cláusulas: C-ICMS-FUELS ¶1)",
+   "sublabel": "Fluxo da apuração do ICMS",
+   "yOffset": 220,
+   "drilldowns": [
+    {
+     "href": "icms-apuracao.html",
+     "label": "Fluxo da apuração do ICMS"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "q1",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "q1",
+   "to": "fg",
+   "label": "sim",
+   "role": "main"
+  },
+  {
+   "id": "e2",
+   "from": "fg",
+   "to": "al",
+   "role": "main"
+  },
+  {
+   "id": "e3",
+   "from": "al",
+   "to": "q3",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "q3",
+   "to": "u1",
+   "label": "sim",
+   "role": "main"
+  },
+  {
+   "id": "e5",
+   "from": "u1",
+   "to": "c1",
+   "role": "main"
+  },
+  {
+   "id": "e6",
+   "from": "q3",
+   "to": "q4",
+   "label": "não",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e7",
+   "from": "q4",
+   "to": "rp",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e8",
+   "from": "rp",
+   "to": "c1",
+   "role": "main",
+   "fromSide": "right",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e9",
+   "from": "q4",
+   "to": "uo",
+   "label": "não",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e10",
+   "from": "uo",
+   "to": "c3",
+   "role": "main"
+  },
+  {
+   "id": "e11",
+   "from": "q1",
+   "to": "q5",
+   "label": "não",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e12",
+   "from": "q5",
+   "to": "rt",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e13",
+   "from": "rt",
+   "to": "c5",
+   "role": "main"
+  },
+  {
+   "id": "e14",
+   "from": "q5",
+   "to": "rs",
+   "label": "não",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e15",
+   "from": "rs",
+   "to": "c6",
+   "role": "main"
+  }
+ ]
+}

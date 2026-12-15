@@ -154,7 +154,13 @@
    "label": "Fluxo do ICMS monofásico",
    "explanation": "[C-ICMS-FUELS ¶1-2] ICMS MUST be levied only once, whatever their purpose, on gasoline and its streams and anhydrous fuel ethanol, on diesel and its streams and biodiesel, and on liquefied petroleum gas, including that derived from natural gas, the streams being the liquid hydrocarbons derived from petroleum or natural gas mechanically blended to produce gasoline or diesel under the ANP's rules. Its rates MUST be specific per unit of measure, uniform nationwide and possibly differentiated per product, as the UFs' agreement sets; its taxpayers MUST be the producer and those treated as producers, including residual producers, mechanical blenders, petrochemical plants and refinery bases, and the importer; and its taxable event MUST be the exit from the taxpayer's establishment or the customs clearance. The UFs' agreement MAY make another taxpayer or a depositary liable for retaining and paying it, including on the biofuel blended later, and later operations MUST NOT be charged again, their documents carrying the ICMS charged earlier where the agreement requires. The non-incidence of interstate operations with fuels for trading or … (continua na RFC; cláusulas: C-ICMS-FUELS ¶1-2)",
    "sublabel": "combustíveis, uma só vez",
-   "yOffset": -110
+   "yOffset": -110,
+   "drilldowns": [
+    {
+     "href": "icms-monofasico.html",
+     "label": "Fluxo do ICMS monofásico"
+    }
+   ]
   },
   {
    "id": "q_en",
