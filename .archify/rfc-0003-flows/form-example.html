@@ -6,33 +6,54 @@
 <title>Akela · initial conditions form (example)</title>
 <style>
 body{font-family:system-ui,sans-serif;max-width:36rem;margin:2rem auto;padding:0 1rem;line-height:1.5}
-.page{border:1px solid #ccc;border-radius:.5rem;padding:1rem 1.25rem}
-.step{font-size:.85rem;color:#666}
+form{border:1px solid #ccc;border-radius:.5rem;padding:1rem 1.25rem}
+section[hidden]{display:none}
 label{display:block;margin:.4rem 0}
-input[type=date]{font-size:1rem;padding:.3rem}
-button{font-size:1rem;margin:1rem .5rem 0 0;padding:.4rem .9rem}
+input,select{font-size:1rem;padding:.3rem}
+nav{display:flex;gap:.4rem;align-items:center;margin-top:1rem;flex-wrap:wrap}
+nav button{min-width:2.4rem;padding:.3rem .6rem;font-size:1rem}
+nav button[aria-current=page]{font-weight:bold;border-width:2px}
+.run{margin-top:1rem;font-size:1rem;padding:.4rem .9rem}
 .error{color:#b00020}
+#result{border:1px solid #ccc;border-radius:.5rem;padding:1rem 1.25rem;margin-top:1rem}
 </style>
 </head>
 <body>
 <p><a href="index.html">← RFC-0003 tax flows</a></p>
 <h1 id="title"></h1>
 <p id="intro"></p>
-<form id="form" class="page" novalidate></form>
+<form id="form" novalidate>
+  <section data-page="1">
+    <h2 data-t="p1"></h2>
+    <label><span data-t="date"></span><br><input type="date" name="date" required></label>
+  </section>
+  <section data-page="2" hidden>
+    <h2 data-t="p2"></h2>
+    <label><span data-t="regime"></span><br><select name="regime" required></select></label>
+  </section>
+  <section data-page="3" hidden>
+    <h2 data-t="p3"></h2>
+    <label><span data-t="excess"></span><br><select name="excess"></select></label>
+  </section>
+  <nav aria-label="pages"></nav>
+  <p class="error" id="error"></p>
+  <button class="run" type="submit" data-t="run"></button>
+</form>
+<div id="result" hidden></div>
 <script type="module">
-// Example only: a paginated form whose pages and result come from a small XState machine.
-import { createMachine, createActor, assign } from 'https://esm.sh/xstate@5.33.5';
+// Example only: a paginated form collects the initial conditions; a small XState machine
+// then reads them and settles on the matching result.
+import { createMachine, createActor } from 'https://esm.sh/xstate@5.33.5';
 
 const lang = new URLSearchParams(location.search).get('lang') === 'pt-br' ? 'pt-br' : 'en';
 const T = {
   en: {
-    title: 'Initial conditions (example)', intro: 'Answer one page at a time; the next page depends on the answers.',
-    step: 'Page', back: 'Back', next: 'Next', restart: 'Start again', required: 'Answer this page to continue.',
-    date: 'Operation date', regime: 'Tax regime of the issuer',
+    title: 'Initial conditions (example)', intro: 'Fill in the pages in any order, then run.',
+    p1: 'Operation', p2: 'Issuer', p3: 'MEI only', prev: 'Previous', next: 'Next', run: 'Run',
+    date: 'Operation date', regime: 'Tax regime', excess: 'Revenue of the year against the MEI limit',
+    choose: '— choose —', required: 'Missing answer on page', open: 'Open the flow',
     regimes: {mei: 'MEI', simples: 'Simples Nacional (ME or EPP)', regular: 'Lucro Real, Presumido or Arbitrado'},
-    excess: 'Revenue of the year against the MEI limit',
     excesses: {within: 'Within the limit', small: 'Above it by up to 20%', large: 'Above it by more than 20%'},
-    result: 'Result', open: 'Open the flow',
     results: {
       before: ['Operation until 2026', 'PIS and Cofins, ICMS, ISS and IPI under the rules before 2027.', 'anterior-2027.html'],
       mei: ['MEI fixed monthly amount', 'Fixed DAS (INSS, ICMS, ISS, IBS and CBS); no tax per invoice, except the taxes outside the DAS.', 'mei.html'],
@@ -43,13 +64,12 @@ const T = {
     },
   },
   'pt-br': {
-    title: 'Condições iniciais (exemplo)', intro: 'Responda uma página por vez; a página seguinte depende das respostas.',
-    step: 'Página', back: 'Voltar', next: 'Próximo', restart: 'Recomeçar', required: 'Responda esta página para continuar.',
-    date: 'Data da operação', regime: 'Regime tributário do emitente',
+    title: 'Condições iniciais (exemplo)', intro: 'Preencha as páginas em qualquer ordem e depois execute.',
+    p1: 'Operação', p2: 'Emitente', p3: 'Só para MEI', prev: 'Anterior', next: 'Próxima', run: 'Executar',
+    date: 'Data da operação', regime: 'Regime tributário', excess: 'Receita do ano em relação ao limite do MEI',
+    choose: '— escolha —', required: 'Falta resposta na página', open: 'Abrir o fluxo',
     regimes: {mei: 'MEI', simples: 'Simples Nacional (ME ou EPP)', regular: 'Lucro Real, Presumido ou Arbitrado'},
-    excess: 'Receita do ano em relação ao limite do MEI',
     excesses: {within: 'Dentro do limite', small: 'Acima em até 20%', large: 'Acima em mais de 20%'},
-    result: 'Resultado', open: 'Abrir o fluxo',
     results: {
       before: ['Operação até 2026', 'PIS e Cofins, ICMS, ISS e IPI pelas regras anteriores a 2027.', 'anterior-2027.html'],
       mei: ['Valor fixo mensal do MEI', 'DAS fixo (INSS, ICMS, ISS, IBS e CBS); nada por nota, exceto os tributos fora do DAS.', 'mei.html'],
@@ -61,66 +81,60 @@ const T = {
   },
 }[lang];
 
+// The machine starts from the form's answers and moves on its own until a result state.
 const machine = createMachine({
-  context: {date: '', regime: '', excess: ''},
+  context: ({input}) => input,
   initial: 'date',
   states: {
-    date: {on: {NEXT: [
-      {guard: ({event}) => event.value < '2027-01-01', target: 'before', actions: assign({date: ({event}) => event.value})},
-      {target: 'regime', actions: assign({date: ({event}) => event.value})}]}},
-    regime: {on: {BACK: 'date', NEXT: [
-      {guard: ({event}) => event.value === 'mei', target: 'excess', actions: assign({regime: ({event}) => event.value})},
-      {guard: ({event}) => event.value === 'simples', target: 'simples', actions: assign({regime: ({event}) => event.value})},
-      {target: 'regular', actions: assign({regime: ({event}) => event.value})}]}},
-    excess: {on: {BACK: 'regime', NEXT: [
-      {guard: ({event}) => event.value === 'small', target: 'meiSmall', actions: assign({excess: ({event}) => event.value})},
-      {guard: ({event}) => event.value === 'large', target: 'meiLarge', actions: assign({excess: ({event}) => event.value})},
-      {target: 'mei', actions: assign({excess: ({event}) => event.value})}]}},
-    before: {on: {BACK: 'date'}}, mei: {on: {BACK: 'excess'}}, meiSmall: {on: {BACK: 'excess'}},
-    meiLarge: {on: {BACK: 'excess'}}, simples: {on: {BACK: 'regime'}}, regular: {on: {BACK: 'regime'}},
+    date: {always: [{guard: ({context}) => context.date < '2027-01-01', target: 'before'}, {target: 'regime'}]},
+    regime: {always: [
+      {guard: ({context}) => context.regime === 'mei', target: 'excess'},
+      {guard: ({context}) => context.regime === 'simples', target: 'simples'},
+      {target: 'regular'}]},
+    excess: {always: [
+      {guard: ({context}) => context.excess === 'small', target: 'meiSmall'},
+      {guard: ({context}) => context.excess === 'large', target: 'meiLarge'},
+      {target: 'mei'}]},
+    before: {type: 'final'}, mei: {type: 'final'}, meiSmall: {type: 'final'}, meiLarge: {type: 'final'},
+    simples: {type: 'final'}, regular: {type: 'final'},
   },
 });
-const pages = ['date', 'regime', 'excess'];
-const actor = createActor(machine).start();
-const form = document.getElementById('form');
+
+const $ = s => document.querySelector(s);
+const form = $('#form'), pages = [...form.querySelectorAll('section')];
+let current = 1;
 document.documentElement.lang = lang === 'en' ? 'en' : 'pt-BR';
-document.getElementById('title').textContent = T.title;
-document.getElementById('intro').textContent = T.intro;
+$('#title').textContent = T.title; $('#intro').textContent = T.intro;
+form.querySelectorAll('[data-t]').forEach(e => e.textContent = T[e.dataset.t]);
+for (const [name, options] of [['regime', T.regimes], ['excess', T.excesses]])
+  form.elements[name].append(new Option(T.choose, ''), ...Object.entries(options).map(([v, t]) => new Option(t, v)));
 
-function el(tag, props = {}, ...kids) { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; }
-function choices(name, options, current) {
-  return Object.entries(options).map(([value, text]) =>
-    el('label', {}, el('input', {type: 'radio', name, value, checked: value === current}), ' ', text));
-}
-
-function render() {
-  const {value: page, context} = actor.getSnapshot();
-  form.replaceChildren();
-  const back = el('button', {type: 'button', textContent: T.back, onclick: () => actor.send({type: 'BACK'})});
-  if (pages.includes(page)) {
-    form.append(el('div', {className: 'step', textContent: `${T.step} ${pages.indexOf(page) + 1}`}));
-    if (page === 'date') form.append(el('label', {}, T.date, el('br'), el('input', {type: 'date', name: 'value', value: context.date, required: true})));
-    if (page === 'regime') form.append(el('p', {textContent: T.regime}), ...choices('value', T.regimes, context.regime));
-    if (page === 'excess') form.append(el('p', {textContent: T.excess}), ...choices('value', T.excesses, context.excess));
-    form.append(el('p', {className: 'error', id: 'error'}));
-    if (page !== 'date') form.append(back);
-    form.append(el('button', {type: 'submit', textContent: T.next}));
-  } else {
-    const [title, text, flow] = T.results[page];
-    form.append(el('div', {className: 'step', textContent: T.result}), el('h2', {textContent: title}), el('p', {textContent: text}),
-      el('p', {}, el('a', {href: `${lang}/${flow}`, textContent: T.open})), back,
-      el('button', {type: 'button', textContent: T.restart, onclick: () => location.reload()}));
-  }
+function show(n) {
+  current = n;
+  pages.forEach(p => p.hidden = Number(p.dataset.page) !== n);
+  const nav = $('nav'), button = (text, page, extra = {}) =>
+    Object.assign(document.createElement('button'), {type: 'button', textContent: text, onclick: () => show(page), ...extra});
+  nav.replaceChildren(
+    button(T.prev, n - 1, {disabled: n === 1}),
+    ...pages.map((_, i) => button(String(i + 1), i + 1, i + 1 === n ? {ariaCurrent: 'page'} : {})),
+    button(T.next, n + 1, {disabled: n === pages.length}));
 }
 
 form.onsubmit = e => {
   e.preventDefault();
-  const value = new FormData(form).get('value');
-  if (!value) { document.getElementById('error').textContent = T.required; return; }
-  actor.send({type: 'NEXT', value});
+  const data = Object.fromEntries(new FormData(form));
+  // Page 3 is only required when the regime is MEI.
+  const missing = !data.date ? 1 : !data.regime ? 2 : data.regime === 'mei' && !data.excess ? 3 : 0;
+  $('#error').textContent = missing ? `${T.required} ${missing}.` : '';
+  if (missing) { show(missing); $('#result').hidden = true; return; }
+  const state = createActor(machine, {input: data}).start().getSnapshot().value;
+  const [title, text, flow] = T.results[state];
+  const result = $('#result'); result.hidden = false; result.replaceChildren(
+    Object.assign(document.createElement('h2'), {textContent: title}),
+    Object.assign(document.createElement('p'), {textContent: text}),
+    Object.assign(document.createElement('a'), {href: `${lang}/${flow}`, textContent: T.open}));
 };
-actor.subscribe(render);
-render();
+show(1);
 </script>
 </body>
 </html>
