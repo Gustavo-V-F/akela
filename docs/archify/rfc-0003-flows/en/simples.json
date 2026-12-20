@@ -5,7 +5,7 @@
   "title": "RFC-0003 · Simples flow",
   "locale": "en",
   "quality_profile": "showcase",
-  "output": ".archify/rfc-0003-flows/en/simples.html",
+  "output": "docs/archify/rfc-0003-flows/en/simples.html",
   "parentHref": "rfc-0003.html",
   "legend": {
    "mode": "hidden"
@@ -32,7 +32,7 @@
    "col": 0,
    "type": "frontend",
    "label": "Start",
-   "explanation": "[C-SIMPLES-ELIGIBILITY ¶1] A microenterprise or small company whose gross revenue in the calendar year does not exceed the limit the law sets, that is not barred by its activity, its partners or its legal form as the law sets, and that has opted for Simples Nacional for the year MUST pay its taxes under [[RFC-0003:C-SIMPLES-CALCULATION]], the limit being proportional to the months of activity in the year it starts. Gross revenue MUST be the proceeds of sales and services and the result of operations on behalf of others, excluding returns, cancellations and unconditional discounts, as the Simples Nacional law defines it, and revenue from exports MAY count against a separate limit as that law provides.",
+   "explanation": "[C-SIMPLES-ELIGIBILITY ¶1] A microenterprise or small company whose gross revenue in the calendar year does not exceed the limit the law sets, that is not barred by its activity, its partners or its legal form as the law sets, and that has opted for Simples Nacional for the year MUST pay its taxes under [[RFC-0003:C-SIMPLES-CALCULATION]], the limit being proportional to the months of activity in the year it starts. Gross revenue MUST be the proceeds of sales and services and the result of operations on behalf of others, excluding returns, cancellations and unconditional discounts, as the Simples Nacional law defines it, and MUST exclude the cultural and audiovisual funding resources that [[RFC-0003:C-IRPJ-CSLL-REGIMES]] excludes, under the same conditions. Revenue from exports MAY count against a separate limit as that law provides.",
    "sublabel": "ME or EPP in Simples, from 2027",
    "drilldowns": [
     {
@@ -47,8 +47,8 @@
    "col": 1,
    "type": "security",
    "label": "Above the limit?",
-   "explanation": "[C-SIMPLES-ELIGIBILITY ¶2] When its revenue exceeds the sublimit the law sets for ICMS, ISS and IBS, the company MUST pay those taxes outside the single payment under their own rules: from the month after the excess when the excess is larger than the percentage the law sets, from the next calendar year otherwise, and, in the year it starts, retroactively to its start when the revenue exceeds the proportional sublimit by more than that percentage. When its revenue exceeds the limit itself, it MUST be excluded from Simples Nacional with the same timing.",
-   "sublabel": "revenue of the year"
+   "explanation": "[C-SIMPLES-ELIGIBILITY ¶1-2] A microenterprise or small company whose gross revenue in the calendar year does not exceed the limit the law sets, that is not barred by its activity, its partners or its legal form as the law sets, and that has opted for Simples Nacional for the year MUST pay its taxes under [[RFC-0003:C-SIMPLES-CALCULATION]], the limit being proportional to the months of activity in the year it starts. Gross revenue MUST be the proceeds of sales and services and the result of operations on behalf of others, excluding returns, cancellations and unconditional discounts, as the Simples Nacional law defines it, and MUST exclude the cultural and audiovisual funding resources that [[RFC-0003:C-IRPJ-CSLL-REGIMES]] excludes, under the same conditions. Revenue from exports MAY count against a separate limit as that law provides. When its revenue exceeds the sublimit the law sets for ICMS, ISS and IBS, the company MUST pay those taxes outside the single payment under their own rules: from the month after the excess when the excess is larger than the percentage the law sets, from the next calendar year otherwise, … (continued in the RFC; clauses: C-SIMPLES-ELIGIBILITY ¶1-2)",
+   "sublabel": "year's revenue, excluding cultural funding"
   },
   {
    "id": "a2",
@@ -83,7 +83,7 @@
    "col": 5,
    "type": "database",
    "label": "Month's DAS",
-   "explanation": "[C-SIMPLES-CALCULATION ¶1-4] The single monthly payment (DAS) MUST be, for each activity, the month's gross revenue from that activity multiplied by its effective rate: the nominal rate of the bracket of the gross revenue of the twelve months before the month calculated (RBT12) in that activity's annex applied to RBT12, minus that bracket's deduction, divided by RBT12. In the first month of activity, RBT12 MUST be the month's revenue times twelve and, in the following months until twelve months of activity, the average monthly revenue of the months of activity before the month calculated, times twelve. The annex MUST be Annex I for trading, Annex II for industry, and Annex III, IV or V for services as the law classifies them, the services the law lists going to Annex III when the payroll of the last twelve months, with its charges, reaches the share of RBT12 the law sets (factor R), and to Annex V otherwise. The revenue MUST be segregated as the law requires: resale; industrialization; each kind of service; exports, which MUST exclude the shares of ICMS, ISS, IPI, IBS and CBS; revenues under single-phase taxation or … (continued in the RFC; clauses: C-SIMPLES-CALCULATION ¶1-4)",
+   "explanation": "[C-SIMPLES-CALCULATION ¶1-4] The gross revenue used for the month and for RBT12 MUST be as [[RFC-0003:C-SIMPLES-ELIGIBILITY]] defines it. The single monthly payment (DAS) MUST be, for each activity, the month's gross revenue from that activity multiplied by its effective rate: the nominal rate of the bracket of the gross revenue of the twelve months before the month calculated (RBT12) in that activity's annex applied to RBT12, minus that bracket's deduction, divided by RBT12. In the first month of activity, RBT12 MUST be the month's revenue times twelve and, in the following months until twelve months of activity, the average monthly revenue of the months of activity before the month calculated, times twelve. The annex MUST be Annex I for trading, Annex II for industry, and Annex III, IV or V for services as the law classifies them, the services the law lists going to Annex III when the payroll of the last twelve months, with its charges, reaches the share of RBT12 the law sets (factor R), and to Annex V otherwise. The revenue MUST be segregated as the law requires: resale; industrialization; each kind of service; … (continued in the RFC; clauses: C-SIMPLES-CALCULATION ¶1-4)",
    "sublabel": "% of ICMS/IBS/CBS on the document"
   },
   {
@@ -108,7 +108,7 @@
    "col": 5,
    "type": "frontend",
    "label": "End",
-   "explanation": "[C-SIMPLES-CALCULATION ¶1] The single monthly payment (DAS) MUST be, for each activity, the month's gross revenue from that activity multiplied by its effective rate: the nominal rate of the bracket of the gross revenue of the twelve months before the month calculated (RBT12) in that activity's annex applied to RBT12, minus that bracket's deduction, divided by RBT12. In the first month of activity, RBT12 MUST be the month's revenue times twelve and, in the following months until twelve months of activity, the average monthly revenue of the months of activity before the month calculated, times twelve. The annex MUST be Annex I for trading, Annex II for industry, and Annex III, IV or V for services as the law classifies them, the services the law lists going to Annex III when the payroll of the last twelve months, with its charges, reaches the share of RBT12 the law sets (factor R), and to Annex V otherwise.",
+   "explanation": "[C-SIMPLES-CALCULATION ¶1] The gross revenue used for the month and for RBT12 MUST be as [[RFC-0003:C-SIMPLES-ELIGIBILITY]] defines it. The single monthly payment (DAS) MUST be, for each activity, the month's gross revenue from that activity multiplied by its effective rate: the nominal rate of the bracket of the gross revenue of the twelve months before the month calculated (RBT12) in that activity's annex applied to RBT12, minus that bracket's deduction, divided by RBT12. In the first month of activity, RBT12 MUST be the month's revenue times twelve and, in the following months until twelve months of activity, the average monthly revenue of the months of activity before the month calculated, times twelve. The annex MUST be Annex I for trading, Annex II for industry, and Annex III, IV or V for services as the law classifies them, the services the law lists going to Annex III when the payroll of the last twelve months, with its charges, reaches the share of RBT12 the law sets (factor R), and to Annex V otherwise.",
    "yOffset": -110
   },
   {

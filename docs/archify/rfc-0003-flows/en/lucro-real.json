@@ -5,7 +5,7 @@
   "title": "RFC-0003 · Lucro Real flow",
   "locale": "en",
   "quality_profile": "showcase",
-  "output": ".archify/rfc-0003-flows/en/lucro-real.html",
+  "output": "docs/archify/rfc-0003-flows/en/lucro-real.html",
   "parentHref": "rfc-0003.html",
   "legend": {
    "mode": "hidden"
@@ -66,8 +66,8 @@
    "col": 2,
    "type": "backend",
    "label": "Adjusted profit",
-   "explanation": "[C-LUCRO-REAL ¶1-2] Under Lucro Real, IRPJ and CSLL MUST be calculated per quarter, or yearly with monthly estimated payments when the taxpayer opts for that for the calendar year, on the accounting profit adjusted by the additions, exclusions and offsets the law sets and recorded in the taxable-income records (Lalur and Lacs), the tax losses of earlier periods being offset up to the share of the adjusted profit the law sets. The monthly estimate MUST be the presumption percentages of [[RFC-0003:C-LUCRO-PRESUMIDO]] applied to the month's gross revenue, plus the other revenues in full, or, where the taxpayer shows through suspension or reduction balance sheets that the tax due up to that month is lower, that lower amount. IRPJ MUST be the rate the law sets plus the additional rate on the part of the profit above the monthly threshold the law sets multiplied by the months of the period, and CSLL the rate the law sets for the taxpayer's activity. The IRPJ due MUST be reduced by the incentives the law allows within its limits, and both taxes by the amounts withheld from the taxpayer and the estimates paid. Interest on equity MUST be … (continued in the RFC; clauses: C-LUCRO-REAL ¶1-2)",
-   "sublabel": "additions and exclusions; Lalur and Lacs"
+   "explanation": "[C-LUCRO-REAL ¶1-2] Under Lucro Real, IRPJ and CSLL MUST be calculated per quarter, or yearly with monthly estimated payments when the taxpayer opts for that for the calendar year, on the accounting profit adjusted by the additions, exclusions and offsets the law sets and recorded in the taxable-income records (Lalur and Lacs), the tax losses of earlier periods being offset up to the share of the adjusted profit the law sets. The monthly estimate MUST be the presumption percentages of [[RFC-0003:C-LUCRO-PRESUMIDO]] applied to the month's gross revenue, plus the other revenues in full, or, where the taxpayer shows through suspension or reduction balance sheets that the tax due up to that month is lower, that lower amount. IRPJ MUST be the rate the law sets plus the additional rate on the part of the profit above the monthly threshold the law sets multiplied by the months of the period, and CSLL the rate the law sets for the taxpayer's activity. The IRPJ due MUST be reduced by the incentives the law allows within its limits, and both taxes by the amounts withheld from the taxpayer and the estimates paid. … (continued in the RFC; clauses: C-LUCRO-REAL ¶1-2, C-IRPJ-CSLL-REGIMES ¶3-4)",
+   "sublabel": "excludes cultural funding and PDP"
   },
   {
    "id": "comp",
