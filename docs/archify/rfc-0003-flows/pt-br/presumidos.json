@@ -5,7 +5,7 @@
   "title": "RFC-0003 · Fluxo de créditos presumidos na compra",
   "locale": "pt-BR",
   "quality_profile": "showcase",
-  "output": ".archify/rfc-0003-flows/pt-br/presumidos.html",
+  "output": "docs/archify/rfc-0003-flows/pt-br/presumidos.html",
   "parentHref": "rfc-0003.html",
   "legend": {
    "mode": "hidden"
@@ -162,9 +162,15 @@
    "col": 3,
    "type": "backend",
    "label": "Crédito presumido",
-   "explanation": "[C-RECYCLING ¶2] The presumed credits MUST be the percentages the law sets for each tax and each year applied to the acquisition value recorded in a document the tax administration admits, and MUST be usable only to deduct the CBS and IBS the taxpayer owes. They MUST NOT apply to acquisitions of pesticides and their residues and packaging; household medicines for human use, industrialized or compounded, and their packaging under the criteria the regulation sets; batteries; tyres; household electrical and electronic products and their components; lubricating oils and their residues and packaging, except used or contaminated lubricating oil acquired by a re-refiner or collector authorized by the ANP; fluorescent, sodium vapour, mercury vapour and mixed light lamps; and copper scrap.",
+   "explanation": "[C-RECYCLING ¶2] The presumed credits MUST be the percentages the law sets for each tax and each year applied to the acquisition value recorded in a document the tax administration admits, and MUST be usable only to deduct the CBS and IBS the taxpayer owes. They MUST NOT apply to acquisitions of pesticides and their residues and packaging; household medicines for human use, industrialized or compounded, and their packaging under the criteria the regulation sets; batteries; tyres; household electrical and electronic products and their components; lubricating oils and their residues and packaging, except used or contaminated lubricating oil acquired by a re-refiner or collector authorized by the ANP; fluorescent, sodium vapour, mercury vapour and mixed light lamps; and copper scrap. [C-RECYCLING ¶3] The CBS and IBS on a supply by an incentivized collector to a regular-regime taxpayer of solid waste, or of the collection, sorting, transport and reverse-logistics services of that waste, MUST be deferred, and the result MUST carry the deferred CBS and IBS of each item apart from the amounts due, for the document's own … (continua na RFC; cláusulas: C-RECYCLING ¶2, C-RECYCLING ¶3)",
    "sublabel": "percentual do ano",
-   "yOffset": -220
+   "yOffset": -220,
+   "drilldowns": [
+    {
+     "href": "residuos.html",
+     "label": "Fluxo de diferimento de resíduos"
+    }
+   ]
   },
   {
    "id": "c3",
