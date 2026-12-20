@@ -5,7 +5,7 @@
   "title": "RFC-0003 · Fluxo de exportação (CBS e IBS)",
   "locale": "pt-BR",
   "quality_profile": "showcase",
-  "output": ".archify/rfc-0003-flows/pt-br/exportacao.html",
+  "output": "docs/archify/rfc-0003-flows/pt-br/exportacao.html",
   "parentHref": "rfc-0003.html",
   "legend": {
    "mode": "hidden"
@@ -47,7 +47,7 @@
    "col": 1,
    "type": "security",
    "label": "Bem material?",
-   "explanation": "[C-CBS-IBS-EXPORTS ¶2-3] An export of a service or an intangible good, rights included, MUST be a supply to a resident abroad that is consumed abroad: when the place of the operation is not in Brazil under LC 214/2025 art. 11, items II to IX, or otherwise when both the buyer and the recipient reside abroad. A service to a resident abroad MUST also be an export when it relates to real estate located abroad, or to movable goods that enter Brazil for the service and return abroad after it within the period the regulation sets. The following MUST also be exports when linked directly and only to the export of tangible goods or to their delivery abroad: intermediation in the distribution of goods abroad (agent's commission); cargo insurance; customs clearance; storage; road, rail, air, waterway or multimodal cargo transport; cargo and container handling; unitization and de-unitization of cargo; documentary consolidation and deconsolidation of cargo; cargo transport agency; express shipments; weighing and measuring of cargo; cargo refrigeration; operating lease or rental of containers; and installation, assembly and training in the … (continua na RFC; cláusulas: C-CBS-IBS-EXPORTS ¶2-3)",
+   "explanation": "[C-CBS-IBS-EXPORTS ¶2-3] An export of a service or an intangible good, rights included, MUST be a supply to a resident abroad that is consumed abroad: when the place of the operation is not in Brazil under LC 214/2025 art. 11, items II to IX, or otherwise when both the buyer and the recipient reside abroad. A service to a resident abroad MUST also be an export when it relates to real estate located abroad, or to movable goods that enter Brazil for the service and return abroad after it within the period the regulation sets. International passenger transport MUST be an export in its entirety when the country of final destination grants reciprocity. The following MUST also be exports when linked directly and only to the export of tangible goods or to their delivery abroad: intermediation in the distribution of goods abroad (agent's commission); cargo insurance; customs clearance; storage; road, rail, air, waterway or multimodal cargo transport; cargo and container handling; unitization and de-unitization of cargo; documentary consolidation and deconsolidation of cargo; cargo transport agency; express shipments; weighing and … (continua na RFC; cláusulas: C-CBS-IBS-EXPORTS ¶2-3)",
    "sublabel": "mercadoria física"
   },
   {
@@ -189,14 +189,34 @@
    ]
   },
   {
+   "id": "qt",
+   "lane": "ex",
+   "col": 1,
+   "type": "security",
+   "label": "Passagem internacional?",
+   "explanation": "[C-CBS-IBS-EXPORTS ¶2] An export of a service or an intangible good, rights included, MUST be a supply to a resident abroad that is consumed abroad: when the place of the operation is not in Brazil under LC 214/2025 art. 11, items II to IX, or otherwise when both the buyer and the recipient reside abroad. A service to a resident abroad MUST also be an export when it relates to real estate located abroad, or to movable goods that enter Brazil for the service and return abroad after it within the period the regulation sets. International passenger transport MUST be an export in its entirety when the country of final destination grants reciprocity. The following MUST also be exports when linked directly and only to the export of tangible goods or to their delivery abroad: intermediation in the distribution of goods abroad (agent's commission); cargo insurance; customs clearance; storage; road, rail, air, waterway or multimodal cargo transport; cargo and container handling; unitization and de-unitization of cargo; documentary consolidation and deconsolidation of cargo; cargo transport agency; express shipments; weighing and … (continua na RFC; cláusulas: C-CBS-IBS-EXPORTS ¶2)",
+   "sublabel": "transporte de passageiros",
+   "yOffset": 110
+  },
+  {
+   "id": "qc",
+   "lane": "ex",
+   "col": 2,
+   "type": "security",
+   "label": "Destino com reciprocidade?",
+   "explanation": "[C-CBS-IBS-EXPORTS ¶2] An export of a service or an intangible good, rights included, MUST be a supply to a resident abroad that is consumed abroad: when the place of the operation is not in Brazil under LC 214/2025 art. 11, items II to IX, or otherwise when both the buyer and the recipient reside abroad. A service to a resident abroad MUST also be an export when it relates to real estate located abroad, or to movable goods that enter Brazil for the service and return abroad after it within the period the regulation sets. International passenger transport MUST be an export in its entirety when the country of final destination grants reciprocity. The following MUST also be exports when linked directly and only to the export of tangible goods or to their delivery abroad: intermediation in the distribution of goods abroad (agent's commission); cargo insurance; customs clearance; storage; road, rail, air, waterway or multimodal cargo transport; cargo and container handling; unitization and de-unitization of cargo; documentary consolidation and deconsolidation of cargo; cargo transport agency; express shipments; weighing and … (continua na RFC; cláusulas: C-CBS-IBS-EXPORTS ¶2)",
+   "sublabel": "país de destino final",
+   "yOffset": 110
+  },
+  {
    "id": "qs",
    "lane": "ex",
    "col": 1,
    "type": "security",
    "label": "Consumido no exterior?",
-   "explanation": "[C-CBS-IBS-EXPORTS ¶2] An export of a service or an intangible good, rights included, MUST be a supply to a resident abroad that is consumed abroad: when the place of the operation is not in Brazil under LC 214/2025 art. 11, items II to IX, or otherwise when both the buyer and the recipient reside abroad. A service to a resident abroad MUST also be an export when it relates to real estate located abroad, or to movable goods that enter Brazil for the service and return abroad after it within the period the regulation sets. The following MUST also be exports when linked directly and only to the export of tangible goods or to their delivery abroad: intermediation in the distribution of goods abroad (agent's commission); cargo insurance; customs clearance; storage; road, rail, air, waterway or multimodal cargo transport; cargo and container handling; unitization and de-unitization of cargo; documentary consolidation and deconsolidation of cargo; cargo transport agency; express shipments; weighing and measuring of cargo; cargo refrigeration; operating lease or rental of containers; and installation, assembly and training in the use … (continua na RFC; cláusulas: C-CBS-IBS-EXPORTS ¶2)",
+   "explanation": "[C-CBS-IBS-EXPORTS ¶2] An export of a service or an intangible good, rights included, MUST be a supply to a resident abroad that is consumed abroad: when the place of the operation is not in Brazil under LC 214/2025 art. 11, items II to IX, or otherwise when both the buyer and the recipient reside abroad. A service to a resident abroad MUST also be an export when it relates to real estate located abroad, or to movable goods that enter Brazil for the service and return abroad after it within the period the regulation sets. International passenger transport MUST be an export in its entirety when the country of final destination grants reciprocity. The following MUST also be exports when linked directly and only to the export of tangible goods or to their delivery abroad: intermediation in the distribution of goods abroad (agent's commission); cargo insurance; customs clearance; storage; road, rail, air, waterway or multimodal cargo transport; cargo and container handling; unitization and de-unitization of cargo; documentary consolidation and deconsolidation of cargo; cargo transport agency; express shipments; weighing and … (continua na RFC; cláusulas: C-CBS-IBS-EXPORTS ¶2)",
    "sublabel": "ou ligado à exportação de bem",
-   "yOffset": 110
+   "yOffset": 220
   },
   {
    "id": "r1",
@@ -204,9 +224,9 @@
    "col": 1,
    "type": "backend",
    "label": "Não é exportação",
-   "explanation": "[C-CBS-IBS-EXPORTS ¶2] An export of a service or an intangible good, rights included, MUST be a supply to a resident abroad that is consumed abroad: when the place of the operation is not in Brazil under LC 214/2025 art. 11, items II to IX, or otherwise when both the buyer and the recipient reside abroad. A service to a resident abroad MUST also be an export when it relates to real estate located abroad, or to movable goods that enter Brazil for the service and return abroad after it within the period the regulation sets. The following MUST also be exports when linked directly and only to the export of tangible goods or to their delivery abroad: intermediation in the distribution of goods abroad (agent's commission); cargo insurance; customs clearance; storage; road, rail, air, waterway or multimodal cargo transport; cargo and container handling; unitization and de-unitization of cargo; documentary consolidation and deconsolidation of cargo; cargo transport agency; express shipments; weighing and measuring of cargo; cargo refrigeration; operating lease or rental of containers; and installation, assembly and training in the use … (continua na RFC; cláusulas: C-CBS-IBS-EXPORTS ¶2)",
+   "explanation": "[C-CBS-IBS-EXPORTS ¶2] An export of a service or an intangible good, rights included, MUST be a supply to a resident abroad that is consumed abroad: when the place of the operation is not in Brazil under LC 214/2025 art. 11, items II to IX, or otherwise when both the buyer and the recipient reside abroad. A service to a resident abroad MUST also be an export when it relates to real estate located abroad, or to movable goods that enter Brazil for the service and return abroad after it within the period the regulation sets. International passenger transport MUST be an export in its entirety when the country of final destination grants reciprocity. The following MUST also be exports when linked directly and only to the export of tangible goods or to their delivery abroad: intermediation in the distribution of goods abroad (agent's commission); cargo insurance; customs clearance; storage; road, rail, air, waterway or multimodal cargo transport; cargo and container handling; unitization and de-unitization of cargo; documentary consolidation and deconsolidation of cargo; cargo transport agency; express shipments; weighing and … (continua na RFC; cláusulas: C-CBS-IBS-EXPORTS ¶2)",
    "sublabel": "operação interna",
-   "yOffset": 220
+   "yOffset": 330
   },
   {
    "id": "g1",
@@ -214,9 +234,9 @@
    "col": 1,
    "type": "external",
    "label": "Fluxo do cálculo geral",
-   "explanation": "[C-CBS-IBS-EXPORTS ¶2] An export of a service or an intangible good, rights included, MUST be a supply to a resident abroad that is consumed abroad: when the place of the operation is not in Brazil under LC 214/2025 art. 11, items II to IX, or otherwise when both the buyer and the recipient reside abroad. A service to a resident abroad MUST also be an export when it relates to real estate located abroad, or to movable goods that enter Brazil for the service and return abroad after it within the period the regulation sets. The following MUST also be exports when linked directly and only to the export of tangible goods or to their delivery abroad: intermediation in the distribution of goods abroad (agent's commission); cargo insurance; customs clearance; storage; road, rail, air, waterway or multimodal cargo transport; cargo and container handling; unitization and de-unitization of cargo; documentary consolidation and deconsolidation of cargo; cargo transport agency; express shipments; weighing and measuring of cargo; cargo refrigeration; operating lease or rental of containers; and installation, assembly and training in the use … (continua na RFC; cláusulas: C-CBS-IBS-EXPORTS ¶2)",
+   "explanation": "[C-CBS-IBS-EXPORTS ¶2] An export of a service or an intangible good, rights included, MUST be a supply to a resident abroad that is consumed abroad: when the place of the operation is not in Brazil under LC 214/2025 art. 11, items II to IX, or otherwise when both the buyer and the recipient reside abroad. A service to a resident abroad MUST also be an export when it relates to real estate located abroad, or to movable goods that enter Brazil for the service and return abroad after it within the period the regulation sets. International passenger transport MUST be an export in its entirety when the country of final destination grants reciprocity. The following MUST also be exports when linked directly and only to the export of tangible goods or to their delivery abroad: intermediation in the distribution of goods abroad (agent's commission); cargo insurance; customs clearance; storage; road, rail, air, waterway or multimodal cargo transport; cargo and container handling; unitization and de-unitization of cargo; documentary consolidation and deconsolidation of cargo; cargo transport agency; express shipments; weighing and … (continua na RFC; cláusulas: C-CBS-IBS-EXPORTS ¶2)",
    "sublabel": "data, local, base e alíquota",
-   "yOffset": 330,
+   "yOffset": 440,
    "drilldowns": [
     {
      "href": "calculo.html",
@@ -230,9 +250,9 @@
    "col": 2,
    "type": "security",
    "label": "Parte no Brasil?",
-   "explanation": "[C-CBS-IBS-EXPORTS ¶2] An export of a service or an intangible good, rights included, MUST be a supply to a resident abroad that is consumed abroad: when the place of the operation is not in Brazil under LC 214/2025 art. 11, items II to IX, or otherwise when both the buyer and the recipient reside abroad. A service to a resident abroad MUST also be an export when it relates to real estate located abroad, or to movable goods that enter Brazil for the service and return abroad after it within the period the regulation sets. The following MUST also be exports when linked directly and only to the export of tangible goods or to their delivery abroad: intermediation in the distribution of goods abroad (agent's commission); cargo insurance; customs clearance; storage; road, rail, air, waterway or multimodal cargo transport; cargo and container handling; unitization and de-unitization of cargo; documentary consolidation and deconsolidation of cargo; cargo transport agency; express shipments; weighing and measuring of cargo; cargo refrigeration; operating lease or rental of containers; and installation, assembly and training in the use … (continua na RFC; cláusulas: C-CBS-IBS-EXPORTS ¶2)",
+   "explanation": "[C-CBS-IBS-EXPORTS ¶2] An export of a service or an intangible good, rights included, MUST be a supply to a resident abroad that is consumed abroad: when the place of the operation is not in Brazil under LC 214/2025 art. 11, items II to IX, or otherwise when both the buyer and the recipient reside abroad. A service to a resident abroad MUST also be an export when it relates to real estate located abroad, or to movable goods that enter Brazil for the service and return abroad after it within the period the regulation sets. International passenger transport MUST be an export in its entirety when the country of final destination grants reciprocity. The following MUST also be exports when linked directly and only to the export of tangible goods or to their delivery abroad: intermediation in the distribution of goods abroad (agent's commission); cargo insurance; customs clearance; storage; road, rail, air, waterway or multimodal cargo transport; cargo and container handling; unitization and de-unitization of cargo; documentary consolidation and deconsolidation of cargo; cargo transport agency; express shipments; weighing and … (continua na RFC; cláusulas: C-CBS-IBS-EXPORTS ¶2)",
    "sublabel": "execução ou consumo",
-   "yOffset": 110
+   "yOffset": 220
   },
   {
    "id": "pa",
@@ -240,9 +260,9 @@
    "col": 2,
    "type": "backend",
    "label": "Só a parte de fora",
-   "explanation": "[C-CBS-IBS-EXPORTS ¶2] An export of a service or an intangible good, rights included, MUST be a supply to a resident abroad that is consumed abroad: when the place of the operation is not in Brazil under LC 214/2025 art. 11, items II to IX, or otherwise when both the buyer and the recipient reside abroad. A service to a resident abroad MUST also be an export when it relates to real estate located abroad, or to movable goods that enter Brazil for the service and return abroad after it within the period the regulation sets. The following MUST also be exports when linked directly and only to the export of tangible goods or to their delivery abroad: intermediation in the distribution of goods abroad (agent's commission); cargo insurance; customs clearance; storage; road, rail, air, waterway or multimodal cargo transport; cargo and container handling; unitization and de-unitization of cargo; documentary consolidation and deconsolidation of cargo; cargo transport agency; express shipments; weighing and measuring of cargo; cargo refrigeration; operating lease or rental of containers; and installation, assembly and training in the use … (continua na RFC; cláusulas: C-CBS-IBS-EXPORTS ¶2)",
+   "explanation": "[C-CBS-IBS-EXPORTS ¶2] An export of a service or an intangible good, rights included, MUST be a supply to a resident abroad that is consumed abroad: when the place of the operation is not in Brazil under LC 214/2025 art. 11, items II to IX, or otherwise when both the buyer and the recipient reside abroad. A service to a resident abroad MUST also be an export when it relates to real estate located abroad, or to movable goods that enter Brazil for the service and return abroad after it within the period the regulation sets. International passenger transport MUST be an export in its entirety when the country of final destination grants reciprocity. The following MUST also be exports when linked directly and only to the export of tangible goods or to their delivery abroad: intermediation in the distribution of goods abroad (agent's commission); cargo insurance; customs clearance; storage; road, rail, air, waterway or multimodal cargo transport; cargo and container handling; unitization and de-unitization of cargo; documentary consolidation and deconsolidation of cargo; cargo transport agency; express shipments; weighing and … (continua na RFC; cláusulas: C-CBS-IBS-EXPORTS ¶2)",
    "sublabel": "o resto é operação interna",
-   "yOffset": 220
+   "yOffset": 330
   },
   {
    "id": "is",
@@ -250,7 +270,7 @@
    "col": 3,
    "type": "database",
    "label": "Imune, com crédito",
-   "explanation": "[C-CBS-IBS-EXPORTS ¶1-2] Exports of goods and services MUST be immune, and the exporter MUST keep the credits on its acquisitions, subject to the restrictions of [[RFC-0003:C-CBS-IBS-CREDITS]]. An export of a service or an intangible good, rights included, MUST be a supply to a resident abroad that is consumed abroad: when the place of the operation is not in Brazil under LC 214/2025 art. 11, items II to IX, or otherwise when both the buyer and the recipient reside abroad. A service to a resident abroad MUST also be an export when it relates to real estate located abroad, or to movable goods that enter Brazil for the service and return abroad after it within the period the regulation sets. The following MUST also be exports when linked directly and only to the export of tangible goods or to their delivery abroad: intermediation in the distribution of goods abroad (agent's commission); cargo insurance; customs clearance; storage; road, rail, air, waterway or multimodal cargo transport; cargo and container handling; unitization and de-unitization of cargo; documentary consolidation and deconsolidation of cargo; cargo transport … (continua na RFC; cláusulas: C-CBS-IBS-EXPORTS ¶1-2)",
+   "explanation": "[C-CBS-IBS-EXPORTS ¶1-2] Exports of goods and services MUST be immune, and the exporter MUST keep the credits on its acquisitions, subject to the restrictions of [[RFC-0003:C-CBS-IBS-CREDITS]]. An export of a service or an intangible good, rights included, MUST be a supply to a resident abroad that is consumed abroad: when the place of the operation is not in Brazil under LC 214/2025 art. 11, items II to IX, or otherwise when both the buyer and the recipient reside abroad. A service to a resident abroad MUST also be an export when it relates to real estate located abroad, or to movable goods that enter Brazil for the service and return abroad after it within the period the regulation sets. International passenger transport MUST be an export in its entirety when the country of final destination grants reciprocity. The following MUST also be exports when linked directly and only to the export of tangible goods or to their delivery abroad: intermediation in the distribution of goods abroad (agent's commission); cargo insurance; customs clearance; storage; road, rail, air, waterway or multimodal cargo transport; cargo and … (continua na RFC; cláusulas: C-CBS-IBS-EXPORTS ¶1-2)",
    "sublabel": "quem não exportar o bem paga",
    "yOffset": 110
   },
@@ -372,13 +392,45 @@
   {
    "id": "e15",
    "from": "q1",
-   "to": "qs",
+   "to": "qt",
    "label": "não",
    "role": "branch",
    "variant": "dashed"
   },
   {
    "id": "e16",
+   "from": "qt",
+   "to": "qc",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e17",
+   "from": "qc",
+   "to": "is",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e18",
+   "from": "qc",
+   "to": "qs",
+   "label": "não",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e19",
+   "from": "qt",
+   "to": "qs",
+   "label": "não",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e20",
    "from": "qs",
    "to": "r1",
    "label": "não",
@@ -386,13 +438,13 @@
    "variant": "dashed"
   },
   {
-   "id": "e17",
+   "id": "e21",
    "from": "r1",
    "to": "g1",
    "role": "main"
   },
   {
-   "id": "e18",
+   "id": "e22",
    "from": "qs",
    "to": "qp",
    "label": "sim",
@@ -400,7 +452,7 @@
    "variant": "dashed"
   },
   {
-   "id": "e19",
+   "id": "e23",
    "from": "qp",
    "to": "is",
    "label": "não",
@@ -408,7 +460,7 @@
    "variant": "dashed"
   },
   {
-   "id": "e20",
+   "id": "e24",
    "from": "qp",
    "to": "pa",
    "label": "sim",
@@ -416,7 +468,7 @@
    "variant": "dashed"
   },
   {
-   "id": "e21",
+   "id": "e25",
    "from": "pa",
    "to": "is",
    "role": "main",
@@ -424,7 +476,7 @@
    "toSide": "bottom"
   },
   {
-   "id": "e22",
+   "id": "e26",
    "from": "is",
    "to": "f4",
    "role": "main"
