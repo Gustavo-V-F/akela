@@ -5,7 +5,7 @@
   "title": "RFC-0003 · Fluxo do IS na importação",
   "locale": "pt-BR",
   "quality_profile": "showcase",
-  "output": ".archify/rfc-0003-flows/pt-br/is-importacao.html",
+  "output": "docs/archify/rfc-0003-flows/pt-br/is-importacao.html",
   "parentHref": "rfc-0003.html",
   "legend": {
    "mode": "hidden"
@@ -32,7 +32,7 @@
    "col": 0,
    "type": "frontend",
    "label": "Início",
-   "explanation": "[C-IS-IMPORTS ¶1] On the import of tangible goods, IS MUST follow the taxable event, the taxable event date, the non-incidence cases and the taxpayers of the CBS and IBS on imports ([[RFC-0003:C-CBS-IBS-IMPORTS]]), with the rates the ordinary law sets for imports. Under an ad valorem rate, the base MUST be the customs value plus import duty, and, for smoking products, the larger of that and their reference value. IS on imports MUST be paid at the registration of the import declaration.",
+   "explanation": "[C-IS-IMPORTS ¶1] On the import of tangible goods, IS MUST follow the taxable event, the taxable event date, the non-incidence cases and the taxpayers of the CBS and IBS on imports ([[RFC-0003:C-CBS-IBS-IMPORTS]]), with the rates the ordinary law sets for imports, and none on taxable events from 2027-01-01 to 2027-02-01 ([[RFC-0003:C-IS-BASE-RATES]]). Under an ad valorem rate, the base MUST be the customs value plus import duty, and, for smoking products, the larger of that and their reference value. IS on imports MUST be paid at the registration of the import declaration. Under the ordinary law in force from 2027-02-02, until a later law setting the IS rates takes effect, the ad valorem rate on imports MUST be the good's rate under [[RFC-0003:C-IS-BASE-RATES]] multiplied by the import adjustment factor the law sets, as effective-dated data, which an executive act can lower but not below 1: when the base is the customs value plus import duty, the factor for vehicles, vessels and aircraft, or for alcoholic beverages and sugary drinks; and 1 in the other cases, including smoking products whose base is the larger value. Where the … (continua na RFC; cláusulas: C-IS-IMPORTS ¶1)",
    "sublabel": "item do Anexo XVII",
    "drilldowns": [
     {
@@ -47,7 +47,7 @@
    "col": 1,
    "type": "security",
    "label": "Bagagem ou remessa?",
-   "explanation": "[C-IS-IMPORTS ¶2] IS on imports MUST be suspended under the special customs regimes and in the export processing zones as the CBS and IBS are ([[RFC-0003:C-CUSTOMS-REGIMES]], [[RFC-0003:C-REPETRO]], [[RFC-0003:C-EXPORT-PROCESSING-ZONES]]), the suspension covering, for duty-free shops, domestic acquisitions too, and being partial, in proportion to the time in Brazil, for goods admitted temporarily for economic use. Travellers' and crew members' baggage under the special taxation regime and international parcels under the simplified taxation regime MUST be exempt.",
+   "explanation": "[C-IS-IMPORTS ¶2] IS on imports MUST be suspended under the special customs regimes and in the export processing zones as the CBS and IBS are ([[RFC-0003:C-CUSTOMS-REGIMES]], [[RFC-0003:C-REPETRO]], [[RFC-0003:C-EXPORT-PROCESSING-ZONES]]), the suspension covering, for duty-free shops, domestic acquisitions too, and, under the ordinary law in force from 2027-02-02 until a later law setting the IS rates takes effect, converting into a zero rate on the sale of the good within the value limits the customs law sets, and being partial, in proportion to the time in Brazil, for goods admitted temporarily for economic use. Travellers' and crew members' baggage under the special taxation regime and international parcels under the simplified taxation regime MUST be exempt.",
    "sublabel": "regimes especial e simplificado"
   },
   {
@@ -56,7 +56,7 @@
    "col": 1,
    "type": "database",
    "label": "Isento",
-   "explanation": "[C-IS-IMPORTS ¶2] IS on imports MUST be suspended under the special customs regimes and in the export processing zones as the CBS and IBS are ([[RFC-0003:C-CUSTOMS-REGIMES]], [[RFC-0003:C-REPETRO]], [[RFC-0003:C-EXPORT-PROCESSING-ZONES]]), the suspension covering, for duty-free shops, domestic acquisitions too, and being partial, in proportion to the time in Brazil, for goods admitted temporarily for economic use. Travellers' and crew members' baggage under the special taxation regime and international parcels under the simplified taxation regime MUST be exempt.",
+   "explanation": "[C-IS-IMPORTS ¶2] IS on imports MUST be suspended under the special customs regimes and in the export processing zones as the CBS and IBS are ([[RFC-0003:C-CUSTOMS-REGIMES]], [[RFC-0003:C-REPETRO]], [[RFC-0003:C-EXPORT-PROCESSING-ZONES]]), the suspension covering, for duty-free shops, domestic acquisitions too, and, under the ordinary law in force from 2027-02-02 until a later law setting the IS rates takes effect, converting into a zero rate on the sale of the good within the value limits the customs law sets, and being partial, in proportion to the time in Brazil, for goods admitted temporarily for economic use. Travellers' and crew members' baggage under the special taxation regime and international parcels under the simplified taxation regime MUST be exempt.",
    "sublabel": "bagagem e remessa internacional",
    "yOffset": -110
   },
@@ -66,7 +66,7 @@
    "col": 1,
    "type": "frontend",
    "label": "Continuar",
-   "explanation": "[C-IS-IMPORTS ¶2] IS on imports MUST be suspended under the special customs regimes and in the export processing zones as the CBS and IBS are ([[RFC-0003:C-CUSTOMS-REGIMES]], [[RFC-0003:C-REPETRO]], [[RFC-0003:C-EXPORT-PROCESSING-ZONES]]), the suspension covering, for duty-free shops, domestic acquisitions too, and being partial, in proportion to the time in Brazil, for goods admitted temporarily for economic use. Travellers' and crew members' baggage under the special taxation regime and international parcels under the simplified taxation regime MUST be exempt.",
+   "explanation": "[C-IS-IMPORTS ¶2] IS on imports MUST be suspended under the special customs regimes and in the export processing zones as the CBS and IBS are ([[RFC-0003:C-CUSTOMS-REGIMES]], [[RFC-0003:C-REPETRO]], [[RFC-0003:C-EXPORT-PROCESSING-ZONES]]), the suspension covering, for duty-free shops, domestic acquisitions too, and, under the ordinary law in force from 2027-02-02 until a later law setting the IS rates takes effect, converting into a zero rate on the sale of the good within the value limits the customs law sets, and being partial, in proportion to the time in Brazil, for goods admitted temporarily for economic use. Travellers' and crew members' baggage under the special taxation regime and international parcels under the simplified taxation regime MUST be exempt.",
    "sublabel": "Fluxo do regime regular",
    "yOffset": -220,
    "drilldowns": [
@@ -82,7 +82,7 @@
    "col": 2,
    "type": "security",
    "label": "Não incidência?",
-   "explanation": "[C-IS-IMPORTS ¶1] On the import of tangible goods, IS MUST follow the taxable event, the taxable event date, the non-incidence cases and the taxpayers of the CBS and IBS on imports ([[RFC-0003:C-CBS-IBS-IMPORTS]]), with the rates the ordinary law sets for imports. Under an ad valorem rate, the base MUST be the customs value plus import duty, and, for smoking products, the larger of that and their reference value. IS on imports MUST be paid at the registration of the import declaration. [C-CBS-IBS-IMPORTS ¶1] CBS and IBS MUST be calculated on every import of goods or services, by any person or entity, registered or not, whatever its purpose. Except where this clause or a specific regime provides otherwise, imports MUST follow the rules for onerous operations.",
+   "explanation": "[C-IS-IMPORTS ¶1] On the import of tangible goods, IS MUST follow the taxable event, the taxable event date, the non-incidence cases and the taxpayers of the CBS and IBS on imports ([[RFC-0003:C-CBS-IBS-IMPORTS]]), with the rates the ordinary law sets for imports, and none on taxable events from 2027-01-01 to 2027-02-01 ([[RFC-0003:C-IS-BASE-RATES]]). Under an ad valorem rate, the base MUST be the customs value plus import duty, and, for smoking products, the larger of that and their reference value. IS on imports MUST be paid at the registration of the import declaration. Under the ordinary law in force from 2027-02-02, until a later law setting the IS rates takes effect, the ad valorem rate on imports MUST be the good's rate under [[RFC-0003:C-IS-BASE-RATES]] multiplied by the import adjustment factor the law sets, as effective-dated data, which an executive act can lower but not below 1: when the base is the customs value plus import duty, the factor for vehicles, vessels and aircraft, or for alcoholic beverages and sugary drinks; and 1 in the other cases, including smoking products whose base is the larger value. Where the … (continua na RFC; cláusulas: C-IS-IMPORTS ¶1)",
    "sublabel": "casos de CBS e IBS na importação"
   },
   {
@@ -91,7 +91,7 @@
    "col": 2,
    "type": "database",
    "label": "Sem IS",
-   "explanation": "[C-IS-IMPORTS ¶1] On the import of tangible goods, IS MUST follow the taxable event, the taxable event date, the non-incidence cases and the taxpayers of the CBS and IBS on imports ([[RFC-0003:C-CBS-IBS-IMPORTS]]), with the rates the ordinary law sets for imports. Under an ad valorem rate, the base MUST be the customs value plus import duty, and, for smoking products, the larger of that and their reference value. IS on imports MUST be paid at the registration of the import declaration.",
+   "explanation": "[C-IS-IMPORTS ¶1] On the import of tangible goods, IS MUST follow the taxable event, the taxable event date, the non-incidence cases and the taxpayers of the CBS and IBS on imports ([[RFC-0003:C-CBS-IBS-IMPORTS]]), with the rates the ordinary law sets for imports, and none on taxable events from 2027-01-01 to 2027-02-01 ([[RFC-0003:C-IS-BASE-RATES]]). Under an ad valorem rate, the base MUST be the customs value plus import duty, and, for smoking products, the larger of that and their reference value. IS on imports MUST be paid at the registration of the import declaration. Under the ordinary law in force from 2027-02-02, until a later law setting the IS rates takes effect, the ad valorem rate on imports MUST be the good's rate under [[RFC-0003:C-IS-BASE-RATES]] multiplied by the import adjustment factor the law sets, as effective-dated data, which an executive act can lower but not below 1: when the base is the customs value plus import duty, the factor for vehicles, vessels and aircraft, or for alcoholic beverages and sugary drinks; and 1 in the other cases, including smoking products whose base is the larger value. Where the … (continua na RFC; cláusulas: C-IS-IMPORTS ¶1)",
    "sublabel": "mesmos casos de CBS e IBS",
    "yOffset": -110
   },
@@ -101,7 +101,7 @@
    "col": 2,
    "type": "frontend",
    "label": "Continuar",
-   "explanation": "[C-IS-IMPORTS ¶1] On the import of tangible goods, IS MUST follow the taxable event, the taxable event date, the non-incidence cases and the taxpayers of the CBS and IBS on imports ([[RFC-0003:C-CBS-IBS-IMPORTS]]), with the rates the ordinary law sets for imports. Under an ad valorem rate, the base MUST be the customs value plus import duty, and, for smoking products, the larger of that and their reference value. IS on imports MUST be paid at the registration of the import declaration.",
+   "explanation": "[C-IS-IMPORTS ¶1] On the import of tangible goods, IS MUST follow the taxable event, the taxable event date, the non-incidence cases and the taxpayers of the CBS and IBS on imports ([[RFC-0003:C-CBS-IBS-IMPORTS]]), with the rates the ordinary law sets for imports, and none on taxable events from 2027-01-01 to 2027-02-01 ([[RFC-0003:C-IS-BASE-RATES]]). Under an ad valorem rate, the base MUST be the customs value plus import duty, and, for smoking products, the larger of that and their reference value. IS on imports MUST be paid at the registration of the import declaration. Under the ordinary law in force from 2027-02-02, until a later law setting the IS rates takes effect, the ad valorem rate on imports MUST be the good's rate under [[RFC-0003:C-IS-BASE-RATES]] multiplied by the import adjustment factor the law sets, as effective-dated data, which an executive act can lower but not below 1: when the base is the customs value plus import duty, the factor for vehicles, vessels and aircraft, or for alcoholic beverages and sugary drinks; and 1 in the other cases, including smoking products whose base is the larger value. Where the … (continua na RFC; cláusulas: C-IS-IMPORTS ¶1)",
    "sublabel": "Fluxo do regime regular",
    "yOffset": -220,
    "drilldowns": [
@@ -117,7 +117,7 @@
    "col": 3,
    "type": "security",
    "label": "Regime aduaneiro ou ZPE?",
-   "explanation": "[C-IS-IMPORTS ¶2] IS on imports MUST be suspended under the special customs regimes and in the export processing zones as the CBS and IBS are ([[RFC-0003:C-CUSTOMS-REGIMES]], [[RFC-0003:C-REPETRO]], [[RFC-0003:C-EXPORT-PROCESSING-ZONES]]), the suspension covering, for duty-free shops, domestic acquisitions too, and being partial, in proportion to the time in Brazil, for goods admitted temporarily for economic use. Travellers' and crew members' baggage under the special taxation regime and international parcels under the simplified taxation regime MUST be exempt. [C-CUSTOMS-REGIMES ¶1] The CBS and IBS on the import of tangible goods MUST be suspended while the goods are under a special customs regime of transit, of warehousing, of temporary stay in or temporary exit from Brazil, or of inward processing (aperfeiçoamento, which includes Recof), as the customs law governs each regime. Goods admitted to the certified customs warehouse regime MUST instead be treated as exported. The CBS and IBS on the import of goods under the duty-free shop regime MUST also be suspended, and so MUST … (continua na RFC; cláusulas: C-IS-IMPORTS ¶2, C-CUSTOMS-REGIMES ¶1, C-EXPORT-PROCESSING-ZONES ¶1)",
+   "explanation": "[C-IS-IMPORTS ¶2] IS on imports MUST be suspended under the special customs regimes and in the export processing zones as the CBS and IBS are ([[RFC-0003:C-CUSTOMS-REGIMES]], [[RFC-0003:C-REPETRO]], [[RFC-0003:C-EXPORT-PROCESSING-ZONES]]), the suspension covering, for duty-free shops, domestic acquisitions too, and, under the ordinary law in force from 2027-02-02 until a later law setting the IS rates takes effect, converting into a zero rate on the sale of the good within the value limits the customs law sets, and being partial, in proportion to the time in Brazil, for goods admitted temporarily for economic use. Travellers' and crew members' baggage under the special taxation regime and international parcels under the simplified taxation regime MUST be exempt.",
    "sublabel": "como CBS e IBS"
   },
   {
@@ -126,7 +126,7 @@
    "col": 3,
    "type": "security",
    "label": "Admissão temporária?",
-   "explanation": "[C-IS-IMPORTS ¶2] IS on imports MUST be suspended under the special customs regimes and in the export processing zones as the CBS and IBS are ([[RFC-0003:C-CUSTOMS-REGIMES]], [[RFC-0003:C-REPETRO]], [[RFC-0003:C-EXPORT-PROCESSING-ZONES]]), the suspension covering, for duty-free shops, domestic acquisitions too, and being partial, in proportion to the time in Brazil, for goods admitted temporarily for economic use. Travellers' and crew members' baggage under the special taxation regime and international parcels under the simplified taxation regime MUST be exempt.",
+   "explanation": "[C-IS-IMPORTS ¶2] IS on imports MUST be suspended under the special customs regimes and in the export processing zones as the CBS and IBS are ([[RFC-0003:C-CUSTOMS-REGIMES]], [[RFC-0003:C-REPETRO]], [[RFC-0003:C-EXPORT-PROCESSING-ZONES]]), the suspension covering, for duty-free shops, domestic acquisitions too, and, under the ordinary law in force from 2027-02-02 until a later law setting the IS rates takes effect, converting into a zero rate on the sale of the good within the value limits the customs law sets, and being partial, in proportion to the time in Brazil, for goods admitted temporarily for economic use. Travellers' and crew members' baggage under the special taxation regime and international parcels under the simplified taxation regime MUST be exempt.",
    "sublabel": "para uso econômico",
    "yOffset": -110
   },
@@ -136,8 +136,8 @@
    "col": 3,
    "type": "database",
    "label": "IS suspenso",
-   "explanation": "[C-IS-IMPORTS ¶2] IS on imports MUST be suspended under the special customs regimes and in the export processing zones as the CBS and IBS are ([[RFC-0003:C-CUSTOMS-REGIMES]], [[RFC-0003:C-REPETRO]], [[RFC-0003:C-EXPORT-PROCESSING-ZONES]]), the suspension covering, for duty-free shops, domestic acquisitions too, and being partial, in proportion to the time in Brazil, for goods admitted temporarily for economic use. Travellers' and crew members' baggage under the special taxation regime and international parcels under the simplified taxation regime MUST be exempt.",
-   "sublabel": "condições como fatos",
+   "explanation": "[C-IS-IMPORTS ¶2] IS on imports MUST be suspended under the special customs regimes and in the export processing zones as the CBS and IBS are ([[RFC-0003:C-CUSTOMS-REGIMES]], [[RFC-0003:C-REPETRO]], [[RFC-0003:C-EXPORT-PROCESSING-ZONES]]), the suspension covering, for duty-free shops, domestic acquisitions too, and, under the ordinary law in force from 2027-02-02 until a later law setting the IS rates takes effect, converting into a zero rate on the sale of the good within the value limits the customs law sets, and being partial, in proportion to the time in Brazil, for goods admitted temporarily for economic use. Travellers' and crew members' baggage under the special taxation regime and international parcels under the simplified taxation regime MUST be exempt.",
+   "sublabel": "loja franca: zero na venda",
    "yOffset": -220
   },
   {
@@ -146,7 +146,7 @@
    "col": 3,
    "type": "frontend",
    "label": "Continuar",
-   "explanation": "[C-IS-IMPORTS ¶2] IS on imports MUST be suspended under the special customs regimes and in the export processing zones as the CBS and IBS are ([[RFC-0003:C-CUSTOMS-REGIMES]], [[RFC-0003:C-REPETRO]], [[RFC-0003:C-EXPORT-PROCESSING-ZONES]]), the suspension covering, for duty-free shops, domestic acquisitions too, and being partial, in proportion to the time in Brazil, for goods admitted temporarily for economic use. Travellers' and crew members' baggage under the special taxation regime and international parcels under the simplified taxation regime MUST be exempt.",
+   "explanation": "[C-IS-IMPORTS ¶2] IS on imports MUST be suspended under the special customs regimes and in the export processing zones as the CBS and IBS are ([[RFC-0003:C-CUSTOMS-REGIMES]], [[RFC-0003:C-REPETRO]], [[RFC-0003:C-EXPORT-PROCESSING-ZONES]]), the suspension covering, for duty-free shops, domestic acquisitions too, and, under the ordinary law in force from 2027-02-02 until a later law setting the IS rates takes effect, converting into a zero rate on the sale of the good within the value limits the customs law sets, and being partial, in proportion to the time in Brazil, for goods admitted temporarily for economic use. Travellers' and crew members' baggage under the special taxation regime and international parcels under the simplified taxation regime MUST be exempt.",
    "sublabel": "Fluxo do regime regular",
    "yOffset": -330,
    "drilldowns": [
@@ -162,7 +162,7 @@
    "col": 4,
    "type": "backend",
    "label": "Suspensão parcial",
-   "explanation": "[C-IS-IMPORTS ¶2] IS on imports MUST be suspended under the special customs regimes and in the export processing zones as the CBS and IBS are ([[RFC-0003:C-CUSTOMS-REGIMES]], [[RFC-0003:C-REPETRO]], [[RFC-0003:C-EXPORT-PROCESSING-ZONES]]), the suspension covering, for duty-free shops, domestic acquisitions too, and being partial, in proportion to the time in Brazil, for goods admitted temporarily for economic use. Travellers' and crew members' baggage under the special taxation regime and international parcels under the simplified taxation regime MUST be exempt.",
+   "explanation": "[C-IS-IMPORTS ¶2] IS on imports MUST be suspended under the special customs regimes and in the export processing zones as the CBS and IBS are ([[RFC-0003:C-CUSTOMS-REGIMES]], [[RFC-0003:C-REPETRO]], [[RFC-0003:C-EXPORT-PROCESSING-ZONES]]), the suspension covering, for duty-free shops, domestic acquisitions too, and, under the ordinary law in force from 2027-02-02 until a later law setting the IS rates takes effect, converting into a zero rate on the sale of the good within the value limits the customs law sets, and being partial, in proportion to the time in Brazil, for goods admitted temporarily for economic use. Travellers' and crew members' baggage under the special taxation regime and international parcels under the simplified taxation regime MUST be exempt.",
    "sublabel": "proporcional ao tempo no país",
    "yOffset": -110
   },
@@ -172,7 +172,7 @@
    "col": 4,
    "type": "backend",
    "label": "Base: valor aduaneiro",
-   "explanation": "[C-IS-IMPORTS ¶1] On the import of tangible goods, IS MUST follow the taxable event, the taxable event date, the non-incidence cases and the taxpayers of the CBS and IBS on imports ([[RFC-0003:C-CBS-IBS-IMPORTS]]), with the rates the ordinary law sets for imports. Under an ad valorem rate, the base MUST be the customs value plus import duty, and, for smoking products, the larger of that and their reference value. IS on imports MUST be paid at the registration of the import declaration.",
+   "explanation": "[C-IS-IMPORTS ¶1] On the import of tangible goods, IS MUST follow the taxable event, the taxable event date, the non-incidence cases and the taxpayers of the CBS and IBS on imports ([[RFC-0003:C-CBS-IBS-IMPORTS]]), with the rates the ordinary law sets for imports, and none on taxable events from 2027-01-01 to 2027-02-01 ([[RFC-0003:C-IS-BASE-RATES]]). Under an ad valorem rate, the base MUST be the customs value plus import duty, and, for smoking products, the larger of that and their reference value. IS on imports MUST be paid at the registration of the import declaration. Under the ordinary law in force from 2027-02-02, until a later law setting the IS rates takes effect, the ad valorem rate on imports MUST be the good's rate under [[RFC-0003:C-IS-BASE-RATES]] multiplied by the import adjustment factor the law sets, as effective-dated data, which an executive act can lower but not below 1: when the base is the customs value plus import duty, the factor for vehicles, vessels and aircraft, or for alcoholic beverages and sugary drinks; and 1 in the other cases, including smoking products whose base is the larger value. Where the … (continua na RFC; cláusulas: C-IS-IMPORTS ¶1)",
    "sublabel": "mais imposto de importação"
   },
   {
@@ -181,8 +181,44 @@
    "col": 5,
    "type": "backend",
    "label": "Alíquota da importação",
-   "explanation": "[C-IS-IMPORTS ¶1] On the import of tangible goods, IS MUST follow the taxable event, the taxable event date, the non-incidence cases and the taxpayers of the CBS and IBS on imports ([[RFC-0003:C-CBS-IBS-IMPORTS]]), with the rates the ordinary law sets for imports. Under an ad valorem rate, the base MUST be the customs value plus import duty, and, for smoking products, the larger of that and their reference value. IS on imports MUST be paid at the registration of the import declaration.",
-   "sublabel": "fumo: maior base"
+   "explanation": "[C-IS-IMPORTS ¶1] On the import of tangible goods, IS MUST follow the taxable event, the taxable event date, the non-incidence cases and the taxpayers of the CBS and IBS on imports ([[RFC-0003:C-CBS-IBS-IMPORTS]]), with the rates the ordinary law sets for imports, and none on taxable events from 2027-01-01 to 2027-02-01 ([[RFC-0003:C-IS-BASE-RATES]]). Under an ad valorem rate, the base MUST be the customs value plus import duty, and, for smoking products, the larger of that and their reference value. IS on imports MUST be paid at the registration of the import declaration. Under the ordinary law in force from 2027-02-02, until a later law setting the IS rates takes effect, the ad valorem rate on imports MUST be the good's rate under [[RFC-0003:C-IS-BASE-RATES]] multiplied by the import adjustment factor the law sets, as effective-dated data, which an executive act can lower but not below 1: when the base is the customs value plus import duty, the factor for vehicles, vessels and aircraft, or for alcoholic beverages and sugary drinks; and 1 in the other cases, including smoking products whose base is the larger value. Where the … (continua na RFC; cláusulas: C-IS-IMPORTS ¶1)",
+   "sublabel": "alíquota × fator de ajuste"
+  },
+  {
+   "id": "q_oea",
+   "lane": "im",
+   "col": 5,
+   "type": "security",
+   "label": "Certificado OEA?",
+   "explanation": "[C-IS-IMPORTS ¶1] On the import of tangible goods, IS MUST follow the taxable event, the taxable event date, the non-incidence cases and the taxpayers of the CBS and IBS on imports ([[RFC-0003:C-CBS-IBS-IMPORTS]]), with the rates the ordinary law sets for imports, and none on taxable events from 2027-01-01 to 2027-02-01 ([[RFC-0003:C-IS-BASE-RATES]]). Under an ad valorem rate, the base MUST be the customs value plus import duty, and, for smoking products, the larger of that and their reference value. IS on imports MUST be paid at the registration of the import declaration. Under the ordinary law in force from 2027-02-02, until a later law setting the IS rates takes effect, the ad valorem rate on imports MUST be the good's rate under [[RFC-0003:C-IS-BASE-RATES]] multiplied by the import adjustment factor the law sets, as effective-dated data, which an executive act can lower but not below 1: when the base is the customs value plus import duty, the factor for vehicles, vessels and aircraft, or for alcoholic beverages and sugary drinks; and 1 in the other cases, including smoking products whose base is the larger value. Where the … (continua na RFC; cláusulas: C-IS-IMPORTS ¶1)",
+   "sublabel": "pagamento posterior",
+   "yOffset": 110
+  },
+  {
+   "id": "r_oea",
+   "lane": "im",
+   "col": 4,
+   "type": "database",
+   "label": "Paga na data do regulamento",
+   "explanation": "[C-IS-IMPORTS ¶1] On the import of tangible goods, IS MUST follow the taxable event, the taxable event date, the non-incidence cases and the taxpayers of the CBS and IBS on imports ([[RFC-0003:C-CBS-IBS-IMPORTS]]), with the rates the ordinary law sets for imports, and none on taxable events from 2027-01-01 to 2027-02-01 ([[RFC-0003:C-IS-BASE-RATES]]). Under an ad valorem rate, the base MUST be the customs value plus import duty, and, for smoking products, the larger of that and their reference value. IS on imports MUST be paid at the registration of the import declaration. Under the ordinary law in force from 2027-02-02, until a later law setting the IS rates takes effect, the ad valorem rate on imports MUST be the good's rate under [[RFC-0003:C-IS-BASE-RATES]] multiplied by the import adjustment factor the law sets, as effective-dated data, which an executive act can lower but not below 1: when the base is the customs value plus import duty, the factor for vehicles, vessels and aircraft, or for alcoholic beverages and sugary drinks; and 1 in the other cases, including smoking products whose base is the larger value. Where the … (continua na RFC; cláusulas: C-IS-IMPORTS ¶1)",
+   "sublabel": "a mesma da CBS e do IBS",
+   "yOffset": 110
+  },
+  {
+   "id": "c_oea",
+   "lane": "im",
+   "col": 4,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-IS-IMPORTS ¶1] On the import of tangible goods, IS MUST follow the taxable event, the taxable event date, the non-incidence cases and the taxpayers of the CBS and IBS on imports ([[RFC-0003:C-CBS-IBS-IMPORTS]]), with the rates the ordinary law sets for imports, and none on taxable events from 2027-01-01 to 2027-02-01 ([[RFC-0003:C-IS-BASE-RATES]]). Under an ad valorem rate, the base MUST be the customs value plus import duty, and, for smoking products, the larger of that and their reference value. IS on imports MUST be paid at the registration of the import declaration. Under the ordinary law in force from 2027-02-02, until a later law setting the IS rates takes effect, the ad valorem rate on imports MUST be the good's rate under [[RFC-0003:C-IS-BASE-RATES]] multiplied by the import adjustment factor the law sets, as effective-dated data, which an executive act can lower but not below 1: when the base is the customs value plus import duty, the factor for vehicles, vessels and aircraft, or for alcoholic beverages and sugary drinks; and 1 in the other cases, including smoking products whose base is the larger value. Where the … (continua na RFC; cláusulas: C-IS-IMPORTS ¶1)",
+   "sublabel": "Fluxo do regime regular",
+   "yOffset": 220,
+   "drilldowns": [
+    {
+     "href": "regular.html",
+     "label": "Fluxo do regime regular"
+    }
+   ]
   },
   {
    "id": "pag",
@@ -190,9 +226,9 @@
    "col": 5,
    "type": "database",
    "label": "Paga no registro",
-   "explanation": "[C-IS-IMPORTS ¶1] On the import of tangible goods, IS MUST follow the taxable event, the taxable event date, the non-incidence cases and the taxpayers of the CBS and IBS on imports ([[RFC-0003:C-CBS-IBS-IMPORTS]]), with the rates the ordinary law sets for imports. Under an ad valorem rate, the base MUST be the customs value plus import duty, and, for smoking products, the larger of that and their reference value. IS on imports MUST be paid at the registration of the import declaration.",
+   "explanation": "[C-IS-IMPORTS ¶1] On the import of tangible goods, IS MUST follow the taxable event, the taxable event date, the non-incidence cases and the taxpayers of the CBS and IBS on imports ([[RFC-0003:C-CBS-IBS-IMPORTS]]), with the rates the ordinary law sets for imports, and none on taxable events from 2027-01-01 to 2027-02-01 ([[RFC-0003:C-IS-BASE-RATES]]). Under an ad valorem rate, the base MUST be the customs value plus import duty, and, for smoking products, the larger of that and their reference value. IS on imports MUST be paid at the registration of the import declaration. Under the ordinary law in force from 2027-02-02, until a later law setting the IS rates takes effect, the ad valorem rate on imports MUST be the good's rate under [[RFC-0003:C-IS-BASE-RATES]] multiplied by the import adjustment factor the law sets, as effective-dated data, which an executive act can lower but not below 1: when the base is the customs value plus import duty, the factor for vehicles, vessels and aircraft, or for alcoholic beverages and sugary drinks; and 1 in the other cases, including smoking products whose base is the larger value. Where the … (continua na RFC; cláusulas: C-IS-IMPORTS ¶1)",
    "sublabel": "da declaração de importação",
-   "yOffset": 110
+   "yOffset": 220
   },
   {
    "id": "cont",
@@ -200,9 +236,9 @@
    "col": 5,
    "type": "frontend",
    "label": "Continuar",
-   "explanation": "[C-IS-IMPORTS ¶1] On the import of tangible goods, IS MUST follow the taxable event, the taxable event date, the non-incidence cases and the taxpayers of the CBS and IBS on imports ([[RFC-0003:C-CBS-IBS-IMPORTS]]), with the rates the ordinary law sets for imports. Under an ad valorem rate, the base MUST be the customs value plus import duty, and, for smoking products, the larger of that and their reference value. IS on imports MUST be paid at the registration of the import declaration.",
+   "explanation": "[C-IS-IMPORTS ¶1] On the import of tangible goods, IS MUST follow the taxable event, the taxable event date, the non-incidence cases and the taxpayers of the CBS and IBS on imports ([[RFC-0003:C-CBS-IBS-IMPORTS]]), with the rates the ordinary law sets for imports, and none on taxable events from 2027-01-01 to 2027-02-01 ([[RFC-0003:C-IS-BASE-RATES]]). Under an ad valorem rate, the base MUST be the customs value plus import duty, and, for smoking products, the larger of that and their reference value. IS on imports MUST be paid at the registration of the import declaration. Under the ordinary law in force from 2027-02-02, until a later law setting the IS rates takes effect, the ad valorem rate on imports MUST be the good's rate under [[RFC-0003:C-IS-BASE-RATES]] multiplied by the import adjustment factor the law sets, as effective-dated data, which an executive act can lower but not below 1: when the base is the customs value plus import duty, the factor for vehicles, vessels and aircraft, or for alcoholic beverages and sugary drinks; and 1 in the other cases, including smoking products whose base is the larger value. Where the … (continua na RFC; cláusulas: C-IS-IMPORTS ¶1)",
    "sublabel": "Fluxo do regime regular",
-   "yOffset": 220,
+   "yOffset": 330,
    "drilldowns": [
     {
      "href": "regular.html",
@@ -227,26 +263,6 @@
   },
   {
    "id": "e2",
-   "from": "q_nao",
-   "to": "q_sus",
-   "label": "não",
-   "role": "main"
-  },
-  {
-   "id": "e3",
-   "from": "q_sus",
-   "to": "base",
-   "label": "não",
-   "role": "main"
-  },
-  {
-   "id": "e4",
-   "from": "base",
-   "to": "aliq",
-   "role": "main"
-  },
-  {
-   "id": "e5",
    "from": "q_bag",
    "to": "r_bag",
    "label": "sim",
@@ -254,13 +270,20 @@
    "variant": "dashed"
   },
   {
-   "id": "e6",
+   "id": "e3",
    "from": "r_bag",
    "to": "c_bag",
    "role": "main"
   },
   {
-   "id": "e7",
+   "id": "e4",
+   "from": "q_nao",
+   "to": "q_sus",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e5",
    "from": "q_nao",
    "to": "r_nao",
    "label": "sim",
@@ -268,13 +291,20 @@
    "variant": "dashed"
   },
   {
-   "id": "e8",
+   "id": "e6",
    "from": "r_nao",
    "to": "c_nao",
    "role": "main"
   },
   {
-   "id": "e9",
+   "id": "e7",
+   "from": "q_sus",
+   "to": "base",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e8",
    "from": "q_sus",
    "to": "q_adm",
    "label": "sim",
@@ -282,7 +312,7 @@
    "variant": "dashed"
   },
   {
-   "id": "e10",
+   "id": "e9",
    "from": "q_adm",
    "to": "r_sus",
    "label": "não",
@@ -290,13 +320,13 @@
    "variant": "dashed"
   },
   {
-   "id": "e11",
+   "id": "e10",
    "from": "r_sus",
    "to": "c_sus",
    "role": "main"
   },
   {
-   "id": "e12",
+   "id": "e11",
    "from": "q_adm",
    "to": "parc",
    "label": "sim",
@@ -304,7 +334,7 @@
    "variant": "dashed"
   },
   {
-   "id": "e13",
+   "id": "e12",
    "from": "parc",
    "to": "base",
    "role": "main",
@@ -312,13 +342,40 @@
    "toSide": "top"
   },
   {
+   "id": "e13",
+   "from": "base",
+   "to": "aliq",
+   "role": "main"
+  },
+  {
    "id": "e14",
    "from": "aliq",
-   "to": "pag",
+   "to": "q_oea",
    "role": "main"
   },
   {
    "id": "e15",
+   "from": "q_oea",
+   "to": "r_oea",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e16",
+   "from": "r_oea",
+   "to": "c_oea",
+   "role": "main"
+  },
+  {
+   "id": "e17",
+   "from": "q_oea",
+   "to": "pag",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e18",
    "from": "pag",
    "to": "cont",
    "role": "main"
