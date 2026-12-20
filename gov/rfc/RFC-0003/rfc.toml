@@ -231,6 +231,7 @@ clauses = [
     "clauses/C-IOF.toml",
     "clauses/C-RESOURCE-COMPENSATION.toml",
     "clauses/C-ITR.toml",
+    "clauses/C-CIDE-DIGITAL.toml",
 ]
 
 [[changelog]]
