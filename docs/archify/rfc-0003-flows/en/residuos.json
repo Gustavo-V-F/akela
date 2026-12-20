@@ -13,12 +13,8 @@
  },
  "lanes": [
   {
-   "id": "fo",
-   "label": "1. Seller and buyer"
-  },
-  {
-   "id": "sa",
-   "label": "2. Document and next operation"
+   "id": "re",
+   "label": "CBS and IBS deferral on waste sold by incentivized collectors"
   }
  ],
  "mainPath": [
@@ -31,7 +27,7 @@
  "nodes": [
   {
    "id": "s0",
-   "lane": "fo",
+   "lane": "re",
    "col": 0,
    "type": "frontend",
    "label": "Start",
@@ -50,7 +46,7 @@
   },
   {
    "id": "q1",
-   "lane": "fo",
+   "lane": "re",
    "col": 1,
    "type": "security",
    "label": "Incentivized collector?",
@@ -59,13 +55,13 @@
   },
   {
    "id": "x1",
-   "lane": "fo",
+   "lane": "re",
    "col": 1,
    "type": "external",
    "label": "General calculation flow",
    "explanation": "[C-RECYCLING ¶3] The CBS and IBS on a supply by an incentivized collector to a regular-regime taxpayer of solid waste, or of the collection, sorting, transport and reverse-logistics services of that waste, MUST be deferred, and the result MUST carry the deferred CBS and IBS of each item apart from the amounts due, for the document's own fields ([[RFC-0002:C-TAX-DOCUMENTS]]). The deferral MUST cover only that supply; the later supplies of the same waste or services MUST be taxed under the regular rules. It MUST apply to the incentivized associations and cooperatives even when they are under the cooperative regime of [[RFC-0003:C-COOPERATIVES]], and MUST NOT apply to the waste excluded from the presumed credits above, the lubricating oil exception included. The supplies of an incentivized collector that is not a CBS and IBS taxpayer under [[RFC-0003:C-CBS-IBS-TAXPAYERS]], such as an individual who is a nanoentrepreneur, MUST show no CBS and IBS due or deferred, and the buyer's presumed credits above MUST still apply. A supply by an incentivized collector made without the issuance of a fiscal document MUST NOT be deferred and MUST be … (continued in the RFC; clauses: C-RECYCLING ¶3)",
    "sublabel": "no deferral",
-   "yOffset": 110,
+   "yOffset": -110,
    "drilldowns": [
     {
      "href": "calculo.html",
@@ -75,7 +71,7 @@
   },
   {
    "id": "q2",
-   "lane": "fo",
+   "lane": "re",
    "col": 2,
    "type": "security",
    "label": "Is the seller a taxpayer?",
@@ -84,13 +80,13 @@
   },
   {
    "id": "x2",
-   "lane": "fo",
+   "lane": "re",
    "col": 2,
    "type": "external",
    "label": "No CBS and IBS",
    "explanation": "[C-RECYCLING ¶3] The CBS and IBS on a supply by an incentivized collector to a regular-regime taxpayer of solid waste, or of the collection, sorting, transport and reverse-logistics services of that waste, MUST be deferred, and the result MUST carry the deferred CBS and IBS of each item apart from the amounts due, for the document's own fields ([[RFC-0002:C-TAX-DOCUMENTS]]). The deferral MUST cover only that supply; the later supplies of the same waste or services MUST be taxed under the regular rules. It MUST apply to the incentivized associations and cooperatives even when they are under the cooperative regime of [[RFC-0003:C-COOPERATIVES]], and MUST NOT apply to the waste excluded from the presumed credits above, the lubricating oil exception included. The supplies of an incentivized collector that is not a CBS and IBS taxpayer under [[RFC-0003:C-CBS-IBS-TAXPAYERS]], such as an individual who is a nanoentrepreneur, MUST show no CBS and IBS due or deferred, and the buyer's presumed credits above MUST still apply. A supply by an incentivized collector made without the issuance of a fiscal document MUST NOT be deferred and MUST be … (continued in the RFC; clauses: C-RECYCLING ¶3)",
    "sublabel": "buyer takes presumed credit",
-   "yOffset": 110,
+   "yOffset": -110,
    "drilldowns": [
     {
      "href": "presumidos.html",
@@ -100,7 +96,7 @@
   },
   {
    "id": "q3",
-   "lane": "fo",
+   "lane": "re",
    "col": 3,
    "type": "security",
    "label": "Regular-regime buyer?",
@@ -108,13 +104,13 @@
   },
   {
    "id": "x3",
-   "lane": "fo",
+   "lane": "re",
    "col": 3,
    "type": "external",
    "label": "General calculation flow",
    "explanation": "[C-RECYCLING ¶3] The CBS and IBS on a supply by an incentivized collector to a regular-regime taxpayer of solid waste, or of the collection, sorting, transport and reverse-logistics services of that waste, MUST be deferred, and the result MUST carry the deferred CBS and IBS of each item apart from the amounts due, for the document's own fields ([[RFC-0002:C-TAX-DOCUMENTS]]). The deferral MUST cover only that supply; the later supplies of the same waste or services MUST be taxed under the regular rules. It MUST apply to the incentivized associations and cooperatives even when they are under the cooperative regime of [[RFC-0003:C-COOPERATIVES]], and MUST NOT apply to the waste excluded from the presumed credits above, the lubricating oil exception included. The supplies of an incentivized collector that is not a CBS and IBS taxpayer under [[RFC-0003:C-CBS-IBS-TAXPAYERS]], such as an individual who is a nanoentrepreneur, MUST show no CBS and IBS due or deferred, and the buyer's presumed credits above MUST still apply. A supply by an incentivized collector made without the issuance of a fiscal document MUST NOT be deferred and MUST be … (continued in the RFC; clauses: C-RECYCLING ¶3)",
    "sublabel": "no deferral",
-   "yOffset": 110,
+   "yOffset": -110,
    "drilldowns": [
     {
      "href": "calculo.html",
@@ -124,7 +120,7 @@
   },
   {
    "id": "q4",
-   "lane": "fo",
+   "lane": "re",
    "col": 4,
    "type": "security",
    "label": "Excluded waste?",
@@ -133,13 +129,13 @@
   },
   {
    "id": "x4",
-   "lane": "fo",
+   "lane": "re",
    "col": 4,
    "type": "external",
    "label": "General calculation flow",
    "explanation": "[C-RECYCLING ¶3] The CBS and IBS on a supply by an incentivized collector to a regular-regime taxpayer of solid waste, or of the collection, sorting, transport and reverse-logistics services of that waste, MUST be deferred, and the result MUST carry the deferred CBS and IBS of each item apart from the amounts due, for the document's own fields ([[RFC-0002:C-TAX-DOCUMENTS]]). The deferral MUST cover only that supply; the later supplies of the same waste or services MUST be taxed under the regular rules. It MUST apply to the incentivized associations and cooperatives even when they are under the cooperative regime of [[RFC-0003:C-COOPERATIVES]], and MUST NOT apply to the waste excluded from the presumed credits above, the lubricating oil exception included. The supplies of an incentivized collector that is not a CBS and IBS taxpayer under [[RFC-0003:C-CBS-IBS-TAXPAYERS]], such as an individual who is a nanoentrepreneur, MUST show no CBS and IBS due or deferred, and the buyer's presumed credits above MUST still apply. A supply by an incentivized collector made without the issuance of a fiscal document MUST NOT be deferred and MUST be … (continued in the RFC; clauses: C-RECYCLING ¶3)",
    "sublabel": "no deferral",
-   "yOffset": 110,
+   "yOffset": -110,
    "drilldowns": [
     {
      "href": "calculo.html",
@@ -149,21 +145,22 @@
   },
   {
    "id": "q5",
-   "lane": "sa",
+   "lane": "re",
    "col": 0,
    "type": "security",
    "label": "Fiscal document issued?",
-   "explanation": "[C-RECYCLING ¶3] The CBS and IBS on a supply by an incentivized collector to a regular-regime taxpayer of solid waste, or of the collection, sorting, transport and reverse-logistics services of that waste, MUST be deferred, and the result MUST carry the deferred CBS and IBS of each item apart from the amounts due, for the document's own fields ([[RFC-0002:C-TAX-DOCUMENTS]]). The deferral MUST cover only that supply; the later supplies of the same waste or services MUST be taxed under the regular rules. It MUST apply to the incentivized associations and cooperatives even when they are under the cooperative regime of [[RFC-0003:C-COOPERATIVES]], and MUST NOT apply to the waste excluded from the presumed credits above, the lubricating oil exception included. The supplies of an incentivized collector that is not a CBS and IBS taxpayer under [[RFC-0003:C-CBS-IBS-TAXPAYERS]], such as an individual who is a nanoentrepreneur, MUST show no CBS and IBS due or deferred, and the buyer's presumed credits above MUST still apply. A supply by an incentivized collector made without the issuance of a fiscal document MUST NOT be deferred and MUST be … (continued in the RFC; clauses: C-RECYCLING ¶3)"
+   "explanation": "[C-RECYCLING ¶3] The CBS and IBS on a supply by an incentivized collector to a regular-regime taxpayer of solid waste, or of the collection, sorting, transport and reverse-logistics services of that waste, MUST be deferred, and the result MUST carry the deferred CBS and IBS of each item apart from the amounts due, for the document's own fields ([[RFC-0002:C-TAX-DOCUMENTS]]). The deferral MUST cover only that supply; the later supplies of the same waste or services MUST be taxed under the regular rules. It MUST apply to the incentivized associations and cooperatives even when they are under the cooperative regime of [[RFC-0003:C-COOPERATIVES]], and MUST NOT apply to the waste excluded from the presumed credits above, the lubricating oil exception included. The supplies of an incentivized collector that is not a CBS and IBS taxpayer under [[RFC-0003:C-CBS-IBS-TAXPAYERS]], such as an individual who is a nanoentrepreneur, MUST show no CBS and IBS due or deferred, and the buyer's presumed credits above MUST still apply. A supply by an incentivized collector made without the issuance of a fiscal document MUST NOT be deferred and MUST be … (continued in the RFC; clauses: C-RECYCLING ¶3)",
+   "yOffset": 200
   },
   {
    "id": "x5",
-   "lane": "sa",
+   "lane": "re",
    "col": 0,
    "type": "external",
    "label": "General calculation flow",
    "explanation": "[C-RECYCLING ¶3] The CBS and IBS on a supply by an incentivized collector to a regular-regime taxpayer of solid waste, or of the collection, sorting, transport and reverse-logistics services of that waste, MUST be deferred, and the result MUST carry the deferred CBS and IBS of each item apart from the amounts due, for the document's own fields ([[RFC-0002:C-TAX-DOCUMENTS]]). The deferral MUST cover only that supply; the later supplies of the same waste or services MUST be taxed under the regular rules. It MUST apply to the incentivized associations and cooperatives even when they are under the cooperative regime of [[RFC-0003:C-COOPERATIVES]], and MUST NOT apply to the waste excluded from the presumed credits above, the lubricating oil exception included. The supplies of an incentivized collector that is not a CBS and IBS taxpayer under [[RFC-0003:C-CBS-IBS-TAXPAYERS]], such as an individual who is a nanoentrepreneur, MUST show no CBS and IBS due or deferred, and the buyer's presumed credits above MUST still apply. A supply by an incentivized collector made without the issuance of a fiscal document MUST NOT be deferred and MUST be … (continued in the RFC; clauses: C-RECYCLING ¶3)",
    "sublabel": "no deferral",
-   "yOffset": 110,
+   "yOffset": 310,
    "drilldowns": [
     {
      "href": "calculo.html",
@@ -173,67 +170,71 @@
   },
   {
    "id": "d1",
-   "lane": "sa",
+   "lane": "re",
    "col": 1,
    "type": "backend",
    "label": "Defer CBS and IBS",
    "explanation": "[C-RECYCLING ¶3] The CBS and IBS on a supply by an incentivized collector to a regular-regime taxpayer of solid waste, or of the collection, sorting, transport and reverse-logistics services of that waste, MUST be deferred, and the result MUST carry the deferred CBS and IBS of each item apart from the amounts due, for the document's own fields ([[RFC-0002:C-TAX-DOCUMENTS]]). The deferral MUST cover only that supply; the later supplies of the same waste or services MUST be taxed under the regular rules. It MUST apply to the incentivized associations and cooperatives even when they are under the cooperative regime of [[RFC-0003:C-COOPERATIVES]], and MUST NOT apply to the waste excluded from the presumed credits above, the lubricating oil exception included. The supplies of an incentivized collector that is not a CBS and IBS taxpayer under [[RFC-0003:C-CBS-IBS-TAXPAYERS]], such as an individual who is a nanoentrepreneur, MUST show no CBS and IBS due or deferred, and the buyer's presumed credits above MUST still apply. A supply by an incentivized collector made without the issuance of a fiscal document MUST NOT be deferred and MUST be … (continued in the RFC; clauses: C-RECYCLING ¶3)",
-   "sublabel": "deferred amount shown on the document"
+   "sublabel": "deferred amount shown on the document",
+   "yOffset": 200
   },
   {
    "id": "q6",
-   "lane": "sa",
+   "lane": "re",
    "col": 2,
    "type": "security",
    "label": "Next operation ends it?",
    "explanation": "[C-RECYCLING ¶3] The CBS and IBS on a supply by an incentivized collector to a regular-regime taxpayer of solid waste, or of the collection, sorting, transport and reverse-logistics services of that waste, MUST be deferred, and the result MUST carry the deferred CBS and IBS of each item apart from the amounts due, for the document's own fields ([[RFC-0002:C-TAX-DOCUMENTS]]). The deferral MUST cover only that supply; the later supplies of the same waste or services MUST be taxed under the regular rules. It MUST apply to the incentivized associations and cooperatives even when they are under the cooperative regime of [[RFC-0003:C-COOPERATIVES]], and MUST NOT apply to the waste excluded from the presumed credits above, the lubricating oil exception included. The supplies of an incentivized collector that is not a CBS and IBS taxpayer under [[RFC-0003:C-CBS-IBS-TAXPAYERS]], such as an individual who is a nanoentrepreneur, MUST show no CBS and IBS due or deferred, and the buyer's presumed credits above MUST still apply. A supply by an incentivized collector made without the issuance of a fiscal document MUST NOT be deferred and MUST be … (continued in the RFC; clauses: C-RECYCLING ¶3)",
-   "sublabel": "exempt, zero, suspended or not deferred"
+   "sublabel": "exempt, zero, suspended or not deferred",
+   "yOffset": 200
   },
   {
    "id": "f6",
-   "lane": "sa",
+   "lane": "re",
    "col": 2,
    "type": "frontend",
    "label": "End",
    "explanation": "[C-RECYCLING ¶3] The CBS and IBS on a supply by an incentivized collector to a regular-regime taxpayer of solid waste, or of the collection, sorting, transport and reverse-logistics services of that waste, MUST be deferred, and the result MUST carry the deferred CBS and IBS of each item apart from the amounts due, for the document's own fields ([[RFC-0002:C-TAX-DOCUMENTS]]). The deferral MUST cover only that supply; the later supplies of the same waste or services MUST be taxed under the regular rules. It MUST apply to the incentivized associations and cooperatives even when they are under the cooperative regime of [[RFC-0003:C-COOPERATIVES]], and MUST NOT apply to the waste excluded from the presumed credits above, the lubricating oil exception included. The supplies of an incentivized collector that is not a CBS and IBS taxpayer under [[RFC-0003:C-CBS-IBS-TAXPAYERS]], such as an individual who is a nanoentrepreneur, MUST show no CBS and IBS due or deferred, and the buyer's presumed credits above MUST still apply. A supply by an incentivized collector made without the issuance of a fiscal document MUST NOT be deferred and MUST be … (continued in the RFC; clauses: C-RECYCLING ¶3)",
    "sublabel": "stays deferred",
-   "yOffset": 110
+   "yOffset": 310
   },
   {
    "id": "q7",
-   "lane": "sa",
+   "lane": "re",
    "col": 3,
    "type": "security",
    "label": "Credit if not deferred?",
-   "explanation": "[C-RECYCLING ¶3] The CBS and IBS on a supply by an incentivized collector to a regular-regime taxpayer of solid waste, or of the collection, sorting, transport and reverse-logistics services of that waste, MUST be deferred, and the result MUST carry the deferred CBS and IBS of each item apart from the amounts due, for the document's own fields ([[RFC-0002:C-TAX-DOCUMENTS]]). The deferral MUST cover only that supply; the later supplies of the same waste or services MUST be taxed under the regular rules. It MUST apply to the incentivized associations and cooperatives even when they are under the cooperative regime of [[RFC-0003:C-COOPERATIVES]], and MUST NOT apply to the waste excluded from the presumed credits above, the lubricating oil exception included. The supplies of an incentivized collector that is not a CBS and IBS taxpayer under [[RFC-0003:C-CBS-IBS-TAXPAYERS]], such as an individual who is a nanoentrepreneur, MUST show no CBS and IBS due or deferred, and the buyer's presumed credits above MUST still apply. A supply by an incentivized collector made without the issuance of a fiscal document MUST NOT be … (continued in the RFC; clauses: C-RECYCLING ¶3, C-CBS-IBS-CREDITS)"
+   "explanation": "[C-RECYCLING ¶3] The CBS and IBS on a supply by an incentivized collector to a regular-regime taxpayer of solid waste, or of the collection, sorting, transport and reverse-logistics services of that waste, MUST be deferred, and the result MUST carry the deferred CBS and IBS of each item apart from the amounts due, for the document's own fields ([[RFC-0002:C-TAX-DOCUMENTS]]). The deferral MUST cover only that supply; the later supplies of the same waste or services MUST be taxed under the regular rules. It MUST apply to the incentivized associations and cooperatives even when they are under the cooperative regime of [[RFC-0003:C-COOPERATIVES]], and MUST NOT apply to the waste excluded from the presumed credits above, the lubricating oil exception included. The supplies of an incentivized collector that is not a CBS and IBS taxpayer under [[RFC-0003:C-CBS-IBS-TAXPAYERS]], such as an individual who is a nanoentrepreneur, MUST show no CBS and IBS due or deferred, and the buyer's presumed credits above MUST still apply. A supply by an incentivized collector made without the issuance of a fiscal document MUST NOT be … (continued in the RFC; clauses: C-RECYCLING ¶3, C-CBS-IBS-CREDITS)",
+   "yOffset": 200
   },
   {
    "id": "r7",
-   "lane": "sa",
+   "lane": "re",
    "col": 3,
    "type": "backend",
    "label": "Deferred tax not charged",
    "explanation": "[C-RECYCLING ¶3] The CBS and IBS on a supply by an incentivized collector to a regular-regime taxpayer of solid waste, or of the collection, sorting, transport and reverse-logistics services of that waste, MUST be deferred, and the result MUST carry the deferred CBS and IBS of each item apart from the amounts due, for the document's own fields ([[RFC-0002:C-TAX-DOCUMENTS]]). The deferral MUST cover only that supply; the later supplies of the same waste or services MUST be taxed under the regular rules. It MUST apply to the incentivized associations and cooperatives even when they are under the cooperative regime of [[RFC-0003:C-COOPERATIVES]], and MUST NOT apply to the waste excluded from the presumed credits above, the lubricating oil exception included. The supplies of an incentivized collector that is not a CBS and IBS taxpayer under [[RFC-0003:C-CBS-IBS-TAXPAYERS]], such as an individual who is a nanoentrepreneur, MUST show no CBS and IBS due or deferred, and the buyer's presumed credits above MUST still apply. A supply by an incentivized collector made without the issuance of a fiscal document MUST NOT be deferred and MUST be … (continued in the RFC; clauses: C-RECYCLING ¶3)",
-   "yOffset": 110
+   "yOffset": 310
   },
   {
    "id": "p8",
-   "lane": "sa",
+   "lane": "re",
    "col": 4,
    "type": "backend",
    "label": "Buyer pays the deferred tax",
    "explanation": "[C-RECYCLING ¶3] The CBS and IBS on a supply by an incentivized collector to a regular-regime taxpayer of solid waste, or of the collection, sorting, transport and reverse-logistics services of that waste, MUST be deferred, and the result MUST carry the deferred CBS and IBS of each item apart from the amounts due, for the document's own fields ([[RFC-0002:C-TAX-DOCUMENTS]]). The deferral MUST cover only that supply; the later supplies of the same waste or services MUST be taxed under the regular rules. It MUST apply to the incentivized associations and cooperatives even when they are under the cooperative regime of [[RFC-0003:C-COOPERATIVES]], and MUST NOT apply to the waste excluded from the presumed credits above, the lubricating oil exception included. The supplies of an incentivized collector that is not a CBS and IBS taxpayer under [[RFC-0003:C-CBS-IBS-TAXPAYERS]], such as an individual who is a nanoentrepreneur, MUST show no CBS and IBS due or deferred, and the buyer's presumed credits above MUST still apply. A supply by an incentivized collector made without the issuance of a fiscal document MUST NOT be deferred and MUST be … (continued in the RFC; clauses: C-RECYCLING ¶3)",
-   "sublabel": "adjustment; deferred operation's rates"
+   "sublabel": "adjustment; deferred operation's rates",
+   "yOffset": 200
   },
   {
    "id": "c8",
-   "lane": "sa",
+   "lane": "re",
    "col": 4,
    "type": "frontend",
    "label": "Continue",
    "explanation": "[C-RECYCLING ¶3] The CBS and IBS on a supply by an incentivized collector to a regular-regime taxpayer of solid waste, or of the collection, sorting, transport and reverse-logistics services of that waste, MUST be deferred, and the result MUST carry the deferred CBS and IBS of each item apart from the amounts due, for the document's own fields ([[RFC-0002:C-TAX-DOCUMENTS]]). The deferral MUST cover only that supply; the later supplies of the same waste or services MUST be taxed under the regular rules. It MUST apply to the incentivized associations and cooperatives even when they are under the cooperative regime of [[RFC-0003:C-COOPERATIVES]], and MUST NOT apply to the waste excluded from the presumed credits above, the lubricating oil exception included. The supplies of an incentivized collector that is not a CBS and IBS taxpayer under [[RFC-0003:C-CBS-IBS-TAXPAYERS]], such as an individual who is a nanoentrepreneur, MUST show no CBS and IBS due or deferred, and the buyer's presumed credits above MUST still apply. A supply by an incentivized collector made without the issuance of a fiscal document MUST NOT be deferred and MUST be … (continued in the RFC; clauses: C-RECYCLING ¶3)",
    "sublabel": "Regular regime flow",
-   "yOffset": 110,
+   "yOffset": 310,
    "drilldowns": [
     {
      "href": "regular.html",
@@ -279,13 +280,6 @@
   },
   {
    "id": "e5",
-   "from": "q5",
-   "to": "d1",
-   "label": "yes",
-   "role": "main"
-  },
-  {
-   "id": "e6",
    "from": "q1",
    "to": "x1",
    "label": "no",
@@ -293,7 +287,7 @@
    "variant": "dashed"
   },
   {
-   "id": "e7",
+   "id": "e6",
    "from": "q2",
    "to": "x2",
    "label": "no",
@@ -301,7 +295,7 @@
    "variant": "dashed"
   },
   {
-   "id": "e8",
+   "id": "e7",
    "from": "q3",
    "to": "x3",
    "label": "no",
@@ -309,7 +303,7 @@
    "variant": "dashed"
   },
   {
-   "id": "e9",
+   "id": "e8",
    "from": "q4",
    "to": "x4",
    "label": "yes",
@@ -317,12 +311,19 @@
    "variant": "dashed"
   },
   {
-   "id": "e10",
+   "id": "e9",
    "from": "q5",
    "to": "x5",
    "label": "no",
    "role": "branch",
    "variant": "dashed"
+  },
+  {
+   "id": "e10",
+   "from": "q5",
+   "to": "d1",
+   "label": "yes",
+   "role": "main"
   },
   {
    "id": "e11",
