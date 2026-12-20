@@ -5,7 +5,7 @@
   "title": "RFC-0003 · Fluxo de cooperativas",
   "locale": "pt-BR",
   "quality_profile": "showcase",
-  "output": ".archify/rfc-0003-flows/pt-br/cooperativas.html",
+  "output": "docs/archify/rfc-0003-flows/pt-br/cooperativas.html",
   "parentHref": "rfc-0003.html",
   "legend": {
    "mode": "hidden"
@@ -64,9 +64,9 @@
    "lane": "co",
    "col": 3,
    "type": "security",
-   "label": "Insumo agropecuário?",
-   "explanation": "[C-COOPERATIVES ¶1] A cooperative MAY opt, between September 1 and the last day of November of the year before the one in which the option takes effect, or when it registers at the start of its activity with effect from the registration, irrevocably for the whole calendar year and for all its qualifying operations, for a specific regime in which the CBS and IBS rates MUST be zero on: the supply of goods or services by a member to its cooperative; the supply of goods or services by the cooperative to a member under the regular regime, financial services included even when charged by fees and commissions; operations between single cooperatives, central cooperatives, federations and confederations, and those originating from the cooperative banks they participate in; and the supply of tangible goods by an agricultural production cooperative to a member not under the regular regime, provided the cooperative annuls the credits it took on the goods supplied, and without annulling credits when the supply is zero-rated on another ground. The supply of agricultural and aquaculture inputs covered by … (continua na RFC; cláusulas: C-COOPERATIVES ¶1, C-AGRICULTURAL-INPUTS-DEFERRAL ¶1)",
-   "sublabel": "com diferimento"
+   "label": "Insumo ou resíduo?",
+   "explanation": "[C-COOPERATIVES ¶1] A cooperative MAY opt, between September 1 and the last day of November of the year before the one in which the option takes effect, or when it registers at the start of its activity with effect from the registration, irrevocably for the whole calendar year and for all its qualifying operations, for a specific regime in which the CBS and IBS rates MUST be zero on: the supply of goods or services by a member to its cooperative; the supply of goods or services by the cooperative to a member under the regular regime, financial services included even when charged by fees and commissions; operations between single cooperatives, central cooperatives, federations and confederations, and those originating from the cooperative banks they participate in; and the supply of tangible goods by an agricultural production cooperative to a member not under the regular regime, provided the cooperative annuls the credits it took on the goods supplied, and without annulling credits when the supply is zero-rated on another ground. The supply of agricultural and aquaculture inputs … (continua na RFC; cláusulas: C-COOPERATIVES ¶1, C-AGRICULTURAL-INPUTS-DEFERRAL ¶1, C-RECYCLING ¶3)",
+   "sublabel": "insumo agropecuário ou catadores"
   },
   {
    "id": "q4",
@@ -143,14 +143,18 @@
    "lane": "co",
    "col": 3,
    "type": "external",
-   "label": "Fluxo de diferimento",
-   "explanation": "[C-COOPERATIVES ¶1] A cooperative MAY opt, between September 1 and the last day of November of the year before the one in which the option takes effect, or when it registers at the start of its activity with effect from the registration, irrevocably for the whole calendar year and for all its qualifying operations, for a specific regime in which the CBS and IBS rates MUST be zero on: the supply of goods or services by a member to its cooperative; the supply of goods or services by the cooperative to a member under the regular regime, financial services included even when charged by fees and commissions; operations between single cooperatives, central cooperatives, federations and confederations, and those originating from the cooperative banks they participate in; and the supply of tangible goods by an agricultural production cooperative to a member not under the regular regime, provided the cooperative annuls the credits it took on the goods supplied, and without annulling credits when the supply is zero-rated on another ground. The supply of agricultural and aquaculture inputs covered by … (continua na RFC; cláusulas: C-COOPERATIVES ¶1, C-AGRICULTURAL-INPUTS-DEFERRAL ¶1)",
-   "sublabel": "insumo agropecuário",
+   "label": "Fluxos de diferimento",
+   "explanation": "[C-COOPERATIVES ¶1] A cooperative MAY opt, between September 1 and the last day of November of the year before the one in which the option takes effect, or when it registers at the start of its activity with effect from the registration, irrevocably for the whole calendar year and for all its qualifying operations, for a specific regime in which the CBS and IBS rates MUST be zero on: the supply of goods or services by a member to its cooperative; the supply of goods or services by the cooperative to a member under the regular regime, financial services included even when charged by fees and commissions; operations between single cooperatives, central cooperatives, federations and confederations, and those originating from the cooperative banks they participate in; and the supply of tangible goods by an agricultural production cooperative to a member not under the regular regime, provided the cooperative annuls the credits it took on the goods supplied, and without annulling credits when the supply is zero-rated on another ground. The supply of agricultural and aquaculture inputs … (continua na RFC; cláusulas: C-COOPERATIVES ¶1, C-AGRICULTURAL-INPUTS-DEFERRAL ¶1, C-RECYCLING ¶3)",
+   "sublabel": "insumo ou resíduo",
    "yOffset": 110,
    "drilldowns": [
     {
      "href": "diferimento.html",
-     "label": "Fluxo de diferimento"
+     "label": "Fluxo de diferimento de insumos agropecuários"
+    },
+    {
+     "href": "residuos.html",
+     "label": "Fluxo de diferimento de resíduos"
     }
    ]
   },

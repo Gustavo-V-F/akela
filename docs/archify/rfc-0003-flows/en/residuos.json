@@ -35,12 +35,16 @@
    "sublabel": "waste or collection service",
    "drilldowns": [
     {
-     "href": "presumidos.html",
-     "label": "Presumed credits flow"
+     "href": "diferenciados.html",
+     "label": "Differentiated regimes flow"
     },
     {
      "href": "cooperativas.html",
      "label": "Cooperatives flow"
+    },
+    {
+     "href": "presumidos.html",
+     "label": "Presumed credits flow"
     }
    ]
   },

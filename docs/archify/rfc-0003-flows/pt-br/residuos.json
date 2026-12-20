@@ -35,12 +35,16 @@
    "sublabel": "resíduo ou serviço de coleta",
    "drilldowns": [
     {
-     "href": "presumidos.html",
-     "label": "Fluxo de créditos presumidos"
+     "href": "diferenciados.html",
+     "label": "Fluxo dos regimes diferenciados"
     },
     {
      "href": "cooperativas.html",
      "label": "Fluxo de cooperativas"
+    },
+    {
+     "href": "presumidos.html",
+     "label": "Fluxo de créditos presumidos"
     }
    ]
   },

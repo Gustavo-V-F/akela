@@ -5,7 +5,7 @@
   "title": "RFC-0003 · Fluxo dos regimes diferenciados",
   "locale": "pt-BR",
   "quality_profile": "showcase",
-  "output": ".archify/rfc-0003-flows/pt-br/diferenciados.html",
+  "output": "docs/archify/rfc-0003-flows/pt-br/diferenciados.html",
   "parentHref": "rfc-0003.html",
   "legend": {
    "mode": "hidden"
@@ -294,9 +294,9 @@
    "lane": "di",
    "col": 4,
    "type": "security",
-   "label": "Insumo agropecuário?",
-   "explanation": "[C-AGRICULTURAL-INPUTS-DEFERRAL ¶1] The payment of the CBS and IBS on the agricultural and aquaculture inputs of item 9 of [[RFC-0003:C-REDUCTION-60]] MUST be deferred on: their supply by a regular-regime taxpayer to a regular-regime taxpayer; their import by a regular-regime taxpayer; and their supply by a regular-regime taxpayer to, or their import by, a rural producer that is not a taxpayer, only on the share of the inputs the producer uses to produce goods sold to buyers entitled to the presumed credit of [[RFC-0003:C-RURAL-PRODUCER]].",
-   "sublabel": "item 9 da lista de redução",
+   "label": "Insumo ou resíduo?",
+   "explanation": "[C-AGRICULTURAL-INPUTS-DEFERRAL ¶1] The payment of the CBS and IBS on the agricultural and aquaculture inputs of item 9 of [[RFC-0003:C-REDUCTION-60]] MUST be deferred on: their supply by a regular-regime taxpayer to a regular-regime taxpayer; their import by a regular-regime taxpayer; and their supply by a regular-regime taxpayer to, or their import by, a rural producer that is not a taxpayer, only on the share of the inputs the producer uses to produce goods sold to buyers entitled to the presumed credit of [[RFC-0003:C-RURAL-PRODUCER]]. [C-RECYCLING ¶3] The CBS and IBS on a supply by an incentivized collector to a regular-regime taxpayer of solid waste, or of the collection, sorting, transport and reverse-logistics services of that waste, MUST be deferred, and the result MUST carry the deferred CBS and IBS of each item apart from the amounts due, for the document's own fields ([[RFC-0002:C-TAX-DOCUMENTS]]). The deferral MUST cover only that supply; the later supplies of the same waste or services MUST be taxed under the regular rules. It MUST apply to the incentivized associations and cooperatives … (continua na RFC; cláusulas: C-AGRICULTURAL-INPUTS-DEFERRAL ¶1, C-RECYCLING ¶3)",
+   "sublabel": "insumo do item 9 ou coletor incentivado",
    "yOffset": 110
   },
   {
@@ -304,14 +304,18 @@
    "lane": "di",
    "col": 4,
    "type": "external",
-   "label": "Fluxo de diferimento",
-   "explanation": "[C-AGRICULTURAL-INPUTS-DEFERRAL ¶1-4] The payment of the CBS and IBS on the agricultural and aquaculture inputs of item 9 of [[RFC-0003:C-REDUCTION-60]] MUST be deferred on: their supply by a regular-regime taxpayer to a regular-regime taxpayer; their import by a regular-regime taxpayer; and their supply by a regular-regime taxpayer to, or their import by, a rural producer that is not a taxpayer, only on the share of the inputs the producer uses to produce goods sold to buyers entitled to the presumed credit of [[RFC-0003:C-RURAL-PRODUCER]]. Between regular-regime taxpayers, the deferral MUST end when the supply of the input, or of the product made from it, is not covered by the deferral, is exempt, untaxed, suspended or zero-rated, or is made without a fiscal document. The taxpayer that carries out the operation ending the deferral MUST pay the deferred CBS and IBS, even when that operation is not taxed, under the rules of a taxed operation, except that they MUST NOT be charged when that operation is exempt, untaxed, suspended or zero-rated and the law allows credit on it. The result MUST carry the deferred CBS … (continua na RFC; cláusulas: C-AGRICULTURAL-INPUTS-DEFERRAL ¶1-4)",
+   "label": "Fluxos de diferimento",
+   "explanation": "[C-AGRICULTURAL-INPUTS-DEFERRAL ¶1-4] The payment of the CBS and IBS on the agricultural and aquaculture inputs of item 9 of [[RFC-0003:C-REDUCTION-60]] MUST be deferred on: their supply by a regular-regime taxpayer to a regular-regime taxpayer; their import by a regular-regime taxpayer; and their supply by a regular-regime taxpayer to, or their import by, a rural producer that is not a taxpayer, only on the share of the inputs the producer uses to produce goods sold to buyers entitled to the presumed credit of [[RFC-0003:C-RURAL-PRODUCER]]. Between regular-regime taxpayers, the deferral MUST end when the supply of the input, or of the product made from it, is not covered by the deferral, is exempt, untaxed, suspended or zero-rated, or is made without a fiscal document. The taxpayer that carries out the operation ending the deferral MUST pay the deferred CBS and IBS, even when that operation is not taxed, under the rules of a taxed operation, except that they MUST NOT be charged when that operation is exempt, untaxed, suspended or zero-rated and the law allows credit on it. The result MUST carry … (continua na RFC; cláusulas: C-AGRICULTURAL-INPUTS-DEFERRAL ¶1-4, C-RECYCLING ¶3)",
    "sublabel": "pagamento adiado",
    "yOffset": 220,
    "drilldowns": [
     {
      "href": "diferimento.html",
-     "label": "Fluxo de diferimento"
+     "label": "Fluxo de diferimento de insumos agropecuários"
+    },
+    {
+     "href": "residuos.html",
+     "label": "Fluxo de diferimento de resíduos"
     }
    ]
   },
