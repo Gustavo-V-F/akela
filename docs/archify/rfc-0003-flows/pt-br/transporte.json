@@ -5,7 +5,7 @@
   "title": "RFC-0003 · Fluxo de transporte coletivo",
   "locale": "pt-BR",
   "quality_profile": "showcase",
-  "output": ".archify/rfc-0003-flows/pt-br/transporte.html",
+  "output": "docs/archify/rfc-0003-flows/pt-br/transporte.html",
   "parentHref": "rfc-0003.html",
   "legend": {
    "mode": "hidden"
@@ -34,7 +34,7 @@
    "col": 0,
    "type": "frontend",
    "label": "Início",
-   "explanation": "[C-PASSENGER-TRANSPORT ¶1] The following collective passenger transport MUST be taxed under this specific regime: by road between municipalities or between States; by rail or waterway between municipalities or between States; by rail or waterway of urban, semi-urban or metropolitan character, with routes and prices set by the public authority, except transport exempt under [[RFC-0003:C-PUBLIC-TRANSPORT]]; and regional air transport of passengers or cargo. Road, rail and waterway transport MUST be under the regime only when public, under a public authorization, permission or concession. Collective transport MUST be transport open to the whole population with individual fares, and regional air transport MUST be domestic flights with origin or destination in the Legal Amazon or in regional capitals, sub-regional centres, zone centres or local centres as the IBGE defines them, on the routes an act lists.",
+   "explanation": "[C-PASSENGER-TRANSPORT ¶1] The following collective passenger transport MUST be taxed under this specific regime: by road between municipalities or between States; by rail or waterway between municipalities or between States; by rail or waterway of urban, semi-urban or metropolitan character, with routes and prices set by the public authority, except transport exempt under [[RFC-0003:C-PUBLIC-TRANSPORT]]; and regional air transport of passengers or cargo. Road, rail and waterway transport MUST be under the regime only when public, under a public authorization, permission or concession. Collective transport MUST be transport open to the whole population with individual fares. Regional air transport MUST be the domestic passenger and cargo aviation of an airline whose flights with origin or destination in the Legal Amazon, in the Northeast Region or in regional capitals, sub-regional centres, zone centres or local centres as the IBGE defines them make up the predominant share of the domestic capacity it offers, as the joint act of the IBS managing committee and the Receita Federal in force on the date … (continua na RFC; cláusulas: C-PASSENGER-TRANSPORT ¶1)",
    "sublabel": "passageiros ou aéreo regional",
    "drilldowns": [
     {
@@ -49,7 +49,7 @@
    "col": 1,
    "type": "security",
    "label": "Transporte aéreo?",
-   "explanation": "[C-PASSENGER-TRANSPORT ¶1] The following collective passenger transport MUST be taxed under this specific regime: by road between municipalities or between States; by rail or waterway between municipalities or between States; by rail or waterway of urban, semi-urban or metropolitan character, with routes and prices set by the public authority, except transport exempt under [[RFC-0003:C-PUBLIC-TRANSPORT]]; and regional air transport of passengers or cargo. Road, rail and waterway transport MUST be under the regime only when public, under a public authorization, permission or concession. Collective transport MUST be transport open to the whole population with individual fares, and regional air transport MUST be domestic flights with origin or destination in the Legal Amazon or in regional capitals, sub-regional centres, zone centres or local centres as the IBGE defines them, on the routes an act lists.",
+   "explanation": "[C-PASSENGER-TRANSPORT ¶1] The following collective passenger transport MUST be taxed under this specific regime: by road between municipalities or between States; by rail or waterway between municipalities or between States; by rail or waterway of urban, semi-urban or metropolitan character, with routes and prices set by the public authority, except transport exempt under [[RFC-0003:C-PUBLIC-TRANSPORT]]; and regional air transport of passengers or cargo. Road, rail and waterway transport MUST be under the regime only when public, under a public authorization, permission or concession. Collective transport MUST be transport open to the whole population with individual fares. Regional air transport MUST be the domestic passenger and cargo aviation of an airline whose flights with origin or destination in the Legal Amazon, in the Northeast Region or in regional capitals, sub-regional centres, zone centres or local centres as the IBGE defines them make up the predominant share of the domestic capacity it offers, as the joint act of the IBS managing committee and the Receita Federal in force on the date … (continua na RFC; cláusulas: C-PASSENGER-TRANSPORT ¶1)",
    "sublabel": "passageiros ou carga"
   },
   {
@@ -57,10 +57,46 @@
    "lane": "tr",
    "col": 1,
    "type": "security",
-   "label": "Rota regional listada?",
-   "explanation": "[C-PASSENGER-TRANSPORT ¶1] The following collective passenger transport MUST be taxed under this specific regime: by road between municipalities or between States; by rail or waterway between municipalities or between States; by rail or waterway of urban, semi-urban or metropolitan character, with routes and prices set by the public authority, except transport exempt under [[RFC-0003:C-PUBLIC-TRANSPORT]]; and regional air transport of passengers or cargo. Road, rail and waterway transport MUST be under the regime only when public, under a public authorization, permission or concession. Collective transport MUST be transport open to the whole population with individual fares, and regional air transport MUST be domestic flights with origin or destination in the Legal Amazon or in regional capitals, sub-regional centres, zone centres or local centres as the IBGE defines them, on the routes an act lists.",
-   "sublabel": "Amazônia Legal ou centros do IBGE",
+   "label": "Doméstico, companhia listada?",
+   "explanation": "[C-PASSENGER-TRANSPORT ¶1] The following collective passenger transport MUST be taxed under this specific regime: by road between municipalities or between States; by rail or waterway between municipalities or between States; by rail or waterway of urban, semi-urban or metropolitan character, with routes and prices set by the public authority, except transport exempt under [[RFC-0003:C-PUBLIC-TRANSPORT]]; and regional air transport of passengers or cargo. Road, rail and waterway transport MUST be under the regime only when public, under a public authorization, permission or concession. Collective transport MUST be transport open to the whole population with individual fares. Regional air transport MUST be the domestic passenger and cargo aviation of an airline whose flights with origin or destination in the Legal Amazon, in the Northeast Region or in regional capitals, sub-regional centres, zone centres or local centres as the IBGE defines them make up the predominant share of the domestic capacity it offers, as the joint act of the IBS managing committee and the Receita Federal in force on the date … (continua na RFC; cláusulas: C-PASSENGER-TRANSPORT ¶1)",
+   "sublabel": "ato conjunto do CGIBS e da RFB",
    "yOffset": -110
+  },
+  {
+   "id": "qp",
+   "lane": "tr",
+   "col": 2,
+   "type": "security",
+   "label": "Passageiros?",
+   "explanation": "[C-PASSENGER-TRANSPORT ¶2] Public urban, semi-urban or metropolitan transport under this regime (waterway, and rail not exempt under [[RFC-0003:C-PUBLIC-TRANSPORT]]) MUST have its CBS and IBS rates reduced by the percentage the law sets for it, the supplier MUST NOT take credit on its acquisitions, and the buyer MUST NOT take credit. Public road, rail and waterway transport between municipalities or States, and regional air transport of passengers or cargo, MUST have their rates reduced by the percentage the law sets for them, and their regular-regime suppliers MUST take credit on their acquisitions. The buyers of public road, rail and waterway transport between municipalities or States and of regional air cargo transport MUST be able to take credit; the buyers of regional air passenger transport MUST NOT take credit.",
+   "sublabel": "ou carga",
+   "yOffset": -110
+  },
+  {
+   "id": "a3",
+   "lane": "tr",
+   "col": 3,
+   "type": "backend",
+   "label": "Redução, sem crédito",
+   "explanation": "[C-PASSENGER-TRANSPORT ¶2] Public urban, semi-urban or metropolitan transport under this regime (waterway, and rail not exempt under [[RFC-0003:C-PUBLIC-TRANSPORT]]) MUST have its CBS and IBS rates reduced by the percentage the law sets for it, the supplier MUST NOT take credit on its acquisitions, and the buyer MUST NOT take credit. Public road, rail and waterway transport between municipalities or States, and regional air transport of passengers or cargo, MUST have their rates reduced by the percentage the law sets for them, and their regular-regime suppliers MUST take credit on their acquisitions. The buyers of public road, rail and waterway transport between municipalities or States and of regional air cargo transport MUST be able to take credit; the buyers of regional air passenger transport MUST NOT take credit.",
+   "sublabel": "só o fornecedor tem crédito",
+   "yOffset": -220
+  },
+  {
+   "id": "c3",
+   "lane": "tr",
+   "col": 4,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-PASSENGER-TRANSPORT ¶2] Public urban, semi-urban or metropolitan transport under this regime (waterway, and rail not exempt under [[RFC-0003:C-PUBLIC-TRANSPORT]]) MUST have its CBS and IBS rates reduced by the percentage the law sets for it, the supplier MUST NOT take credit on its acquisitions, and the buyer MUST NOT take credit. Public road, rail and waterway transport between municipalities or States, and regional air transport of passengers or cargo, MUST have their rates reduced by the percentage the law sets for them, and their regular-regime suppliers MUST take credit on their acquisitions. The buyers of public road, rail and waterway transport between municipalities or States and of regional air cargo transport MUST be able to take credit; the buyers of regional air passenger transport MUST NOT take credit.",
+   "sublabel": "Fluxo do regime regular",
+   "yOffset": -220,
+   "drilldowns": [
+    {
+     "href": "regular.html",
+     "label": "Fluxo do regime regular"
+    }
+   ]
   },
   {
    "id": "r1",
@@ -68,8 +104,8 @@
    "col": 0,
    "type": "backend",
    "label": "Fora do regime",
-   "explanation": "[C-PASSENGER-TRANSPORT ¶1] The following collective passenger transport MUST be taxed under this specific regime: by road between municipalities or between States; by rail or waterway between municipalities or between States; by rail or waterway of urban, semi-urban or metropolitan character, with routes and prices set by the public authority, except transport exempt under [[RFC-0003:C-PUBLIC-TRANSPORT]]; and regional air transport of passengers or cargo. Road, rail and waterway transport MUST be under the regime only when public, under a public authorization, permission or concession. Collective transport MUST be transport open to the whole population with individual fares, and regional air transport MUST be domestic flights with origin or destination in the Legal Amazon or in regional capitals, sub-regional centres, zone centres or local centres as the IBGE defines them, on the routes an act lists.",
-   "sublabel": "rota não listada",
+   "explanation": "[C-PASSENGER-TRANSPORT ¶1] The following collective passenger transport MUST be taxed under this specific regime: by road between municipalities or between States; by rail or waterway between municipalities or between States; by rail or waterway of urban, semi-urban or metropolitan character, with routes and prices set by the public authority, except transport exempt under [[RFC-0003:C-PUBLIC-TRANSPORT]]; and regional air transport of passengers or cargo. Road, rail and waterway transport MUST be under the regime only when public, under a public authorization, permission or concession. Collective transport MUST be transport open to the whole population with individual fares. Regional air transport MUST be the domestic passenger and cargo aviation of an airline whose flights with origin or destination in the Legal Amazon, in the Northeast Region or in regional capitals, sub-regional centres, zone centres or local centres as the IBGE defines them make up the predominant share of the domestic capacity it offers, as the joint act of the IBS managing committee and the Receita Federal in force on the date … (continua na RFC; cláusulas: C-PASSENGER-TRANSPORT ¶1)",
+   "sublabel": "internacional ou não listada",
    "yOffset": -110
   },
   {
@@ -78,7 +114,7 @@
    "col": 0,
    "type": "external",
    "label": "Fluxo do cálculo geral",
-   "explanation": "[C-PASSENGER-TRANSPORT ¶1] The following collective passenger transport MUST be taxed under this specific regime: by road between municipalities or between States; by rail or waterway between municipalities or between States; by rail or waterway of urban, semi-urban or metropolitan character, with routes and prices set by the public authority, except transport exempt under [[RFC-0003:C-PUBLIC-TRANSPORT]]; and regional air transport of passengers or cargo. Road, rail and waterway transport MUST be under the regime only when public, under a public authorization, permission or concession. Collective transport MUST be transport open to the whole population with individual fares, and regional air transport MUST be domestic flights with origin or destination in the Legal Amazon or in regional capitals, sub-regional centres, zone centres or local centres as the IBGE defines them, on the routes an act lists.",
+   "explanation": "[C-PASSENGER-TRANSPORT ¶1] The following collective passenger transport MUST be taxed under this specific regime: by road between municipalities or between States; by rail or waterway between municipalities or between States; by rail or waterway of urban, semi-urban or metropolitan character, with routes and prices set by the public authority, except transport exempt under [[RFC-0003:C-PUBLIC-TRANSPORT]]; and regional air transport of passengers or cargo. Road, rail and waterway transport MUST be under the regime only when public, under a public authorization, permission or concession. Collective transport MUST be transport open to the whole population with individual fares. Regional air transport MUST be the domestic passenger and cargo aviation of an airline whose flights with origin or destination in the Legal Amazon, in the Northeast Region or in regional capitals, sub-regional centres, zone centres or local centres as the IBGE defines them make up the predominant share of the domestic capacity it offers, as the joint act of the IBS managing committee and the Receita Federal in force on the date … (continua na RFC; cláusulas: C-PASSENGER-TRANSPORT ¶1)",
    "sublabel": "data, local, base e alíquota",
    "yOffset": -220,
    "drilldowns": [
@@ -94,7 +130,7 @@
    "col": 2,
    "type": "security",
    "label": "Público e coletivo?",
-   "explanation": "[C-PASSENGER-TRANSPORT ¶1] The following collective passenger transport MUST be taxed under this specific regime: by road between municipalities or between States; by rail or waterway between municipalities or between States; by rail or waterway of urban, semi-urban or metropolitan character, with routes and prices set by the public authority, except transport exempt under [[RFC-0003:C-PUBLIC-TRANSPORT]]; and regional air transport of passengers or cargo. Road, rail and waterway transport MUST be under the regime only when public, under a public authorization, permission or concession. Collective transport MUST be transport open to the whole population with individual fares, and regional air transport MUST be domestic flights with origin or destination in the Legal Amazon or in regional capitals, sub-regional centres, zone centres or local centres as the IBGE defines them, on the routes an act lists. [C-PUBLIC-TRANSPORT ¶1] The supply of public collective passenger transport by road or by rail (urban trains, metro, light rail and monorail), of urban, semi-urban or metropolitan character, under a public … (continua na RFC; cláusulas: C-PASSENGER-TRANSPORT ¶1, C-PUBLIC-TRANSPORT ¶1)",
+   "explanation": "[C-PASSENGER-TRANSPORT ¶1] The following collective passenger transport MUST be taxed under this specific regime: by road between municipalities or between States; by rail or waterway between municipalities or between States; by rail or waterway of urban, semi-urban or metropolitan character, with routes and prices set by the public authority, except transport exempt under [[RFC-0003:C-PUBLIC-TRANSPORT]]; and regional air transport of passengers or cargo. Road, rail and waterway transport MUST be under the regime only when public, under a public authorization, permission or concession. Collective transport MUST be transport open to the whole population with individual fares. Regional air transport MUST be the domestic passenger and cargo aviation of an airline whose flights with origin or destination in the Legal Amazon, in the Northeast Region or in regional capitals, sub-regional centres, zone centres or local centres as the IBGE defines them make up the predominant share of the domestic capacity it offers, as the joint act of the IBS managing committee and the Receita Federal in force on the date … (continua na RFC; cláusulas: C-PASSENGER-TRANSPORT ¶1, C-PUBLIC-TRANSPORT ¶1)",
    "sublabel": "delegado, tarifa individual"
   },
   {
@@ -103,7 +139,7 @@
    "col": 2,
    "type": "backend",
    "label": "Fora do regime",
-   "explanation": "[C-PASSENGER-TRANSPORT ¶1] The following collective passenger transport MUST be taxed under this specific regime: by road between municipalities or between States; by rail or waterway between municipalities or between States; by rail or waterway of urban, semi-urban or metropolitan character, with routes and prices set by the public authority, except transport exempt under [[RFC-0003:C-PUBLIC-TRANSPORT]]; and regional air transport of passengers or cargo. Road, rail and waterway transport MUST be under the regime only when public, under a public authorization, permission or concession. Collective transport MUST be transport open to the whole population with individual fares, and regional air transport MUST be domestic flights with origin or destination in the Legal Amazon or in regional capitals, sub-regional centres, zone centres or local centres as the IBGE defines them, on the routes an act lists.",
+   "explanation": "[C-PASSENGER-TRANSPORT ¶1] The following collective passenger transport MUST be taxed under this specific regime: by road between municipalities or between States; by rail or waterway between municipalities or between States; by rail or waterway of urban, semi-urban or metropolitan character, with routes and prices set by the public authority, except transport exempt under [[RFC-0003:C-PUBLIC-TRANSPORT]]; and regional air transport of passengers or cargo. Road, rail and waterway transport MUST be under the regime only when public, under a public authorization, permission or concession. Collective transport MUST be transport open to the whole population with individual fares. Regional air transport MUST be the domestic passenger and cargo aviation of an airline whose flights with origin or destination in the Legal Amazon, in the Northeast Region or in regional capitals, sub-regional centres, zone centres or local centres as the IBGE defines them make up the predominant share of the domestic capacity it offers, as the joint act of the IBS managing committee and the Receita Federal in force on the date … (continua na RFC; cláusulas: C-PASSENGER-TRANSPORT ¶1)",
    "sublabel": "não é público e coletivo",
    "yOffset": 110
   },
@@ -113,7 +149,7 @@
    "col": 2,
    "type": "external",
    "label": "Fluxo do cálculo geral",
-   "explanation": "[C-PASSENGER-TRANSPORT ¶1] The following collective passenger transport MUST be taxed under this specific regime: by road between municipalities or between States; by rail or waterway between municipalities or between States; by rail or waterway of urban, semi-urban or metropolitan character, with routes and prices set by the public authority, except transport exempt under [[RFC-0003:C-PUBLIC-TRANSPORT]]; and regional air transport of passengers or cargo. Road, rail and waterway transport MUST be under the regime only when public, under a public authorization, permission or concession. Collective transport MUST be transport open to the whole population with individual fares, and regional air transport MUST be domestic flights with origin or destination in the Legal Amazon or in regional capitals, sub-regional centres, zone centres or local centres as the IBGE defines them, on the routes an act lists.",
+   "explanation": "[C-PASSENGER-TRANSPORT ¶1] The following collective passenger transport MUST be taxed under this specific regime: by road between municipalities or between States; by rail or waterway between municipalities or between States; by rail or waterway of urban, semi-urban or metropolitan character, with routes and prices set by the public authority, except transport exempt under [[RFC-0003:C-PUBLIC-TRANSPORT]]; and regional air transport of passengers or cargo. Road, rail and waterway transport MUST be under the regime only when public, under a public authorization, permission or concession. Collective transport MUST be transport open to the whole population with individual fares. Regional air transport MUST be the domestic passenger and cargo aviation of an airline whose flights with origin or destination in the Legal Amazon, in the Northeast Region or in regional capitals, sub-regional centres, zone centres or local centres as the IBGE defines them make up the predominant share of the domestic capacity it offers, as the joint act of the IBS managing committee and the Receita Federal in force on the date … (continua na RFC; cláusulas: C-PASSENGER-TRANSPORT ¶1)",
    "sublabel": "data, local, base e alíquota",
    "yOffset": 220,
    "drilldowns": [
@@ -157,7 +193,7 @@
    "col": 4,
    "type": "security",
    "label": "Trilho ou água urbano?",
-   "explanation": "[C-PASSENGER-TRANSPORT ¶1-2] The following collective passenger transport MUST be taxed under this specific regime: by road between municipalities or between States; by rail or waterway between municipalities or between States; by rail or waterway of urban, semi-urban or metropolitan character, with routes and prices set by the public authority, except transport exempt under [[RFC-0003:C-PUBLIC-TRANSPORT]]; and regional air transport of passengers or cargo. Road, rail and waterway transport MUST be under the regime only when public, under a public authorization, permission or concession. Collective transport MUST be transport open to the whole population with individual fares, and regional air transport MUST be domestic flights with origin or destination in the Legal Amazon or in regional capitals, sub-regional centres, zone centres or local centres as the IBGE defines them, on the routes an act lists. Public urban, semi-urban or metropolitan transport under this regime (waterway, and rail not exempt under [[RFC-0003:C-PUBLIC-TRANSPORT]]) MUST have its CBS and IBS rates reduced by the percentage the law sets for it, the … (continua na RFC; cláusulas: C-PASSENGER-TRANSPORT ¶1-2)",
+   "explanation": "[C-PASSENGER-TRANSPORT ¶1-2] The following collective passenger transport MUST be taxed under this specific regime: by road between municipalities or between States; by rail or waterway between municipalities or between States; by rail or waterway of urban, semi-urban or metropolitan character, with routes and prices set by the public authority, except transport exempt under [[RFC-0003:C-PUBLIC-TRANSPORT]]; and regional air transport of passengers or cargo. Road, rail and waterway transport MUST be under the regime only when public, under a public authorization, permission or concession. Collective transport MUST be transport open to the whole population with individual fares. Regional air transport MUST be the domestic passenger and cargo aviation of an airline whose flights with origin or destination in the Legal Amazon, in the Northeast Region or in regional capitals, sub-regional centres, zone centres or local centres as the IBGE defines them make up the predominant share of the domestic capacity it offers, as the joint act of the IBS managing committee and the Receita Federal in force on the date … (continua na RFC; cláusulas: C-PASSENGER-TRANSPORT ¶1-2)",
    "sublabel": "urbano, semiurbano, metropolitano"
   },
   {
@@ -166,7 +202,7 @@
    "col": 4,
    "type": "backend",
    "label": "Redução, sem crédito",
-   "explanation": "[C-PASSENGER-TRANSPORT ¶2] Public urban, semi-urban or metropolitan transport under this regime (waterway, and rail not exempt under [[RFC-0003:C-PUBLIC-TRANSPORT]]) MUST have its CBS and IBS rates reduced by the percentage the law sets for it, the supplier MUST NOT take credit on its acquisitions, and the buyer MUST NOT take credit. Public road, rail and waterway transport between municipalities or States, and regional air transport of passengers or cargo, MUST have their rates reduced by the percentage the law sets for them; their regular-regime suppliers MUST take credit on their acquisitions, and the buyers of these services MUST be able to take credit.",
+   "explanation": "[C-PASSENGER-TRANSPORT ¶2] Public urban, semi-urban or metropolitan transport under this regime (waterway, and rail not exempt under [[RFC-0003:C-PUBLIC-TRANSPORT]]) MUST have its CBS and IBS rates reduced by the percentage the law sets for it, the supplier MUST NOT take credit on its acquisitions, and the buyer MUST NOT take credit. Public road, rail and waterway transport between municipalities or States, and regional air transport of passengers or cargo, MUST have their rates reduced by the percentage the law sets for them, and their regular-regime suppliers MUST take credit on their acquisitions. The buyers of public road, rail and waterway transport between municipalities or States and of regional air cargo transport MUST be able to take credit; the buyers of regional air passenger transport MUST NOT take credit.",
    "sublabel": "nem fornecedor nem comprador",
    "yOffset": 110
   },
@@ -176,7 +212,7 @@
    "col": 4,
    "type": "frontend",
    "label": "Continuar",
-   "explanation": "[C-PASSENGER-TRANSPORT ¶2] Public urban, semi-urban or metropolitan transport under this regime (waterway, and rail not exempt under [[RFC-0003:C-PUBLIC-TRANSPORT]]) MUST have its CBS and IBS rates reduced by the percentage the law sets for it, the supplier MUST NOT take credit on its acquisitions, and the buyer MUST NOT take credit. Public road, rail and waterway transport between municipalities or States, and regional air transport of passengers or cargo, MUST have their rates reduced by the percentage the law sets for them; their regular-regime suppliers MUST take credit on their acquisitions, and the buyers of these services MUST be able to take credit.",
+   "explanation": "[C-PASSENGER-TRANSPORT ¶2] Public urban, semi-urban or metropolitan transport under this regime (waterway, and rail not exempt under [[RFC-0003:C-PUBLIC-TRANSPORT]]) MUST have its CBS and IBS rates reduced by the percentage the law sets for it, the supplier MUST NOT take credit on its acquisitions, and the buyer MUST NOT take credit. Public road, rail and waterway transport between municipalities or States, and regional air transport of passengers or cargo, MUST have their rates reduced by the percentage the law sets for them, and their regular-regime suppliers MUST take credit on their acquisitions. The buyers of public road, rail and waterway transport between municipalities or States and of regional air cargo transport MUST be able to take credit; the buyers of regional air passenger transport MUST NOT take credit.",
    "sublabel": "Fluxo do regime regular",
    "yOffset": 220,
    "drilldowns": [
@@ -192,7 +228,7 @@
    "col": 5,
    "type": "security",
    "label": "Entre municípios?",
-   "explanation": "[C-PASSENGER-TRANSPORT ¶1] The following collective passenger transport MUST be taxed under this specific regime: by road between municipalities or between States; by rail or waterway between municipalities or between States; by rail or waterway of urban, semi-urban or metropolitan character, with routes and prices set by the public authority, except transport exempt under [[RFC-0003:C-PUBLIC-TRANSPORT]]; and regional air transport of passengers or cargo. Road, rail and waterway transport MUST be under the regime only when public, under a public authorization, permission or concession. Collective transport MUST be transport open to the whole population with individual fares, and regional air transport MUST be domestic flights with origin or destination in the Legal Amazon or in regional capitals, sub-regional centres, zone centres or local centres as the IBGE defines them, on the routes an act lists.",
+   "explanation": "[C-PASSENGER-TRANSPORT ¶1] The following collective passenger transport MUST be taxed under this specific regime: by road between municipalities or between States; by rail or waterway between municipalities or between States; by rail or waterway of urban, semi-urban or metropolitan character, with routes and prices set by the public authority, except transport exempt under [[RFC-0003:C-PUBLIC-TRANSPORT]]; and regional air transport of passengers or cargo. Road, rail and waterway transport MUST be under the regime only when public, under a public authorization, permission or concession. Collective transport MUST be transport open to the whole population with individual fares. Regional air transport MUST be the domestic passenger and cargo aviation of an airline whose flights with origin or destination in the Legal Amazon, in the Northeast Region or in regional capitals, sub-regional centres, zone centres or local centres as the IBGE defines them make up the predominant share of the domestic capacity it offers, as the joint act of the IBS managing committee and the Receita Federal in force on the date … (continua na RFC; cláusulas: C-PASSENGER-TRANSPORT ¶1)",
    "sublabel": "ou entre Estados"
   },
   {
@@ -201,7 +237,7 @@
    "col": 5,
    "type": "backend",
    "label": "Fora do regime",
-   "explanation": "[C-PASSENGER-TRANSPORT ¶1] The following collective passenger transport MUST be taxed under this specific regime: by road between municipalities or between States; by rail or waterway between municipalities or between States; by rail or waterway of urban, semi-urban or metropolitan character, with routes and prices set by the public authority, except transport exempt under [[RFC-0003:C-PUBLIC-TRANSPORT]]; and regional air transport of passengers or cargo. Road, rail and waterway transport MUST be under the regime only when public, under a public authorization, permission or concession. Collective transport MUST be transport open to the whole population with individual fares, and regional air transport MUST be domestic flights with origin or destination in the Legal Amazon or in regional capitals, sub-regional centres, zone centres or local centres as the IBGE defines them, on the routes an act lists.",
+   "explanation": "[C-PASSENGER-TRANSPORT ¶1] The following collective passenger transport MUST be taxed under this specific regime: by road between municipalities or between States; by rail or waterway between municipalities or between States; by rail or waterway of urban, semi-urban or metropolitan character, with routes and prices set by the public authority, except transport exempt under [[RFC-0003:C-PUBLIC-TRANSPORT]]; and regional air transport of passengers or cargo. Road, rail and waterway transport MUST be under the regime only when public, under a public authorization, permission or concession. Collective transport MUST be transport open to the whole population with individual fares. Regional air transport MUST be the domestic passenger and cargo aviation of an airline whose flights with origin or destination in the Legal Amazon, in the Northeast Region or in regional capitals, sub-regional centres, zone centres or local centres as the IBGE defines them make up the predominant share of the domestic capacity it offers, as the joint act of the IBS managing committee and the Receita Federal in force on the date … (continua na RFC; cláusulas: C-PASSENGER-TRANSPORT ¶1)",
    "sublabel": "transporte municipal",
    "yOffset": 110
   },
@@ -211,7 +247,7 @@
    "col": 5,
    "type": "external",
    "label": "Fluxo do cálculo geral",
-   "explanation": "[C-PASSENGER-TRANSPORT ¶1] The following collective passenger transport MUST be taxed under this specific regime: by road between municipalities or between States; by rail or waterway between municipalities or between States; by rail or waterway of urban, semi-urban or metropolitan character, with routes and prices set by the public authority, except transport exempt under [[RFC-0003:C-PUBLIC-TRANSPORT]]; and regional air transport of passengers or cargo. Road, rail and waterway transport MUST be under the regime only when public, under a public authorization, permission or concession. Collective transport MUST be transport open to the whole population with individual fares, and regional air transport MUST be domestic flights with origin or destination in the Legal Amazon or in regional capitals, sub-regional centres, zone centres or local centres as the IBGE defines them, on the routes an act lists.",
+   "explanation": "[C-PASSENGER-TRANSPORT ¶1] The following collective passenger transport MUST be taxed under this specific regime: by road between municipalities or between States; by rail or waterway between municipalities or between States; by rail or waterway of urban, semi-urban or metropolitan character, with routes and prices set by the public authority, except transport exempt under [[RFC-0003:C-PUBLIC-TRANSPORT]]; and regional air transport of passengers or cargo. Road, rail and waterway transport MUST be under the regime only when public, under a public authorization, permission or concession. Collective transport MUST be transport open to the whole population with individual fares. Regional air transport MUST be the domestic passenger and cargo aviation of an airline whose flights with origin or destination in the Legal Amazon, in the Northeast Region or in regional capitals, sub-regional centres, zone centres or local centres as the IBGE defines them make up the predominant share of the domestic capacity it offers, as the joint act of the IBS managing committee and the Receita Federal in force on the date … (continua na RFC; cláusulas: C-PASSENGER-TRANSPORT ¶1)",
    "sublabel": "data, local, base e alíquota",
    "yOffset": 220,
    "drilldowns": [
@@ -227,7 +263,7 @@
    "col": 5,
    "type": "backend",
    "label": "Redução, com crédito",
-   "explanation": "[C-PASSENGER-TRANSPORT ¶2] Public urban, semi-urban or metropolitan transport under this regime (waterway, and rail not exempt under [[RFC-0003:C-PUBLIC-TRANSPORT]]) MUST have its CBS and IBS rates reduced by the percentage the law sets for it, the supplier MUST NOT take credit on its acquisitions, and the buyer MUST NOT take credit. Public road, rail and waterway transport between municipalities or States, and regional air transport of passengers or cargo, MUST have their rates reduced by the percentage the law sets for them; their regular-regime suppliers MUST take credit on their acquisitions, and the buyers of these services MUST be able to take credit.",
+   "explanation": "[C-PASSENGER-TRANSPORT ¶2] Public urban, semi-urban or metropolitan transport under this regime (waterway, and rail not exempt under [[RFC-0003:C-PUBLIC-TRANSPORT]]) MUST have its CBS and IBS rates reduced by the percentage the law sets for it, the supplier MUST NOT take credit on its acquisitions, and the buyer MUST NOT take credit. Public road, rail and waterway transport between municipalities or States, and regional air transport of passengers or cargo, MUST have their rates reduced by the percentage the law sets for them, and their regular-regime suppliers MUST take credit on their acquisitions. The buyers of public road, rail and waterway transport between municipalities or States and of regional air cargo transport MUST be able to take credit; the buyers of regional air passenger transport MUST NOT take credit.",
    "sublabel": "fornecedor e comprador",
    "yOffset": -110
   },
@@ -237,7 +273,7 @@
    "col": 5,
    "type": "frontend",
    "label": "Continuar",
-   "explanation": "[C-PASSENGER-TRANSPORT ¶2] Public urban, semi-urban or metropolitan transport under this regime (waterway, and rail not exempt under [[RFC-0003:C-PUBLIC-TRANSPORT]]) MUST have its CBS and IBS rates reduced by the percentage the law sets for it, the supplier MUST NOT take credit on its acquisitions, and the buyer MUST NOT take credit. Public road, rail and waterway transport between municipalities or States, and regional air transport of passengers or cargo, MUST have their rates reduced by the percentage the law sets for them; their regular-regime suppliers MUST take credit on their acquisitions, and the buyers of these services MUST be able to take credit.",
+   "explanation": "[C-PASSENGER-TRANSPORT ¶2] Public urban, semi-urban or metropolitan transport under this regime (waterway, and rail not exempt under [[RFC-0003:C-PUBLIC-TRANSPORT]]) MUST have its CBS and IBS rates reduced by the percentage the law sets for it, the supplier MUST NOT take credit on its acquisitions, and the buyer MUST NOT take credit. Public road, rail and waterway transport between municipalities or States, and regional air transport of passengers or cargo, MUST have their rates reduced by the percentage the law sets for them, and their regular-regime suppliers MUST take credit on their acquisitions. The buyers of public road, rail and waterway transport between municipalities or States and of regional air cargo transport MUST be able to take credit; the buyers of regional air passenger transport MUST NOT take credit.",
    "sublabel": "Fluxo do regime regular",
    "yOffset": -220,
    "drilldowns": [
@@ -307,13 +343,35 @@
   {
    "id": "e8",
    "from": "ql",
-   "to": "a2",
+   "to": "qp",
    "label": "sim",
    "role": "branch",
    "variant": "dashed"
   },
   {
    "id": "e9",
+   "from": "qp",
+   "to": "a3",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e10",
+   "from": "a3",
+   "to": "c3",
+   "role": "main"
+  },
+  {
+   "id": "e11",
+   "from": "qp",
+   "to": "a2",
+   "label": "não",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e12",
    "from": "ql",
    "to": "r1",
    "label": "não",
@@ -321,13 +379,13 @@
    "variant": "dashed"
   },
   {
-   "id": "e10",
+   "id": "e13",
    "from": "r1",
    "to": "g1",
    "role": "main"
   },
   {
-   "id": "e11",
+   "id": "e14",
    "from": "q1",
    "to": "r2",
    "label": "não",
@@ -335,13 +393,13 @@
    "variant": "dashed"
   },
   {
-   "id": "e12",
+   "id": "e15",
    "from": "r2",
    "to": "g2",
    "role": "main"
   },
   {
-   "id": "e13",
+   "id": "e16",
    "from": "q2",
    "to": "is",
    "label": "sim",
@@ -349,13 +407,13 @@
    "variant": "dashed"
   },
   {
-   "id": "e14",
+   "id": "e17",
    "from": "is",
    "to": "fim",
    "role": "main"
   },
   {
-   "id": "e15",
+   "id": "e18",
    "from": "q3",
    "to": "a1",
    "label": "sim",
@@ -363,13 +421,13 @@
    "variant": "dashed"
   },
   {
-   "id": "e16",
+   "id": "e19",
    "from": "a1",
    "to": "c1",
    "role": "main"
   },
   {
-   "id": "e17",
+   "id": "e20",
    "from": "q4",
    "to": "r3",
    "label": "não",
@@ -377,7 +435,7 @@
    "variant": "dashed"
   },
   {
-   "id": "e18",
+   "id": "e21",
    "from": "r3",
    "to": "g3",
    "role": "main"
