@@ -136,7 +136,13 @@
    "label": "Sector taxes",
    "explanation": "[C-IOF ¶1] A taxpayer that lends money to another legal entity or to an individual MUST calculate the IOF on that credit operation under the rules for loans by financial institutions, at the daily and additional rates the law sets, on the principal and over the term the law defines, and MUST collect it as the party the law makes liable. A taxpayer that carries out factoring MUST calculate the IOF on its operations in the same way. The IOF that a financial institution charges the taxpayer MUST be recorded as charged. [C-CIDE-FUELS ¶1] The CIDE on fuels MUST be calculated on the import and on the sale in the domestic market, by the producer, the formulator or the importer, of gasoline and its streams, diesel and its streams, aviation and other kerosene, fuel oils, liquefied petroleum gas, including that derived from natural gas and naphtha, and fuel ethyl alcohol, on the quantity in the unit of measure the law sets, at the specific rate per unit the law and the executive act in force set for each product, as effective-dated data. It MUST NOT be charged on exports, nor on the other cases the law excludes, … (continued in the RFC; clauses: C-IOF ¶1, C-CIDE-FUELS ¶1, C-CIDE-DIGITAL ¶1)",
    "sublabel": "IOF, CIDE, CFEM, compensations…",
-   "yOffset": -110
+   "yOffset": -110,
+   "drilldowns": [
+    {
+     "href": "cide-digital.html",
+     "label": "CIDE-Digital flow"
+    }
+   ]
   }
  ],
  "edges": [
