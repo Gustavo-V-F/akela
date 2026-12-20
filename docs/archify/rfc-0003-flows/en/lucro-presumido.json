@@ -32,7 +32,7 @@
    "col": 0,
    "type": "frontend",
    "label": "Start",
-   "explanation": "[C-LUCRO-PRESUMIDO ¶1] Under Lucro Presumido, IRPJ and CSLL MUST be calculated per quarter on the sum of: the presumption percentage the law sets for each activity, separately for IRPJ and for CSLL, applied to the quarter's gross revenue from that activity, increased by the percentage the law sets on the part of the year's gross revenue above the annual threshold the law sets, as its regulation apportions that part among the quarters and activities; and, in full, capital gains, financial income and the other revenues and results the law adds. The rates MUST be those of [[RFC-0003:C-LUCRO-REAL]], with the IRPJ additional on the part above the quarterly threshold. Revenue MUST be recognized on the accrual basis or, when the taxpayer opts for it for the year, on the cash basis, and the IRPJ and CSLL withheld from the taxpayer MUST be deducted from the amounts due.",
+   "explanation": "[C-LUCRO-PRESUMIDO ¶1] Under Lucro Presumido, IRPJ and CSLL MUST be calculated per quarter on the sum of: the presumption percentage the law sets for each activity, separately for IRPJ and for CSLL, applied to the quarter's gross revenue from that activity, increased as item 7 of [[RFC-0003:C-FEDERAL-BENEFIT-REDUCTION]] sets on the part of the year's gross revenue above the annual threshold the law sets, as its regulation apportions that part among the quarters and activities; and, in full, capital gains, financial income and the other revenues and results the law adds. The rates MUST be those of [[RFC-0003:C-LUCRO-REAL]], with the IRPJ additional on the part above the quarterly threshold. Revenue MUST be recognized on the accrual basis or, when the taxpayer opts for it for the year, on the cash basis, and the IRPJ and CSLL withheld from the taxpayer MUST be deducted from the amounts due.",
    "sublabel": "Lucro Presumido",
    "drilldowns": [
     {
@@ -47,7 +47,7 @@
    "col": 1,
    "type": "backend",
    "label": "Quarter's revenue",
-   "explanation": "[C-LUCRO-PRESUMIDO ¶1] Under Lucro Presumido, IRPJ and CSLL MUST be calculated per quarter on the sum of: the presumption percentage the law sets for each activity, separately for IRPJ and for CSLL, applied to the quarter's gross revenue from that activity, increased by the percentage the law sets on the part of the year's gross revenue above the annual threshold the law sets, as its regulation apportions that part among the quarters and activities; and, in full, capital gains, financial income and the other revenues and results the law adds. The rates MUST be those of [[RFC-0003:C-LUCRO-REAL]], with the IRPJ additional on the part above the quarterly threshold. Revenue MUST be recognized on the accrual basis or, when the taxpayer opts for it for the year, on the cash basis, and the IRPJ and CSLL withheld from the taxpayer MUST be deducted from the amounts due. [C-IRPJ-CSLL-REGIMES ¶2-3] Gross revenue, for every regime, MUST be the income tax law's: the proceeds of sales and services and the other revenues from the entity's main activity, excluding returns, cancellations and unconditional discounts … (continued in the RFC; clauses: C-LUCRO-PRESUMIDO ¶1, C-IRPJ-CSLL-REGIMES ¶2-3)",
+   "explanation": "[C-LUCRO-PRESUMIDO ¶1] Under Lucro Presumido, IRPJ and CSLL MUST be calculated per quarter on the sum of: the presumption percentage the law sets for each activity, separately for IRPJ and for CSLL, applied to the quarter's gross revenue from that activity, increased as item 7 of [[RFC-0003:C-FEDERAL-BENEFIT-REDUCTION]] sets on the part of the year's gross revenue above the annual threshold the law sets, as its regulation apportions that part among the quarters and activities; and, in full, capital gains, financial income and the other revenues and results the law adds. The rates MUST be those of [[RFC-0003:C-LUCRO-REAL]], with the IRPJ additional on the part above the quarterly threshold. Revenue MUST be recognized on the accrual basis or, when the taxpayer opts for it for the year, on the cash basis, and the IRPJ and CSLL withheld from the taxpayer MUST be deducted from the amounts due. [C-IRPJ-CSLL-REGIMES ¶2-3] Gross revenue, for every regime, MUST be the income tax law's: the proceeds of sales and services and the other revenues from the entity's main activity, excluding returns, cancellations … (continued in the RFC; clauses: C-LUCRO-PRESUMIDO ¶1, C-IRPJ-CSLL-REGIMES ¶2-3)",
    "sublabel": "accrual or cash; excluding cultural funding"
   },
   {
@@ -56,7 +56,7 @@
    "col": 2,
    "type": "backend",
    "label": "Percentage by activity",
-   "explanation": "[C-LUCRO-PRESUMIDO ¶1] Under Lucro Presumido, IRPJ and CSLL MUST be calculated per quarter on the sum of: the presumption percentage the law sets for each activity, separately for IRPJ and for CSLL, applied to the quarter's gross revenue from that activity, increased by the percentage the law sets on the part of the year's gross revenue above the annual threshold the law sets, as its regulation apportions that part among the quarters and activities; and, in full, capital gains, financial income and the other revenues and results the law adds. The rates MUST be those of [[RFC-0003:C-LUCRO-REAL]], with the IRPJ additional on the part above the quarterly threshold. Revenue MUST be recognized on the accrual basis or, when the taxpayer opts for it for the year, on the cash basis, and the IRPJ and CSLL withheld from the taxpayer MUST be deducted from the amounts due.",
+   "explanation": "[C-LUCRO-PRESUMIDO ¶1] Under Lucro Presumido, IRPJ and CSLL MUST be calculated per quarter on the sum of: the presumption percentage the law sets for each activity, separately for IRPJ and for CSLL, applied to the quarter's gross revenue from that activity, increased as item 7 of [[RFC-0003:C-FEDERAL-BENEFIT-REDUCTION]] sets on the part of the year's gross revenue above the annual threshold the law sets, as its regulation apportions that part among the quarters and activities; and, in full, capital gains, financial income and the other revenues and results the law adds. The rates MUST be those of [[RFC-0003:C-LUCRO-REAL]], with the IRPJ additional on the part above the quarterly threshold. Revenue MUST be recognized on the accrual basis or, when the taxpayer opts for it for the year, on the cash basis, and the IRPJ and CSLL withheld from the taxpayer MUST be deducted from the amounts due.",
    "sublabel": "IRPJ and CSLL apart"
   },
   {
@@ -65,7 +65,7 @@
    "col": 3,
    "type": "security",
    "label": "Above the annual limit?",
-   "explanation": "[C-LUCRO-PRESUMIDO ¶1] Under Lucro Presumido, IRPJ and CSLL MUST be calculated per quarter on the sum of: the presumption percentage the law sets for each activity, separately for IRPJ and for CSLL, applied to the quarter's gross revenue from that activity, increased by the percentage the law sets on the part of the year's gross revenue above the annual threshold the law sets, as its regulation apportions that part among the quarters and activities; and, in full, capital gains, financial income and the other revenues and results the law adds. The rates MUST be those of [[RFC-0003:C-LUCRO-REAL]], with the IRPJ additional on the part above the quarterly threshold. Revenue MUST be recognized on the accrual basis or, when the taxpayer opts for it for the year, on the cash basis, and the IRPJ and CSLL withheld from the taxpayer MUST be deducted from the amounts due.",
+   "explanation": "[C-LUCRO-PRESUMIDO ¶1] Under Lucro Presumido, IRPJ and CSLL MUST be calculated per quarter on the sum of: the presumption percentage the law sets for each activity, separately for IRPJ and for CSLL, applied to the quarter's gross revenue from that activity, increased as item 7 of [[RFC-0003:C-FEDERAL-BENEFIT-REDUCTION]] sets on the part of the year's gross revenue above the annual threshold the law sets, as its regulation apportions that part among the quarters and activities; and, in full, capital gains, financial income and the other revenues and results the law adds. The rates MUST be those of [[RFC-0003:C-LUCRO-REAL]], with the IRPJ additional on the part above the quarterly threshold. Revenue MUST be recognized on the accrual basis or, when the taxpayer opts for it for the year, on the cash basis, and the IRPJ and CSLL withheld from the taxpayer MUST be deducted from the amounts due.",
    "sublabel": "year's gross revenue"
   },
   {
@@ -74,7 +74,7 @@
    "col": 3,
    "type": "backend",
    "label": "Increased percentage",
-   "explanation": "[C-LUCRO-PRESUMIDO ¶1] Under Lucro Presumido, IRPJ and CSLL MUST be calculated per quarter on the sum of: the presumption percentage the law sets for each activity, separately for IRPJ and for CSLL, applied to the quarter's gross revenue from that activity, increased by the percentage the law sets on the part of the year's gross revenue above the annual threshold the law sets, as its regulation apportions that part among the quarters and activities; and, in full, capital gains, financial income and the other revenues and results the law adds. The rates MUST be those of [[RFC-0003:C-LUCRO-REAL]], with the IRPJ additional on the part above the quarterly threshold. Revenue MUST be recognized on the accrual basis or, when the taxpayer opts for it for the year, on the cash basis, and the IRPJ and CSLL withheld from the taxpayer MUST be deducted from the amounts due.",
+   "explanation": "[C-LUCRO-PRESUMIDO ¶1] Under Lucro Presumido, IRPJ and CSLL MUST be calculated per quarter on the sum of: the presumption percentage the law sets for each activity, separately for IRPJ and for CSLL, applied to the quarter's gross revenue from that activity, increased as item 7 of [[RFC-0003:C-FEDERAL-BENEFIT-REDUCTION]] sets on the part of the year's gross revenue above the annual threshold the law sets, as its regulation apportions that part among the quarters and activities; and, in full, capital gains, financial income and the other revenues and results the law adds. The rates MUST be those of [[RFC-0003:C-LUCRO-REAL]], with the IRPJ additional on the part above the quarterly threshold. Revenue MUST be recognized on the accrual basis or, when the taxpayer opts for it for the year, on the cash basis, and the IRPJ and CSLL withheld from the taxpayer MUST be deducted from the amounts due. [C-FEDERAL-BENEFIT-REDUCTION ¶3] 1. an exemption or zero rate: the tax MUST be charged at the percentage the law sets of the standard-system rate;\n2. a reduced rate: the rate MUST be the sum of the percentage … (continued in the RFC; clauses: C-LUCRO-PRESUMIDO ¶1, C-FEDERAL-BENEFIT-REDUCTION ¶3)",
    "sublabel": "on the apportioned excess",
    "yOffset": 110
   },
@@ -84,7 +84,7 @@
    "col": 4,
    "type": "backend",
    "label": "Plus gains and revenues",
-   "explanation": "[C-LUCRO-PRESUMIDO ¶1] Under Lucro Presumido, IRPJ and CSLL MUST be calculated per quarter on the sum of: the presumption percentage the law sets for each activity, separately for IRPJ and for CSLL, applied to the quarter's gross revenue from that activity, increased by the percentage the law sets on the part of the year's gross revenue above the annual threshold the law sets, as its regulation apportions that part among the quarters and activities; and, in full, capital gains, financial income and the other revenues and results the law adds. The rates MUST be those of [[RFC-0003:C-LUCRO-REAL]], with the IRPJ additional on the part above the quarterly threshold. Revenue MUST be recognized on the accrual basis or, when the taxpayer opts for it for the year, on the cash basis, and the IRPJ and CSLL withheld from the taxpayer MUST be deducted from the amounts due. [C-IRPJ-CSLL-REGIMES ¶3-4] The following resources MUST NOT be part of the IRPJ and CSLL bases under any regime, nor, under Lucro Presumido, of the gross revenue to which the presumption percentages apply: those received by cultural agents, … (continued in the RFC; clauses: C-LUCRO-PRESUMIDO ¶1, C-IRPJ-CSLL-REGIMES ¶3-4)",
+   "explanation": "[C-LUCRO-PRESUMIDO ¶1] Under Lucro Presumido, IRPJ and CSLL MUST be calculated per quarter on the sum of: the presumption percentage the law sets for each activity, separately for IRPJ and for CSLL, applied to the quarter's gross revenue from that activity, increased as item 7 of [[RFC-0003:C-FEDERAL-BENEFIT-REDUCTION]] sets on the part of the year's gross revenue above the annual threshold the law sets, as its regulation apportions that part among the quarters and activities; and, in full, capital gains, financial income and the other revenues and results the law adds. The rates MUST be those of [[RFC-0003:C-LUCRO-REAL]], with the IRPJ additional on the part above the quarterly threshold. Revenue MUST be recognized on the accrual basis or, when the taxpayer opts for it for the year, on the cash basis, and the IRPJ and CSLL withheld from the taxpayer MUST be deducted from the amounts due. [C-IRPJ-CSLL-REGIMES ¶3-4] The following resources MUST NOT be part of the IRPJ and CSLL bases under any regime, nor, under Lucro Presumido, of the gross revenue to which the presumption percentages apply: those … (continued in the RFC; clauses: C-LUCRO-PRESUMIDO ¶1, C-IRPJ-CSLL-REGIMES ¶3-4)",
    "sublabel": "except cultural funding and PDP"
   },
   {
@@ -93,7 +93,7 @@
    "col": 5,
    "type": "backend",
    "label": "IRPJ + surcharge and CSLL",
-   "explanation": "[C-LUCRO-PRESUMIDO ¶1] Under Lucro Presumido, IRPJ and CSLL MUST be calculated per quarter on the sum of: the presumption percentage the law sets for each activity, separately for IRPJ and for CSLL, applied to the quarter's gross revenue from that activity, increased by the percentage the law sets on the part of the year's gross revenue above the annual threshold the law sets, as its regulation apportions that part among the quarters and activities; and, in full, capital gains, financial income and the other revenues and results the law adds. The rates MUST be those of [[RFC-0003:C-LUCRO-REAL]], with the IRPJ additional on the part above the quarterly threshold. Revenue MUST be recognized on the accrual basis or, when the taxpayer opts for it for the year, on the cash basis, and the IRPJ and CSLL withheld from the taxpayer MUST be deducted from the amounts due. [C-LUCRO-REAL ¶2] IRPJ MUST be the rate the law sets plus the additional rate on the part of the profit above the monthly threshold the law sets multiplied by the months of the period, and CSLL the rate the law sets for the taxpayer's activity. The … (continued in the RFC; clauses: C-LUCRO-PRESUMIDO ¶1, C-LUCRO-REAL ¶2)",
+   "explanation": "[C-LUCRO-PRESUMIDO ¶1] Under Lucro Presumido, IRPJ and CSLL MUST be calculated per quarter on the sum of: the presumption percentage the law sets for each activity, separately for IRPJ and for CSLL, applied to the quarter's gross revenue from that activity, increased as item 7 of [[RFC-0003:C-FEDERAL-BENEFIT-REDUCTION]] sets on the part of the year's gross revenue above the annual threshold the law sets, as its regulation apportions that part among the quarters and activities; and, in full, capital gains, financial income and the other revenues and results the law adds. The rates MUST be those of [[RFC-0003:C-LUCRO-REAL]], with the IRPJ additional on the part above the quarterly threshold. Revenue MUST be recognized on the accrual basis or, when the taxpayer opts for it for the year, on the cash basis, and the IRPJ and CSLL withheld from the taxpayer MUST be deducted from the amounts due. [C-LUCRO-REAL ¶2] IRPJ MUST be the rate the law sets plus the additional rate on the part of the profit above the monthly threshold the law sets multiplied by the months of the period, and CSLL the rate the law sets for the … (continued in the RFC; clauses: C-LUCRO-PRESUMIDO ¶1, C-LUCRO-REAL ¶2)",
    "sublabel": "Lucro Real rates"
   },
   {
@@ -102,7 +102,7 @@
    "col": 5,
    "type": "backend",
    "label": "Deducts withholdings",
-   "explanation": "[C-LUCRO-PRESUMIDO ¶1] Under Lucro Presumido, IRPJ and CSLL MUST be calculated per quarter on the sum of: the presumption percentage the law sets for each activity, separately for IRPJ and for CSLL, applied to the quarter's gross revenue from that activity, increased by the percentage the law sets on the part of the year's gross revenue above the annual threshold the law sets, as its regulation apportions that part among the quarters and activities; and, in full, capital gains, financial income and the other revenues and results the law adds. The rates MUST be those of [[RFC-0003:C-LUCRO-REAL]], with the IRPJ additional on the part above the quarterly threshold. Revenue MUST be recognized on the accrual basis or, when the taxpayer opts for it for the year, on the cash basis, and the IRPJ and CSLL withheld from the taxpayer MUST be deducted from the amounts due.",
+   "explanation": "[C-LUCRO-PRESUMIDO ¶1] Under Lucro Presumido, IRPJ and CSLL MUST be calculated per quarter on the sum of: the presumption percentage the law sets for each activity, separately for IRPJ and for CSLL, applied to the quarter's gross revenue from that activity, increased as item 7 of [[RFC-0003:C-FEDERAL-BENEFIT-REDUCTION]] sets on the part of the year's gross revenue above the annual threshold the law sets, as its regulation apportions that part among the quarters and activities; and, in full, capital gains, financial income and the other revenues and results the law adds. The rates MUST be those of [[RFC-0003:C-LUCRO-REAL]], with the IRPJ additional on the part above the quarterly threshold. Revenue MUST be recognized on the accrual basis or, when the taxpayer opts for it for the year, on the cash basis, and the IRPJ and CSLL withheld from the taxpayer MUST be deducted from the amounts due.",
    "sublabel": "IRPJ and CSLL withheld",
    "yOffset": 110
   },
@@ -112,7 +112,7 @@
    "col": 5,
    "type": "frontend",
    "label": "Continue",
-   "explanation": "[C-LUCRO-PRESUMIDO ¶1] Under Lucro Presumido, IRPJ and CSLL MUST be calculated per quarter on the sum of: the presumption percentage the law sets for each activity, separately for IRPJ and for CSLL, applied to the quarter's gross revenue from that activity, increased by the percentage the law sets on the part of the year's gross revenue above the annual threshold the law sets, as its regulation apportions that part among the quarters and activities; and, in full, capital gains, financial income and the other revenues and results the law adds. The rates MUST be those of [[RFC-0003:C-LUCRO-REAL]], with the IRPJ additional on the part above the quarterly threshold. Revenue MUST be recognized on the accrual basis or, when the taxpayer opts for it for the year, on the cash basis, and the IRPJ and CSLL withheld from the taxpayer MUST be deducted from the amounts due.",
+   "explanation": "[C-LUCRO-PRESUMIDO ¶1] Under Lucro Presumido, IRPJ and CSLL MUST be calculated per quarter on the sum of: the presumption percentage the law sets for each activity, separately for IRPJ and for CSLL, applied to the quarter's gross revenue from that activity, increased as item 7 of [[RFC-0003:C-FEDERAL-BENEFIT-REDUCTION]] sets on the part of the year's gross revenue above the annual threshold the law sets, as its regulation apportions that part among the quarters and activities; and, in full, capital gains, financial income and the other revenues and results the law adds. The rates MUST be those of [[RFC-0003:C-LUCRO-REAL]], with the IRPJ additional on the part above the quarterly threshold. Revenue MUST be recognized on the accrual basis or, when the taxpayer opts for it for the year, on the cash basis, and the IRPJ and CSLL withheld from the taxpayer MUST be deducted from the amounts due.",
    "sublabel": "Regular regime flow",
    "yOffset": 220,
    "drilldowns": [
@@ -151,12 +151,6 @@
   },
   {
    "id": "e4",
-   "from": "soma",
-   "to": "tax",
-   "role": "main"
-  },
-  {
-   "id": "e5",
    "from": "q_lim",
    "to": "acr",
    "label": "yes",
@@ -164,11 +158,17 @@
    "variant": "dashed"
   },
   {
-   "id": "e6",
+   "id": "e5",
    "from": "acr",
    "to": "soma",
    "role": "main",
    "toSide": "bottom"
+  },
+  {
+   "id": "e6",
+   "from": "soma",
+   "to": "tax",
+   "role": "main"
   },
   {
    "id": "e7",
