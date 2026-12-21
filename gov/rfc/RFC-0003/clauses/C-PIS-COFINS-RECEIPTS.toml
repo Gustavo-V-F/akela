@@ -12,4 +12,6 @@ For an operation up to 2026-12-31, including one whose taxable event had begun b
 
 This MUST NOT apply to an operation under an option of [[RFC-0003:C-REAL-ESTATE-TRANSITION]]; its receipts MUST be charged CBS and IBS as that clause specifies and MUST NOT be charged PIS/Pasep and Cofins.
 
+The first paragraph MUST NOT apply to an operation up to 2026-12-31 on whose date the company was under Simples Nacional, MEI included, taking into account the retroactive effects of an exclusion. The receipts of that operation from 2027-01-01 MUST NOT be charged PIS/Pasep, Cofins or CBS and MUST NOT be included again in the monthly gross revenue of Simples Nacional.
+
 PIS/Pasep and Cofins MUST NOT be calculated on any other taxable event from 2027-01-01, except the Pasep of public-law entities of [[RFC-0003:C-PASEP-PUBLIC]]; their withholding at source MUST NOT apply to payments from that date."""
