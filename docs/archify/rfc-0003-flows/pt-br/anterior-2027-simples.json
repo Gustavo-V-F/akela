@@ -2,7 +2,7 @@
  "schema_version": 2,
  "diagram_type": "workflow",
  "meta": {
-  "title": "RFC-0003 · Fluxo do Simples e do MEI até 2026",
+  "title": "RFC-0003 · Fluxo do Simples até 2026",
   "locale": "pt-BR",
   "quality_profile": "showcase",
   "output": "docs/archify/rfc-0003-flows/pt-br/anterior-2027-simples.html",
@@ -14,7 +14,7 @@
  "lanes": [
   {
    "id": "sn",
-   "label": "Simples e MEI: operação até 2026"
+   "label": "Simples: operação até 2026"
   }
  ],
  "mainPath": [
@@ -31,7 +31,7 @@
    "type": "frontend",
    "label": "Início",
    "explanation": "[C-PIS-COFINS-RECEIPTS ¶3] The first paragraph MUST NOT apply to an operation up to 2026-12-31 on whose date the company was under Simples Nacional, MEI included, taking into account the retroactive effects of an exclusion. The receipts of that operation from 2027-01-01 MUST NOT be charged PIS/Pasep, Cofins or CBS and MUST NOT be included again in the monthly gross revenue of Simples Nacional.",
-   "sublabel": "Simples ou MEI, até 2026",
+   "sublabel": "Simples, até 2026",
    "drilldowns": [
     {
      "href": "rfc-0003.html",

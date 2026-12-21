@@ -1,0 +1,114 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · Fluxo do MEI até 2026",
+  "locale": "pt-BR",
+  "quality_profile": "showcase",
+  "output": "docs/archify/rfc-0003-flows/pt-br/anterior-2027-mei.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "sn",
+   "label": "MEI: operação até 2026"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "q_iof",
+  "r_nada",
+  "f_nada"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "sn",
+   "col": 0,
+   "type": "frontend",
+   "label": "Início",
+   "explanation": "[C-PIS-COFINS-RECEIPTS ¶3] The first paragraph MUST NOT apply to an operation up to 2026-12-31 on whose date the company was under Simples Nacional, MEI included, taking into account the retroactive effects of an exclusion. The receipts of that operation from 2027-01-01 MUST NOT be charged PIS/Pasep, Cofins or CBS and MUST NOT be included again in the monthly gross revenue of Simples Nacional.",
+   "sublabel": "MEI, até 2026",
+   "drilldowns": [
+    {
+     "href": "rfc-0003.html",
+     "label": "Visão geral"
+    }
+   ]
+  },
+  {
+   "id": "q_iof",
+   "lane": "sn",
+   "col": 1,
+   "type": "security",
+   "label": "IOF de empréstimo antigo?",
+   "explanation": "[C-IOF ¶6] The IOF charged from 2027-01-01 on an operation that began before that date, such as the complement on settlement or renegotiation or the monthly charge on daily balances, MUST be calculated under this clause, and the rates in force on the earlier dates this clause designates MUST be available. [C-MEI ¶1] An individual entrepreneur whose gross revenue, as [[RFC-0003:C-SIMPLES-ELIGIBILITY]] defines it, in the calendar year does not exceed the MEI limit the law sets, proportional to the months of activity in the year it starts, who carries on only the activities the CGSN allows, has at most the number of employees the law allows and has opted for MEI, MUST pay a fixed monthly amount made of the social security contribution, at the percentage of the minimum wage the law sets or the higher percentage it sets for the MEI autonomous cargo carrier, and of the ICMS, ISS, IBS and CBS amounts the law sets for its activities, as effective-dated data. It MUST NOT calculate those taxes per operation, but MUST pay outside the fixed amount the taxes [[RFC-0003:C-SIMPLES-OUTSIDE]] places there, such as on imports. … (continua na RFC; cláusulas: C-IOF ¶6, C-MEI ¶1, C-SIMPLES-OUTSIDE ¶1)",
+   "sublabel": "cobrado a partir de 2027"
+  },
+  {
+   "id": "c_iof",
+   "lane": "sn",
+   "col": 1,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-IOF ¶6] The IOF charged from 2027-01-01 on an operation that began before that date, such as the complement on settlement or renegotiation or the monthly charge on daily balances, MUST be calculated under this clause, and the rates in force on the earlier dates this clause designates MUST be available.",
+   "sublabel": "Fluxo do IOF até 2026",
+   "yOffset": -110,
+   "drilldowns": [
+    {
+     "href": "anterior-2027-mei-iof.html",
+     "label": "Fluxo do IOF de empréstimo até 2026, MEI"
+    }
+   ]
+  },
+  {
+   "id": "r_nada",
+   "lane": "sn",
+   "col": 2,
+   "type": "database",
+   "label": "Nada a cobrar",
+   "explanation": "[C-PIS-COFINS-RECEIPTS ¶3] The first paragraph MUST NOT apply to an operation up to 2026-12-31 on whose date the company was under Simples Nacional, MEI included, taking into account the retroactive effects of an exclusion. The receipts of that operation from 2027-01-01 MUST NOT be charged PIS/Pasep, Cofins or CBS and MUST NOT be included again in the monthly gross revenue of Simples Nacional.",
+   "sublabel": "mesmo se receber em 2027"
+  },
+  {
+   "id": "f_nada",
+   "lane": "sn",
+   "col": 3,
+   "type": "frontend",
+   "label": "Fim",
+   "explanation": "[C-PIS-COFINS-RECEIPTS ¶3] The first paragraph MUST NOT apply to an operation up to 2026-12-31 on whose date the company was under Simples Nacional, MEI included, taking into account the retroactive effects of an exclusion. The receipts of that operation from 2027-01-01 MUST NOT be charged PIS/Pasep, Cofins or CBS and MUST NOT be included again in the monthly gross revenue of Simples Nacional."
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "q_iof",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "q_iof",
+   "to": "c_iof",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e2",
+   "from": "q_iof",
+   "to": "r_nada",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e3",
+   "from": "r_nada",
+   "to": "f_nada",
+   "role": "main"
+  }
+ ]
+}
