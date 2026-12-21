@@ -236,7 +236,7 @@
    "type": "backend",
    "label": "Deduz o retido",
    "explanation": "[C-CIDE-DIGITAL ¶3-4] The base MUST exclude: the taxes on that revenue charged to the buyer; unconditional discounts and cancelled services; the amounts passed on, when proven as the regulation requires, to another CIDE-Digital taxpayer for showing, intermediating or buying advertising space for the same advertisement; and the amounts that belong to third parties, including those passed on to the user or final supplier in an intermediation, of which only the intermediation fee MUST be counted. The same revenue MUST be counted under only one of the three services, the predominant one in the operation. Revenue from operations subject to the CIDE on remittances abroad ([[RFC-0003:C-REMITTANCES-ABROAD]]) MUST NOT be subject to the CIDE-Digital. The rate MUST be the one the law and the executive act in force set, as effective-dated data, with the reduction the regulation grants for the intensive use of employees in Brazil. A value in foreign currency MUST be converted at the Banco Central do Brasil rate for the last business day of the month of the taxable event. The contribution MUST be paid by the last business day of the following … (continua na RFC; cláusulas: C-CIDE-DIGITAL ¶3-4)",
-   "sublabel": "na receita do mesmo mês",
+   "sublabel": "só o que foi recolhido",
    "yOffset": 200
   },
   {

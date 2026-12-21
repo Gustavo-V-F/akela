@@ -31,7 +31,7 @@
    "col": 0,
    "type": "frontend",
    "label": "Início",
-   "explanation": "[C-CIDE-DIGITAL ¶4] A legal entity domiciled in Brazil that pays, credits, delivers, employs or remits amounts to a beneficiary resident or domiciled abroad for those digital services, when the beneficiary is a large digital economic agent, MUST withhold and pay the CIDE-Digital on the operation. Whether the beneficiary is a large digital economic agent MUST be among the facts provided, such as from the list the Receita Federal publishes; without that fact, the result MUST be refused, naming it.",
+   "explanation": "[C-CIDE-DIGITAL ¶4] A legal entity domiciled in Brazil that pays, credits, delivers, employs or remits amounts to a beneficiary resident or domiciled abroad for those digital services, when the beneficiary is a large digital economic agent, MUST withhold and pay the CIDE-Digital on the operation. The withholding MUST NOT remove the liability of the beneficiary, as the taxpayer, for that CIDE-Digital. The legal entities domiciled in Brazil that belong to the same economic group as a taxpayer domiciled abroad MUST be jointly liable for that taxpayer's CIDE-Digital, fines and other legal additions. Whether the beneficiary is a large digital economic agent MUST be among the facts provided, such as from the list the Receita Federal publishes; without that fact, the result MUST be refused, naming it.",
    "sublabel": "empresa no Brasil que paga",
    "drilldowns": [
     {
@@ -81,7 +81,7 @@
    "col": 2,
    "type": "security",
    "label": "Beneficiário no exterior?",
-   "explanation": "[C-CIDE-DIGITAL ¶4] A legal entity domiciled in Brazil that pays, credits, delivers, employs or remits amounts to a beneficiary resident or domiciled abroad for those digital services, when the beneficiary is a large digital economic agent, MUST withhold and pay the CIDE-Digital on the operation. Whether the beneficiary is a large digital economic agent MUST be among the facts provided, such as from the list the Receita Federal publishes; without that fact, the result MUST be refused, naming it.",
+   "explanation": "[C-CIDE-DIGITAL ¶4] A legal entity domiciled in Brazil that pays, credits, delivers, employs or remits amounts to a beneficiary resident or domiciled abroad for those digital services, when the beneficiary is a large digital economic agent, MUST withhold and pay the CIDE-Digital on the operation. The withholding MUST NOT remove the liability of the beneficiary, as the taxpayer, for that CIDE-Digital. The legal entities domiciled in Brazil that belong to the same economic group as a taxpayer domiciled abroad MUST be jointly liable for that taxpayer's CIDE-Digital, fines and other legal additions. Whether the beneficiary is a large digital economic agent MUST be among the facts provided, such as from the list the Receita Federal publishes; without that fact, the result MUST be refused, naming it.",
    "sublabel": "residente ou domiciliado fora"
   },
   {
@@ -90,7 +90,7 @@
    "col": 2,
    "type": "database",
    "label": "Sem retenção",
-   "explanation": "[C-CIDE-DIGITAL ¶4] A legal entity domiciled in Brazil that pays, credits, delivers, employs or remits amounts to a beneficiary resident or domiciled abroad for those digital services, when the beneficiary is a large digital economic agent, MUST withhold and pay the CIDE-Digital on the operation. Whether the beneficiary is a large digital economic agent MUST be among the facts provided, such as from the list the Receita Federal publishes; without that fact, the result MUST be refused, naming it.",
+   "explanation": "[C-CIDE-DIGITAL ¶4] A legal entity domiciled in Brazil that pays, credits, delivers, employs or remits amounts to a beneficiary resident or domiciled abroad for those digital services, when the beneficiary is a large digital economic agent, MUST withhold and pay the CIDE-Digital on the operation. The withholding MUST NOT remove the liability of the beneficiary, as the taxpayer, for that CIDE-Digital. The legal entities domiciled in Brazil that belong to the same economic group as a taxpayer domiciled abroad MUST be jointly liable for that taxpayer's CIDE-Digital, fines and other legal additions. Whether the beneficiary is a large digital economic agent MUST be among the facts provided, such as from the list the Receita Federal publishes; without that fact, the result MUST be refused, naming it.",
    "sublabel": "beneficiário no Brasil",
    "yOffset": -110
   },
@@ -100,7 +100,7 @@
    "col": 2,
    "type": "frontend",
    "label": "Continuar",
-   "explanation": "[C-CIDE-DIGITAL ¶4] A legal entity domiciled in Brazil that pays, credits, delivers, employs or remits amounts to a beneficiary resident or domiciled abroad for those digital services, when the beneficiary is a large digital economic agent, MUST withhold and pay the CIDE-Digital on the operation. Whether the beneficiary is a large digital economic agent MUST be among the facts provided, such as from the list the Receita Federal publishes; without that fact, the result MUST be refused, naming it.",
+   "explanation": "[C-CIDE-DIGITAL ¶4] A legal entity domiciled in Brazil that pays, credits, delivers, employs or remits amounts to a beneficiary resident or domiciled abroad for those digital services, when the beneficiary is a large digital economic agent, MUST withhold and pay the CIDE-Digital on the operation. The withholding MUST NOT remove the liability of the beneficiary, as the taxpayer, for that CIDE-Digital. The legal entities domiciled in Brazil that belong to the same economic group as a taxpayer domiciled abroad MUST be jointly liable for that taxpayer's CIDE-Digital, fines and other legal additions. Whether the beneficiary is a large digital economic agent MUST be among the facts provided, such as from the list the Receita Federal publishes; without that fact, the result MUST be refused, naming it.",
    "sublabel": "Fluxo de outros tributos",
    "yOffset": -220,
    "drilldowns": [
@@ -186,7 +186,7 @@
    "col": 0,
    "type": "security",
    "label": "Porte informado?",
-   "explanation": "[C-CIDE-DIGITAL ¶4] A legal entity domiciled in Brazil that pays, credits, delivers, employs or remits amounts to a beneficiary resident or domiciled abroad for those digital services, when the beneficiary is a large digital economic agent, MUST withhold and pay the CIDE-Digital on the operation. Whether the beneficiary is a large digital economic agent MUST be among the facts provided, such as from the list the Receita Federal publishes; without that fact, the result MUST be refused, naming it.",
+   "explanation": "[C-CIDE-DIGITAL ¶4] A legal entity domiciled in Brazil that pays, credits, delivers, employs or remits amounts to a beneficiary resident or domiciled abroad for those digital services, when the beneficiary is a large digital economic agent, MUST withhold and pay the CIDE-Digital on the operation. The withholding MUST NOT remove the liability of the beneficiary, as the taxpayer, for that CIDE-Digital. The legal entities domiciled in Brazil that belong to the same economic group as a taxpayer domiciled abroad MUST be jointly liable for that taxpayer's CIDE-Digital, fines and other legal additions. Whether the beneficiary is a large digital economic agent MUST be among the facts provided, such as from the list the Receita Federal publishes; without that fact, the result MUST be refused, naming it.",
    "sublabel": "ex.: lista da Receita Federal",
    "yOffset": 200
   },
@@ -196,7 +196,7 @@
    "col": 0,
    "type": "database",
    "label": "Resultado recusado",
-   "explanation": "[C-CIDE-DIGITAL ¶4] A legal entity domiciled in Brazil that pays, credits, delivers, employs or remits amounts to a beneficiary resident or domiciled abroad for those digital services, when the beneficiary is a large digital economic agent, MUST withhold and pay the CIDE-Digital on the operation. Whether the beneficiary is a large digital economic agent MUST be among the facts provided, such as from the list the Receita Federal publishes; without that fact, the result MUST be refused, naming it.",
+   "explanation": "[C-CIDE-DIGITAL ¶4] A legal entity domiciled in Brazil that pays, credits, delivers, employs or remits amounts to a beneficiary resident or domiciled abroad for those digital services, when the beneficiary is a large digital economic agent, MUST withhold and pay the CIDE-Digital on the operation. The withholding MUST NOT remove the liability of the beneficiary, as the taxpayer, for that CIDE-Digital. The legal entities domiciled in Brazil that belong to the same economic group as a taxpayer domiciled abroad MUST be jointly liable for that taxpayer's CIDE-Digital, fines and other legal additions. Whether the beneficiary is a large digital economic agent MUST be among the facts provided, such as from the list the Receita Federal publishes; without that fact, the result MUST be refused, naming it.",
    "sublabel": "informa o dado que falta",
    "yOffset": 310
   },
@@ -206,7 +206,7 @@
    "col": 0,
    "type": "frontend",
    "label": "Fim",
-   "explanation": "[C-CIDE-DIGITAL ¶4] A legal entity domiciled in Brazil that pays, credits, delivers, employs or remits amounts to a beneficiary resident or domiciled abroad for those digital services, when the beneficiary is a large digital economic agent, MUST withhold and pay the CIDE-Digital on the operation. Whether the beneficiary is a large digital economic agent MUST be among the facts provided, such as from the list the Receita Federal publishes; without that fact, the result MUST be refused, naming it.",
+   "explanation": "[C-CIDE-DIGITAL ¶4] A legal entity domiciled in Brazil that pays, credits, delivers, employs or remits amounts to a beneficiary resident or domiciled abroad for those digital services, when the beneficiary is a large digital economic agent, MUST withhold and pay the CIDE-Digital on the operation. The withholding MUST NOT remove the liability of the beneficiary, as the taxpayer, for that CIDE-Digital. The legal entities domiciled in Brazil that belong to the same economic group as a taxpayer domiciled abroad MUST be jointly liable for that taxpayer's CIDE-Digital, fines and other legal additions. Whether the beneficiary is a large digital economic agent MUST be among the facts provided, such as from the list the Receita Federal publishes; without that fact, the result MUST be refused, naming it.",
    "yOffset": 420
   },
   {
@@ -225,7 +225,7 @@
    "col": 1,
    "type": "database",
    "label": "Sem retenção",
-   "explanation": "[C-CIDE-DIGITAL ¶4] A legal entity domiciled in Brazil that pays, credits, delivers, employs or remits amounts to a beneficiary resident or domiciled abroad for those digital services, when the beneficiary is a large digital economic agent, MUST withhold and pay the CIDE-Digital on the operation. Whether the beneficiary is a large digital economic agent MUST be among the facts provided, such as from the list the Receita Federal publishes; without that fact, the result MUST be refused, naming it.",
+   "explanation": "[C-CIDE-DIGITAL ¶4] A legal entity domiciled in Brazil that pays, credits, delivers, employs or remits amounts to a beneficiary resident or domiciled abroad for those digital services, when the beneficiary is a large digital economic agent, MUST withhold and pay the CIDE-Digital on the operation. The withholding MUST NOT remove the liability of the beneficiary, as the taxpayer, for that CIDE-Digital. The legal entities domiciled in Brazil that belong to the same economic group as a taxpayer domiciled abroad MUST be jointly liable for that taxpayer's CIDE-Digital, fines and other legal additions. Whether the beneficiary is a large digital economic agent MUST be among the facts provided, such as from the list the Receita Federal publishes; without that fact, the result MUST be refused, naming it.",
    "sublabel": "não é grande empresa digital",
    "yOffset": 310
   },
@@ -235,7 +235,7 @@
    "col": 1,
    "type": "frontend",
    "label": "Continuar",
-   "explanation": "[C-CIDE-DIGITAL ¶4] A legal entity domiciled in Brazil that pays, credits, delivers, employs or remits amounts to a beneficiary resident or domiciled abroad for those digital services, when the beneficiary is a large digital economic agent, MUST withhold and pay the CIDE-Digital on the operation. Whether the beneficiary is a large digital economic agent MUST be among the facts provided, such as from the list the Receita Federal publishes; without that fact, the result MUST be refused, naming it.",
+   "explanation": "[C-CIDE-DIGITAL ¶4] A legal entity domiciled in Brazil that pays, credits, delivers, employs or remits amounts to a beneficiary resident or domiciled abroad for those digital services, when the beneficiary is a large digital economic agent, MUST withhold and pay the CIDE-Digital on the operation. The withholding MUST NOT remove the liability of the beneficiary, as the taxpayer, for that CIDE-Digital. The legal entities domiciled in Brazil that belong to the same economic group as a taxpayer domiciled abroad MUST be jointly liable for that taxpayer's CIDE-Digital, fines and other legal additions. Whether the beneficiary is a large digital economic agent MUST be among the facts provided, such as from the list the Receita Federal publishes; without that fact, the result MUST be refused, naming it.",
    "sublabel": "Fluxo de outros tributos",
    "yOffset": 420,
    "drilldowns": [
@@ -261,7 +261,7 @@
    "col": 3,
    "type": "database",
    "label": "Retém e recolhe",
-   "explanation": "[C-CIDE-DIGITAL ¶4] A legal entity domiciled in Brazil that pays, credits, delivers, employs or remits amounts to a beneficiary resident or domiciled abroad for those digital services, when the beneficiary is a large digital economic agent, MUST withhold and pay the CIDE-Digital on the operation. Whether the beneficiary is a large digital economic agent MUST be among the facts provided, such as from the list the Receita Federal publishes; without that fact, the result MUST be refused, naming it.",
+   "explanation": "[C-CIDE-DIGITAL ¶4] A legal entity domiciled in Brazil that pays, credits, delivers, employs or remits amounts to a beneficiary resident or domiciled abroad for those digital services, when the beneficiary is a large digital economic agent, MUST withhold and pay the CIDE-Digital on the operation. The withholding MUST NOT remove the liability of the beneficiary, as the taxpayer, for that CIDE-Digital. The legal entities domiciled in Brazil that belong to the same economic group as a taxpayer domiciled abroad MUST be jointly liable for that taxpayer's CIDE-Digital, fines and other legal additions. Whether the beneficiary is a large digital economic agent MUST be among the facts provided, such as from the list the Receita Federal publishes; without that fact, the result MUST be refused, naming it.",
    "sublabel": "a empresa que paga",
    "yOffset": 200
   },
@@ -271,7 +271,7 @@
    "col": 4,
    "type": "frontend",
    "label": "Continuar",
-   "explanation": "[C-CIDE-DIGITAL ¶4] A legal entity domiciled in Brazil that pays, credits, delivers, employs or remits amounts to a beneficiary resident or domiciled abroad for those digital services, when the beneficiary is a large digital economic agent, MUST withhold and pay the CIDE-Digital on the operation. Whether the beneficiary is a large digital economic agent MUST be among the facts provided, such as from the list the Receita Federal publishes; without that fact, the result MUST be refused, naming it.",
+   "explanation": "[C-CIDE-DIGITAL ¶4] A legal entity domiciled in Brazil that pays, credits, delivers, employs or remits amounts to a beneficiary resident or domiciled abroad for those digital services, when the beneficiary is a large digital economic agent, MUST withhold and pay the CIDE-Digital on the operation. The withholding MUST NOT remove the liability of the beneficiary, as the taxpayer, for that CIDE-Digital. The legal entities domiciled in Brazil that belong to the same economic group as a taxpayer domiciled abroad MUST be jointly liable for that taxpayer's CIDE-Digital, fines and other legal additions. Whether the beneficiary is a large digital economic agent MUST be among the facts provided, such as from the list the Receita Federal publishes; without that fact, the result MUST be refused, naming it.",
    "sublabel": "Fluxo de outros tributos",
    "yOffset": 200,
    "drilldowns": [
