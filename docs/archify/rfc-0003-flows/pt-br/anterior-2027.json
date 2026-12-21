@@ -2,7 +2,7 @@
  "schema_version": 2,
  "diagram_type": "workflow",
  "meta": {
-  "title": "RFC-0003 · Fluxo das operações até 2026",
+  "title": "RFC-0003 · Fluxo do regime regular até 2026",
   "locale": "pt-BR",
   "quality_profile": "showcase",
   "output": "docs/archify/rfc-0003-flows/pt-br/anterior-2027.html",
@@ -14,7 +14,7 @@
  "lanes": [
   {
    "id": "an",
-   "label": "Operação com fato gerador até 2026"
+   "label": "Regime regular: operação até 2026"
   }
  ],
  "mainPath": [
@@ -33,7 +33,7 @@
    "type": "frontend",
    "label": "Início",
    "explanation": "[C-PIS-COFINS-RECEIPTS ¶1] For an operation up to 2026-12-31, including one whose taxable event had begun but was not complete on 2025-01-16 (a pending taxable event under the Código Tributário Nacional, art. 105), on which PIS/Pasep and Cofins were due as the revenue was received (cash basis), each receipt from 2027-01-01 MUST be charged PIS/Pasep and Cofins and MUST NOT be charged CBS. Their base, rates and regime (cumulative, non-cumulative, single-phase or the unified payment of a real-estate development under the special tax regime) MUST be those in force on the date the revenue was earned on the accrual basis, which is the taxable event of those contributions. Under the non-cumulative regime, the credits of those contributions attributable to the operation MUST be deducted from the PIS/Pasep and Cofins due on each receipt only in proportion to the revenue received. The operation MUST be recorded with its accrual date, its regime, the revenue still to be received on 2026-12-31 and, when it has one, the access key of its fiscal document; a receipt without such a record MUST be refused, naming the missing data.",
-   "sublabel": "fato gerador até 2026",
+   "sublabel": "regime regular, até 2026",
    "drilldowns": [
     {
      "href": "rfc-0003.html",
@@ -81,7 +81,7 @@
    "col": 2,
    "type": "database",
    "label": "Fora deste cálculo",
-   "explanation": "[C-SCOPE ¶3] Out of scope, specified elsewhere: issuing and transmitting documents ([[RFC-0002]]); the domain's actions and how the module attaches to them; other countries. Also out of scope of this RFC: filing tax returns and digital bookkeeping files; and taxes the government assesses itself, such as IPTU, IPVA, ITBI and ITCMD, of which only the amount charged is recorded. Out of scope entirely: rules in force only before 2027-01-01, including the 2026 test phase of CBS and IBS and the PIS and Cofins on revenue and on imports, except the PIS and Cofins due on the cash basis on receipts from 2027-01-01 of operations up to 2026-12-31 ([[RFC-0003:C-PIS-COFINS-RECEIPTS]]) and the IOF charged from 2027-01-01 on earlier credit operations ([[RFC-0003:C-IOF]]); import declarations filed in government systems (Duimp, DIR). Operations that refer to documents issued before 2027-01-01 are covered by [[RFC-0003:C-PRE-2027-DOCUMENTS]], and results across Locations by [[RFC-0003:C-CONSOLIDATED-RESULTS]]. Terms are defined in [[RFC-0003:C-TERMS]]. [C-PIS-COFINS-RECEIPTS ¶3] PIS/Pasep and Cofins MUST NOT be calculated on any … (continua na RFC; cláusulas: C-SCOPE ¶3, C-PIS-COFINS-RECEIPTS ¶3)",
+   "explanation": "[C-SCOPE ¶3] Out of scope, specified elsewhere: issuing and transmitting documents ([[RFC-0002]]); the domain's actions and how the module attaches to them; other countries. Also out of scope of this RFC: filing tax returns and digital bookkeeping files; and taxes the government assesses itself, such as IPTU, IPVA, ITBI and ITCMD, of which only the amount charged is recorded. Out of scope entirely: rules in force only before 2027-01-01, including the 2026 test phase of CBS and IBS and the PIS and Cofins on revenue and on imports, except the PIS and Cofins due on the cash basis on receipts from 2027-01-01 of operations up to 2026-12-31 ([[RFC-0003:C-PIS-COFINS-RECEIPTS]]) and the IOF charged from 2027-01-01 on earlier credit operations ([[RFC-0003:C-IOF]]); import declarations filed in government systems (Duimp, DIR). Operations that refer to documents issued before 2027-01-01 are covered by [[RFC-0003:C-PRE-2027-DOCUMENTS]], and results across Locations by [[RFC-0003:C-CONSOLIDATED-RESULTS]]. Terms are defined in [[RFC-0003:C-TERMS]]. [C-PIS-COFINS-RECEIPTS ¶4] PIS/Pasep and Cofins MUST NOT be calculated on any … (continua na RFC; cláusulas: C-SCOPE ¶3, C-PIS-COFINS-RECEIPTS ¶4)",
    "sublabel": "regras anteriores a 2027",
    "yOffset": -110
   },
