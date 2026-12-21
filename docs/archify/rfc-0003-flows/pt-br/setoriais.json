@@ -31,7 +31,7 @@
    "col": 0,
    "type": "frontend",
    "label": "Início",
-   "explanation": "[C-SCOPE ¶1] This RFC specifies how Akela's Brazil fiscal module calculates the taxes of a taxpayer from the facts its activity provides: which taxes and contributions apply, and the base, rate and amount of each, for every taxable event on or after 2027-01-01, and for the PIS/Pasep and Cofins due from that date on earlier taxable events ([[RFC-0003:C-PIS-COFINS-RECEIPTS]]).",
+   "explanation": "[C-SCOPE ¶1] This RFC specifies how Akela's Brazil fiscal module calculates the taxes of a taxpayer from the facts its activity provides: which taxes and contributions apply, and the base, rate and amount of each, for every taxable event on or after 2027-01-01, and for the PIS/Pasep and Cofins due from that date on earlier taxable events ([[RFC-0003:C-PIS-COFINS-RECEIPTS]]), and the IOF charged from that date on earlier credit operations ([[RFC-0003:C-IOF]]).",
    "sublabel": "regime regular, a partir de 2027",
    "drilldowns": [
     {
@@ -57,7 +57,13 @@
    "label": "IOF",
    "explanation": "[C-IOF ¶1] A legal entity that lends money to another legal entity or to an individual, and a company that carries out factoring as the law defines it and acquires credit rights from sales on credit or from the provision of services, MUST calculate, collect and pay the IOF on the credit operation, under the rules for loans by financial institutions. The taxpayer of this IOF MUST be the borrower or, in factoring, the seller of the credit rights. The taxable event MUST be the delivery of the amount, or its being made available, for each release; in amounts above the credit limit, it MUST be on the date the excess occurs and, in a novation, composition, consolidation, acknowledgement of debt or similar transaction, on its date. Accounting entries and internal transfers without a specific classification that by their nature place funds at another's disposal MUST be treated as credit operations, with the taxable event on the date of the entry. An external credit operation (operação de crédito externo) MUST NOT bear this IOF, without prejudice to the IOF on the exchange. This IOF MUST NOT apply to operations carried out by bodies of the direct … (continua na RFC; cláusulas: C-IOF ¶1)",
    "sublabel": "sobre o crédito concedido",
-   "yOffset": -110
+   "yOffset": -110,
+   "drilldowns": [
+    {
+     "href": "iof.html",
+     "label": "Fluxo do IOF"
+    }
+   ]
   },
   {
    "id": "q_cmb",
@@ -167,7 +173,7 @@
    "col": 2,
    "type": "frontend",
    "label": "Continuar",
-   "explanation": "[C-SCOPE ¶1] This RFC specifies how Akela's Brazil fiscal module calculates the taxes of a taxpayer from the facts its activity provides: which taxes and contributions apply, and the base, rate and amount of each, for every taxable event on or after 2027-01-01, and for the PIS/Pasep and Cofins due from that date on earlier taxable events ([[RFC-0003:C-PIS-COFINS-RECEIPTS]]).",
+   "explanation": "[C-SCOPE ¶1] This RFC specifies how Akela's Brazil fiscal module calculates the taxes of a taxpayer from the facts its activity provides: which taxes and contributions apply, and the base, rate and amount of each, for every taxable event on or after 2027-01-01, and for the PIS/Pasep and Cofins due from that date on earlier taxable events ([[RFC-0003:C-PIS-COFINS-RECEIPTS]]), and the IOF charged from that date on earlier credit operations ([[RFC-0003:C-IOF]]).",
    "sublabel": "Fluxo de outros tributos",
    "yOffset": 310,
    "drilldowns": [
