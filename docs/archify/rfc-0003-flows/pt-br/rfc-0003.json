@@ -29,7 +29,7 @@
    "col": 0,
    "type": "frontend",
    "label": "Início",
-   "explanation": "[C-SCOPE ¶1] This RFC specifies how Akela's Brazil fiscal module calculates the taxes of a taxpayer from the facts its activity provides: which taxes and contributions apply, and the base, rate and amount of each, for every taxable event on or after 2027-01-01, and for the PIS/Pasep and Cofins due from that date on earlier taxable events ([[RFC-0003:C-PIS-COFINS-RECEIPTS]]), and the IOF charged from that date on earlier credit operations ([[RFC-0003:C-IOF]]).",
+   "explanation": "[C-SCOPE ¶1] This RFC specifies how Akela's Brazil fiscal module calculates the taxes of a taxpayer from the facts its activity provides: which taxes and contributions apply, and the base, rate and amount of each, for every taxable event on or after 2027-01-01, and for the PIS/Pasep and Cofins due from that date on earlier taxable events ([[RFC-0003:C-PIS-COFINS-RECEIPTS]]), the IOF charged from that date on earlier credit operations ([[RFC-0003:C-IOF]]), and the CIDE on fuels charged from that date on an export trading company for products acquired earlier ([[RFC-0003:C-CIDE-FUELS]]).",
    "sublabel": "operação de uma Location",
    "yOffset": -130
   },
@@ -69,7 +69,7 @@
    "col": 1,
    "type": "security",
    "label": "A partir de 2027?",
-   "explanation": "[C-EFFECTIVE-DATING ¶3] A calculation whose taxable event date falls before 2027-01-01 MUST be refused, with a message saying that the date is not supported, except the PIS/Pasep and Cofins of [[RFC-0003:C-PIS-COFINS-RECEIPTS]], whose fiscal data valid on that taxable event date MUST be available, and the IOF that [[RFC-0003:C-IOF]] charges from 2027-01-01 on earlier credit operations.",
+   "explanation": "[C-EFFECTIVE-DATING ¶3] A calculation whose taxable event date falls before 2027-01-01 MUST be refused, with a message saying that the date is not supported, except the PIS/Pasep and Cofins of [[RFC-0003:C-PIS-COFINS-RECEIPTS]], whose fiscal data valid on that taxable event date MUST be available, the IOF that [[RFC-0003:C-IOF]] charges from 2027-01-01 on earlier credit operations, and the CIDE that [[RFC-0003:C-CIDE-FUELS]] charges from 2027-01-01 on an export trading company for products acquired earlier, whose rates on the acquisition date MUST be available.",
    "sublabel": "data da operação"
   },
   {
@@ -108,7 +108,7 @@
    "col": 3,
    "type": "security",
    "label": "A partir de 2027?",
-   "explanation": "[C-EFFECTIVE-DATING ¶3] A calculation whose taxable event date falls before 2027-01-01 MUST be refused, with a message saying that the date is not supported, except the PIS/Pasep and Cofins of [[RFC-0003:C-PIS-COFINS-RECEIPTS]], whose fiscal data valid on that taxable event date MUST be available, and the IOF that [[RFC-0003:C-IOF]] charges from 2027-01-01 on earlier credit operations.",
+   "explanation": "[C-EFFECTIVE-DATING ¶3] A calculation whose taxable event date falls before 2027-01-01 MUST be refused, with a message saying that the date is not supported, except the PIS/Pasep and Cofins of [[RFC-0003:C-PIS-COFINS-RECEIPTS]], whose fiscal data valid on that taxable event date MUST be available, the IOF that [[RFC-0003:C-IOF]] charges from 2027-01-01 on earlier credit operations, and the CIDE that [[RFC-0003:C-CIDE-FUELS]] charges from 2027-01-01 on an export trading company for products acquired earlier, whose rates on the acquisition date MUST be available.",
    "sublabel": "data da operação"
   },
   {
@@ -147,7 +147,7 @@
    "col": 5,
    "type": "security",
    "label": "A partir de 2027?",
-   "explanation": "[C-EFFECTIVE-DATING ¶3] A calculation whose taxable event date falls before 2027-01-01 MUST be refused, with a message saying that the date is not supported, except the PIS/Pasep and Cofins of [[RFC-0003:C-PIS-COFINS-RECEIPTS]], whose fiscal data valid on that taxable event date MUST be available, and the IOF that [[RFC-0003:C-IOF]] charges from 2027-01-01 on earlier credit operations.",
+   "explanation": "[C-EFFECTIVE-DATING ¶3] A calculation whose taxable event date falls before 2027-01-01 MUST be refused, with a message saying that the date is not supported, except the PIS/Pasep and Cofins of [[RFC-0003:C-PIS-COFINS-RECEIPTS]], whose fiscal data valid on that taxable event date MUST be available, the IOF that [[RFC-0003:C-IOF]] charges from 2027-01-01 on earlier credit operations, and the CIDE that [[RFC-0003:C-CIDE-FUELS]] charges from 2027-01-01 on an export trading company for products acquired earlier, whose rates on the acquisition date MUST be available.",
    "sublabel": "data da operação"
   },
   {

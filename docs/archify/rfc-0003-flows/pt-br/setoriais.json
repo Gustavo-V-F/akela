@@ -31,7 +31,7 @@
    "col": 0,
    "type": "frontend",
    "label": "Início",
-   "explanation": "[C-SCOPE ¶1] This RFC specifies how Akela's Brazil fiscal module calculates the taxes of a taxpayer from the facts its activity provides: which taxes and contributions apply, and the base, rate and amount of each, for every taxable event on or after 2027-01-01, and for the PIS/Pasep and Cofins due from that date on earlier taxable events ([[RFC-0003:C-PIS-COFINS-RECEIPTS]]), and the IOF charged from that date on earlier credit operations ([[RFC-0003:C-IOF]]).",
+   "explanation": "[C-SCOPE ¶1] This RFC specifies how Akela's Brazil fiscal module calculates the taxes of a taxpayer from the facts its activity provides: which taxes and contributions apply, and the base, rate and amount of each, for every taxable event on or after 2027-01-01, and for the PIS/Pasep and Cofins due from that date on earlier taxable events ([[RFC-0003:C-PIS-COFINS-RECEIPTS]]), the IOF charged from that date on earlier credit operations ([[RFC-0003:C-IOF]]), and the CIDE on fuels charged from that date on an export trading company for products acquired earlier ([[RFC-0003:C-CIDE-FUELS]]).",
    "sublabel": "regime regular, a partir de 2027",
    "drilldowns": [
     {
@@ -71,7 +71,7 @@
    "col": 2,
    "type": "security",
    "label": "Produz ou importa combustível?",
-   "explanation": "[C-CIDE-FUELS ¶1] The CIDE on fuels MUST be calculated on the import and on the sale in the domestic market, by the producer, the formulator or the importer, of gasoline and its streams, diesel and its streams, aviation and other kerosene, fuel oils, liquefied petroleum gas, including that derived from natural gas and naphtha, and fuel ethyl alcohol, on the quantity in the unit of measure the law sets, at the specific rate per unit the law and the executive act in force set for each product, as effective-dated data. It MUST NOT be charged on exports, nor on the other cases the law excludes, such as propellant gases for aerosols within the quantity the ANP authorizes. On imports it MUST be paid at the registration of the import declaration; on domestic sales it MUST be settled monthly, the CIDE paid on the import of the products and the CIDE charged when they were bought from another taxpayer being deducted, and paid by the deadline the law sets. The CIDE charged on a sale MUST be part of the seller's gross revenue.",
+   "explanation": "[C-CIDE-FUELS ¶1] The CIDE on fuels MUST be calculated on the import and on the sale in the domestic market, by the producer, the formulator or the importer, individual or legal entity, of: gasoline and its streams; diesel and its streams; aviation and other kerosene; fuel oils; liquefied petroleum gas, including that derived from natural gas and naphtha; and fuel ethyl alcohol. Streams MUST be the liquid hydrocarbons derived from petroleum or natural gas used in mechanical blending to produce gasoline or diesel, under the ANP's rules. A cooperative engaged in joint sales MUST pay the CIDE on the sale of the fuel ethyl alcohol it receives from its members, and MUST NOT pay it on ethyl alcohol bought from a producer that is not a member, nor deduct the CIDE charged on that purchase. The party on whose account and order a legal entity imports the goods MUST be jointly liable for the CIDE on that import. A Simples Nacional company, MEI included, MUST NOT pay this CIDE.",
    "sublabel": "ou formula e vende"
   },
   {
@@ -80,7 +80,7 @@
    "col": 2,
    "type": "backend",
    "label": "CIDE-combustíveis",
-   "explanation": "[C-CIDE-FUELS ¶1] The CIDE on fuels MUST be calculated on the import and on the sale in the domestic market, by the producer, the formulator or the importer, of gasoline and its streams, diesel and its streams, aviation and other kerosene, fuel oils, liquefied petroleum gas, including that derived from natural gas and naphtha, and fuel ethyl alcohol, on the quantity in the unit of measure the law sets, at the specific rate per unit the law and the executive act in force set for each product, as effective-dated data. It MUST NOT be charged on exports, nor on the other cases the law excludes, such as propellant gases for aerosols within the quantity the ANP authorizes. On imports it MUST be paid at the registration of the import declaration; on domestic sales it MUST be settled monthly, the CIDE paid on the import of the products and the CIDE charged when they were bought from another taxpayer being deducted, and paid by the deadline the law sets. The CIDE charged on a sale MUST be part of the seller's gross revenue.",
+   "explanation": "[C-CIDE-FUELS ¶1] The CIDE on fuels MUST be calculated on the import and on the sale in the domestic market, by the producer, the formulator or the importer, individual or legal entity, of: gasoline and its streams; diesel and its streams; aviation and other kerosene; fuel oils; liquefied petroleum gas, including that derived from natural gas and naphtha; and fuel ethyl alcohol. Streams MUST be the liquid hydrocarbons derived from petroleum or natural gas used in mechanical blending to produce gasoline or diesel, under the ANP's rules. A cooperative engaged in joint sales MUST pay the CIDE on the sale of the fuel ethyl alcohol it receives from its members, and MUST NOT pay it on ethyl alcohol bought from a producer that is not a member, nor deduct the CIDE charged on that purchase. The party on whose account and order a legal entity imports the goods MUST be jointly liable for the CIDE on that import. A Simples Nacional company, MEI included, MUST NOT pay this CIDE.",
    "sublabel": "valor fixo por unidade",
    "yOffset": 110
   },
@@ -173,7 +173,7 @@
    "col": 2,
    "type": "frontend",
    "label": "Continuar",
-   "explanation": "[C-SCOPE ¶1] This RFC specifies how Akela's Brazil fiscal module calculates the taxes of a taxpayer from the facts its activity provides: which taxes and contributions apply, and the base, rate and amount of each, for every taxable event on or after 2027-01-01, and for the PIS/Pasep and Cofins due from that date on earlier taxable events ([[RFC-0003:C-PIS-COFINS-RECEIPTS]]), and the IOF charged from that date on earlier credit operations ([[RFC-0003:C-IOF]]).",
+   "explanation": "[C-SCOPE ¶1] This RFC specifies how Akela's Brazil fiscal module calculates the taxes of a taxpayer from the facts its activity provides: which taxes and contributions apply, and the base, rate and amount of each, for every taxable event on or after 2027-01-01, and for the PIS/Pasep and Cofins due from that date on earlier taxable events ([[RFC-0003:C-PIS-COFINS-RECEIPTS]]), the IOF charged from that date on earlier credit operations ([[RFC-0003:C-IOF]]), and the CIDE on fuels charged from that date on an export trading company for products acquired earlier ([[RFC-0003:C-CIDE-FUELS]]).",
    "sublabel": "Fluxo de outros tributos",
    "yOffset": 310,
    "drilldowns": [
