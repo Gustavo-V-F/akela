@@ -121,7 +121,13 @@
    "label": "Isenta se exportar",
    "explanation": "[C-CIDE-FUELS ¶5] A sale to an export trading company, as the ANP defines it, for the specific purpose of export MUST be exempt. A trading company that does not export the products within the period the law sets from their acquisition (180 days on 2027-01-01) MUST pay the CIDE on the quantity not exported by the tenth day after that period ends. One that changes their destination MUST pay the exempted CIDE by the last business day of the first fortnight of the month after the resale in the domestic market. Both MUST use the rates in force on the acquisition date and add the late-payment fine and interest the law sets, counted from the first day of the month after the acquisition. This MUST also apply when the acquisition was before 2027-01-01 and that period ends, or the destination changes, from that date on; the rates in force on the acquisition date MUST then be available.",
    "sublabel": "sem exportar, paga com multa",
-   "yOffset": -110
+   "yOffset": -110,
+   "drilldowns": [
+    {
+     "href": "cide-exportadora.html",
+     "label": "Fluxo da CIDE na venda para exportação"
+    }
+   ]
   },
   {
    "id": "c_exp",

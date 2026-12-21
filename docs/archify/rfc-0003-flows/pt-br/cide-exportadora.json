@@ -1,0 +1,273 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · Fluxo da CIDE na venda para exportação",
+  "locale": "pt-BR",
+  "quality_profile": "showcase",
+  "output": "docs/archify/rfc-0003-flows/pt-br/cide-exportadora.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "ex",
+   "label": "CIDE da venda a comercial exportadora"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "q_ven",
+  "q_des",
+  "q_prz",
+  "r_ok",
+  "c_ok"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "ex",
+   "col": 0,
+   "type": "frontend",
+   "label": "Início",
+   "explanation": "[C-CIDE-FUELS ¶5] A sale to an export trading company, as the ANP defines it, for the specific purpose of export MUST be exempt. A trading company that does not export the products within the period the law sets from their acquisition (180 days on 2027-01-01) MUST pay the CIDE on the quantity not exported by the tenth day after that period ends. One that changes their destination MUST pay the exempted CIDE by the last business day of the first fortnight of the month after the resale in the domestic market. Both MUST use the rates in force on the acquisition date and add the late-payment fine and interest the law sets, counted from the first day of the month after the acquisition. This MUST also apply when the acquisition was before 2027-01-01 and that period ends, or the destination changes, from that date on; the rates in force on the acquisition date MUST then be available.",
+   "sublabel": "venda com fim de exportação",
+   "drilldowns": [
+    {
+     "href": "cide-combustiveis.html",
+     "label": "Fluxo da CIDE-combustíveis"
+    }
+   ]
+  },
+  {
+   "id": "q_ven",
+   "lane": "ex",
+   "col": 1,
+   "type": "security",
+   "label": "Vende à exportadora?",
+   "explanation": "[C-CIDE-FUELS ¶5] A sale to an export trading company, as the ANP defines it, for the specific purpose of export MUST be exempt. A trading company that does not export the products within the period the law sets from their acquisition (180 days on 2027-01-01) MUST pay the CIDE on the quantity not exported by the tenth day after that period ends. One that changes their destination MUST pay the exempted CIDE by the last business day of the first fortnight of the month after the resale in the domestic market. Both MUST use the rates in force on the acquisition date and add the late-payment fine and interest the law sets, counted from the first day of the month after the acquisition. This MUST also apply when the acquisition was before 2027-01-01 and that period ends, or the destination changes, from that date on; the rates in force on the acquisition date MUST then be available.",
+   "sublabel": "não: é a exportadora"
+  },
+  {
+   "id": "r_ven",
+   "lane": "ex",
+   "col": 1,
+   "type": "database",
+   "label": "Venda isenta",
+   "explanation": "[C-CIDE-FUELS ¶5] A sale to an export trading company, as the ANP defines it, for the specific purpose of export MUST be exempt. A trading company that does not export the products within the period the law sets from their acquisition (180 days on 2027-01-01) MUST pay the CIDE on the quantity not exported by the tenth day after that period ends. One that changes their destination MUST pay the exempted CIDE by the last business day of the first fortnight of the month after the resale in the domestic market. Both MUST use the rates in force on the acquisition date and add the late-payment fine and interest the law sets, counted from the first day of the month after the acquisition. This MUST also apply when the acquisition was before 2027-01-01 and that period ends, or the destination changes, from that date on; the rates in force on the acquisition date MUST then be available.",
+   "sublabel": "sem CIDE para o vendedor",
+   "yOffset": -110
+  },
+  {
+   "id": "c_ven",
+   "lane": "ex",
+   "col": 1,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-CIDE-FUELS ¶5] A sale to an export trading company, as the ANP defines it, for the specific purpose of export MUST be exempt. A trading company that does not export the products within the period the law sets from their acquisition (180 days on 2027-01-01) MUST pay the CIDE on the quantity not exported by the tenth day after that period ends. One that changes their destination MUST pay the exempted CIDE by the last business day of the first fortnight of the month after the resale in the domestic market. Both MUST use the rates in force on the acquisition date and add the late-payment fine and interest the law sets, counted from the first day of the month after the acquisition. This MUST also apply when the acquisition was before 2027-01-01 and that period ends, or the destination changes, from that date on; the rates in force on the acquisition date MUST then be available.",
+   "sublabel": "Fluxo da CIDE-combustíveis",
+   "yOffset": -220,
+   "drilldowns": [
+    {
+     "href": "cide-combustiveis.html",
+     "label": "Fluxo da CIDE-combustíveis"
+    }
+   ]
+  },
+  {
+   "id": "q_des",
+   "lane": "ex",
+   "col": 2,
+   "type": "security",
+   "label": "Mudou o destino?",
+   "explanation": "[C-CIDE-FUELS ¶5] A sale to an export trading company, as the ANP defines it, for the specific purpose of export MUST be exempt. A trading company that does not export the products within the period the law sets from their acquisition (180 days on 2027-01-01) MUST pay the CIDE on the quantity not exported by the tenth day after that period ends. One that changes their destination MUST pay the exempted CIDE by the last business day of the first fortnight of the month after the resale in the domestic market. Both MUST use the rates in force on the acquisition date and add the late-payment fine and interest the law sets, counted from the first day of the month after the acquisition. This MUST also apply when the acquisition was before 2027-01-01 and that period ends, or the destination changes, from that date on; the rates in force on the acquisition date MUST then be available.",
+   "sublabel": "revendeu no país"
+  },
+  {
+   "id": "cal_d",
+   "lane": "ex",
+   "col": 2,
+   "type": "backend",
+   "label": "CIDE do que revendeu",
+   "explanation": "[C-CIDE-FUELS ¶5] A sale to an export trading company, as the ANP defines it, for the specific purpose of export MUST be exempt. A trading company that does not export the products within the period the law sets from their acquisition (180 days on 2027-01-01) MUST pay the CIDE on the quantity not exported by the tenth day after that period ends. One that changes their destination MUST pay the exempted CIDE by the last business day of the first fortnight of the month after the resale in the domestic market. Both MUST use the rates in force on the acquisition date and add the late-payment fine and interest the law sets, counted from the first day of the month after the acquisition. This MUST also apply when the acquisition was before 2027-01-01 and that period ends, or the destination changes, from that date on; the rates in force on the acquisition date MUST then be available.",
+   "sublabel": "alíquota da data da compra",
+   "yOffset": -110
+  },
+  {
+   "id": "r_des",
+   "lane": "ex",
+   "col": 2,
+   "type": "database",
+   "label": "Paga com multa e juros",
+   "explanation": "[C-CIDE-FUELS ¶5] A sale to an export trading company, as the ANP defines it, for the specific purpose of export MUST be exempt. A trading company that does not export the products within the period the law sets from their acquisition (180 days on 2027-01-01) MUST pay the CIDE on the quantity not exported by the tenth day after that period ends. One that changes their destination MUST pay the exempted CIDE by the last business day of the first fortnight of the month after the resale in the domestic market. Both MUST use the rates in force on the acquisition date and add the late-payment fine and interest the law sets, counted from the first day of the month after the acquisition. This MUST also apply when the acquisition was before 2027-01-01 and that period ends, or the destination changes, from that date on; the rates in force on the acquisition date MUST then be available.",
+   "sublabel": "1ª quinzena após o mês da revenda",
+   "yOffset": -220
+  },
+  {
+   "id": "q_prz",
+   "lane": "ex",
+   "col": 3,
+   "type": "security",
+   "label": "Venceu o prazo sem exportar?",
+   "explanation": "[C-CIDE-FUELS ¶5] A sale to an export trading company, as the ANP defines it, for the specific purpose of export MUST be exempt. A trading company that does not export the products within the period the law sets from their acquisition (180 days on 2027-01-01) MUST pay the CIDE on the quantity not exported by the tenth day after that period ends. One that changes their destination MUST pay the exempted CIDE by the last business day of the first fortnight of the month after the resale in the domestic market. Both MUST use the rates in force on the acquisition date and add the late-payment fine and interest the law sets, counted from the first day of the month after the acquisition. This MUST also apply when the acquisition was before 2027-01-01 and that period ends, or the destination changes, from that date on; the rates in force on the acquisition date MUST then be available.",
+   "sublabel": "180 dias, no todo ou em parte"
+  },
+  {
+   "id": "cal_p",
+   "lane": "ex",
+   "col": 3,
+   "type": "backend",
+   "label": "CIDE do que não exportou",
+   "explanation": "[C-CIDE-FUELS ¶5] A sale to an export trading company, as the ANP defines it, for the specific purpose of export MUST be exempt. A trading company that does not export the products within the period the law sets from their acquisition (180 days on 2027-01-01) MUST pay the CIDE on the quantity not exported by the tenth day after that period ends. One that changes their destination MUST pay the exempted CIDE by the last business day of the first fortnight of the month after the resale in the domestic market. Both MUST use the rates in force on the acquisition date and add the late-payment fine and interest the law sets, counted from the first day of the month after the acquisition. This MUST also apply when the acquisition was before 2027-01-01 and that period ends, or the destination changes, from that date on; the rates in force on the acquisition date MUST then be available.",
+   "sublabel": "alíquota da data da compra",
+   "yOffset": 110
+  },
+  {
+   "id": "r_prz",
+   "lane": "ex",
+   "col": 4,
+   "type": "database",
+   "label": "Paga com multa e juros",
+   "explanation": "[C-CIDE-FUELS ¶5] A sale to an export trading company, as the ANP defines it, for the specific purpose of export MUST be exempt. A trading company that does not export the products within the period the law sets from their acquisition (180 days on 2027-01-01) MUST pay the CIDE on the quantity not exported by the tenth day after that period ends. One that changes their destination MUST pay the exempted CIDE by the last business day of the first fortnight of the month after the resale in the domestic market. Both MUST use the rates in force on the acquisition date and add the late-payment fine and interest the law sets, counted from the first day of the month after the acquisition. This MUST also apply when the acquisition was before 2027-01-01 and that period ends, or the destination changes, from that date on; the rates in force on the acquisition date MUST then be available.",
+   "sublabel": "até o 10º dia após o prazo",
+   "yOffset": 110
+  },
+  {
+   "id": "c_prz",
+   "lane": "ex",
+   "col": 5,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-CIDE-FUELS ¶5] A sale to an export trading company, as the ANP defines it, for the specific purpose of export MUST be exempt. A trading company that does not export the products within the period the law sets from their acquisition (180 days on 2027-01-01) MUST pay the CIDE on the quantity not exported by the tenth day after that period ends. One that changes their destination MUST pay the exempted CIDE by the last business day of the first fortnight of the month after the resale in the domestic market. Both MUST use the rates in force on the acquisition date and add the late-payment fine and interest the law sets, counted from the first day of the month after the acquisition. This MUST also apply when the acquisition was before 2027-01-01 and that period ends, or the destination changes, from that date on; the rates in force on the acquisition date MUST then be available.",
+   "sublabel": "Fluxo da CIDE-combustíveis",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "cide-combustiveis.html",
+     "label": "Fluxo da CIDE-combustíveis"
+    }
+   ]
+  },
+  {
+   "id": "r_ok",
+   "lane": "ex",
+   "col": 4,
+   "type": "database",
+   "label": "Nada mais a pagar",
+   "explanation": "[C-CIDE-FUELS ¶5] A sale to an export trading company, as the ANP defines it, for the specific purpose of export MUST be exempt. A trading company that does not export the products within the period the law sets from their acquisition (180 days on 2027-01-01) MUST pay the CIDE on the quantity not exported by the tenth day after that period ends. One that changes their destination MUST pay the exempted CIDE by the last business day of the first fortnight of the month after the resale in the domestic market. Both MUST use the rates in force on the acquisition date and add the late-payment fine and interest the law sets, counted from the first day of the month after the acquisition. This MUST also apply when the acquisition was before 2027-01-01 and that period ends, or the destination changes, from that date on; the rates in force on the acquisition date MUST then be available.",
+   "sublabel": "o restante segue isento"
+  },
+  {
+   "id": "c_ok",
+   "lane": "ex",
+   "col": 5,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-CIDE-FUELS ¶5] A sale to an export trading company, as the ANP defines it, for the specific purpose of export MUST be exempt. A trading company that does not export the products within the period the law sets from their acquisition (180 days on 2027-01-01) MUST pay the CIDE on the quantity not exported by the tenth day after that period ends. One that changes their destination MUST pay the exempted CIDE by the last business day of the first fortnight of the month after the resale in the domestic market. Both MUST use the rates in force on the acquisition date and add the late-payment fine and interest the law sets, counted from the first day of the month after the acquisition. This MUST also apply when the acquisition was before 2027-01-01 and that period ends, or the destination changes, from that date on; the rates in force on the acquisition date MUST then be available.",
+   "sublabel": "Fluxo da CIDE-combustíveis",
+   "drilldowns": [
+    {
+     "href": "cide-combustiveis.html",
+     "label": "Fluxo da CIDE-combustíveis"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "q_ven",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "q_ven",
+   "to": "q_des",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e2",
+   "from": "q_des",
+   "to": "q_prz",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e3",
+   "from": "q_prz",
+   "to": "r_ok",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "r_ok",
+   "to": "c_ok",
+   "role": "main"
+  },
+  {
+   "id": "e5",
+   "from": "q_ven",
+   "to": "r_ven",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e6",
+   "from": "r_ven",
+   "to": "c_ven",
+   "role": "main"
+  },
+  {
+   "id": "e7",
+   "from": "q_des",
+   "to": "cal_d",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e8",
+   "from": "cal_d",
+   "to": "r_des",
+   "role": "main"
+  },
+  {
+   "id": "e9",
+   "from": "r_des",
+   "to": "q_prz",
+   "role": "main",
+   "toSide": "top",
+   "fromSide": "right"
+  },
+  {
+   "id": "e10",
+   "from": "q_prz",
+   "to": "cal_p",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e11",
+   "from": "cal_p",
+   "to": "r_prz",
+   "role": "main",
+   "fromSide": "right",
+   "toSide": "left"
+  },
+  {
+   "id": "e12",
+   "from": "r_prz",
+   "to": "c_prz",
+   "role": "main",
+   "fromSide": "right",
+   "toSide": "left"
+  }
+ ]
+}
