@@ -1,0 +1,577 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · Fluxo da CIDE-combustíveis",
+  "locale": "pt-BR",
+  "quality_profile": "showcase",
+  "output": "docs/archify/rfc-0003-flows/pt-br/cide-combustiveis.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "cc",
+   "label": "CIDE de quem produz, formula, importa ou exporta combustível"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "q_dad",
+  "q_for",
+  "q_exp",
+  "q_com",
+  "q_naf"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "cc",
+   "col": 0,
+   "type": "frontend",
+   "label": "Início",
+   "explanation": "[C-CIDE-FUELS ¶1] The CIDE on fuels MUST be calculated on the import and on the sale in the domestic market, by the producer, the formulator or the importer, individual or legal entity, of: gasoline and its streams; diesel and its streams; aviation and other kerosene; fuel oils; liquefied petroleum gas, including that derived from natural gas and naphtha; and fuel ethyl alcohol. Streams MUST be the liquid hydrocarbons derived from petroleum or natural gas used in mechanical blending to produce gasoline or diesel, under the ANP's rules. A cooperative engaged in joint sales MUST pay the CIDE on the sale of the fuel ethyl alcohol it receives from its members, and MUST NOT pay it on ethyl alcohol bought from a producer that is not a member, nor deduct the CIDE charged on that purchase. The party on whose account and order a legal entity imports the goods MUST be jointly liable for the CIDE on that import. A Simples Nacional company, MEI included, MUST NOT pay this CIDE.",
+   "sublabel": "operação com combustível",
+   "drilldowns": [
+    {
+     "href": "setoriais.html",
+     "label": "Fluxo dos tributos setoriais"
+    }
+   ]
+  },
+  {
+   "id": "q_dad",
+   "lane": "cc",
+   "col": 1,
+   "type": "security",
+   "label": "Dados informados?",
+   "explanation": "[C-CIDE-FUELS ¶8] The following MUST be among the facts provided, each when the case needs it: whether the party is the producer, formulator, importer, cooperative, petrochemical plant or trading company, and its tax regime; the product, with its NCM code and, when its rate or treatment depends on them, its sulphur content or purity; its quantity, in the unit of measure of its rate; for a stream, propane, butane or normal paraffin, its possible use and its destination; for petrochemical naphtha, the proof of its transfer to a petrochemical plant and of its use there, the share of fuels in total production and the date the limit was exceeded; for a cooperative, the quantity received from its members; the date of the sale, of the purchase or of the registration of the import declaration; the party on whose account the import is made; for a sale to a trading company, its purpose of export, the acquisition date, and the dates and quantities exported or resold; the ANP's authorized quantity for propellants; the CIDE paid on imports, charged on purchases or paid by a petrochemical plant on its domestic purchases of naphtha, with the month … (continua na RFC; cláusulas: C-CIDE-FUELS ¶8)",
+   "sublabel": "produto, quantidade e datas"
+  },
+  {
+   "id": "r_dad",
+   "lane": "cc",
+   "col": 1,
+   "type": "database",
+   "label": "Resultado recusado",
+   "explanation": "[C-CIDE-FUELS ¶8] The following MUST be among the facts provided, each when the case needs it: whether the party is the producer, formulator, importer, cooperative, petrochemical plant or trading company, and its tax regime; the product, with its NCM code and, when its rate or treatment depends on them, its sulphur content or purity; its quantity, in the unit of measure of its rate; for a stream, propane, butane or normal paraffin, its possible use and its destination; for petrochemical naphtha, the proof of its transfer to a petrochemical plant and of its use there, the share of fuels in total production and the date the limit was exceeded; for a cooperative, the quantity received from its members; the date of the sale, of the purchase or of the registration of the import declaration; the party on whose account the import is made; for a sale to a trading company, its purpose of export, the acquisition date, and the dates and quantities exported or resold; the ANP's authorized quantity for propellants; the CIDE paid on imports, charged on purchases or paid by a petrochemical plant on its domestic purchases of naphtha, with the month … (continua na RFC; cláusulas: C-CIDE-FUELS ¶8)",
+   "sublabel": "informa o dado que falta",
+   "yOffset": -110
+  },
+  {
+   "id": "f_dad",
+   "lane": "cc",
+   "col": 1,
+   "type": "frontend",
+   "label": "Fim",
+   "explanation": "[C-CIDE-FUELS ¶8] The following MUST be among the facts provided, each when the case needs it: whether the party is the producer, formulator, importer, cooperative, petrochemical plant or trading company, and its tax regime; the product, with its NCM code and, when its rate or treatment depends on them, its sulphur content or purity; its quantity, in the unit of measure of its rate; for a stream, propane, butane or normal paraffin, its possible use and its destination; for petrochemical naphtha, the proof of its transfer to a petrochemical plant and of its use there, the share of fuels in total production and the date the limit was exceeded; for a cooperative, the quantity received from its members; the date of the sale, of the purchase or of the registration of the import declaration; the party on whose account the import is made; for a sale to a trading company, its purpose of export, the acquisition date, and the dates and quantities exported or resold; the ANP's authorized quantity for propellants; the CIDE paid on imports, charged on purchases or paid by a petrochemical plant on its domestic purchases of naphtha, with the month … (continua na RFC; cláusulas: C-CIDE-FUELS ¶8)",
+   "yOffset": -220
+  },
+  {
+   "id": "q_for",
+   "lane": "cc",
+   "col": 2,
+   "type": "security",
+   "label": "Fora da CIDE?",
+   "explanation": "[C-CIDE-FUELS ¶4] The CIDE MUST NOT be charged on: exports; liquefied natural gas; the sale in the domestic market of propane (NCM 2711.12), butane (NCM 2711.13) and their mixtures for use as propellants in aerosol packaging, within the quantity the ANP authorizes and under the conditions the Receita Federal sets; normal paraffin not intended for the formulation of gasoline or diesel; and butane of at least the purity in n-butane or isobutane the regulation sets (95% on 2027-01-01).",
+   "sublabel": "exportação direta, GNL…"
+  },
+  {
+   "id": "r_for",
+   "lane": "cc",
+   "col": 2,
+   "type": "database",
+   "label": "Sem CIDE",
+   "explanation": "[C-CIDE-FUELS ¶4] The CIDE MUST NOT be charged on: exports; liquefied natural gas; the sale in the domestic market of propane (NCM 2711.12), butane (NCM 2711.13) and their mixtures for use as propellants in aerosol packaging, within the quantity the ANP authorizes and under the conditions the Receita Federal sets; normal paraffin not intended for the formulation of gasoline or diesel; and butane of at least the purity in n-butane or isobutane the regulation sets (95% on 2027-01-01).",
+   "sublabel": "nada a pagar",
+   "yOffset": -110
+  },
+  {
+   "id": "c_for",
+   "lane": "cc",
+   "col": 2,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-CIDE-FUELS ¶4] The CIDE MUST NOT be charged on: exports; liquefied natural gas; the sale in the domestic market of propane (NCM 2711.12), butane (NCM 2711.13) and their mixtures for use as propellants in aerosol packaging, within the quantity the ANP authorizes and under the conditions the Receita Federal sets; normal paraffin not intended for the formulation of gasoline or diesel; and butane of at least the purity in n-butane or isobutane the regulation sets (95% on 2027-01-01).",
+   "sublabel": "Fluxo dos tributos setoriais",
+   "yOffset": -220,
+   "drilldowns": [
+    {
+     "href": "setoriais.html",
+     "label": "Fluxo dos tributos setoriais"
+    }
+   ]
+  },
+  {
+   "id": "q_exp",
+   "lane": "cc",
+   "col": 3,
+   "type": "security",
+   "label": "Há comercial exportadora?",
+   "explanation": "[C-CIDE-FUELS ¶5] A sale to an export trading company, as the ANP defines it, for the specific purpose of export MUST be exempt. A trading company that does not export the products within the period the law sets from their acquisition (180 days on 2027-01-01) MUST pay the CIDE on the quantity not exported by the tenth day after that period ends. One that changes their destination MUST pay the exempted CIDE by the last business day of the first fortnight of the month after the resale in the domestic market. Both MUST use the rates in force on the acquisition date and add the late-payment fine and interest the law sets, counted from the first day of the month after the acquisition. This MUST also apply when the acquisition was before 2027-01-01 and that period ends, or the destination changes, from that date on; the rates in force on the acquisition date MUST then be available.",
+   "sublabel": "venda com fim de exportação"
+  },
+  {
+   "id": "r_exp",
+   "lane": "cc",
+   "col": 3,
+   "type": "database",
+   "label": "Isenta se exportar",
+   "explanation": "[C-CIDE-FUELS ¶5] A sale to an export trading company, as the ANP defines it, for the specific purpose of export MUST be exempt. A trading company that does not export the products within the period the law sets from their acquisition (180 days on 2027-01-01) MUST pay the CIDE on the quantity not exported by the tenth day after that period ends. One that changes their destination MUST pay the exempted CIDE by the last business day of the first fortnight of the month after the resale in the domestic market. Both MUST use the rates in force on the acquisition date and add the late-payment fine and interest the law sets, counted from the first day of the month after the acquisition. This MUST also apply when the acquisition was before 2027-01-01 and that period ends, or the destination changes, from that date on; the rates in force on the acquisition date MUST then be available.",
+   "sublabel": "sem exportar, paga com multa",
+   "yOffset": -110
+  },
+  {
+   "id": "c_exp",
+   "lane": "cc",
+   "col": 3,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-CIDE-FUELS ¶5] A sale to an export trading company, as the ANP defines it, for the specific purpose of export MUST be exempt. A trading company that does not export the products within the period the law sets from their acquisition (180 days on 2027-01-01) MUST pay the CIDE on the quantity not exported by the tenth day after that period ends. One that changes their destination MUST pay the exempted CIDE by the last business day of the first fortnight of the month after the resale in the domestic market. Both MUST use the rates in force on the acquisition date and add the late-payment fine and interest the law sets, counted from the first day of the month after the acquisition. This MUST also apply when the acquisition was before 2027-01-01 and that period ends, or the destination changes, from that date on; the rates in force on the acquisition date MUST then be available.",
+   "sublabel": "Fluxo dos tributos setoriais",
+   "yOffset": -220,
+   "drilldowns": [
+    {
+     "href": "setoriais.html",
+     "label": "Fluxo dos tributos setoriais"
+    }
+   ]
+  },
+  {
+   "id": "q_com",
+   "lane": "cc",
+   "col": 4,
+   "type": "security",
+   "label": "Compra como insumo?",
+   "explanation": "[C-CIDE-FUELS ¶7] A legal entity that imports liquid hydrocarbons, or buys them from a CIDE taxpayer, and uses them as an input to make products other than gasoline and diesel MAY offset the CIDE paid on that import or charged on that sale against other taxes the Receita Federal administers. For a purchase, it MUST give the seller the declaration of use the regulation requires, and the seller's fiscal document MUST carry the statement and the CIDE amount the regulation requires.",
+   "sublabel": "de produto não combustível"
+  },
+  {
+   "id": "r_com",
+   "lane": "cc",
+   "col": 4,
+   "type": "database",
+   "label": "Compensa a CIDE",
+   "explanation": "[C-CIDE-FUELS ¶7] A legal entity that imports liquid hydrocarbons, or buys them from a CIDE taxpayer, and uses them as an input to make products other than gasoline and diesel MAY offset the CIDE paid on that import or charged on that sale against other taxes the Receita Federal administers. For a purchase, it MUST give the seller the declaration of use the regulation requires, and the seller's fiscal document MUST carry the statement and the CIDE amount the regulation requires.",
+   "sublabel": "com outros tributos federais",
+   "yOffset": -110
+  },
+  {
+   "id": "c_com",
+   "lane": "cc",
+   "col": 4,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-CIDE-FUELS ¶7] A legal entity that imports liquid hydrocarbons, or buys them from a CIDE taxpayer, and uses them as an input to make products other than gasoline and diesel MAY offset the CIDE paid on that import or charged on that sale against other taxes the Receita Federal administers. For a purchase, it MUST give the seller the declaration of use the regulation requires, and the seller's fiscal document MUST carry the statement and the CIDE amount the regulation requires.",
+   "sublabel": "Fluxo dos tributos setoriais",
+   "yOffset": -220,
+   "drilldowns": [
+    {
+     "href": "setoriais.html",
+     "label": "Fluxo dos tributos setoriais"
+    }
+   ]
+  },
+  {
+   "id": "q_naf",
+   "lane": "cc",
+   "col": 5,
+   "type": "security",
+   "label": "Nafta petroquímica?",
+   "explanation": "[C-CIDE-FUELS ¶2-3] The CIDE MUST be the quantity imported or sold, in the unit of measure of the product's rate, multiplied by that specific rate, as effective-dated data. The taxable event date MUST be the date of the sale or, on an import, the date the import declaration is registered. The quantity of a product that can serve to formulate gasoline or diesel, when measured in cubic metres or net kilograms, MUST be taken at 20 °C and 1 atmosphere. A stream that can be used only to formulate diesel MUST bear the diesel rate, and any other stream the gasoline rate. The streams the executive act lists MUST bear the zero rate when not intended for the formulation of gasoline or diesel. Petrochemical naphtha imported by a party other than a petrochemical plant MUST bear the zero rate only when its transfer to a petrochemical plant and its use there in products other than gasoline and diesel are proven; an importer that uses it to produce gasoline or diesel, or sells it to a party that is not a petrochemical plant, MUST pay the CIDE on the import at the rate in force on the import's taxable event date, with the late-payment additions … (continua na RFC; cláusulas: C-CIDE-FUELS ¶2-3)",
+   "sublabel": "importada ou comprada"
+  },
+  {
+   "id": "r_naf",
+   "lane": "cc",
+   "col": 5,
+   "type": "database",
+   "label": "CIDE da nafta",
+   "explanation": "[C-CIDE-FUELS ¶2-3] The CIDE MUST be the quantity imported or sold, in the unit of measure of the product's rate, multiplied by that specific rate, as effective-dated data. The taxable event date MUST be the date of the sale or, on an import, the date the import declaration is registered. The quantity of a product that can serve to formulate gasoline or diesel, when measured in cubic metres or net kilograms, MUST be taken at 20 °C and 1 atmosphere. A stream that can be used only to formulate diesel MUST bear the diesel rate, and any other stream the gasoline rate. The streams the executive act lists MUST bear the zero rate when not intended for the formulation of gasoline or diesel. Petrochemical naphtha imported by a party other than a petrochemical plant MUST bear the zero rate only when its transfer to a petrochemical plant and its use there in products other than gasoline and diesel are proven; an importer that uses it to produce gasoline or diesel, or sells it to a party that is not a petrochemical plant, MUST pay the CIDE on the import at the rate in force on the import's taxable event date, with the late-payment additions … (continua na RFC; cláusulas: C-CIDE-FUELS ¶2-3)",
+   "sublabel": "zero ou proporcional",
+   "yOffset": -110
+  },
+  {
+   "id": "c_naf",
+   "lane": "cc",
+   "col": 5,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-CIDE-FUELS ¶3] Residual production of gasoline or diesel by a petrochemical plant from petrochemical naphtha, imported by it or bought from others, MUST NOT count as use in the formulation or production of gasoline or diesel for the zero rate while it is below the percentage of total production the executive act sets; once it reaches that percentage, the plant MUST calculate the CIDE on each import or purchase of naphtha made after the date the limit was exceeded, on the quantity in proportion to the fuels' share of total production, and pay it on the date of that import or purchase. The gasoline or diesel so produced MUST bear the CIDE on its sale in either case.",
+   "sublabel": "Fluxo dos tributos setoriais",
+   "yOffset": -220,
+   "drilldowns": [
+    {
+     "href": "setoriais.html",
+     "label": "Fluxo dos tributos setoriais"
+    }
+   ]
+  },
+  {
+   "id": "q_cor",
+   "lane": "cc",
+   "col": 5,
+   "type": "security",
+   "label": "Corrente para outro uso?",
+   "explanation": "[C-CIDE-FUELS ¶2] The CIDE MUST be the quantity imported or sold, in the unit of measure of the product's rate, multiplied by that specific rate, as effective-dated data. The taxable event date MUST be the date of the sale or, on an import, the date the import declaration is registered. The quantity of a product that can serve to formulate gasoline or diesel, when measured in cubic metres or net kilograms, MUST be taken at 20 °C and 1 atmosphere. A stream that can be used only to formulate diesel MUST bear the diesel rate, and any other stream the gasoline rate. The streams the executive act lists MUST bear the zero rate when not intended for the formulation of gasoline or diesel. Petrochemical naphtha imported by a party other than a petrochemical plant MUST bear the zero rate only when its transfer to a petrochemical plant and its use there in products other than gasoline and diesel are proven; an importer that uses it to produce gasoline or diesel, or sells it to a party that is not a petrochemical plant, MUST pay the CIDE on the import at the rate in force on the import's taxable event date, with the late-payment additions and penalties the law sets.",
+   "sublabel": "e na lista do decreto",
+   "yOffset": 220
+  },
+  {
+   "id": "r_zero",
+   "lane": "cc",
+   "col": 5,
+   "type": "database",
+   "label": "Alíquota zero",
+   "explanation": "[C-CIDE-FUELS ¶2] The CIDE MUST be the quantity imported or sold, in the unit of measure of the product's rate, multiplied by that specific rate, as effective-dated data. The taxable event date MUST be the date of the sale or, on an import, the date the import declaration is registered. The quantity of a product that can serve to formulate gasoline or diesel, when measured in cubic metres or net kilograms, MUST be taken at 20 °C and 1 atmosphere. A stream that can be used only to formulate diesel MUST bear the diesel rate, and any other stream the gasoline rate. The streams the executive act lists MUST bear the zero rate when not intended for the formulation of gasoline or diesel. Petrochemical naphtha imported by a party other than a petrochemical plant MUST bear the zero rate only when its transfer to a petrochemical plant and its use there in products other than gasoline and diesel are proven; an importer that uses it to produce gasoline or diesel, or sells it to a party that is not a petrochemical plant, MUST pay the CIDE on the import at the rate in force on the import's taxable event date, with the late-payment additions and penalties the law sets.",
+   "sublabel": "nada a pagar",
+   "yOffset": 330
+  },
+  {
+   "id": "c_zero",
+   "lane": "cc",
+   "col": 5,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-CIDE-FUELS ¶2] The CIDE MUST be the quantity imported or sold, in the unit of measure of the product's rate, multiplied by that specific rate, as effective-dated data. The taxable event date MUST be the date of the sale or, on an import, the date the import declaration is registered. The quantity of a product that can serve to formulate gasoline or diesel, when measured in cubic metres or net kilograms, MUST be taken at 20 °C and 1 atmosphere. A stream that can be used only to formulate diesel MUST bear the diesel rate, and any other stream the gasoline rate. The streams the executive act lists MUST bear the zero rate when not intended for the formulation of gasoline or diesel. Petrochemical naphtha imported by a party other than a petrochemical plant MUST bear the zero rate only when its transfer to a petrochemical plant and its use there in products other than gasoline and diesel are proven; an importer that uses it to produce gasoline or diesel, or sells it to a party that is not a petrochemical plant, MUST pay the CIDE on the import at the rate in force on the import's taxable event date, with the late-payment additions and penalties the law sets.",
+   "sublabel": "Fluxo dos tributos setoriais",
+   "yOffset": 440,
+   "drilldowns": [
+    {
+     "href": "setoriais.html",
+     "label": "Fluxo dos tributos setoriais"
+    }
+   ]
+  },
+  {
+   "id": "calc",
+   "lane": "cc",
+   "col": 4,
+   "type": "backend",
+   "label": "Quantidade × alíquota",
+   "explanation": "[C-CIDE-FUELS ¶2] The CIDE MUST be the quantity imported or sold, in the unit of measure of the product's rate, multiplied by that specific rate, as effective-dated data. The taxable event date MUST be the date of the sale or, on an import, the date the import declaration is registered. The quantity of a product that can serve to formulate gasoline or diesel, when measured in cubic metres or net kilograms, MUST be taken at 20 °C and 1 atmosphere. A stream that can be used only to formulate diesel MUST bear the diesel rate, and any other stream the gasoline rate. The streams the executive act lists MUST bear the zero rate when not intended for the formulation of gasoline or diesel. Petrochemical naphtha imported by a party other than a petrochemical plant MUST bear the zero rate only when its transfer to a petrochemical plant and its use there in products other than gasoline and diesel are proven; an importer that uses it to produce gasoline or diesel, or sells it to a party that is not a petrochemical plant, MUST pay the CIDE on the import at the rate in force on the import's taxable event date, with the late-payment additions and penalties the law sets.",
+   "sublabel": "corrente: diesel ou gasolina",
+   "yOffset": 220
+  },
+  {
+   "id": "q_imp",
+   "lane": "cc",
+   "col": 3,
+   "type": "security",
+   "label": "É importação?",
+   "explanation": "[C-CIDE-FUELS ¶6] On imports, the CIDE MUST be calculated per operation and paid on the date the import declaration is registered. On domestic sales, it MUST be calculated monthly and paid by the last business day of the first fortnight of the following month. From the CIDE on the domestic sales of a month, the taxpayer MAY deduct, up to that amount, the CIDE paid on its imports of these products made in that month, the CIDE charged when it bought them from another taxpayer and the CIDE a petrochemical plant itself paid on its domestic purchases of naphtha, by their total and without separating them by product. The CIDE due on a sale MUST be part of the seller's gross revenue.",
+   "sublabel": "não: venda no país",
+   "yOffset": 220
+  },
+  {
+   "id": "r_imp",
+   "lane": "cc",
+   "col": 3,
+   "type": "database",
+   "label": "Paga no registro",
+   "explanation": "[C-CIDE-FUELS ¶6] On imports, the CIDE MUST be calculated per operation and paid on the date the import declaration is registered. On domestic sales, it MUST be calculated monthly and paid by the last business day of the first fortnight of the following month. From the CIDE on the domestic sales of a month, the taxpayer MAY deduct, up to that amount, the CIDE paid on its imports of these products made in that month, the CIDE charged when it bought them from another taxpayer and the CIDE a petrochemical plant itself paid on its domestic purchases of naphtha, by their total and without separating them by product. The CIDE due on a sale MUST be part of the seller's gross revenue.",
+   "sublabel": "da declaração de importação",
+   "yOffset": 330
+  },
+  {
+   "id": "q_usa",
+   "lane": "cc",
+   "col": 2,
+   "type": "security",
+   "label": "Usa como insumo?",
+   "explanation": "[C-CIDE-FUELS ¶7] A legal entity that imports liquid hydrocarbons, or buys them from a CIDE taxpayer, and uses them as an input to make products other than gasoline and diesel MAY offset the CIDE paid on that import or charged on that sale against other taxes the Receita Federal administers. For a purchase, it MUST give the seller the declaration of use the regulation requires, and the seller's fiscal document MUST carry the statement and the CIDE amount the regulation requires.",
+   "sublabel": "de produto não combustível",
+   "yOffset": 330
+  },
+  {
+   "id": "c_usa",
+   "lane": "cc",
+   "col": 2,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-CIDE-FUELS ¶7] A legal entity that imports liquid hydrocarbons, or buys them from a CIDE taxpayer, and uses them as an input to make products other than gasoline and diesel MAY offset the CIDE paid on that import or charged on that sale against other taxes the Receita Federal administers. For a purchase, it MUST give the seller the declaration of use the regulation requires, and the seller's fiscal document MUST carry the statement and the CIDE amount the regulation requires.",
+   "sublabel": "Fluxo dos tributos setoriais",
+   "yOffset": 440,
+   "drilldowns": [
+    {
+     "href": "setoriais.html",
+     "label": "Fluxo dos tributos setoriais"
+    }
+   ]
+  },
+  {
+   "id": "r_usa",
+   "lane": "cc",
+   "col": 1,
+   "type": "database",
+   "label": "Compensa a CIDE paga",
+   "explanation": "[C-CIDE-FUELS ¶7] A legal entity that imports liquid hydrocarbons, or buys them from a CIDE taxpayer, and uses them as an input to make products other than gasoline and diesel MAY offset the CIDE paid on that import or charged on that sale against other taxes the Receita Federal administers. For a purchase, it MUST give the seller the declaration of use the regulation requires, and the seller's fiscal document MUST carry the statement and the CIDE amount the regulation requires.",
+   "sublabel": "com outros tributos federais",
+   "yOffset": 330
+  },
+  {
+   "id": "c_cmp",
+   "lane": "cc",
+   "col": 0,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-CIDE-FUELS ¶7] A legal entity that imports liquid hydrocarbons, or buys them from a CIDE taxpayer, and uses them as an input to make products other than gasoline and diesel MAY offset the CIDE paid on that import or charged on that sale against other taxes the Receita Federal administers. For a purchase, it MUST give the seller the declaration of use the regulation requires, and the seller's fiscal document MUST carry the statement and the CIDE amount the regulation requires.",
+   "sublabel": "Fluxo dos tributos setoriais",
+   "yOffset": 330,
+   "drilldowns": [
+    {
+     "href": "setoriais.html",
+     "label": "Fluxo dos tributos setoriais"
+    }
+   ]
+  },
+  {
+   "id": "ded",
+   "lane": "cc",
+   "col": 2,
+   "type": "backend",
+   "label": "Soma do mês menos deduções",
+   "explanation": "[C-CIDE-FUELS ¶6] On imports, the CIDE MUST be calculated per operation and paid on the date the import declaration is registered. On domestic sales, it MUST be calculated monthly and paid by the last business day of the first fortnight of the following month. From the CIDE on the domestic sales of a month, the taxpayer MAY deduct, up to that amount, the CIDE paid on its imports of these products made in that month, the CIDE charged when it bought them from another taxpayer and the CIDE a petrochemical plant itself paid on its domestic purchases of naphtha, by their total and without separating them by product. The CIDE due on a sale MUST be part of the seller's gross revenue.",
+   "sublabel": "CIDE da importação e compra",
+   "yOffset": 220
+  },
+  {
+   "id": "pag",
+   "lane": "cc",
+   "col": 1,
+   "type": "database",
+   "label": "Paga no mês seguinte",
+   "explanation": "[C-CIDE-FUELS ¶6] On imports, the CIDE MUST be calculated per operation and paid on the date the import declaration is registered. On domestic sales, it MUST be calculated monthly and paid by the last business day of the first fortnight of the following month. From the CIDE on the domestic sales of a month, the taxpayer MAY deduct, up to that amount, the CIDE paid on its imports of these products made in that month, the CIDE charged when it bought them from another taxpayer and the CIDE a petrochemical plant itself paid on its domestic purchases of naphtha, by their total and without separating them by product. The CIDE due on a sale MUST be part of the seller's gross revenue.",
+   "sublabel": "até o fim da 1ª quinzena",
+   "yOffset": 220
+  },
+  {
+   "id": "c0",
+   "lane": "cc",
+   "col": 0,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-CIDE-FUELS ¶6] On imports, the CIDE MUST be calculated per operation and paid on the date the import declaration is registered. On domestic sales, it MUST be calculated monthly and paid by the last business day of the first fortnight of the following month. From the CIDE on the domestic sales of a month, the taxpayer MAY deduct, up to that amount, the CIDE paid on its imports of these products made in that month, the CIDE charged when it bought them from another taxpayer and the CIDE a petrochemical plant itself paid on its domestic purchases of naphtha, by their total and without separating them by product. The CIDE due on a sale MUST be part of the seller's gross revenue.",
+   "sublabel": "Fluxo dos tributos setoriais",
+   "yOffset": 220,
+   "drilldowns": [
+    {
+     "href": "setoriais.html",
+     "label": "Fluxo dos tributos setoriais"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "q_dad",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "q_dad",
+   "to": "q_for",
+   "label": "sim",
+   "role": "main"
+  },
+  {
+   "id": "e2",
+   "from": "q_for",
+   "to": "q_exp",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e3",
+   "from": "q_exp",
+   "to": "q_com",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "q_com",
+   "to": "q_naf",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e5",
+   "from": "q_dad",
+   "to": "r_dad",
+   "label": "não",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e6",
+   "from": "r_dad",
+   "to": "f_dad",
+   "role": "main"
+  },
+  {
+   "id": "e7",
+   "from": "q_for",
+   "to": "r_for",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e8",
+   "from": "r_for",
+   "to": "c_for",
+   "role": "main"
+  },
+  {
+   "id": "e9",
+   "from": "q_exp",
+   "to": "r_exp",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e10",
+   "from": "r_exp",
+   "to": "c_exp",
+   "role": "main"
+  },
+  {
+   "id": "e11",
+   "from": "q_com",
+   "to": "r_com",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e12",
+   "from": "r_com",
+   "to": "c_com",
+   "role": "main"
+  },
+  {
+   "id": "e13",
+   "from": "q_naf",
+   "to": "r_naf",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e14",
+   "from": "r_naf",
+   "to": "c_naf",
+   "role": "main"
+  },
+  {
+   "id": "e15",
+   "from": "q_naf",
+   "to": "q_cor",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e16",
+   "from": "q_cor",
+   "to": "r_zero",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e17",
+   "from": "r_zero",
+   "to": "c_zero",
+   "role": "main"
+  },
+  {
+   "id": "e18",
+   "from": "q_cor",
+   "to": "calc",
+   "label": "não",
+   "role": "main",
+   "fromSide": "left",
+   "toSide": "right"
+  },
+  {
+   "id": "e19",
+   "from": "calc",
+   "to": "q_imp",
+   "role": "main",
+   "fromSide": "left",
+   "toSide": "right"
+  },
+  {
+   "id": "e20",
+   "from": "q_imp",
+   "to": "r_imp",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e21",
+   "from": "q_imp",
+   "to": "ded",
+   "label": "não",
+   "role": "main",
+   "fromSide": "left",
+   "toSide": "right"
+  },
+  {
+   "id": "e22",
+   "from": "r_imp",
+   "to": "q_usa",
+   "role": "main",
+   "fromSide": "left",
+   "toSide": "right"
+  },
+  {
+   "id": "e23",
+   "from": "q_usa",
+   "to": "r_usa",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed",
+   "fromSide": "left",
+   "toSide": "right"
+  },
+  {
+   "id": "e24",
+   "from": "r_usa",
+   "to": "c_cmp",
+   "role": "main",
+   "fromSide": "left",
+   "toSide": "right"
+  },
+  {
+   "id": "e25",
+   "from": "q_usa",
+   "to": "c_usa",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e26",
+   "from": "ded",
+   "to": "pag",
+   "role": "main",
+   "fromSide": "left",
+   "toSide": "right"
+  },
+  {
+   "id": "e27",
+   "from": "pag",
+   "to": "c0",
+   "role": "main",
+   "fromSide": "left",
+   "toSide": "right"
+  }
+ ]
+}

@@ -72,7 +72,7 @@
    "type": "security",
    "label": "Produz ou importa combustível?",
    "explanation": "[C-CIDE-FUELS ¶1] The CIDE on fuels MUST be calculated on the import and on the sale in the domestic market, by the producer, the formulator or the importer, individual or legal entity, of: gasoline and its streams; diesel and its streams; aviation and other kerosene; fuel oils; liquefied petroleum gas, including that derived from natural gas and naphtha; and fuel ethyl alcohol. Streams MUST be the liquid hydrocarbons derived from petroleum or natural gas used in mechanical blending to produce gasoline or diesel, under the ANP's rules. A cooperative engaged in joint sales MUST pay the CIDE on the sale of the fuel ethyl alcohol it receives from its members, and MUST NOT pay it on ethyl alcohol bought from a producer that is not a member, nor deduct the CIDE charged on that purchase. The party on whose account and order a legal entity imports the goods MUST be jointly liable for the CIDE on that import. A Simples Nacional company, MEI included, MUST NOT pay this CIDE.",
-   "sublabel": "ou formula e vende"
+   "sublabel": "formula, exporta, usa de insumo"
   },
   {
    "id": "b_cmb",
@@ -82,7 +82,13 @@
    "label": "CIDE-combustíveis",
    "explanation": "[C-CIDE-FUELS ¶1] The CIDE on fuels MUST be calculated on the import and on the sale in the domestic market, by the producer, the formulator or the importer, individual or legal entity, of: gasoline and its streams; diesel and its streams; aviation and other kerosene; fuel oils; liquefied petroleum gas, including that derived from natural gas and naphtha; and fuel ethyl alcohol. Streams MUST be the liquid hydrocarbons derived from petroleum or natural gas used in mechanical blending to produce gasoline or diesel, under the ANP's rules. A cooperative engaged in joint sales MUST pay the CIDE on the sale of the fuel ethyl alcohol it receives from its members, and MUST NOT pay it on ethyl alcohol bought from a producer that is not a member, nor deduct the CIDE charged on that purchase. The party on whose account and order a legal entity imports the goods MUST be jointly liable for the CIDE on that import. A Simples Nacional company, MEI included, MUST NOT pay this CIDE.",
    "sublabel": "valor fixo por unidade",
-   "yOffset": 110
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "cide-combustiveis.html",
+     "label": "Fluxo da CIDE-combustíveis"
+    }
+   ]
   },
   {
    "id": "q_dig",
