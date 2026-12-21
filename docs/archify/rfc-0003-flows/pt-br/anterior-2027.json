@@ -5,7 +5,7 @@
   "title": "RFC-0003 · Fluxo das operações até 2026",
   "locale": "pt-BR",
   "quality_profile": "showcase",
-  "output": ".archify/rfc-0003-flows/pt-br/anterior-2027.html",
+  "output": "docs/archify/rfc-0003-flows/pt-br/anterior-2027.html",
   "parentHref": "rfc-0003.html",
   "legend": {
    "mode": "hidden"
@@ -19,11 +19,11 @@
  ],
  "mainPath": [
   "s0",
+  "q_iof",
   "q_rec",
   "q_opt",
   "q_reg",
-  "calc",
-  "q_nc"
+  "calc"
  ],
  "nodes": [
   {
@@ -42,9 +42,34 @@
    ]
   },
   {
-   "id": "q_rec",
+   "id": "q_iof",
    "lane": "an",
    "col": 1,
+   "type": "security",
+   "label": "IOF de empréstimo antigo?",
+   "explanation": "[C-IOF ¶6] The IOF charged from 2027-01-01 on an operation that began before that date, such as the complement on settlement or renegotiation or the monthly charge on daily balances, MUST be calculated under this clause, and the rates in force on the earlier dates this clause designates MUST be available.",
+   "sublabel": "cobrado a partir de 2027"
+  },
+  {
+   "id": "c_iof",
+   "lane": "an",
+   "col": 1,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-IOF ¶6] The IOF charged from 2027-01-01 on an operation that began before that date, such as the complement on settlement or renegotiation or the monthly charge on daily balances, MUST be calculated under this clause, and the rates in force on the earlier dates this clause designates MUST be available.",
+   "sublabel": "Fluxo do IOF",
+   "yOffset": -110,
+   "drilldowns": [
+    {
+     "href": "iof.html",
+     "label": "Fluxo do IOF"
+    }
+   ]
+  },
+  {
+   "id": "q_rec",
+   "lane": "an",
+   "col": 2,
    "type": "security",
    "label": "Recebido a partir de 2027?",
    "explanation": "[C-PIS-COFINS-RECEIPTS ¶1] For an operation up to 2026-12-31, including one whose taxable event had begun but was not complete on 2025-01-16 (a pending taxable event under the Código Tributário Nacional, art. 105), on which PIS/Pasep and Cofins were due as the revenue was received (cash basis), each receipt from 2027-01-01 MUST be charged PIS/Pasep and Cofins and MUST NOT be charged CBS. Their base, rates and regime (cumulative, non-cumulative, single-phase or the unified payment of a real-estate development under the special tax regime) MUST be those in force on the date the revenue was earned on the accrual basis, which is the taxable event of those contributions. Under the non-cumulative regime, the credits of those contributions attributable to the operation MUST be deducted from the PIS/Pasep and Cofins due on each receipt only in proportion to the revenue received. The operation MUST be recorded with its accrual date, its regime, the revenue still to be received on 2026-12-31 and, when it has one, the access key of its fiscal document; a receipt without such a record MUST be refused, naming the missing data.",
@@ -53,26 +78,26 @@
   {
    "id": "r_rec",
    "lane": "an",
-   "col": 1,
+   "col": 2,
    "type": "database",
    "label": "Fora deste cálculo",
    "explanation": "[C-SCOPE ¶3] Out of scope, specified elsewhere: issuing and transmitting documents ([[RFC-0002]]); the domain's actions and how the module attaches to them; other countries. Also out of scope of this RFC: filing tax returns and digital bookkeeping files; and taxes the government assesses itself, such as IPTU, IPVA, ITBI and ITCMD, of which only the amount charged is recorded. Out of scope entirely: rules in force only before 2027-01-01, including the 2026 test phase of CBS and IBS and the PIS and Cofins on revenue and on imports, except the PIS and Cofins due on the cash basis on receipts from 2027-01-01 of operations up to 2026-12-31 ([[RFC-0003:C-PIS-COFINS-RECEIPTS]]) and the IOF charged from 2027-01-01 on earlier credit operations ([[RFC-0003:C-IOF]]); import declarations filed in government systems (Duimp, DIR). Operations that refer to documents issued before 2027-01-01 are covered by [[RFC-0003:C-PRE-2027-DOCUMENTS]], and results across Locations by [[RFC-0003:C-CONSOLIDATED-RESULTS]]. Terms are defined in [[RFC-0003:C-TERMS]]. [C-PIS-COFINS-RECEIPTS ¶3] PIS/Pasep and Cofins MUST NOT be calculated on any … (continua na RFC; cláusulas: C-SCOPE ¶3, C-PIS-COFINS-RECEIPTS ¶3)",
    "sublabel": "regras anteriores a 2027",
-   "yOffset": 110
+   "yOffset": -110
   },
   {
    "id": "f_rec",
    "lane": "an",
-   "col": 1,
+   "col": 2,
    "type": "frontend",
    "label": "Fim",
    "explanation": "[C-SCOPE ¶3] Out of scope, specified elsewhere: issuing and transmitting documents ([[RFC-0002]]); the domain's actions and how the module attaches to them; other countries. Also out of scope of this RFC: filing tax returns and digital bookkeeping files; and taxes the government assesses itself, such as IPTU, IPVA, ITBI and ITCMD, of which only the amount charged is recorded. Out of scope entirely: rules in force only before 2027-01-01, including the 2026 test phase of CBS and IBS and the PIS and Cofins on revenue and on imports, except the PIS and Cofins due on the cash basis on receipts from 2027-01-01 of operations up to 2026-12-31 ([[RFC-0003:C-PIS-COFINS-RECEIPTS]]) and the IOF charged from 2027-01-01 on earlier credit operations ([[RFC-0003:C-IOF]]); import declarations filed in government systems (Duimp, DIR). Operations that refer to documents issued before 2027-01-01 are covered by [[RFC-0003:C-PRE-2027-DOCUMENTS]], and results across Locations by [[RFC-0003:C-CONSOLIDATED-RESULTS]]. Terms are defined in [[RFC-0003:C-TERMS]].",
-   "yOffset": 220
+   "yOffset": -220
   },
   {
    "id": "q_opt",
    "lane": "an",
-   "col": 2,
+   "col": 3,
    "type": "security",
    "label": "Transição imobiliária?",
    "explanation": "[C-PIS-COFINS-RECEIPTS ¶2] This MUST NOT apply to an operation under an option of [[RFC-0003:C-REAL-ESTATE-TRANSITION]]; its receipts MUST be charged CBS and IBS as that clause specifies and MUST NOT be charged PIS/Pasep and Cofins. [C-REAL-ESTATE-TRANSITION ¶1] A developer whose development with segregated assets (patrimônio de afetação) had its option for the special regime of Law 10,931/2004 granted before 2029-01-01 MAY pay CBS and IBS on it as the percentage the law sets of the monthly revenue received, with the lower percentage the law sets for the developments that law treats as social housing. A seller of properties from a land subdivision whose registration was granted before 2029-01-01 MAY pay CBS and IBS on it as the percentage the law sets of the gross revenue received, including financial revenue and monetary variations. A lessor under a fixed-term contract MAY pay CBS and IBS as the percentage the law sets of the gross revenue received: for a non-residential contract signed by 2025-01-16 and registered by 2025-12-31 or made available to the tax administrations, for its original … (continua na RFC; cláusulas: C-PIS-COFINS-RECEIPTS ¶2, C-REAL-ESTATE-TRANSITION ¶1)",
@@ -81,26 +106,26 @@
   {
    "id": "r_opt",
    "lane": "an",
-   "col": 2,
+   "col": 3,
    "type": "database",
    "label": "CBS e IBS da opção",
    "explanation": "[C-PIS-COFINS-RECEIPTS ¶2] This MUST NOT apply to an operation under an option of [[RFC-0003:C-REAL-ESTATE-TRANSITION]]; its receipts MUST be charged CBS and IBS as that clause specifies and MUST NOT be charged PIS/Pasep and Cofins. [C-REAL-ESTATE-TRANSITION ¶1-2] A developer whose development with segregated assets (patrimônio de afetação) had its option for the special regime of Law 10,931/2004 granted before 2029-01-01 MAY pay CBS and IBS on it as the percentage the law sets of the monthly revenue received, with the lower percentage the law sets for the developments that law treats as social housing. A seller of properties from a land subdivision whose registration was granted before 2029-01-01 MAY pay CBS and IBS on it as the percentage the law sets of the gross revenue received, including financial revenue and monetary variations. A lessor under a fixed-term contract MAY pay CBS and IBS as the percentage the law sets of the gross revenue received: for a non-residential contract signed by 2025-01-16 and registered by 2025-12-31 or made available to the tax administrations, for its original … (continua na RFC; cláusulas: C-PIS-COFINS-RECEIPTS ¶2, C-REAL-ESTATE-TRANSITION ¶1-2)",
    "sublabel": "sem PIS e Cofins",
-   "yOffset": 110
+   "yOffset": -110
   },
   {
    "id": "f_opt",
    "lane": "an",
-   "col": 2,
+   "col": 3,
    "type": "frontend",
    "label": "Fim",
    "explanation": "[C-PIS-COFINS-RECEIPTS ¶2] This MUST NOT apply to an operation under an option of [[RFC-0003:C-REAL-ESTATE-TRANSITION]]; its receipts MUST be charged CBS and IBS as that clause specifies and MUST NOT be charged PIS/Pasep and Cofins.",
-   "yOffset": 220
+   "yOffset": -220
   },
   {
    "id": "q_reg",
    "lane": "an",
-   "col": 3,
+   "col": 4,
    "type": "security",
    "label": "Operação registrada?",
    "explanation": "[C-PIS-COFINS-RECEIPTS ¶1] For an operation up to 2026-12-31, including one whose taxable event had begun but was not complete on 2025-01-16 (a pending taxable event under the Código Tributário Nacional, art. 105), on which PIS/Pasep and Cofins were due as the revenue was received (cash basis), each receipt from 2027-01-01 MUST be charged PIS/Pasep and Cofins and MUST NOT be charged CBS. Their base, rates and regime (cumulative, non-cumulative, single-phase or the unified payment of a real-estate development under the special tax regime) MUST be those in force on the date the revenue was earned on the accrual basis, which is the taxable event of those contributions. Under the non-cumulative regime, the credits of those contributions attributable to the operation MUST be deducted from the PIS/Pasep and Cofins due on each receipt only in proportion to the revenue received. The operation MUST be recorded with its accrual date, its regime, the revenue still to be received on 2026-12-31 and, when it has one, the access key of its fiscal document; a receipt without such a record MUST be refused, naming the missing data.",
@@ -109,26 +134,26 @@
   {
    "id": "r_reg",
    "lane": "an",
-   "col": 3,
+   "col": 4,
    "type": "database",
    "label": "Recebimento recusado",
    "explanation": "[C-PIS-COFINS-RECEIPTS ¶1] For an operation up to 2026-12-31, including one whose taxable event had begun but was not complete on 2025-01-16 (a pending taxable event under the Código Tributário Nacional, art. 105), on which PIS/Pasep and Cofins were due as the revenue was received (cash basis), each receipt from 2027-01-01 MUST be charged PIS/Pasep and Cofins and MUST NOT be charged CBS. Their base, rates and regime (cumulative, non-cumulative, single-phase or the unified payment of a real-estate development under the special tax regime) MUST be those in force on the date the revenue was earned on the accrual basis, which is the taxable event of those contributions. Under the non-cumulative regime, the credits of those contributions attributable to the operation MUST be deducted from the PIS/Pasep and Cofins due on each receipt only in proportion to the revenue received. The operation MUST be recorded with its accrual date, its regime, the revenue still to be received on 2026-12-31 and, when it has one, the access key of its fiscal document; a receipt without such a record MUST be refused, naming the missing data.",
    "sublabel": "informa o dado que falta",
-   "yOffset": 110
+   "yOffset": -110
   },
   {
    "id": "f_reg",
    "lane": "an",
-   "col": 3,
+   "col": 4,
    "type": "frontend",
    "label": "Fim",
    "explanation": "[C-PIS-COFINS-RECEIPTS ¶1] For an operation up to 2026-12-31, including one whose taxable event had begun but was not complete on 2025-01-16 (a pending taxable event under the Código Tributário Nacional, art. 105), on which PIS/Pasep and Cofins were due as the revenue was received (cash basis), each receipt from 2027-01-01 MUST be charged PIS/Pasep and Cofins and MUST NOT be charged CBS. Their base, rates and regime (cumulative, non-cumulative, single-phase or the unified payment of a real-estate development under the special tax regime) MUST be those in force on the date the revenue was earned on the accrual basis, which is the taxable event of those contributions. Under the non-cumulative regime, the credits of those contributions attributable to the operation MUST be deducted from the PIS/Pasep and Cofins due on each receipt only in proportion to the revenue received. The operation MUST be recorded with its accrual date, its regime, the revenue still to be received on 2026-12-31 and, when it has one, the access key of its fiscal document; a receipt without such a record MUST be refused, naming the missing data.",
-   "yOffset": 220
+   "yOffset": -220
   },
   {
    "id": "calc",
    "lane": "an",
-   "col": 4,
+   "col": 5,
    "type": "backend",
    "label": "PIS e Cofins do recebimento",
    "explanation": "[C-PIS-COFINS-RECEIPTS ¶1] For an operation up to 2026-12-31, including one whose taxable event had begun but was not complete on 2025-01-16 (a pending taxable event under the Código Tributário Nacional, art. 105), on which PIS/Pasep and Cofins were due as the revenue was received (cash basis), each receipt from 2027-01-01 MUST be charged PIS/Pasep and Cofins and MUST NOT be charged CBS. Their base, rates and regime (cumulative, non-cumulative, single-phase or the unified payment of a real-estate development under the special tax regime) MUST be those in force on the date the revenue was earned on the accrual basis, which is the taxable event of those contributions. Under the non-cumulative regime, the credits of those contributions attributable to the operation MUST be deducted from the PIS/Pasep and Cofins due on each receipt only in proportion to the revenue received. The operation MUST be recorded with its accrual date, its regime, the revenue still to be received on 2026-12-31 and, when it has one, the access key of its fiscal document; a receipt without such a record MUST be refused, naming the missing data.",
@@ -141,12 +166,22 @@
    "type": "security",
    "label": "Não cumulativo?",
    "explanation": "[C-PIS-COFINS-RECEIPTS ¶1] For an operation up to 2026-12-31, including one whose taxable event had begun but was not complete on 2025-01-16 (a pending taxable event under the Código Tributário Nacional, art. 105), on which PIS/Pasep and Cofins were due as the revenue was received (cash basis), each receipt from 2027-01-01 MUST be charged PIS/Pasep and Cofins and MUST NOT be charged CBS. Their base, rates and regime (cumulative, non-cumulative, single-phase or the unified payment of a real-estate development under the special tax regime) MUST be those in force on the date the revenue was earned on the accrual basis, which is the taxable event of those contributions. Under the non-cumulative regime, the credits of those contributions attributable to the operation MUST be deducted from the PIS/Pasep and Cofins due on each receipt only in proportion to the revenue received. The operation MUST be recorded with its accrual date, its regime, the revenue still to be received on 2026-12-31 and, when it has one, the access key of its fiscal document; a receipt without such a record MUST be refused, naming the missing data.",
-   "sublabel": "créditos da operação"
+   "sublabel": "créditos da operação",
+   "yOffset": 110
+  },
+  {
+   "id": "f_nc",
+   "lane": "an",
+   "col": 5,
+   "type": "frontend",
+   "label": "Fim",
+   "explanation": "[C-PIS-COFINS-RECEIPTS ¶1] For an operation up to 2026-12-31, including one whose taxable event had begun but was not complete on 2025-01-16 (a pending taxable event under the Código Tributário Nacional, art. 105), on which PIS/Pasep and Cofins were due as the revenue was received (cash basis), each receipt from 2027-01-01 MUST be charged PIS/Pasep and Cofins and MUST NOT be charged CBS. Their base, rates and regime (cumulative, non-cumulative, single-phase or the unified payment of a real-estate development under the special tax regime) MUST be those in force on the date the revenue was earned on the accrual basis, which is the taxable event of those contributions. Under the non-cumulative regime, the credits of those contributions attributable to the operation MUST be deducted from the PIS/Pasep and Cofins due on each receipt only in proportion to the revenue received. The operation MUST be recorded with its accrual date, its regime, the revenue still to be received on 2026-12-31 and, when it has one, the access key of its fiscal document; a receipt without such a record MUST be refused, naming the missing data.",
+   "yOffset": 220
   },
   {
    "id": "cred",
    "lane": "an",
-   "col": 5,
+   "col": 4,
    "type": "backend",
    "label": "Créditos proporcionais",
    "explanation": "[C-PIS-COFINS-RECEIPTS ¶1] For an operation up to 2026-12-31, including one whose taxable event had begun but was not complete on 2025-01-16 (a pending taxable event under the Código Tributário Nacional, art. 105), on which PIS/Pasep and Cofins were due as the revenue was received (cash basis), each receipt from 2027-01-01 MUST be charged PIS/Pasep and Cofins and MUST NOT be charged CBS. Their base, rates and regime (cumulative, non-cumulative, single-phase or the unified payment of a real-estate development under the special tax regime) MUST be those in force on the date the revenue was earned on the accrual basis, which is the taxable event of those contributions. Under the non-cumulative regime, the credits of those contributions attributable to the operation MUST be deducted from the PIS/Pasep and Cofins due on each receipt only in proportion to the revenue received. The operation MUST be recorded with its accrual date, its regime, the revenue still to be received on 2026-12-31 and, when it has one, the access key of its fiscal document; a receipt without such a record MUST be refused, naming the missing data.",
@@ -156,58 +191,64 @@
   {
    "id": "f_c",
    "lane": "an",
-   "col": 5,
+   "col": 3,
    "type": "frontend",
    "label": "Fim",
    "explanation": "[C-PIS-COFINS-RECEIPTS ¶1] For an operation up to 2026-12-31, including one whose taxable event had begun but was not complete on 2025-01-16 (a pending taxable event under the Código Tributário Nacional, art. 105), on which PIS/Pasep and Cofins were due as the revenue was received (cash basis), each receipt from 2027-01-01 MUST be charged PIS/Pasep and Cofins and MUST NOT be charged CBS. Their base, rates and regime (cumulative, non-cumulative, single-phase or the unified payment of a real-estate development under the special tax regime) MUST be those in force on the date the revenue was earned on the accrual basis, which is the taxable event of those contributions. Under the non-cumulative regime, the credits of those contributions attributable to the operation MUST be deducted from the PIS/Pasep and Cofins due on each receipt only in proportion to the revenue received. The operation MUST be recorded with its accrual date, its regime, the revenue still to be received on 2026-12-31 and, when it has one, the access key of its fiscal document; a receipt without such a record MUST be refused, naming the missing data.",
-   "yOffset": 220
-  },
-  {
-   "id": "f_nc",
-   "lane": "an",
-   "col": 5,
-   "type": "frontend",
-   "label": "Fim",
-   "explanation": "[C-PIS-COFINS-RECEIPTS ¶1] For an operation up to 2026-12-31, including one whose taxable event had begun but was not complete on 2025-01-16 (a pending taxable event under the Código Tributário Nacional, art. 105), on which PIS/Pasep and Cofins were due as the revenue was received (cash basis), each receipt from 2027-01-01 MUST be charged PIS/Pasep and Cofins and MUST NOT be charged CBS. Their base, rates and regime (cumulative, non-cumulative, single-phase or the unified payment of a real-estate development under the special tax regime) MUST be those in force on the date the revenue was earned on the accrual basis, which is the taxable event of those contributions. Under the non-cumulative regime, the credits of those contributions attributable to the operation MUST be deducted from the PIS/Pasep and Cofins due on each receipt only in proportion to the revenue received. The operation MUST be recorded with its accrual date, its regime, the revenue still to be received on 2026-12-31 and, when it has one, the access key of its fiscal document; a receipt without such a record MUST be refused, naming the missing data.",
-   "yOffset": -110
+   "yOffset": 110
   }
  ],
  "edges": [
   {
    "id": "e0",
    "from": "s0",
-   "to": "q_rec",
+   "to": "q_iof",
    "role": "main"
   },
   {
    "id": "e1",
+   "from": "q_iof",
+   "to": "c_iof",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e2",
+   "from": "q_iof",
+   "to": "q_rec",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e3",
    "from": "q_rec",
    "to": "q_opt",
    "label": "sim",
    "role": "main"
   },
   {
-   "id": "e2",
+   "id": "e4",
    "from": "q_opt",
    "to": "q_reg",
    "label": "não",
    "role": "main"
   },
   {
-   "id": "e3",
+   "id": "e5",
    "from": "q_reg",
    "to": "calc",
    "label": "sim",
    "role": "main"
   },
   {
-   "id": "e4",
+   "id": "e6",
    "from": "calc",
    "to": "q_nc",
    "role": "main"
   },
   {
-   "id": "e5",
+   "id": "e7",
    "from": "q_rec",
    "to": "r_rec",
    "label": "não",
@@ -215,13 +256,13 @@
    "variant": "dashed"
   },
   {
-   "id": "e6",
+   "id": "e8",
    "from": "r_rec",
    "to": "f_rec",
    "role": "main"
   },
   {
-   "id": "e7",
+   "id": "e9",
    "from": "q_opt",
    "to": "r_opt",
    "label": "sim",
@@ -229,13 +270,13 @@
    "variant": "dashed"
   },
   {
-   "id": "e8",
+   "id": "e10",
    "from": "r_opt",
    "to": "f_opt",
    "role": "main"
   },
   {
-   "id": "e9",
+   "id": "e11",
    "from": "q_reg",
    "to": "r_reg",
    "label": "não",
@@ -243,27 +284,31 @@
    "variant": "dashed"
   },
   {
-   "id": "e10",
+   "id": "e12",
    "from": "r_reg",
    "to": "f_reg",
    "role": "main"
   },
   {
-   "id": "e11",
+   "id": "e13",
    "from": "q_nc",
    "to": "cred",
    "label": "sim",
    "role": "branch",
-   "variant": "dashed"
+   "variant": "dashed",
+   "fromSide": "left",
+   "toSide": "right"
   },
   {
-   "id": "e12",
+   "id": "e14",
    "from": "cred",
    "to": "f_c",
-   "role": "main"
+   "role": "main",
+   "fromSide": "left",
+   "toSide": "right"
   },
   {
-   "id": "e13",
+   "id": "e15",
    "from": "q_nc",
    "to": "f_nc",
    "label": "não",
