@@ -1,0 +1,328 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · Fluxo dos tributos setoriais",
+  "locale": "pt-BR",
+  "quality_profile": "showcase",
+  "output": "docs/archify/rfc-0003-flows/pt-br/setoriais.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "st",
+   "label": "Tributos setoriais do regime regular"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "q_iof",
+  "q_cmb",
+  "q_dig",
+  "q_tel"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "st",
+   "col": 0,
+   "type": "frontend",
+   "label": "Início",
+   "explanation": "[C-SCOPE ¶1] This RFC specifies how Akela's Brazil fiscal module calculates the taxes of a taxpayer from the facts its activity provides: which taxes and contributions apply, and the base, rate and amount of each, for every taxable event on or after 2027-01-01, and for the PIS/Pasep and Cofins due from that date on earlier taxable events ([[RFC-0003:C-PIS-COFINS-RECEIPTS]]).",
+   "sublabel": "regime regular, a partir de 2027",
+   "drilldowns": [
+    {
+     "href": "outros.html",
+     "label": "Fluxo de outros tributos"
+    }
+   ]
+  },
+  {
+   "id": "q_iof",
+   "lane": "st",
+   "col": 1,
+   "type": "security",
+   "label": "Empréstimo ou factoring?",
+   "explanation": "[C-IOF ¶1] A taxpayer that lends money to another legal entity or to an individual MUST calculate the IOF on that credit operation under the rules for loans by financial institutions, at the daily and additional rates the law sets, on the principal and over the term the law defines, and MUST collect it as the party the law makes liable. A taxpayer that carries out factoring MUST calculate the IOF on its operations in the same way. The IOF that a financial institution charges the taxpayer MUST be recorded as charged.",
+   "sublabel": "a empresa concede o crédito"
+  },
+  {
+   "id": "b_iof",
+   "lane": "st",
+   "col": 1,
+   "type": "backend",
+   "label": "IOF",
+   "explanation": "[C-IOF ¶1] A taxpayer that lends money to another legal entity or to an individual MUST calculate the IOF on that credit operation under the rules for loans by financial institutions, at the daily and additional rates the law sets, on the principal and over the term the law defines, and MUST collect it as the party the law makes liable. A taxpayer that carries out factoring MUST calculate the IOF on its operations in the same way. The IOF that a financial institution charges the taxpayer MUST be recorded as charged.",
+   "sublabel": "sobre o crédito concedido",
+   "yOffset": -110
+  },
+  {
+   "id": "q_cmb",
+   "lane": "st",
+   "col": 2,
+   "type": "security",
+   "label": "Produz ou importa combustível?",
+   "explanation": "[C-CIDE-FUELS ¶1] The CIDE on fuels MUST be calculated on the import and on the sale in the domestic market, by the producer, the formulator or the importer, of gasoline and its streams, diesel and its streams, aviation and other kerosene, fuel oils, liquefied petroleum gas, including that derived from natural gas and naphtha, and fuel ethyl alcohol, on the quantity in the unit of measure the law sets, at the specific rate per unit the law and the executive act in force set for each product, as effective-dated data. It MUST NOT be charged on exports, nor on the other cases the law excludes, such as propellant gases for aerosols within the quantity the ANP authorizes. On imports it MUST be paid at the registration of the import declaration; on domestic sales it MUST be settled monthly, the CIDE paid on the import of the products and the CIDE charged when they were bought from another taxpayer being deducted, and paid by the deadline the law sets. The CIDE charged on a sale MUST be part of the seller's gross revenue.",
+   "sublabel": "ou formula e vende"
+  },
+  {
+   "id": "b_cmb",
+   "lane": "st",
+   "col": 2,
+   "type": "backend",
+   "label": "CIDE-combustíveis",
+   "explanation": "[C-CIDE-FUELS ¶1] The CIDE on fuels MUST be calculated on the import and on the sale in the domestic market, by the producer, the formulator or the importer, of gasoline and its streams, diesel and its streams, aviation and other kerosene, fuel oils, liquefied petroleum gas, including that derived from natural gas and naphtha, and fuel ethyl alcohol, on the quantity in the unit of measure the law sets, at the specific rate per unit the law and the executive act in force set for each product, as effective-dated data. It MUST NOT be charged on exports, nor on the other cases the law excludes, such as propellant gases for aerosols within the quantity the ANP authorizes. On imports it MUST be paid at the registration of the import declaration; on domestic sales it MUST be settled monthly, the CIDE paid on the import of the products and the CIDE charged when they were bought from another taxpayer being deducted, and paid by the deadline the law sets. The CIDE charged on a sale MUST be part of the seller's gross revenue.",
+   "sublabel": "valor fixo por unidade",
+   "yOffset": 110
+  },
+  {
+   "id": "q_dig",
+   "lane": "st",
+   "col": 3,
+   "type": "security",
+   "label": "Presta serviço digital?",
+   "explanation": "[C-CIDE-DIGITAL ¶1-2] From 2027-04-01, a large digital economic agent MUST calculate the CIDE-Digital on the gross revenue it earns each month, on the accrual basis, from the digital services the law defines: the exploitation of digital attention, when the advertising or the sponsored or boosted content is shown or made available on the device of a user located in Brazil; the digital intermediation of goods, services or content through a multilateral digital interface, when at least one of the parties is located in Brazil; and the economic exploitation of data whose holder is located in Brazil, even when the buyer of the service is abroad and no service is provided to a person located in Brazil. A legal entity, in Brazil or abroad, MUST be a large digital economic agent when, in the previous calendar year, alone or together with the other legal entities of its economic group, it earned both a global gross revenue and a gross revenue from digital services with users or data holders located in Brazil at or above the thresholds the law sets, as effective-dated data, the global threshold being converted from euros as the regulation … (continua na RFC; cláusulas: C-CIDE-DIGITAL ¶1-2)",
+   "sublabel": "atenção, intermediação ou dados"
+  },
+  {
+   "id": "b_dig",
+   "lane": "st",
+   "col": 3,
+   "type": "backend",
+   "label": "CIDE-Digital",
+   "explanation": "[C-CIDE-DIGITAL ¶1] From 2027-04-01, a large digital economic agent MUST calculate the CIDE-Digital on the gross revenue it earns each month, on the accrual basis, from the digital services the law defines: the exploitation of digital attention, when the advertising or the sponsored or boosted content is shown or made available on the device of a user located in Brazil; the digital intermediation of goods, services or content through a multilateral digital interface, when at least one of the parties is located in Brazil; and the economic exploitation of data whose holder is located in Brazil, even when the buyer of the service is abroad and no service is provided to a person located in Brazil. A legal entity, in Brazil or abroad, MUST be a large digital economic agent when, in the previous calendar year, alone or together with the other legal entities of its economic group, it earned both a global gross revenue and a gross revenue from digital services with users or data holders located in Brazil at or above the thresholds the law sets, as effective-dated data, the global threshold being converted from euros as the regulation sets, … (continua na RFC; cláusulas: C-CIDE-DIGITAL ¶1)",
+   "sublabel": "só grande empresa digital",
+   "yOffset": -110,
+   "drilldowns": [
+    {
+     "href": "cide-digital.html",
+     "label": "Fluxo da CIDE-Digital"
+    }
+   ]
+  },
+  {
+   "id": "q_tel",
+   "lane": "st",
+   "col": 4,
+   "type": "security",
+   "label": "Telecom ou audiovisual?",
+   "explanation": "[C-TELECOM-AUDIOVISUAL] A provider of telecommunications services, under the public or the private regime, MUST calculate the contribution to the universal service fund (FUST) at the rate the law sets on its gross operating revenue from those services, and the contribution to the technological development fund (FUNTTEL) at the rate the law sets on its gross revenue, each excluding cancelled sales, discounts granted, the ICMS and the other amounts the law excludes, under [[RFC-0003:C-CONTESTED-RULES]] where the reading of an exclusion is disputed; an institution authorized to hold participatory events through telephone calls MUST pay to FUNTTEL the rate the law sets on their gross collection. The Condecine MUST be calculated in the amounts the law sets, per market segment: for each title or episode of a cinematographic or videophonographic work with commercial purposes, on its broadcasting, production, licensing and distribution, once per the period the law sets; for each title of an advertising work, per segment in which it is shown, once per the period the law sets, including an advertising work in international programming … (continua na RFC; cláusulas: C-TELECOM-AUDIOVISUAL)",
+   "sublabel": "serviço, obra ou publicidade"
+  },
+  {
+   "id": "b_tel",
+   "lane": "st",
+   "col": 5,
+   "type": "backend",
+   "label": "FUST, FUNTTEL, Condecine",
+   "explanation": "[C-TELECOM-AUDIOVISUAL] A provider of telecommunications services, under the public or the private regime, MUST calculate the contribution to the universal service fund (FUST) at the rate the law sets on its gross operating revenue from those services, and the contribution to the technological development fund (FUNTTEL) at the rate the law sets on its gross revenue, each excluding cancelled sales, discounts granted, the ICMS and the other amounts the law excludes, under [[RFC-0003:C-CONTESTED-RULES]] where the reading of an exclusion is disputed; an institution authorized to hold participatory events through telephone calls MUST pay to FUNTTEL the rate the law sets on their gross collection. The Condecine MUST be calculated in the amounts the law sets, per market segment: for each title or episode of a cinematographic or videophonographic work with commercial purposes, on its broadcasting, production, licensing and distribution, once per the period the law sets; for each title of an advertising work, per segment in which it is shown, once per the period the law sets, including an advertising work in international programming … (continua na RFC; cláusulas: C-TELECOM-AUDIOVISUAL)",
+   "sublabel": "conforme a atividade"
+  },
+  {
+   "id": "q_rec",
+   "lane": "st",
+   "col": 4,
+   "type": "security",
+   "label": "Minério, petróleo ou água?",
+   "explanation": "[C-CFEM ¶1] The holder of a mining right MUST calculate the CFEM at the rate the law sets for each mineral substance, never above the maximum the law sets, on: in a sale, the gross revenue from the sale minus the taxes on its trading; in the holder's own consumption, the gross revenue calculated from the current price of the mineral good, or of a similar one, in the relevant market, or from the reference value the law defines from the final product after its processing; in an export, the revenue calculated with at least the reference price the law sets for exports or, without one, the reference value; in a purchase at public auction, the auction value; and, under the wildcat-mining permission regime, the value of the first acquisition of the mineral good, the first acquirer being liable. The CFEM MUST be paid monthly by the deadline the law sets. [C-RESOURCE-COMPENSATION ¶1] A concessionaire or contractor for petroleum and natural gas production MUST calculate the royalties and, where due, the special participation, and a hydroelectric generator MUST calculate the financial compensation for the use of water resources, at the rates and on the bases the law sets.",
+   "sublabel": "extrai ou gera energia hídrica",
+   "yOffset": 310
+  },
+  {
+   "id": "b_rec",
+   "lane": "st",
+   "col": 4,
+   "type": "backend",
+   "label": "CFEM ou compensações",
+   "explanation": "[C-CFEM ¶1] The holder of a mining right MUST calculate the CFEM at the rate the law sets for each mineral substance, never above the maximum the law sets, on: in a sale, the gross revenue from the sale minus the taxes on its trading; in the holder's own consumption, the gross revenue calculated from the current price of the mineral good, or of a similar one, in the relevant market, or from the reference value the law defines from the final product after its processing; in an export, the revenue calculated with at least the reference price the law sets for exports or, without one, the reference value; in a purchase at public auction, the auction value; and, under the wildcat-mining permission regime, the value of the first acquisition of the mineral good, the first acquirer being liable. The CFEM MUST be paid monthly by the deadline the law sets. [C-RESOURCE-COMPENSATION ¶1] A concessionaire or contractor for petroleum and natural gas production MUST calculate the royalties and, where due, the special participation, and a hydroelectric generator MUST calculate the financial compensation for the use of water resources, at the rates and on the bases the law sets.",
+   "sublabel": "royalties, participação, água",
+   "yOffset": 420
+  },
+  {
+   "id": "q_itr",
+   "lane": "st",
+   "col": 3,
+   "type": "security",
+   "label": "Tem imóvel rural?",
+   "explanation": "[C-ITR ¶1] A taxpayer that owns, holds the beneficial ownership of or possesses on any account a rural property, being a continuous area of land outside the urban zone of the municipality, on 1 January of a year MUST calculate the ITR of that year for each property, the property belonging to the municipality where its seat lies or, without one, where most of its area lies. A property declared of social interest for agrarian reform MUST remain subject to the ITR until ownership passes, unless prior possession has been granted to the expropriating party. The ITR MUST NOT be charged on a small rural plot worked by its owner alone or with the family, when the owner owns no other property, nor on the exempt properties the law lists: an agrarian-reform settlement worked by an association or cooperative whose share per settled family stays within the small-plot limit and whose settlers own no other property; the set of properties of one owner whose total area stays within that limit, worked by the owner alone or with the family and occasional help, when the owner has no urban property; and the rural properties officially recognized as occupied by … (continua na RFC; cláusulas: C-ITR ¶1)",
+   "sublabel": "em 1º de janeiro do ano",
+   "yOffset": 310
+  },
+  {
+   "id": "b_itr",
+   "lane": "st",
+   "col": 3,
+   "type": "backend",
+   "label": "ITR",
+   "explanation": "[C-ITR ¶1-2] A taxpayer that owns, holds the beneficial ownership of or possesses on any account a rural property, being a continuous area of land outside the urban zone of the municipality, on 1 January of a year MUST calculate the ITR of that year for each property, the property belonging to the municipality where its seat lies or, without one, where most of its area lies. A property declared of social interest for agrarian reform MUST remain subject to the ITR until ownership passes, unless prior possession has been granted to the expropriating party. The ITR MUST NOT be charged on a small rural plot worked by its owner alone or with the family, when the owner owns no other property, nor on the exempt properties the law lists: an agrarian-reform settlement worked by an association or cooperative whose share per settled family stays within the small-plot limit and whose settlers own no other property; the set of properties of one owner whose total area stays within that limit, worked by the owner alone or with the family and occasional help, when the owner has no urban property; and the rural properties officially recognized as occupied … (continua na RFC; cláusulas: C-ITR ¶1-2)",
+   "sublabel": "por imóvel, uma vez ao ano",
+   "yOffset": 200
+  },
+  {
+   "id": "e1",
+   "lane": "st",
+   "col": 2,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-SCOPE ¶1] This RFC specifies how Akela's Brazil fiscal module calculates the taxes of a taxpayer from the facts its activity provides: which taxes and contributions apply, and the base, rate and amount of each, for every taxable event on or after 2027-01-01, and for the PIS/Pasep and Cofins due from that date on earlier taxable events ([[RFC-0003:C-PIS-COFINS-RECEIPTS]]).",
+   "sublabel": "Fluxo de outros tributos",
+   "yOffset": 310,
+   "drilldowns": [
+    {
+     "href": "outros.html",
+     "label": "Fluxo de outros tributos"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "q_iof",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "q_iof",
+   "to": "b_iof",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e2",
+   "from": "b_iof",
+   "to": "q_cmb",
+   "role": "main",
+   "toSide": "top"
+  },
+  {
+   "id": "e3",
+   "from": "q_iof",
+   "to": "q_cmb",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "q_cmb",
+   "to": "b_cmb",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e5",
+   "from": "b_cmb",
+   "to": "q_dig",
+   "role": "main",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e6",
+   "from": "q_cmb",
+   "to": "q_dig",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e7",
+   "from": "q_dig",
+   "to": "b_dig",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e8",
+   "from": "b_dig",
+   "to": "q_tel",
+   "role": "main",
+   "toSide": "top"
+  },
+  {
+   "id": "e9",
+   "from": "q_dig",
+   "to": "q_tel",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e10",
+   "from": "q_tel",
+   "to": "b_tel",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e11",
+   "from": "b_tel",
+   "to": "q_rec",
+   "role": "main",
+   "fromSide": "bottom",
+   "toSide": "right"
+  },
+  {
+   "id": "e12",
+   "from": "q_tel",
+   "to": "q_rec",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e13",
+   "from": "q_rec",
+   "to": "b_rec",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e14",
+   "from": "b_rec",
+   "to": "q_itr",
+   "role": "main",
+   "fromSide": "left",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e15",
+   "from": "q_rec",
+   "to": "q_itr",
+   "label": "não",
+   "role": "main",
+   "fromSide": "left",
+   "toSide": "right"
+  },
+  {
+   "id": "e16",
+   "from": "q_itr",
+   "to": "b_itr",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e17",
+   "from": "b_itr",
+   "to": "e1",
+   "role": "main",
+   "fromSide": "left",
+   "toSide": "top"
+  },
+  {
+   "id": "e18",
+   "from": "q_itr",
+   "to": "e1",
+   "label": "não",
+   "role": "main",
+   "fromSide": "left",
+   "toSide": "right"
+  }
+ ]
+}
