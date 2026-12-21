@@ -187,7 +187,7 @@
    "type": "security",
    "label": "Nafta petroquímica?",
    "explanation": "[C-CIDE-FUELS ¶2-3] The CIDE MUST be the quantity imported or sold, in the unit of measure of the product's rate, multiplied by that specific rate, as effective-dated data. The taxable event date MUST be the date of the sale or, on an import, the date the import declaration is registered. The quantity of a product that can serve to formulate gasoline or diesel, when measured in cubic metres or net kilograms, MUST be taken at 20 °C and 1 atmosphere. A stream that can be used only to formulate diesel MUST bear the diesel rate, and any other stream the gasoline rate. The streams the executive act lists MUST bear the zero rate when not intended for the formulation of gasoline or diesel. Petrochemical naphtha imported by a party other than a petrochemical plant MUST bear the zero rate only when its transfer to a petrochemical plant and its use there in products other than gasoline and diesel are proven; an importer that uses it to produce gasoline or diesel, or sells it to a party that is not a petrochemical plant, MUST pay the CIDE on the import at the rate in force on the import's taxable event date, with the late-payment additions … (continua na RFC; cláusulas: C-CIDE-FUELS ¶2-3)",
-   "sublabel": "importada ou comprada"
+   "sublabel": "importa, compra ou vende"
   },
   {
    "id": "r_naf",
@@ -197,7 +197,13 @@
    "label": "CIDE da nafta",
    "explanation": "[C-CIDE-FUELS ¶2-3] The CIDE MUST be the quantity imported or sold, in the unit of measure of the product's rate, multiplied by that specific rate, as effective-dated data. The taxable event date MUST be the date of the sale or, on an import, the date the import declaration is registered. The quantity of a product that can serve to formulate gasoline or diesel, when measured in cubic metres or net kilograms, MUST be taken at 20 °C and 1 atmosphere. A stream that can be used only to formulate diesel MUST bear the diesel rate, and any other stream the gasoline rate. The streams the executive act lists MUST bear the zero rate when not intended for the formulation of gasoline or diesel. Petrochemical naphtha imported by a party other than a petrochemical plant MUST bear the zero rate only when its transfer to a petrochemical plant and its use there in products other than gasoline and diesel are proven; an importer that uses it to produce gasoline or diesel, or sells it to a party that is not a petrochemical plant, MUST pay the CIDE on the import at the rate in force on the import's taxable event date, with the late-payment additions … (continua na RFC; cláusulas: C-CIDE-FUELS ¶2-3)",
    "sublabel": "zero ou proporcional",
-   "yOffset": -110
+   "yOffset": -110,
+   "drilldowns": [
+    {
+     "href": "cide-nafta.html",
+     "label": "Fluxo da CIDE da nafta petroquímica"
+    }
+   ]
   },
   {
    "id": "c_naf",
