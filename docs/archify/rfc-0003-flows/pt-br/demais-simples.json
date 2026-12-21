@@ -46,9 +46,9 @@
    "lane": "dm",
    "col": 1,
    "type": "security",
-   "label": "Empresta ou faz factoring?",
+   "label": "Empresta dinheiro?",
    "explanation": "[C-SIMPLES-OUTSIDE ¶1] A Simples Nacional company MUST pay, outside the single payment and under their own rules: IOF; import and export duty; ITR ([[RFC-0003:C-ITR]]); income tax on financial investments and capital gains, and the income tax it must withhold; the contributions withheld from its employees and individual contributors and, for the activities the law taxes under Annex IV, such as construction, surveillance, cleaning and law services, the employer contribution and the occupational-risk contribution of [[RFC-0003:C-PAYROLL-CONTRIBUTIONS]]: in full on the remuneration of the employees, casual workers and individual contributors recorded as working only in those activities, and, on the remuneration of those recorded as working in those activities together with activities of the other annexes, multiplied by the share of its gross revenue from the Annex IV activities in its total gross revenue in the month or, for the thirteenth salary, in the twelve months before December; the FGTS deposits; IPI, CBS and IBS on imports; CBS and IBS on operations with goods without a fiscal document; the IBS of the Zona Franca … (continua na RFC; cláusulas: C-SIMPLES-OUTSIDE ¶1, C-IOF ¶1)",
-   "sublabel": "operação de crédito"
+   "sublabel": "a empresa concede o crédito"
   },
   {
    "id": "r_iof",
@@ -58,7 +58,13 @@
    "label": "IOF",
    "explanation": "[C-IOF ¶1] A legal entity that lends money to another legal entity or to an individual, and a company that carries out factoring as the law defines it and acquires credit rights from sales on credit or from the provision of services, MUST calculate, collect and pay the IOF on the credit operation, under the rules for loans by financial institutions. The taxpayer of this IOF MUST be the borrower or, in factoring, the seller of the credit rights. The taxable event MUST be the delivery of the amount, or its being made available, for each release; in amounts above the credit limit, it MUST be on the date the excess occurs and, in a novation, composition, consolidation, acknowledgement of debt or similar transaction, on its date. Accounting entries and internal transfers without a specific classification that by their nature place funds at another's disposal MUST be treated as credit operations, with the taxable event on the date of the entry. An external credit operation (operação de crédito externo) MUST NOT bear this IOF, without prejudice to the IOF on the exchange. This IOF MUST NOT apply to operations carried out by bodies of the direct … (continua na RFC; cláusulas: C-IOF ¶1)",
    "sublabel": "alíquotas diária e adicional",
-   "yOffset": -110
+   "yOffset": -110,
+   "drilldowns": [
+    {
+     "href": "iof-simples.html",
+     "label": "Fluxo do IOF no Simples"
+    }
+   ]
   },
   {
    "id": "q_ir",
