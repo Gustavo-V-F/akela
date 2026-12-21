@@ -75,7 +75,7 @@
    "type": "security",
    "label": "Tributo fora do valor fixo?",
    "explanation": "[C-MEI ¶1] An individual entrepreneur whose gross revenue, as [[RFC-0003:C-SIMPLES-ELIGIBILITY]] defines it, in the calendar year does not exceed the MEI limit the law sets, proportional to the months of activity in the year it starts, who carries on only the activities the CGSN allows, has at most the number of employees the law allows and has opted for MEI, MUST pay a fixed monthly amount made of the social security contribution, at the percentage of the minimum wage the law sets or the higher percentage it sets for the MEI autonomous cargo carrier, and of the ICMS, ISS, IBS and CBS amounts the law sets for its activities, as effective-dated data. It MUST NOT calculate those taxes per operation, but MUST pay outside the fixed amount the taxes [[RFC-0003:C-SIMPLES-OUTSIDE]] places there, such as on imports. While it is in MEI, it MUST NOT owe ICMS or ISS as a tax substitute, including the ICMS a Simples Nacional company owes as a substitute and the ISS it must withhold at source as a customer or intermediary or pay as a substitute under [[RFC-0003:C-SIMPLES-OUTSIDE]], and its customers MUST NOT withhold ISS on the … (continua na RFC; cláusulas: C-MEI ¶1, C-SIMPLES-OUTSIDE ¶1)",
-   "sublabel": "ex.: importação, IS, ICMS-ST"
+   "sublabel": "ex.: importação, IOF, IS"
   },
   {
    "id": "m5",
@@ -149,7 +149,13 @@
    "label": "Pagar por fora",
    "explanation": "[C-SIMPLES-OUTSIDE ¶1] A Simples Nacional company MUST pay, outside the single payment and under their own rules: IOF; import and export duty; ITR ([[RFC-0003:C-ITR]]); income tax on financial investments and capital gains, and the income tax it must withhold; the contributions withheld from its employees and individual contributors and, for the activities the law taxes under Annex IV, such as construction, surveillance, cleaning and law services, the employer contribution and the occupational-risk contribution of [[RFC-0003:C-PAYROLL-CONTRIBUTIONS]]: in full on the remuneration of the employees, casual workers and individual contributors recorded as working only in those activities, and, on the remuneration of those recorded as working in those activities together with activities of the other annexes, multiplied by the share of its gross revenue from the Annex IV activities in its total gross revenue in the month or, for the thirteenth salary, in the twelve months before December; the FGTS deposits; IPI, CBS and IBS on imports; CBS and IBS on operations with goods without a fiscal document; the IBS of the Zona Franca de Manaus … (continua na RFC; cláusulas: C-SIMPLES-OUTSIDE ¶1)",
    "sublabel": "regras de cada tributo",
-   "yOffset": -110
+   "yOffset": -110,
+   "drilldowns": [
+    {
+     "href": "mei-fora.html",
+     "label": "Fluxo dos tributos do MEI fora do valor fixo"
+    }
+   ]
   }
  ],
  "edges": [
