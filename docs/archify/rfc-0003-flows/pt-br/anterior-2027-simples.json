@@ -55,12 +55,12 @@
    "type": "frontend",
    "label": "Continuar",
    "explanation": "[C-IOF ¶6] The IOF charged from 2027-01-01 on an operation that began before that date, such as the complement on settlement or renegotiation or the monthly charge on daily balances, MUST be calculated under this clause, and the rates in force on the earlier dates this clause designates MUST be available.",
-   "sublabel": "Fluxo do IOF",
+   "sublabel": "Fluxo do IOF até 2026",
    "yOffset": -110,
    "drilldowns": [
     {
-     "href": "iof.html",
-     "label": "Fluxo do IOF"
+     "href": "anterior-2027-simples-iof.html",
+     "label": "Fluxo do IOF de empréstimo até 2026, Simples"
     }
    ]
   },
