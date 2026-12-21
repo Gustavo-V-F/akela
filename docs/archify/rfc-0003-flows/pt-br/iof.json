@@ -214,9 +214,9 @@
    "lane": "io",
    "col": 0,
    "type": "security",
-   "label": "Tomador do Simples?",
+   "label": "Quem recebe é do Simples?",
    "explanation": "[C-IOF ¶4] The reduced daily rate MUST apply to a borrower under Simples Nacional, MEI included, in an operation up to the amount the law sets, when the borrower gives the lender the declaration the regulation requires. The rate MUST be zero, or the operation exempt, only in the cases the law and the regulation list, such as salary advances by a legal entity to its employees; the additional rate MUST still apply to the zero-rate cases the regulation names. The zero rate of a cooperative MUST require its declaration, and the other cases the documents their legislation requires. When, in an exempt or zero-rate operation, a condition is not met or not proven, or the funds are diverted from their purpose, in whole or in part, the IOF MUST be due from the taxable event at the rate of the operation, in a zero-rate operation with interest and late-payment fine. When a rural credit at the zero rate is reclassified, in whole or in part, the IOF MUST be due from the taxable event on the reclassified amount.",
-   "sublabel": "até o limite, com declaração",
+   "sublabel": "não é a empresa que empresta",
    "yOffset": 330
   },
   {
@@ -226,7 +226,7 @@
    "type": "backend",
    "label": "Alíquota diária menor",
    "explanation": "[C-IOF ¶4] The reduced daily rate MUST apply to a borrower under Simples Nacional, MEI included, in an operation up to the amount the law sets, when the borrower gives the lender the declaration the regulation requires. The rate MUST be zero, or the operation exempt, only in the cases the law and the regulation list, such as salary advances by a legal entity to its employees; the additional rate MUST still apply to the zero-rate cases the regulation names. The zero rate of a cooperative MUST require its declaration, and the other cases the documents their legislation requires. When, in an exempt or zero-rate operation, a condition is not met or not proven, or the funds are diverted from their purpose, in whole or in part, the IOF MUST be due from the taxable event at the rate of the operation, in a zero-rate operation with interest and late-payment fine. When a rural credit at the zero rate is reclassified, in whole or in part, the IOF MUST be due from the taxable event on the reclassified amount.",
-   "sublabel": "inclui o MEI",
+   "sublabel": "até o limite, com declaração",
    "yOffset": 440
   },
   {
