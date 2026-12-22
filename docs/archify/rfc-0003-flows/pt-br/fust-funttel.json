@@ -1,0 +1,279 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · Fluxo do FUST e do FUNTTEL",
+  "locale": "pt-BR",
+  "quality_profile": "showcase",
+  "output": "docs/archify/rfc-0003-flows/pt-br/fust-funttel.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "ff",
+   "label": "FUST e FUNTTEL"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "q_tel",
+  "s_base",
+  "q_sat",
+  "q_rep",
+  "s_exc"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "ff",
+   "col": 0,
+   "type": "frontend",
+   "label": "Início",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶1] A provider of telecommunications services, licensed or not, under the public or the private regime, MUST calculate each month the contribution to the universal service fund (FUST) on its gross operating revenue from those services and the contribution to the technological development fund (FUNTTEL) on its gross revenue from them, at the rates the law sets (1% and 0.5% on 2027-01-01). The taxable event date of both MUST be the last day of the month in which the revenue is earned. Both bases MUST be taken on the accrual basis and exclude cancelled sales, discounts granted, the ICMS, the PIS and the Cofins, and MUST NOT include the CBS and the IBS charged separately from the price. Value-added services MUST NOT count as telecommunications services for either contribution. The provision of satellite capacity, the activation or registration of users and equipment, and broadcasting MUST NOT count as such for the FUST; whether they count for the FUNTTEL MUST follow [[RFC-0003:C-CONTESTED-RULES]]. The two contributions MUST NOT be charged on amounts transferred from one provider to another on which the … (continua na RFC; cláusulas: C-TELECOM-AUDIOVISUAL ¶1)",
+   "sublabel": "telecom ou evento",
+   "drilldowns": [
+    {
+     "href": "telecom-audiovisual.html",
+     "label": "Fluxo de telecom"
+    }
+   ]
+  },
+  {
+   "id": "q_tel",
+   "lane": "ff",
+   "col": 1,
+   "type": "security",
+   "label": "Presta serviço de telecom?",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶1] A provider of telecommunications services, licensed or not, under the public or the private regime, MUST calculate each month the contribution to the universal service fund (FUST) on its gross operating revenue from those services and the contribution to the technological development fund (FUNTTEL) on its gross revenue from them, at the rates the law sets (1% and 0.5% on 2027-01-01). The taxable event date of both MUST be the last day of the month in which the revenue is earned. Both bases MUST be taken on the accrual basis and exclude cancelled sales, discounts granted, the ICMS, the PIS and the Cofins, and MUST NOT include the CBS and the IBS charged separately from the price. Value-added services MUST NOT count as telecommunications services for either contribution. The provision of satellite capacity, the activation or registration of users and equipment, and broadcasting MUST NOT count as such for the FUST; whether they count for the FUNTTEL MUST follow [[RFC-0003:C-CONTESTED-RULES]]. The two contributions MUST NOT be charged on amounts transferred from one provider to another on which the … (continua na RFC; cláusulas: C-TELECOM-AUDIOVISUAL ¶1)",
+   "sublabel": "não: só evento por telefone"
+  },
+  {
+   "id": "b_ev",
+   "lane": "ff",
+   "col": 1,
+   "type": "backend",
+   "label": "FUNTTEL de 1%",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶1] A provider of telecommunications services, licensed or not, under the public or the private regime, MUST calculate each month the contribution to the universal service fund (FUST) on its gross operating revenue from those services and the contribution to the technological development fund (FUNTTEL) on its gross revenue from them, at the rates the law sets (1% and 0.5% on 2027-01-01). The taxable event date of both MUST be the last day of the month in which the revenue is earned. Both bases MUST be taken on the accrual basis and exclude cancelled sales, discounts granted, the ICMS, the PIS and the Cofins, and MUST NOT include the CBS and the IBS charged separately from the price. Value-added services MUST NOT count as telecommunications services for either contribution. The provision of satellite capacity, the activation or registration of users and equipment, and broadcasting MUST NOT count as such for the FUST; whether they count for the FUNTTEL MUST follow [[RFC-0003:C-CONTESTED-RULES]]. The two contributions MUST NOT be charged on amounts transferred from one provider to another on which the … (continua na RFC; cláusulas: C-TELECOM-AUDIOVISUAL ¶1)",
+   "sublabel": "da arrecadação do evento",
+   "yOffset": 130
+  },
+  {
+   "id": "s_evp",
+   "lane": "ff",
+   "col": 1,
+   "type": "backend",
+   "label": "Paga no fim do mês seguinte",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶1-2] A provider of telecommunications services, licensed or not, under the public or the private regime, MUST calculate each month the contribution to the universal service fund (FUST) on its gross operating revenue from those services and the contribution to the technological development fund (FUNTTEL) on its gross revenue from them, at the rates the law sets (1% and 0.5% on 2027-01-01). The taxable event date of both MUST be the last day of the month in which the revenue is earned. Both bases MUST be taken on the accrual basis and exclude cancelled sales, discounts granted, the ICMS, the PIS and the Cofins, and MUST NOT include the CBS and the IBS charged separately from the price. Value-added services MUST NOT count as telecommunications services for either contribution. The provision of satellite capacity, the activation or registration of users and equipment, and broadcasting MUST NOT count as such for the FUST; whether they count for the FUNTTEL MUST follow [[RFC-0003:C-CONTESTED-RULES]]. The two contributions MUST NOT be charged on amounts transferred from one provider to another on which the … (continua na RFC; cláusulas: C-TELECOM-AUDIOVISUAL ¶1-2)",
+   "sublabel": "contestado: em disputa",
+   "yOffset": 310
+  },
+  {
+   "id": "s_base",
+   "lane": "ff",
+   "col": 2,
+   "type": "backend",
+   "label": "Receita de telecom do mês",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶1] A provider of telecommunications services, licensed or not, under the public or the private regime, MUST calculate each month the contribution to the universal service fund (FUST) on its gross operating revenue from those services and the contribution to the technological development fund (FUNTTEL) on its gross revenue from them, at the rates the law sets (1% and 0.5% on 2027-01-01). The taxable event date of both MUST be the last day of the month in which the revenue is earned. Both bases MUST be taken on the accrual basis and exclude cancelled sales, discounts granted, the ICMS, the PIS and the Cofins, and MUST NOT include the CBS and the IBS charged separately from the price. Value-added services MUST NOT count as telecommunications services for either contribution. The provision of satellite capacity, the activation or registration of users and equipment, and broadcasting MUST NOT count as such for the FUST; whether they count for the FUNTTEL MUST follow [[RFC-0003:C-CONTESTED-RULES]]. The two contributions MUST NOT be charged on amounts transferred from one provider to another on which the … (continua na RFC; cláusulas: C-TELECOM-AUDIOVISUAL ¶1)",
+   "sublabel": "competência, sem SVA"
+  },
+  {
+   "id": "q_sat",
+   "lane": "ff",
+   "col": 3,
+   "type": "security",
+   "label": "Satélite, cadastro, rádio?",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶1] A provider of telecommunications services, licensed or not, under the public or the private regime, MUST calculate each month the contribution to the universal service fund (FUST) on its gross operating revenue from those services and the contribution to the technological development fund (FUNTTEL) on its gross revenue from them, at the rates the law sets (1% and 0.5% on 2027-01-01). The taxable event date of both MUST be the last day of the month in which the revenue is earned. Both bases MUST be taken on the accrual basis and exclude cancelled sales, discounts granted, the ICMS, the PIS and the Cofins, and MUST NOT include the CBS and the IBS charged separately from the price. Value-added services MUST NOT count as telecommunications services for either contribution. The provision of satellite capacity, the activation or registration of users and equipment, and broadcasting MUST NOT count as such for the FUST; whether they count for the FUNTTEL MUST follow [[RFC-0003:C-CONTESTED-RULES]]. The two contributions MUST NOT be charged on amounts transferred from one provider to another on which the … (continua na RFC; cláusulas: C-TELECOM-AUDIOVISUAL ¶1)",
+   "sublabel": "ou TV aberta"
+  },
+  {
+   "id": "b_sat",
+   "lane": "ff",
+   "col": 3,
+   "type": "backend",
+   "label": "Fora da base do FUST",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶1] A provider of telecommunications services, licensed or not, under the public or the private regime, MUST calculate each month the contribution to the universal service fund (FUST) on its gross operating revenue from those services and the contribution to the technological development fund (FUNTTEL) on its gross revenue from them, at the rates the law sets (1% and 0.5% on 2027-01-01). The taxable event date of both MUST be the last day of the month in which the revenue is earned. Both bases MUST be taken on the accrual basis and exclude cancelled sales, discounts granted, the ICMS, the PIS and the Cofins, and MUST NOT include the CBS and the IBS charged separately from the price. Value-added services MUST NOT count as telecommunications services for either contribution. The provision of satellite capacity, the activation or registration of users and equipment, and broadcasting MUST NOT count as such for the FUST; whether they count for the FUNTTEL MUST follow [[RFC-0003:C-CONTESTED-RULES]]. The two contributions MUST NOT be charged on amounts transferred from one provider to another on which the … (continua na RFC; cláusulas: C-TELECOM-AUDIOVISUAL ¶1)",
+   "sublabel": "no FUNTTEL, em disputa",
+   "yOffset": 130
+  },
+  {
+   "id": "q_rep",
+   "lane": "ff",
+   "col": 4,
+   "type": "security",
+   "label": "Repasse de outra operadora?",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶1] A provider of telecommunications services, licensed or not, under the public or the private regime, MUST calculate each month the contribution to the universal service fund (FUST) on its gross operating revenue from those services and the contribution to the technological development fund (FUNTTEL) on its gross revenue from them, at the rates the law sets (1% and 0.5% on 2027-01-01). The taxable event date of both MUST be the last day of the month in which the revenue is earned. Both bases MUST be taken on the accrual basis and exclude cancelled sales, discounts granted, the ICMS, the PIS and the Cofins, and MUST NOT include the CBS and the IBS charged separately from the price. Value-added services MUST NOT count as telecommunications services for either contribution. The provision of satellite capacity, the activation or registration of users and equipment, and broadcasting MUST NOT count as such for the FUST; whether they count for the FUNTTEL MUST follow [[RFC-0003:C-CONTESTED-RULES]]. The two contributions MUST NOT be charged on amounts transferred from one provider to another on which the … (continua na RFC; cláusulas: C-TELECOM-AUDIOVISUAL ¶1)",
+   "sublabel": "já pago por quem faturou"
+  },
+  {
+   "id": "b_rep",
+   "lane": "ff",
+   "col": 4,
+   "type": "backend",
+   "label": "Fora das duas bases",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶1] A provider of telecommunications services, licensed or not, under the public or the private regime, MUST calculate each month the contribution to the universal service fund (FUST) on its gross operating revenue from those services and the contribution to the technological development fund (FUNTTEL) on its gross revenue from them, at the rates the law sets (1% and 0.5% on 2027-01-01). The taxable event date of both MUST be the last day of the month in which the revenue is earned. Both bases MUST be taken on the accrual basis and exclude cancelled sales, discounts granted, the ICMS, the PIS and the Cofins, and MUST NOT include the CBS and the IBS charged separately from the price. Value-added services MUST NOT count as telecommunications services for either contribution. The provision of satellite capacity, the activation or registration of users and equipment, and broadcasting MUST NOT count as such for the FUST; whether they count for the FUNTTEL MUST follow [[RFC-0003:C-CONTESTED-RULES]]. The two contributions MUST NOT be charged on amounts transferred from one provider to another on which the … (continua na RFC; cláusulas: C-TELECOM-AUDIOVISUAL ¶1)",
+   "sublabel": "interconexão: em disputa",
+   "yOffset": -130
+  },
+  {
+   "id": "s_exc",
+   "lane": "ff",
+   "col": 5,
+   "type": "backend",
+   "label": "Exclui cancelado e tributos",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶1] A provider of telecommunications services, licensed or not, under the public or the private regime, MUST calculate each month the contribution to the universal service fund (FUST) on its gross operating revenue from those services and the contribution to the technological development fund (FUNTTEL) on its gross revenue from them, at the rates the law sets (1% and 0.5% on 2027-01-01). The taxable event date of both MUST be the last day of the month in which the revenue is earned. Both bases MUST be taken on the accrual basis and exclude cancelled sales, discounts granted, the ICMS, the PIS and the Cofins, and MUST NOT include the CBS and the IBS charged separately from the price. Value-added services MUST NOT count as telecommunications services for either contribution. The provision of satellite capacity, the activation or registration of users and equipment, and broadcasting MUST NOT count as such for the FUST; whether they count for the FUNTTEL MUST follow [[RFC-0003:C-CONTESTED-RULES]]. The two contributions MUST NOT be charged on amounts transferred from one provider to another on which the … (continua na RFC; cláusulas: C-TELECOM-AUDIOVISUAL ¶1)",
+   "sublabel": "descontos, ICMS, PIS e Cofins"
+  },
+  {
+   "id": "s_calc",
+   "lane": "ff",
+   "col": 5,
+   "type": "backend",
+   "label": "FUST 1% e FUNTTEL 0,5%",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶1] A provider of telecommunications services, licensed or not, under the public or the private regime, MUST calculate each month the contribution to the universal service fund (FUST) on its gross operating revenue from those services and the contribution to the technological development fund (FUNTTEL) on its gross revenue from them, at the rates the law sets (1% and 0.5% on 2027-01-01). The taxable event date of both MUST be the last day of the month in which the revenue is earned. Both bases MUST be taken on the accrual basis and exclude cancelled sales, discounts granted, the ICMS, the PIS and the Cofins, and MUST NOT include the CBS and the IBS charged separately from the price. Value-added services MUST NOT count as telecommunications services for either contribution. The provision of satellite capacity, the activation or registration of users and equipment, and broadcasting MUST NOT count as such for the FUST; whether they count for the FUNTTEL MUST follow [[RFC-0003:C-CONTESTED-RULES]]. The two contributions MUST NOT be charged on amounts transferred from one provider to another on which the … (continua na RFC; cláusulas: C-TELECOM-AUDIOVISUAL ¶1)",
+   "sublabel": "fato gerador: fim do mês",
+   "yOffset": 310
+  },
+  {
+   "id": "s_pag",
+   "lane": "ff",
+   "col": 4,
+   "type": "backend",
+   "label": "Paga e destaca na conta",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶2] The FUST MUST be paid by the tenth day of the following month, and the FUNTTEL by the last day of the following month. The provider's bill to the user MUST show separately the amount of each contribution on the services billed and state that the FUST does not cause a revision of tariffs and prices.",
+   "sublabel": "FUST dia 10, FUNTTEL fim do mês",
+   "yOffset": 310
+  },
+  {
+   "id": "e1",
+   "lane": "ff",
+   "col": 3,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶2] The FUST MUST be paid by the tenth day of the following month, and the FUNTTEL by the last day of the following month. The provider's bill to the user MUST show separately the amount of each contribution on the services billed and state that the FUST does not cause a revision of tariffs and prices.",
+   "sublabel": "Fluxo de telecom",
+   "yOffset": 310,
+   "drilldowns": [
+    {
+     "href": "telecom-audiovisual.html",
+     "label": "Fluxo de telecom"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "q_tel",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "q_tel",
+   "to": "s_base",
+   "label": "sim",
+   "role": "main"
+  },
+  {
+   "id": "e2",
+   "from": "q_tel",
+   "to": "b_ev",
+   "label": "não",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e3",
+   "from": "b_ev",
+   "to": "s_evp",
+   "role": "main",
+   "fromSide": "bottom",
+   "toSide": "top"
+  },
+  {
+   "id": "e4",
+   "from": "s_evp",
+   "to": "e1",
+   "role": "main",
+   "fromSide": "right",
+   "toSide": "left"
+  },
+  {
+   "id": "e5",
+   "from": "s_base",
+   "to": "q_sat",
+   "role": "main"
+  },
+  {
+   "id": "e6",
+   "from": "q_sat",
+   "to": "b_sat",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e7",
+   "from": "b_sat",
+   "to": "q_rep",
+   "role": "main",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e8",
+   "from": "q_sat",
+   "to": "q_rep",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e9",
+   "from": "q_rep",
+   "to": "b_rep",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e10",
+   "from": "b_rep",
+   "to": "s_exc",
+   "role": "main",
+   "toSide": "top"
+  },
+  {
+   "id": "e11",
+   "from": "q_rep",
+   "to": "s_exc",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e12",
+   "from": "s_exc",
+   "to": "s_calc",
+   "role": "main",
+   "fromSide": "bottom",
+   "toSide": "top"
+  },
+  {
+   "id": "e13",
+   "from": "s_calc",
+   "to": "s_pag",
+   "role": "main",
+   "fromSide": "left",
+   "toSide": "right"
+  },
+  {
+   "id": "e14",
+   "from": "s_pag",
+   "to": "e1",
+   "role": "main",
+   "fromSide": "left",
+   "toSide": "right"
+  }
+ ]
+}

@@ -46,9 +46,9 @@
    "lane": "ta",
    "col": 1,
    "type": "security",
-   "label": "Presta serviço de telecom?",
+   "label": "Telecom ou evento?",
    "explanation": "[C-TELECOM-AUDIOVISUAL ¶1] A provider of telecommunications services, licensed or not, under the public or the private regime, MUST calculate each month the contribution to the universal service fund (FUST) on its gross operating revenue from those services and the contribution to the technological development fund (FUNTTEL) on its gross revenue from them, at the rates the law sets (1% and 0.5% on 2027-01-01). The taxable event date of both MUST be the last day of the month in which the revenue is earned. Both bases MUST be taken on the accrual basis and exclude cancelled sales, discounts granted, the ICMS, the PIS and the Cofins, and MUST NOT include the CBS and the IBS charged separately from the price. Value-added services MUST NOT count as telecommunications services for either contribution. The provision of satellite capacity, the activation or registration of users and equipment, and broadcasting MUST NOT count as such for the FUST; whether they count for the FUNTTEL MUST follow [[RFC-0003:C-CONTESTED-RULES]]. The two contributions MUST NOT be charged on amounts transferred from one provider to another on which the … (continua na RFC; cláusulas: C-TELECOM-AUDIOVISUAL ¶1)",
-   "sublabel": "com ou sem outorga"
+   "sublabel": "serviço ou evento por telefone"
   },
   {
    "id": "b1",
