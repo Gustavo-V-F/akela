@@ -1,0 +1,256 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · Fluxo de telecom e audiovisual",
+  "locale": "pt-BR",
+  "quality_profile": "showcase",
+  "output": "docs/archify/rfc-0003-flows/pt-br/telecom-audiovisual.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "ta",
+   "label": "Contribuições de telecom e audiovisual"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "q1",
+  "q2",
+  "q3",
+  "q4",
+  "e1"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "ta",
+   "col": 0,
+   "type": "frontend",
+   "label": "Início",
+   "explanation": "[C-SCOPE ¶2] It covers every tax and contribution a taxpayer calculates, withholds or pays on its own operations, revenue, profit or payroll: CBS; IBS, with its state and municipal shares; IS; ICMS, including tax substitution, the rate difference between UFs and the state poverty funds; ISS; IPI; import duty and the charges levied with it; export duty; the IOF on the loans the taxpayer grants and on its factoring operations, and the amount of IOF charged to it; IRPJ and CSLL; the social security contributions on payroll and on revenue, the contributions to third parties collected with them, the FGTS deposits, the Pasep that remains on the current revenue and transfers of public-law entities, and the PIS/Pasep and Cofins still due on cash-basis receipts from 2027-01-01 of earlier operations; the withholdings of income tax, CSLL, social security contributions and ISS; the CIDE on fuels, on remittances abroad and on digital services (CIDE-Digital), including its withholding on payments abroad, the telecommunications contributions (FUST, FUNTTEL and CFRP), the Condecine, the financial compensation for mineral extraction (CFEM), the petroleum … (continua na RFC; cláusulas: C-SCOPE ¶2)",
+   "sublabel": "regime regular, telecom ou audiovisual",
+   "drilldowns": [
+    {
+     "href": "setoriais.html",
+     "label": "Fluxo dos tributos setoriais"
+    }
+   ]
+  },
+  {
+   "id": "q1",
+   "lane": "ta",
+   "col": 1,
+   "type": "security",
+   "label": "Presta serviço de telecom?",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶1] A provider of telecommunications services, licensed or not, under the public or the private regime, MUST calculate each month the contribution to the universal service fund (FUST) on its gross operating revenue from those services and the contribution to the technological development fund (FUNTTEL) on its gross revenue from them, at the rates the law sets (1% and 0.5% on 2027-01-01). The taxable event date of both MUST be the last day of the month in which the revenue is earned. Both bases MUST be taken on the accrual basis and exclude cancelled sales, discounts granted, the ICMS, the PIS and the Cofins, and MUST NOT include the CBS and the IBS charged separately from the price. Value-added services MUST NOT count as telecommunications services for either contribution. The provision of satellite capacity, the activation or registration of users and equipment, and broadcasting MUST NOT count as such for the FUST; whether they count for the FUNTTEL MUST follow [[RFC-0003:C-CONTESTED-RULES]]. The two contributions MUST NOT be charged on amounts transferred from one provider to another on which the … (continua na RFC; cláusulas: C-TELECOM-AUDIOVISUAL ¶1)",
+   "sublabel": "com ou sem outorga"
+  },
+  {
+   "id": "b1",
+   "lane": "ta",
+   "col": 1,
+   "type": "backend",
+   "label": "FUST e FUNTTEL",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶1-2] A provider of telecommunications services, licensed or not, under the public or the private regime, MUST calculate each month the contribution to the universal service fund (FUST) on its gross operating revenue from those services and the contribution to the technological development fund (FUNTTEL) on its gross revenue from them, at the rates the law sets (1% and 0.5% on 2027-01-01). The taxable event date of both MUST be the last day of the month in which the revenue is earned. Both bases MUST be taken on the accrual basis and exclude cancelled sales, discounts granted, the ICMS, the PIS and the Cofins, and MUST NOT include the CBS and the IBS charged separately from the price. Value-added services MUST NOT count as telecommunications services for either contribution. The provision of satellite capacity, the activation or registration of users and equipment, and broadcasting MUST NOT count as such for the FUST; whether they count for the FUNTTEL MUST follow [[RFC-0003:C-CONTESTED-RULES]]. The two contributions MUST NOT be charged on amounts transferred from one provider to another on which the … (continua na RFC; cláusulas: C-TELECOM-AUDIOVISUAL ¶1-2)",
+   "sublabel": "mensais, sobre a receita",
+   "yOffset": -110,
+   "drilldowns": [
+    {
+     "href": "fust-funttel.html",
+     "label": "Fluxo do FUST e do FUNTTEL"
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "lane": "ta",
+   "col": 2,
+   "type": "security",
+   "label": "Tem estação na Anatel?",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶5-6] A concessionaire, permit holder or authorized provider of the telecommunications services able to distribute audiovisual content that the law lists MUST pay the Condecine once a year, by 31 March, for the services licensed by 31 December of the previous year, in the amount set for each service and kind of station. It MUST belong to the year in which it is due and MUST be calculated with the fiscal data valid on 1 January of that year; a service MUST leave the charge only from the year after its cancellation is requested. A service of that nature not listed MUST pay the amount of the first listed service until the law sets its own. Mobile stations of the personal mobile service that are part of machine-to-machine systems MUST be exempt, and small satellite earth stations able to transmit, with an antenna under 2.4 m in diameter and controlled by a central station, MUST pay the reduced amount, until the date the law sets (2030-12-31). A provider, licensed or not, of the telecommunications services the law lists MUST pay the contribution to public broadcasting (CFRP) once a year, by 31 March, in … (continua na RFC; cláusulas: C-TELECOM-AUDIOVISUAL ¶5-6)",
+   "sublabel": "serviço das listas da lei"
+  },
+  {
+   "id": "b2",
+   "lane": "ta",
+   "col": 2,
+   "type": "backend",
+   "label": "Condecine teles e CFRP",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶5-6] A concessionaire, permit holder or authorized provider of the telecommunications services able to distribute audiovisual content that the law lists MUST pay the Condecine once a year, by 31 March, for the services licensed by 31 December of the previous year, in the amount set for each service and kind of station. It MUST belong to the year in which it is due and MUST be calculated with the fiscal data valid on 1 January of that year; a service MUST leave the charge only from the year after its cancellation is requested. A service of that nature not listed MUST pay the amount of the first listed service until the law sets its own. Mobile stations of the personal mobile service that are part of machine-to-machine systems MUST be exempt, and small satellite earth stations able to transmit, with an antenna under 2.4 m in diameter and controlled by a central station, MUST pay the reduced amount, until the date the law sets (2030-12-31). A provider, licensed or not, of the telecommunications services the law lists MUST pay the contribution to public broadcasting (CFRP) once a year, by 31 March, in … (continua na RFC; cláusulas: C-TELECOM-AUDIOVISUAL ¶5-6)",
+   "sublabel": "anuais, por estação",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "condecine-teles-cfrp.html",
+     "label": "Fluxo da Condecine teles e da CFRP"
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "lane": "ta",
+   "col": 3,
+   "type": "security",
+   "label": "Explora obra audiovisual?",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶3] The amounts of the Condecine MUST be effective-dated data that includes the monetary updates made by the executive act. The Condecine MUST be charged on the showing, production, licensing and distribution of cinematographic and videophonographic works for commercial purposes, per market segment. For a non-advertising work, it MUST be the amount set for the segment and the work's duration, or for a chapter or episode of a serial work, or for a set of works on one medium for home video; each holder of the rights of commercial exploitation or licensing in Brazil MUST pay it, once every five years, for each title, chapter or episode and each segment, and each version MUST be a separate title. For an advertising work, it MUST be the amount set for the segment, or the single amount for all segments, according to whether the work is foreign, Brazilian filmed abroad or Brazilian filmed in Brazil; the producer of a Brazilian work, or the holder of the exhibition licence of a foreign one, MUST pay it once every twelve months for each title, versions counting as the same title up to the number Ancine's rules … (continua na RFC; cláusulas: C-TELECOM-AUDIOVISUAL ¶3)",
+   "sublabel": "inclui obra publicitária"
+  },
+  {
+   "id": "b3",
+   "lane": "ta",
+   "col": 3,
+   "type": "backend",
+   "label": "Condecine por título",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶3-4] The amounts of the Condecine MUST be effective-dated data that includes the monetary updates made by the executive act. The Condecine MUST be charged on the showing, production, licensing and distribution of cinematographic and videophonographic works for commercial purposes, per market segment. For a non-advertising work, it MUST be the amount set for the segment and the work's duration, or for a chapter or episode of a serial work, or for a set of works on one medium for home video; each holder of the rights of commercial exploitation or licensing in Brazil MUST pay it, once every five years, for each title, chapter or episode and each segment, and each version MUST be a separate title. For an advertising work, it MUST be the amount set for the segment, or the single amount for all segments, according to whether the work is foreign, Brazilian filmed abroad or Brazilian filmed in Brazil; the producer of a Brazilian work, or the holder of the exhibition licence of a foreign one, MUST pay it once every twelve months for each title, versions counting as the same title up to the number Ancine's … (continua na RFC; cláusulas: C-TELECOM-AUDIOVISUAL ¶3-4)",
+   "sublabel": "por título e segmento",
+   "yOffset": -110,
+   "drilldowns": [
+    {
+     "href": "condecine-obras.html",
+     "label": "Fluxo da Condecine por título"
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "lane": "ta",
+   "col": 4,
+   "type": "security",
+   "label": "Paga obra ao exterior?",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶7] On the amounts paid, credited, used, remitted or delivered to producers, distributors or intermediaries abroad as income from the exploitation of audiovisual works or for their acquisition or import at a fixed price, the Condecine MUST be the rate the law sets (11% on 2027-01-01) on their gross amount, before the income tax withheld, due by the party responsible for the payment on the date of the payment, credit, use, remittance or delivery. It MUST NOT be charged on those amounts, nor on the acquisition or licensing of rights, when they refer to national programming. For international programming, it MUST NOT be charged when the programmer opts to invest the percentage the law sets (3% on 2027-01-01) of those amounts and of any amount for the acquisition or licensing of rights in Brazilian independent productions, other than advertising works, approved by Ancine; that percentage MUST be deposited in the special account on the same date, and the part not invested within the period the law sets from its deposit (270 days on 2027-01-01) MUST go to the National Culture Fund. Nor MUST it be charged on … (continua na RFC; cláusulas: C-TELECOM-AUDIOVISUAL ¶7)",
+   "sublabel": "renda, compra ou direitos"
+  },
+  {
+   "id": "b4",
+   "lane": "ta",
+   "col": 4,
+   "type": "backend",
+   "label": "Condecine remessa",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶7] On the amounts paid, credited, used, remitted or delivered to producers, distributors or intermediaries abroad as income from the exploitation of audiovisual works or for their acquisition or import at a fixed price, the Condecine MUST be the rate the law sets (11% on 2027-01-01) on their gross amount, before the income tax withheld, due by the party responsible for the payment on the date of the payment, credit, use, remittance or delivery. It MUST NOT be charged on those amounts, nor on the acquisition or licensing of rights, when they refer to national programming. For international programming, it MUST NOT be charged when the programmer opts to invest the percentage the law sets (3% on 2027-01-01) of those amounts and of any amount for the acquisition or licensing of rights in Brazilian independent productions, other than advertising works, approved by Ancine; that percentage MUST be deposited in the special account on the same date, and the part not invested within the period the law sets from its deposit (270 days on 2027-01-01) MUST go to the National Culture Fund. Nor MUST it be charged on … (continua na RFC; cláusulas: C-TELECOM-AUDIOVISUAL ¶7)",
+   "sublabel": "sobre o valor bruto",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "condecine-remessa.html",
+     "label": "Fluxo da Condecine remessa"
+    }
+   ]
+  },
+  {
+   "id": "e1",
+   "lane": "ta",
+   "col": 5,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-SCOPE ¶2] It covers every tax and contribution a taxpayer calculates, withholds or pays on its own operations, revenue, profit or payroll: CBS; IBS, with its state and municipal shares; IS; ICMS, including tax substitution, the rate difference between UFs and the state poverty funds; ISS; IPI; import duty and the charges levied with it; export duty; the IOF on the loans the taxpayer grants and on its factoring operations, and the amount of IOF charged to it; IRPJ and CSLL; the social security contributions on payroll and on revenue, the contributions to third parties collected with them, the FGTS deposits, the Pasep that remains on the current revenue and transfers of public-law entities, and the PIS/Pasep and Cofins still due on cash-basis receipts from 2027-01-01 of earlier operations; the withholdings of income tax, CSLL, social security contributions and ISS; the CIDE on fuels, on remittances abroad and on digital services (CIDE-Digital), including its withholding on payments abroad, the telecommunications contributions (FUST, FUNTTEL and CFRP), the Condecine, the financial compensation for mineral extraction (CFEM), the petroleum … (continua na RFC; cláusulas: C-SCOPE ¶2)",
+   "sublabel": "Fluxo dos tributos setoriais",
+   "drilldowns": [
+    {
+     "href": "setoriais.html",
+     "label": "Fluxo dos tributos setoriais"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "q1",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "q1",
+   "to": "b1",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e2",
+   "from": "b1",
+   "to": "q2",
+   "role": "main",
+   "toSide": "top"
+  },
+  {
+   "id": "e3",
+   "from": "q1",
+   "to": "q2",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "q2",
+   "to": "b2",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e5",
+   "from": "b2",
+   "to": "q3",
+   "role": "main",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e6",
+   "from": "q2",
+   "to": "q3",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e7",
+   "from": "q3",
+   "to": "b3",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e8",
+   "from": "b3",
+   "to": "q4",
+   "role": "main",
+   "toSide": "top"
+  },
+  {
+   "id": "e9",
+   "from": "q3",
+   "to": "q4",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e10",
+   "from": "q4",
+   "to": "b4",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e11",
+   "from": "b4",
+   "to": "e1",
+   "role": "main",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e12",
+   "from": "q4",
+   "to": "e1",
+   "label": "não",
+   "role": "main"
+  }
+ ]
+}

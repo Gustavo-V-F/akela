@@ -121,7 +121,7 @@
    "col": 4,
    "type": "security",
    "label": "Telecom ou audiovisual?",
-   "explanation": "[C-TELECOM-AUDIOVISUAL] A provider of telecommunications services, under the public or the private regime, MUST calculate the contribution to the universal service fund (FUST) at the rate the law sets on its gross operating revenue from those services, and the contribution to the technological development fund (FUNTTEL) at the rate the law sets on its gross revenue, each excluding cancelled sales, discounts granted, the ICMS and the other amounts the law excludes, under [[RFC-0003:C-CONTESTED-RULES]] where the reading of an exclusion is disputed; an institution authorized to hold participatory events through telephone calls MUST pay to FUNTTEL the rate the law sets on their gross collection. The Condecine MUST be calculated in the amounts the law sets, per market segment: for each title or episode of a cinematographic or videophonographic work with commercial purposes, on its broadcasting, production, licensing and distribution, once per the period the law sets; for each title of an advertising work, per segment in which it is shown, once per the period the law sets, including an advertising work in international programming … (continua na RFC; cláusulas: C-TELECOM-AUDIOVISUAL)",
+   "explanation": "[C-TELECOM-AUDIOVISUAL] A provider of telecommunications services, licensed or not, under the public or the private regime, MUST calculate each month the contribution to the universal service fund (FUST) on its gross operating revenue from those services and the contribution to the technological development fund (FUNTTEL) on its gross revenue from them, at the rates the law sets (1% and 0.5% on 2027-01-01). The taxable event date of both MUST be the last day of the month in which the revenue is earned. Both bases MUST be taken on the accrual basis and exclude cancelled sales, discounts granted, the ICMS, the PIS and the Cofins, and MUST NOT include the CBS and the IBS charged separately from the price. Value-added services MUST NOT count as telecommunications services for either contribution. The provision of satellite capacity, the activation or registration of users and equipment, and broadcasting MUST NOT count as such for the FUST; whether they count for the FUNTTEL MUST follow [[RFC-0003:C-CONTESTED-RULES]]. The two contributions MUST NOT be charged on amounts transferred from one provider to another on which the provider … (continua na RFC; cláusulas: C-TELECOM-AUDIOVISUAL)",
    "sublabel": "serviço, obra ou publicidade"
   },
   {
@@ -129,9 +129,15 @@
    "lane": "st",
    "col": 5,
    "type": "backend",
-   "label": "FUST, FUNTTEL, Condecine",
-   "explanation": "[C-TELECOM-AUDIOVISUAL] A provider of telecommunications services, under the public or the private regime, MUST calculate the contribution to the universal service fund (FUST) at the rate the law sets on its gross operating revenue from those services, and the contribution to the technological development fund (FUNTTEL) at the rate the law sets on its gross revenue, each excluding cancelled sales, discounts granted, the ICMS and the other amounts the law excludes, under [[RFC-0003:C-CONTESTED-RULES]] where the reading of an exclusion is disputed; an institution authorized to hold participatory events through telephone calls MUST pay to FUNTTEL the rate the law sets on their gross collection. The Condecine MUST be calculated in the amounts the law sets, per market segment: for each title or episode of a cinematographic or videophonographic work with commercial purposes, on its broadcasting, production, licensing and distribution, once per the period the law sets; for each title of an advertising work, per segment in which it is shown, once per the period the law sets, including an advertising work in international programming … (continua na RFC; cláusulas: C-TELECOM-AUDIOVISUAL)",
-   "sublabel": "conforme a atividade"
+   "label": "Telecom e audiovisual",
+   "explanation": "[C-TELECOM-AUDIOVISUAL] A provider of telecommunications services, licensed or not, under the public or the private regime, MUST calculate each month the contribution to the universal service fund (FUST) on its gross operating revenue from those services and the contribution to the technological development fund (FUNTTEL) on its gross revenue from them, at the rates the law sets (1% and 0.5% on 2027-01-01). The taxable event date of both MUST be the last day of the month in which the revenue is earned. Both bases MUST be taken on the accrual basis and exclude cancelled sales, discounts granted, the ICMS, the PIS and the Cofins, and MUST NOT include the CBS and the IBS charged separately from the price. Value-added services MUST NOT count as telecommunications services for either contribution. The provision of satellite capacity, the activation or registration of users and equipment, and broadcasting MUST NOT count as such for the FUST; whether they count for the FUNTTEL MUST follow [[RFC-0003:C-CONTESTED-RULES]]. The two contributions MUST NOT be charged on amounts transferred from one provider to another on which the provider … (continua na RFC; cláusulas: C-TELECOM-AUDIOVISUAL)",
+   "sublabel": "FUST, FUNTTEL, CFRP, Condecine",
+   "drilldowns": [
+    {
+     "href": "telecom-audiovisual.html",
+     "label": "Fluxo de telecom e audiovisual"
+    }
+   ]
   },
   {
    "id": "q_rec",
