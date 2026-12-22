@@ -1,0 +1,376 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · Fluxo da CFEM",
+  "locale": "pt-BR",
+  "quality_profile": "showcase",
+  "output": "docs/archify/rfc-0003-flows/pt-br/cfem.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "cf",
+   "label": "CFEM"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "qa",
+  "qc",
+  "qe",
+  "qw",
+  "qv"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "cf",
+   "col": 0,
+   "type": "frontend",
+   "label": "Início",
+   "explanation": "[C-CFEM ¶1] The CFEM MUST be paid, whatever the party's tax regime, Simples Nacional and MEI included, by: the holder of a mining right that carries on mining; whoever, for consideration or free of charge, exploits mineral resources on the original holder's rights; the purchaser of a mineral good at a public auction; and, for a mineral good extracted under the wildcat-mining permission regime, its first acquirer, as the party liable. The lessor of a mining right MUST be secondarily liable for the CFEM due while the lease is in force, and the assignee of a mining right MUST be jointly liable with the assignor for the CFEM due before the assignment is registered.",
+   "sublabel": "regime regular, minério",
+   "drilldowns": [
+    {
+     "href": "recursos.html",
+     "label": "Fluxo dos recursos naturais"
+    }
+   ]
+  },
+  {
+   "id": "qa",
+   "lane": "cf",
+   "col": 1,
+   "type": "security",
+   "label": "Leilão ou garimpo?",
+   "explanation": "[C-CFEM ¶1-3] The CFEM MUST be paid, whatever the party's tax regime, Simples Nacional and MEI included, by: the holder of a mining right that carries on mining; whoever, for consideration or free of charge, exploits mineral resources on the original holder's rights; the purchaser of a mineral good at a public auction; and, for a mineral good extracted under the wildcat-mining permission regime, its first acquirer, as the party liable. The lessor of a mining right MUST be secondarily liable for the CFEM due while the lease is in force, and the assignee of a mining right MUST be jointly liable with the assignor for the CFEM due before the assignment is registered. The CFEM MUST be due on the first sale of a mineral good, the mineral substance already mined and, where applicable, after its beneficiation; on its purchase at a public auction; on its first acquisition under the wildcat-mining regime; and on its consumption, which is its use in a process that yields a new species by the holder, the lessee, or a controlling, controlled or affiliated company. The use, donation or bonus of a mineral good by the holder of the mining right, in any … (continua na RFC; cláusulas: C-CFEM ¶1-3)",
+   "sublabel": "leilão ou 1ª aquisição"
+  },
+  {
+   "id": "ba",
+   "lane": "cf",
+   "col": 1,
+   "type": "backend",
+   "label": "Base: valor pago",
+   "explanation": "[C-CFEM ¶3-4] The CFEM MUST be the rate set for each mineral substance, as effective-dated data never above the maximum the law sets (4% on 2027-01-01), applied to: in a sale, the gross revenue from the sale minus the taxes on its trading; in consumption, the gross revenue calculated from the current price of the mineral good, or of a similar one, in the local, regional, national or international market, or from the reference value the regulator sets from the final product after beneficiation, as the regulator's act sets for each mineral good; in an export, the revenue calculated from at least the parameter price the Receita Federal sets or, without one, the reference value; in a purchase at public auction, the auction value; and, under the wildcat-mining regime, the value of the first acquisition. Water exploited for direct consumption, bottled or not, MUST bear it on the gross sales revenue minus the taxes on its trading, and mineral water for spa use on the price of the bath or, when that price is not stated, on the percentage of the holder's gross monthly revenue minus those taxes that the law sets (8.91% on 2027-01-01). Where the … (continua na RFC; cláusulas: C-CFEM ¶3-4)",
+   "sublabel": "leilão: pagar antes",
+   "yOffset": 110
+  },
+  {
+   "id": "qc",
+   "lane": "cf",
+   "col": 2,
+   "type": "security",
+   "label": "Consome o minério?",
+   "explanation": "[C-CFEM ¶2] The CFEM MUST be due on the first sale of a mineral good, the mineral substance already mined and, where applicable, after its beneficiation; on its purchase at a public auction; on its first acquisition under the wildcat-mining regime; and on its consumption, which is its use in a process that yields a new species by the holder, the lessee, or a controlling, controlled or affiliated company. The use, donation or bonus of a mineral good by the holder of the mining right, in any establishment, MUST bear it on the consumption base, except a donation to a public entity. Beneficiation at a third party's establishment MUST count as consumption. Tailings and waste from areas under mining rights that allow mining MUST count as mineral goods when sold or consumed. For a mineral good sent to another establishment of the same holder for later sale, the base MUST be the price of the final sale, even after beneficiation, minus the taxes on its trading or, when the final sale is an export, on the export base. A transfer between establishments of the same company, or between affiliated companies or companies of the same group, that is a sale … (continua na RFC; cláusulas: C-CFEM ¶2)",
+   "sublabel": "uso, doação, beneficiar fora"
+  },
+  {
+   "id": "bc",
+   "lane": "cf",
+   "col": 2,
+   "type": "backend",
+   "label": "Base: preço de mercado",
+   "explanation": "[C-CFEM ¶3] The CFEM MUST be the rate set for each mineral substance, as effective-dated data never above the maximum the law sets (4% on 2027-01-01), applied to: in a sale, the gross revenue from the sale minus the taxes on its trading; in consumption, the gross revenue calculated from the current price of the mineral good, or of a similar one, in the local, regional, national or international market, or from the reference value the regulator sets from the final product after beneficiation, as the regulator's act sets for each mineral good; in an export, the revenue calculated from at least the parameter price the Receita Federal sets or, without one, the reference value; in a purchase at public auction, the auction value; and, under the wildcat-mining regime, the value of the first acquisition. Water exploited for direct consumption, bottled or not, MUST bear it on the gross sales revenue minus the taxes on its trading, and mineral water for spa use on the price of the bath or, when that price is not stated, on the percentage of the holder's gross monthly revenue minus those taxes that the law sets (8.91% on 2027-01-01). Where the … (continua na RFC; cláusulas: C-CFEM ¶3)",
+   "sublabel": "ou valor de referência",
+   "yOffset": -110
+  },
+  {
+   "id": "qe",
+   "lane": "cf",
+   "col": 3,
+   "type": "security",
+   "label": "Exporta?",
+   "explanation": "[C-CFEM ¶3] The CFEM MUST be the rate set for each mineral substance, as effective-dated data never above the maximum the law sets (4% on 2027-01-01), applied to: in a sale, the gross revenue from the sale minus the taxes on its trading; in consumption, the gross revenue calculated from the current price of the mineral good, or of a similar one, in the local, regional, national or international market, or from the reference value the regulator sets from the final product after beneficiation, as the regulator's act sets for each mineral good; in an export, the revenue calculated from at least the parameter price the Receita Federal sets or, without one, the reference value; in a purchase at public auction, the auction value; and, under the wildcat-mining regime, the value of the first acquisition. Water exploited for direct consumption, bottled or not, MUST bear it on the gross sales revenue minus the taxes on its trading, and mineral water for spa use on the price of the bath or, when that price is not stated, on the percentage of the holder's gross monthly revenue minus those taxes that the law sets (8.91% on 2027-01-01). Where the … (continua na RFC; cláusulas: C-CFEM ¶3)",
+   "sublabel": "venda ao exterior"
+  },
+  {
+   "id": "be",
+   "lane": "cf",
+   "col": 3,
+   "type": "backend",
+   "label": "Base: preço parâmetro",
+   "explanation": "[C-CFEM ¶3] The CFEM MUST be the rate set for each mineral substance, as effective-dated data never above the maximum the law sets (4% on 2027-01-01), applied to: in a sale, the gross revenue from the sale minus the taxes on its trading; in consumption, the gross revenue calculated from the current price of the mineral good, or of a similar one, in the local, regional, national or international market, or from the reference value the regulator sets from the final product after beneficiation, as the regulator's act sets for each mineral good; in an export, the revenue calculated from at least the parameter price the Receita Federal sets or, without one, the reference value; in a purchase at public auction, the auction value; and, under the wildcat-mining regime, the value of the first acquisition. Water exploited for direct consumption, bottled or not, MUST bear it on the gross sales revenue minus the taxes on its trading, and mineral water for spa use on the price of the bath or, when that price is not stated, on the percentage of the holder's gross monthly revenue minus those taxes that the law sets (8.91% on 2027-01-01). Where the … (continua na RFC; cláusulas: C-CFEM ¶3)",
+   "sublabel": "ou valor de referência",
+   "yOffset": 110
+  },
+  {
+   "id": "qw",
+   "lane": "cf",
+   "col": 4,
+   "type": "security",
+   "label": "Água de estância?",
+   "explanation": "[C-CFEM ¶3] The CFEM MUST be the rate set for each mineral substance, as effective-dated data never above the maximum the law sets (4% on 2027-01-01), applied to: in a sale, the gross revenue from the sale minus the taxes on its trading; in consumption, the gross revenue calculated from the current price of the mineral good, or of a similar one, in the local, regional, national or international market, or from the reference value the regulator sets from the final product after beneficiation, as the regulator's act sets for each mineral good; in an export, the revenue calculated from at least the parameter price the Receita Federal sets or, without one, the reference value; in a purchase at public auction, the auction value; and, under the wildcat-mining regime, the value of the first acquisition. Water exploited for direct consumption, bottled or not, MUST bear it on the gross sales revenue minus the taxes on its trading, and mineral water for spa use on the price of the bath or, when that price is not stated, on the percentage of the holder's gross monthly revenue minus those taxes that the law sets (8.91% on 2027-01-01). Where the … (continua na RFC; cláusulas: C-CFEM ¶3)",
+   "sublabel": "uso em banhos"
+  },
+  {
+   "id": "bw",
+   "lane": "cf",
+   "col": 4,
+   "type": "backend",
+   "label": "Base: preço do banho",
+   "explanation": "[C-CFEM ¶3] The CFEM MUST be the rate set for each mineral substance, as effective-dated data never above the maximum the law sets (4% on 2027-01-01), applied to: in a sale, the gross revenue from the sale minus the taxes on its trading; in consumption, the gross revenue calculated from the current price of the mineral good, or of a similar one, in the local, regional, national or international market, or from the reference value the regulator sets from the final product after beneficiation, as the regulator's act sets for each mineral good; in an export, the revenue calculated from at least the parameter price the Receita Federal sets or, without one, the reference value; in a purchase at public auction, the auction value; and, under the wildcat-mining regime, the value of the first acquisition. Water exploited for direct consumption, bottled or not, MUST bear it on the gross sales revenue minus the taxes on its trading, and mineral water for spa use on the price of the bath or, when that price is not stated, on the percentage of the holder's gross monthly revenue minus those taxes that the law sets (8.91% on 2027-01-01). Where the … (continua na RFC; cláusulas: C-CFEM ¶3)",
+   "sublabel": "ou 8,91% da receita",
+   "yOffset": -110
+  },
+  {
+   "id": "qv",
+   "lane": "cf",
+   "col": 5,
+   "type": "security",
+   "label": "Vende no país?",
+   "explanation": "[C-CFEM ¶2-3] The CFEM MUST be due on the first sale of a mineral good, the mineral substance already mined and, where applicable, after its beneficiation; on its purchase at a public auction; on its first acquisition under the wildcat-mining regime; and on its consumption, which is its use in a process that yields a new species by the holder, the lessee, or a controlling, controlled or affiliated company. The use, donation or bonus of a mineral good by the holder of the mining right, in any establishment, MUST bear it on the consumption base, except a donation to a public entity. Beneficiation at a third party's establishment MUST count as consumption. Tailings and waste from areas under mining rights that allow mining MUST count as mineral goods when sold or consumed. For a mineral good sent to another establishment of the same holder for later sale, the base MUST be the price of the final sale, even after beneficiation, minus the taxes on its trading or, when the final sale is an export, on the export base. A transfer between establishments of the same company, or between affiliated companies or companies of the same group, that is a … (continua na RFC; cláusulas: C-CFEM ¶2-3)",
+   "sublabel": "inclui água engarrafada"
+  },
+  {
+   "id": "bv",
+   "lane": "cf",
+   "col": 5,
+   "type": "backend",
+   "label": "Base: receita da venda",
+   "explanation": "[C-CFEM ¶2-3] The CFEM MUST be due on the first sale of a mineral good, the mineral substance already mined and, where applicable, after its beneficiation; on its purchase at a public auction; on its first acquisition under the wildcat-mining regime; and on its consumption, which is its use in a process that yields a new species by the holder, the lessee, or a controlling, controlled or affiliated company. The use, donation or bonus of a mineral good by the holder of the mining right, in any establishment, MUST bear it on the consumption base, except a donation to a public entity. Beneficiation at a third party's establishment MUST count as consumption. Tailings and waste from areas under mining rights that allow mining MUST count as mineral goods when sold or consumed. For a mineral good sent to another establishment of the same holder for later sale, the base MUST be the price of the final sale, even after beneficiation, minus the taxes on its trading or, when the final sale is an export, on the export base. A transfer between establishments of the same company, or between affiliated companies or companies of the same group, that is a … (continua na RFC; cláusulas: C-CFEM ¶2-3)",
+   "sublabel": "menos tributos da venda",
+   "yOffset": 110
+  },
+  {
+   "id": "qr",
+   "lane": "cf",
+   "col": 5,
+   "type": "security",
+   "label": "Ferro reduzido ou rejeito?",
+   "explanation": "[C-CFEM ¶3] The CFEM MUST be the rate set for each mineral substance, as effective-dated data never above the maximum the law sets (4% on 2027-01-01), applied to: in a sale, the gross revenue from the sale minus the taxes on its trading; in consumption, the gross revenue calculated from the current price of the mineral good, or of a similar one, in the local, regional, national or international market, or from the reference value the regulator sets from the final product after beneficiation, as the regulator's act sets for each mineral good; in an export, the revenue calculated from at least the parameter price the Receita Federal sets or, without one, the reference value; in a purchase at public auction, the auction value; and, under the wildcat-mining regime, the value of the first acquisition. Water exploited for direct consumption, bottled or not, MUST bear it on the gross sales revenue minus the taxes on its trading, and mineral water for spa use on the price of the bath or, when that price is not stated, on the percentage of the holder's gross monthly revenue minus those taxes that the law sets (8.91% on 2027-01-01). Where the … (continua na RFC; cláusulas: C-CFEM ¶3)",
+   "sublabel": "redução da ANM ou rejeito",
+   "yOffset": 310
+  },
+  {
+   "id": "br",
+   "lane": "cf",
+   "col": 5,
+   "type": "backend",
+   "label": "Alíquota reduzida",
+   "explanation": "[C-CFEM ¶3] The CFEM MUST be the rate set for each mineral substance, as effective-dated data never above the maximum the law sets (4% on 2027-01-01), applied to: in a sale, the gross revenue from the sale minus the taxes on its trading; in consumption, the gross revenue calculated from the current price of the mineral good, or of a similar one, in the local, regional, national or international market, or from the reference value the regulator sets from the final product after beneficiation, as the regulator's act sets for each mineral good; in an export, the revenue calculated from at least the parameter price the Receita Federal sets or, without one, the reference value; in a purchase at public auction, the auction value; and, under the wildcat-mining regime, the value of the first acquisition. Water exploited for direct consumption, bottled or not, MUST bear it on the gross sales revenue minus the taxes on its trading, and mineral water for spa use on the price of the bath or, when that price is not stated, on the percentage of the holder's gross monthly revenue minus those taxes that the law sets (8.91% on 2027-01-01). Where the … (continua na RFC; cláusulas: C-CFEM ¶3)",
+   "sublabel": "ferro ≥ 2%, rejeito −50%",
+   "yOffset": 420
+  },
+  {
+   "id": "sl",
+   "lane": "cf",
+   "col": 4,
+   "type": "backend",
+   "label": "Alíquota da substância",
+   "explanation": "[C-CFEM ¶3] The CFEM MUST be the rate set for each mineral substance, as effective-dated data never above the maximum the law sets (4% on 2027-01-01), applied to: in a sale, the gross revenue from the sale minus the taxes on its trading; in consumption, the gross revenue calculated from the current price of the mineral good, or of a similar one, in the local, regional, national or international market, or from the reference value the regulator sets from the final product after beneficiation, as the regulator's act sets for each mineral good; in an export, the revenue calculated from at least the parameter price the Receita Federal sets or, without one, the reference value; in a purchase at public auction, the auction value; and, under the wildcat-mining regime, the value of the first acquisition. Water exploited for direct consumption, bottled or not, MUST bear it on the gross sales revenue minus the taxes on its trading, and mineral water for spa use on the price of the bath or, when that price is not stated, on the percentage of the holder's gross monthly revenue minus those taxes that the law sets (8.91% on 2027-01-01). Where the … (continua na RFC; cláusulas: C-CFEM ¶3)",
+   "sublabel": "até 4%",
+   "yOffset": 310
+  },
+  {
+   "id": "sc",
+   "lane": "cf",
+   "col": 3,
+   "type": "backend",
+   "label": "Calcular separado",
+   "explanation": "[C-CFEM ¶4] The CFEM MUST be calculated separately for each mining process, mineral substance and producing municipality, and paid by the last business day of the second month after the month of the taxable event, updated by the index the regulator sets (the IPCA-15 on 2027-01-01) from that month to the month it falls due. For a mineral good bought at public auction, the CFEM MUST be paid before the good is delivered to the buyer.",
+   "sublabel": "processo, substância, município",
+   "yOffset": 310
+  },
+  {
+   "id": "sd",
+   "lane": "cf",
+   "col": 2,
+   "type": "backend",
+   "label": "Vencimento",
+   "explanation": "[C-CFEM ¶4] The CFEM MUST be calculated separately for each mining process, mineral substance and producing municipality, and paid by the last business day of the second month after the month of the taxable event, updated by the index the regulator sets (the IPCA-15 on 2027-01-01) from that month to the month it falls due. For a mineral good bought at public auction, the CFEM MUST be paid before the good is delivered to the buyer.",
+   "sublabel": "fim do 2º mês, IPCA-15",
+   "yOffset": 310
+  },
+  {
+   "id": "e1",
+   "lane": "cf",
+   "col": 1,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-CFEM ¶1] The CFEM MUST be paid, whatever the party's tax regime, Simples Nacional and MEI included, by: the holder of a mining right that carries on mining; whoever, for consideration or free of charge, exploits mineral resources on the original holder's rights; the purchaser of a mineral good at a public auction; and, for a mineral good extracted under the wildcat-mining permission regime, its first acquirer, as the party liable. The lessor of a mining right MUST be secondarily liable for the CFEM due while the lease is in force, and the assignee of a mining right MUST be jointly liable with the assignor for the CFEM due before the assignment is registered.",
+   "sublabel": "volta aos recursos naturais",
+   "yOffset": 310,
+   "drilldowns": [
+    {
+     "href": "recursos.html",
+     "label": "Fluxo dos recursos naturais"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "qa",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "qa",
+   "to": "ba",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e2",
+   "from": "ba",
+   "to": "qc",
+   "role": "main",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e3",
+   "from": "qa",
+   "to": "qc",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "qc",
+   "to": "bc",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e5",
+   "from": "bc",
+   "to": "qe",
+   "role": "main",
+   "toSide": "top"
+  },
+  {
+   "id": "e6",
+   "from": "qc",
+   "to": "qe",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e7",
+   "from": "qe",
+   "to": "be",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e8",
+   "from": "be",
+   "to": "qw",
+   "role": "main",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e9",
+   "from": "qe",
+   "to": "qw",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e10",
+   "from": "qw",
+   "to": "bw",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e11",
+   "from": "bw",
+   "to": "qv",
+   "role": "main",
+   "toSide": "top"
+  },
+  {
+   "id": "e12",
+   "from": "qw",
+   "to": "qv",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e13",
+   "from": "qv",
+   "to": "bv",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e14",
+   "from": "bv",
+   "to": "qr",
+   "role": "main",
+   "fromSide": "bottom",
+   "toSide": "top"
+  },
+  {
+   "id": "e15",
+   "from": "qv",
+   "to": "qr",
+   "label": "não",
+   "role": "main",
+   "fromSide": "right",
+   "toSide": "right"
+  },
+  {
+   "id": "e16",
+   "from": "qr",
+   "to": "br",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e17",
+   "from": "br",
+   "to": "sc",
+   "role": "main",
+   "fromSide": "left",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e18",
+   "from": "qr",
+   "to": "sl",
+   "label": "não",
+   "role": "main",
+   "fromSide": "left",
+   "toSide": "right"
+  },
+  {
+   "id": "e19",
+   "from": "sl",
+   "to": "sc",
+   "role": "main",
+   "fromSide": "left",
+   "toSide": "right"
+  },
+  {
+   "id": "e20",
+   "from": "sc",
+   "to": "sd",
+   "role": "main",
+   "fromSide": "left",
+   "toSide": "right"
+  },
+  {
+   "id": "e21",
+   "from": "sd",
+   "to": "e1",
+   "role": "main",
+   "fromSide": "left",
+   "toSide": "right"
+  }
+ ]
+}
