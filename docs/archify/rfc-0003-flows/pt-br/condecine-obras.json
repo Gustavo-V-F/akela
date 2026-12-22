@@ -1,0 +1,334 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · Fluxo da Condecine por título",
+  "locale": "pt-BR",
+  "quality_profile": "showcase",
+  "output": "docs/archify/rfc-0003-flows/pt-br/condecine-obras.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "co",
+   "label": "Condecine por título de obra"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "q_com",
+  "q_isen",
+  "q_val",
+  "q_pub"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "co",
+   "col": 0,
+   "type": "frontend",
+   "label": "Início",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶3] The amounts of the Condecine MUST be effective-dated data that includes the monetary updates made by the executive act. The Condecine MUST be charged on the showing, production, licensing and distribution of cinematographic and videophonographic works for commercial purposes, per market segment. For a non-advertising work, it MUST be the amount set for the segment and the work's duration, or for a chapter or episode of a serial work, or for a set of works on one medium for home video; each holder of the rights of commercial exploitation or licensing in Brazil MUST pay it, once every five years, for each title, chapter or episode and each segment, and each version MUST be a separate title. For an advertising work, it MUST be the amount set for the segment, or the single amount for all segments, according to whether the work is foreign, Brazilian filmed abroad or Brazilian filmed in Brazil; the producer of a Brazilian work, or the holder of the exhibition licence of a foreign one, MUST pay it once every twelve months for each title, versions counting as the same title up to the number Ancine's rules … (continua na RFC; cláusulas: C-TELECOM-AUDIOVISUAL ¶3)",
+   "sublabel": "explora obra audiovisual",
+   "drilldowns": [
+    {
+     "href": "telecom-audiovisual.html",
+     "label": "Fluxo de telecom"
+    }
+   ]
+  },
+  {
+   "id": "q_com",
+   "lane": "co",
+   "col": 1,
+   "type": "security",
+   "label": "Exploração comercial?",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶3] The amounts of the Condecine MUST be effective-dated data that includes the monetary updates made by the executive act. The Condecine MUST be charged on the showing, production, licensing and distribution of cinematographic and videophonographic works for commercial purposes, per market segment. For a non-advertising work, it MUST be the amount set for the segment and the work's duration, or for a chapter or episode of a serial work, or for a set of works on one medium for home video; each holder of the rights of commercial exploitation or licensing in Brazil MUST pay it, once every five years, for each title, chapter or episode and each segment, and each version MUST be a separate title. For an advertising work, it MUST be the amount set for the segment, or the single amount for all segments, according to whether the work is foreign, Brazilian filmed abroad or Brazilian filmed in Brazil; the producer of a Brazilian work, or the holder of the exhibition licence of a foreign one, MUST pay it once every twelve months for each title, versions counting as the same title up to the number Ancine's rules … (continua na RFC; cláusulas: C-TELECOM-AUDIOVISUAL ¶3)",
+   "sublabel": "venda, licença, exibição"
+  },
+  {
+   "id": "e_com",
+   "lane": "co",
+   "col": 1,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶3] The amounts of the Condecine MUST be effective-dated data that includes the monetary updates made by the executive act. The Condecine MUST be charged on the showing, production, licensing and distribution of cinematographic and videophonographic works for commercial purposes, per market segment. For a non-advertising work, it MUST be the amount set for the segment and the work's duration, or for a chapter or episode of a serial work, or for a set of works on one medium for home video; each holder of the rights of commercial exploitation or licensing in Brazil MUST pay it, once every five years, for each title, chapter or episode and each segment, and each version MUST be a separate title. For an advertising work, it MUST be the amount set for the segment, or the single amount for all segments, according to whether the work is foreign, Brazilian filmed abroad or Brazilian filmed in Brazil; the producer of a Brazilian work, or the holder of the exhibition licence of a foreign one, MUST pay it once every twelve months for each title, versions counting as the same title up to the number Ancine's rules … (continua na RFC; cláusulas: C-TELECOM-AUDIOVISUAL ¶3)",
+   "sublabel": "sem Condecine",
+   "yOffset": -130,
+   "drilldowns": [
+    {
+     "href": "telecom-audiovisual.html",
+     "label": "Fluxo de telecom"
+    }
+   ]
+  },
+  {
+   "id": "q_isen",
+   "lane": "co",
+   "col": 2,
+   "type": "security",
+   "label": "Caso sem Condecine?",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶3] The amounts of the Condecine MUST be effective-dated data that includes the monetary updates made by the executive act. The Condecine MUST be charged on the showing, production, licensing and distribution of cinematographic and videophonographic works for commercial purposes, per market segment. For a non-advertising work, it MUST be the amount set for the segment and the work's duration, or for a chapter or episode of a serial work, or for a set of works on one medium for home video; each holder of the rights of commercial exploitation or licensing in Brazil MUST pay it, once every five years, for each title, chapter or episode and each segment, and each version MUST be a separate title. For an advertising work, it MUST be the amount set for the segment, or the single amount for all segments, according to whether the work is foreign, Brazilian filmed abroad or Brazilian filmed in Brazil; the producer of a Brazilian work, or the holder of the exhibition licence of a foreign one, MUST pay it once every twelve months for each title, versions counting as the same title up to … (continua na RFC; cláusulas: C-TELECOM-AUDIOVISUAL ¶3, C-TELECOM-AUDIOVISUAL ¶8)",
+   "sublabel": "isenção ou só streaming"
+  },
+  {
+   "id": "e_isen",
+   "lane": "co",
+   "col": 2,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶8] The following MUST be exempt from the Condecine: works shown only at festivals and exhibitions authorized by Ancine; journalistic works and sports events; programme announcements and the advertising of audiovisual works in the segments the law lists; advertising works shown only in municipalities below the population the regulation sets (one million inhabitants on 2027-01-01); exports of Brazilian works and Brazilian programming transmitted abroad; Brazilian non-advertising works produced by broadcasters and pay-television companies for their own segment, or transmitted in another by force of law or regulation, until they are sold in another; Brazilian advertising works of a charitable, philanthropic or political nature; non-advertising works included in international programming, for the pay-television segment; advertising works in international programming whose Condecine for the pay-television segment is already due, and those not directed in any way at the Brazilian public; and Anatel, the armed forces, the police forces and the military fire brigades the law lists.",
+   "sublabel": "sem Condecine",
+   "yOffset": -130,
+   "drilldowns": [
+    {
+     "href": "telecom-audiovisual.html",
+     "label": "Fluxo de telecom"
+    }
+   ]
+  },
+  {
+   "id": "q_val",
+   "lane": "co",
+   "col": 3,
+   "type": "security",
+   "label": "Título pago ainda vale?",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶4] The taxable event date of the Condecine on works MUST be the date the registration of the title is requested, from which the five years and the twelve months MUST be counted, including those that began before 2027-01-01; exploitation after they end MUST require a new payment. It MUST be paid within the period Ancine's rules set (on 2027-01-01, ten days from the issue of the payment slip for a non-advertising work and ten calendar days from the registration request for an advertising work), extended to the next business day when it ends on a day that is not one. In the cases for which the law sets no other date, it MUST be paid, and calculated with the fiscal data valid, on the date the age-rating certificate is granted.",
+   "sublabel": "mesmo detentor e segmento"
+  },
+  {
+   "id": "e_val",
+   "lane": "co",
+   "col": 3,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶4] The taxable event date of the Condecine on works MUST be the date the registration of the title is requested, from which the five years and the twelve months MUST be counted, including those that began before 2027-01-01; exploitation after they end MUST require a new payment. It MUST be paid within the period Ancine's rules set (on 2027-01-01, ten days from the issue of the payment slip for a non-advertising work and ten calendar days from the registration request for an advertising work), extended to the next business day when it ends on a day that is not one. In the cases for which the law sets no other date, it MUST be paid, and calculated with the fiscal data valid, on the date the age-rating certificate is granted.",
+   "sublabel": "sem nova Condecine",
+   "yOffset": -130,
+   "drilldowns": [
+    {
+     "href": "telecom-audiovisual.html",
+     "label": "Fluxo de telecom"
+    }
+   ]
+  },
+  {
+   "id": "q_pub",
+   "lane": "co",
+   "col": 4,
+   "type": "security",
+   "label": "Obra publicitária?",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶3] The amounts of the Condecine MUST be effective-dated data that includes the monetary updates made by the executive act. The Condecine MUST be charged on the showing, production, licensing and distribution of cinematographic and videophonographic works for commercial purposes, per market segment. For a non-advertising work, it MUST be the amount set for the segment and the work's duration, or for a chapter or episode of a serial work, or for a set of works on one medium for home video; each holder of the rights of commercial exploitation or licensing in Brazil MUST pay it, once every five years, for each title, chapter or episode and each segment, and each version MUST be a separate title. For an advertising work, it MUST be the amount set for the segment, or the single amount for all segments, according to whether the work is foreign, Brazilian filmed abroad or Brazilian filmed in Brazil; the producer of a Brazilian work, or the holder of the exhibition licence of a foreign one, MUST pay it once every twelve months for each title, versions counting as the same title up to the number Ancine's rules … (continua na RFC; cláusulas: C-TELECOM-AUDIOVISUAL ¶3)",
+   "sublabel": "propaganda, anúncio"
+  },
+  {
+   "id": "b_pub",
+   "lane": "co",
+   "col": 4,
+   "type": "backend",
+   "label": "Vale 12 meses",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶3] The amounts of the Condecine MUST be effective-dated data that includes the monetary updates made by the executive act. The Condecine MUST be charged on the showing, production, licensing and distribution of cinematographic and videophonographic works for commercial purposes, per market segment. For a non-advertising work, it MUST be the amount set for the segment and the work's duration, or for a chapter or episode of a serial work, or for a set of works on one medium for home video; each holder of the rights of commercial exploitation or licensing in Brazil MUST pay it, once every five years, for each title, chapter or episode and each segment, and each version MUST be a separate title. For an advertising work, it MUST be the amount set for the segment, or the single amount for all segments, according to whether the work is foreign, Brazilian filmed abroad or Brazilian filmed in Brazil; the producer of a Brazilian work, or the holder of the exhibition licence of a foreign one, MUST pay it once every twelve months for each title, versions counting as the same title up to the number Ancine's rules … (continua na RFC; cláusulas: C-TELECOM-AUDIOVISUAL ¶3)",
+   "sublabel": "até 5 versões, ou 50 no varejo",
+   "yOffset": -130
+  },
+  {
+   "id": "b_np",
+   "lane": "co",
+   "col": 4,
+   "type": "backend",
+   "label": "Vale 5 anos",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶3] The amounts of the Condecine MUST be effective-dated data that includes the monetary updates made by the executive act. The Condecine MUST be charged on the showing, production, licensing and distribution of cinematographic and videophonographic works for commercial purposes, per market segment. For a non-advertising work, it MUST be the amount set for the segment and the work's duration, or for a chapter or episode of a serial work, or for a set of works on one medium for home video; each holder of the rights of commercial exploitation or licensing in Brazil MUST pay it, once every five years, for each title, chapter or episode and each segment, and each version MUST be a separate title. For an advertising work, it MUST be the amount set for the segment, or the single amount for all segments, according to whether the work is foreign, Brazilian filmed abroad or Brazilian filmed in Brazil; the producer of a Brazilian work, or the holder of the exhibition licence of a foreign one, MUST pay it once every twelve months for each title, versions counting as the same title up to the number Ancine's rules … (continua na RFC; cláusulas: C-TELECOM-AUDIOVISUAL ¶3)",
+   "sublabel": "cada detentor e versão paga",
+   "yOffset": 130
+  },
+  {
+   "id": "s_tab",
+   "lane": "co",
+   "col": 5,
+   "type": "backend",
+   "label": "Valor da tabela",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶3] The amounts of the Condecine MUST be effective-dated data that includes the monetary updates made by the executive act. The Condecine MUST be charged on the showing, production, licensing and distribution of cinematographic and videophonographic works for commercial purposes, per market segment. For a non-advertising work, it MUST be the amount set for the segment and the work's duration, or for a chapter or episode of a serial work, or for a set of works on one medium for home video; each holder of the rights of commercial exploitation or licensing in Brazil MUST pay it, once every five years, for each title, chapter or episode and each segment, and each version MUST be a separate title. For an advertising work, it MUST be the amount set for the segment, or the single amount for all segments, according to whether the work is foreign, Brazilian filmed abroad or Brazilian filmed in Brazil; the producer of a Brazilian work, or the holder of the exhibition licence of a foreign one, MUST pay it once every twelve months for each title, versions counting as the same title up to the number Ancine's rules … (continua na RFC; cláusulas: C-TELECOM-AUDIOVISUAL ¶3)",
+   "sublabel": "por segmento, tipo e origem"
+  },
+  {
+   "id": "q_red",
+   "lane": "co",
+   "col": 5,
+   "type": "security",
+   "label": "Tem redução?",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶9] The Condecine MUST be reduced to 20% of its amount for: Brazilian non-advertising works and those with a certificate of origin of a Mercosur country; works for cinemas exploited with at most six copies or, in digital format, in at most six cinemas at the same time; works for broadcast television produced more than twenty years before their registration; and cinematographic works for broadcast or pay television previously shown in cinemas with at most six copies, or at authorized festivals, and never shown with more than six. It MUST be reduced to 10% for a Brazilian advertising work made by a micro or small company at a cost not above the limit the law sets (R$ 10,000.00 on 2027-01-01). These reductions MUST NOT be cumulative.",
+   "sublabel": "brasileira, 6 cópias, 20 anos",
+   "yOffset": 310
+  },
+  {
+   "id": "b_red",
+   "lane": "co",
+   "col": 5,
+   "type": "backend",
+   "label": "Paga 20% ou 10%",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶9] The Condecine MUST be reduced to 20% of its amount for: Brazilian non-advertising works and those with a certificate of origin of a Mercosur country; works for cinemas exploited with at most six copies or, in digital format, in at most six cinemas at the same time; works for broadcast television produced more than twenty years before their registration; and cinematographic works for broadcast or pay television previously shown in cinemas with at most six copies, or at authorized festivals, and never shown with more than six. It MUST be reduced to 10% for a Brazilian advertising work made by a micro or small company at a cost not above the limit the law sets (R$ 10,000.00 on 2027-01-01). These reductions MUST NOT be cumulative.",
+   "sublabel": "reduções não se somam",
+   "yOffset": 440
+  },
+  {
+   "id": "s_pag",
+   "lane": "co",
+   "col": 4,
+   "type": "backend",
+   "label": "Paga em 10 dias",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶4] The taxable event date of the Condecine on works MUST be the date the registration of the title is requested, from which the five years and the twelve months MUST be counted, including those that began before 2027-01-01; exploitation after they end MUST require a new payment. It MUST be paid within the period Ancine's rules set (on 2027-01-01, ten days from the issue of the payment slip for a non-advertising work and ten calendar days from the registration request for an advertising work), extended to the next business day when it ends on a day that is not one. In the cases for which the law sets no other date, it MUST be paid, and calculated with the fiscal data valid, on the date the age-rating certificate is granted.",
+   "sublabel": "do boleto ou do pedido",
+   "yOffset": 310
+  },
+  {
+   "id": "e1",
+   "lane": "co",
+   "col": 3,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶4] The taxable event date of the Condecine on works MUST be the date the registration of the title is requested, from which the five years and the twelve months MUST be counted, including those that began before 2027-01-01; exploitation after they end MUST require a new payment. It MUST be paid within the period Ancine's rules set (on 2027-01-01, ten days from the issue of the payment slip for a non-advertising work and ten calendar days from the registration request for an advertising work), extended to the next business day when it ends on a day that is not one. In the cases for which the law sets no other date, it MUST be paid, and calculated with the fiscal data valid, on the date the age-rating certificate is granted.",
+   "sublabel": "Fluxo de telecom",
+   "yOffset": 310,
+   "drilldowns": [
+    {
+     "href": "telecom-audiovisual.html",
+     "label": "Fluxo de telecom"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "q_com",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "q_com",
+   "to": "e_com",
+   "label": "não",
+   "role": "branch",
+   "variant": "dashed",
+   "fromSide": "top",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e2",
+   "from": "q_com",
+   "to": "q_isen",
+   "label": "sim",
+   "role": "main"
+  },
+  {
+   "id": "e3",
+   "from": "q_isen",
+   "to": "e_isen",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed",
+   "fromSide": "top",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e4",
+   "from": "q_isen",
+   "to": "q_val",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e5",
+   "from": "q_val",
+   "to": "e_val",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed",
+   "fromSide": "top",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e6",
+   "from": "q_val",
+   "to": "q_pub",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e7",
+   "from": "q_pub",
+   "to": "b_pub",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e8",
+   "from": "b_pub",
+   "to": "s_tab",
+   "role": "main",
+   "toSide": "top"
+  },
+  {
+   "id": "e9",
+   "from": "q_pub",
+   "to": "b_np",
+   "label": "não",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e10",
+   "from": "b_np",
+   "to": "s_tab",
+   "role": "main",
+   "toSide": "left",
+   "fromSide": "right"
+  },
+  {
+   "id": "e11",
+   "from": "s_tab",
+   "to": "q_red",
+   "role": "main",
+   "fromSide": "bottom",
+   "toSide": "top"
+  },
+  {
+   "id": "e12",
+   "from": "q_red",
+   "to": "b_red",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e13",
+   "from": "b_red",
+   "to": "s_pag",
+   "role": "main",
+   "fromSide": "left",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e14",
+   "from": "q_red",
+   "to": "s_pag",
+   "label": "não",
+   "role": "main",
+   "fromSide": "left",
+   "toSide": "right"
+  },
+  {
+   "id": "e15",
+   "from": "s_pag",
+   "to": "e1",
+   "role": "main",
+   "fromSide": "left",
+   "toSide": "right"
+  }
+ ]
+}
