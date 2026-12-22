@@ -157,7 +157,13 @@
    "label": "CFEM ou compensações",
    "explanation": "[C-CFEM ¶1] The CFEM MUST be paid, whatever the party's tax regime, Simples Nacional and MEI included, by: the holder of a mining right that carries on mining; whoever, for consideration or free of charge, exploits mineral resources on the original holder's rights; the purchaser of a mineral good at a public auction; and, for a mineral good extracted under the wildcat-mining permission regime, its first acquirer, as the party liable. The lessor of a mining right MUST be secondarily liable for the CFEM due while the lease is in force, and the assignee of a mining right MUST be jointly liable with the assignor for the CFEM due before the assignment is registered. [C-RESOURCE-COMPENSATION ¶1] A concessionaire of petroleum and natural gas exploration and production, and the assignee under the onerous assignment regime, whatever their tax regime, MUST calculate the royalties monthly for each field, from the month its production starts, as the percentage its contract sets (10%, or the lower percentage, not below 5%, the bid notice or the executive act allows) of the field's total production of petroleum and natural … (continua na RFC; cláusulas: C-CFEM ¶1, C-RESOURCE-COMPENSATION ¶1)",
    "sublabel": "royalties, participação, água",
-   "yOffset": 420
+   "yOffset": 420,
+   "drilldowns": [
+    {
+     "href": "recursos.html",
+     "label": "Fluxo dos recursos naturais"
+    }
+   ]
   },
   {
    "id": "q_itr",
