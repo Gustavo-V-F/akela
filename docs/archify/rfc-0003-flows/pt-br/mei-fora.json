@@ -75,7 +75,7 @@
    "col": 2,
    "type": "backend",
    "label": "Imposto de exportação",
-   "explanation": "[C-EXPORT-DUTY ¶1] Export duty MUST be calculated on the export of the goods the executive's act lists, with the exporter as taxpayer and the registration of the export declaration as taxable event, on the export price the law defines converted into reais at the exchange rate of that date, at the rate the act sets for the goods' classification and, where it sets one, their destination.",
+   "explanation": "[C-EXPORT-DUTY ¶1] Export duty MUST be calculated on the export of the national or nationalized goods the executive's act lists, with the exporter, any person who causes the goods to leave the customs territory, as taxpayer, and the registration of the export declaration as the date of the taxable event. Its base MUST be the normal price, a required fact, that the goods or similar goods would reach at the time of export in a sale under free competition in the international market, of which the cash price FOB or delivered at the border is indicative, or, for goods whose price is hard to determine or subject to sudden swings in the international market, the value resulting from the specific criteria or minimum value list the act sets; the sale price MUST NOT be taken below the acquisition or production cost plus the taxes and contributions on it and a profit margin of 15% on the sum of costs, taxes and contributions. The base MUST be converted into reais at the exchange rate in force on that date. Its rate MUST be 30%, or the rate the act sets for the goods' classification and, where it sets one, their destination, as effective-dated … (continua na RFC; cláusulas: C-EXPORT-DUTY ¶1)",
    "sublabel": "no registro da declaração",
    "yOffset": -110
   },
