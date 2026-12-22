@@ -1,0 +1,231 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · Fluxo das participações do petróleo no Simples",
+  "locale": "pt-BR",
+  "quality_profile": "showcase",
+  "output": "docs/archify/rfc-0003-flows/pt-br/petroleo-simples.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "pg",
+   "label": "Petróleo e gás no Simples"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "qp",
+  "rc",
+  "pe",
+  "ra"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "pg",
+   "col": 0,
+   "type": "frontend",
+   "label": "Início",
+   "explanation": "[C-RESOURCE-COMPENSATION ¶1] A concessionaire of petroleum and natural gas exploration and production, and the assignee under the onerous assignment regime, whatever their tax regime, MUST calculate the royalties monthly for each field, from the month its production starts, as the percentage its contract sets (10%, or the lower percentage, not below 5%, the bid notice or the executive act allows) of the field's total production of petroleum and natural gas in the month, including the quantities used in the field's own operations, gas flared to the detriment of its sale and product lost under its responsibility, and excluding gas reinjected into the reservoir and gas flared for safety or proven operational need that the ANP approved beforehand or that was justified to it in writing within 48 hours, valued at the reference prices of that month: for petroleum, the price the ANP sets; for natural gas, the weighted average of the sales prices in its supply contracts, free of the taxes on the sale, minus the transport tariffs to the delivery points, converted from foreign currency at the month's average official exchange rate, … (continua na RFC; cláusulas: C-RESOURCE-COMPENSATION ¶1)",
+   "sublabel": "Simples Nacional, petróleo e gás",
+   "drilldowns": [
+    {
+     "href": "recursos-simples.html",
+     "label": "Fluxo dos recursos naturais no Simples"
+    }
+   ]
+  },
+  {
+   "id": "qp",
+   "lane": "pg",
+   "col": 1,
+   "type": "security",
+   "label": "Contrato de partilha?",
+   "explanation": "[C-RESOURCE-COMPENSATION ¶2] A contractor under production sharing, whatever its tax regime, MUST calculate the royalties monthly for each field, from the month commercial production starts, at the rate the law sets (15% on 2027-01-01) on the value of the field's production, including gas flared to the detriment of its sale and product lost under its responsibility, valued under the criteria the executive act and its contract set, and pay them in national currency at the dates its contract sets. It MUST pay the signature bonus its contract sets, in a single payment when the contract is signed. The royalties and the signature bonus MUST NOT be reimbursed to it or included in the cost oil.",
+   "sublabel": "partilha de produção"
+  },
+  {
+   "id": "r15",
+   "lane": "pg",
+   "col": 0,
+   "type": "backend",
+   "label": "Royalties de 15%",
+   "explanation": "[C-RESOURCE-COMPENSATION ¶2] A contractor under production sharing, whatever its tax regime, MUST calculate the royalties monthly for each field, from the month commercial production starts, at the rate the law sets (15% on 2027-01-01) on the value of the field's production, including gas flared to the detriment of its sale and product lost under its responsibility, valued under the criteria the executive act and its contract set, and pay them in national currency at the dates its contract sets. It MUST pay the signature bonus its contract sets, in a single payment when the contract is signed. The royalties and the signature bonus MUST NOT be reimbursed to it or included in the cost oil.",
+   "sublabel": "15%; gás: leitura do DAS",
+   "yOffset": 310
+  },
+  {
+   "id": "b15",
+   "lane": "pg",
+   "col": 1,
+   "type": "backend",
+   "label": "Bônus de assinatura",
+   "explanation": "[C-RESOURCE-COMPENSATION ¶2] A contractor under production sharing, whatever its tax regime, MUST calculate the royalties monthly for each field, from the month commercial production starts, at the rate the law sets (15% on 2027-01-01) on the value of the field's production, including gas flared to the detriment of its sale and product lost under its responsibility, valued under the criteria the executive act and its contract set, and pay them in national currency at the dates its contract sets. It MUST pay the signature bonus its contract sets, in a single payment when the contract is signed. The royalties and the signature bonus MUST NOT be reimbursed to it or included in the cost oil.",
+   "sublabel": "valor do lance, à vista",
+   "yOffset": 310
+  },
+  {
+   "id": "p15",
+   "lane": "pg",
+   "col": 2,
+   "type": "backend",
+   "label": "Proprietário da terra",
+   "explanation": "[C-RESOURCE-COMPENSATION ¶4] A concessionaire MUST pay, for each calendar year from the contract's signing, by 15 January of the following year, or when the act ending or transferring the concession is signed, the payment for the occupation or retention of area: the area in square kilometres or fraction multiplied by the unit value its contract sets for each phase (exploration, its extension, the development period and production), readjusted yearly from the signing date by the index the regulation sets (the IGP-DI on 2027-01-01), each value proportional to the days it applied in the year. It MUST pay the signature bonus its contract sets, which is the amount offered in its winning bid, in a single payment when the contract is signed. For an onshore field, the concessionaire MUST pay monthly, from the month production starts, to the landowners the percentage its contract sets, within the range the law sets (0.5% to 1% on 2027-01-01), of the field's total monthly production valued at the reference prices of the royalties, divided among the properties in proportion to the production in each, minus the taxes withheld under … (continua na RFC; cláusulas: C-RESOURCE-COMPENSATION ¶4)",
+   "sublabel": "até 1% da produção",
+   "yOffset": 310
+  },
+  {
+   "id": "rc",
+   "lane": "pg",
+   "col": 2,
+   "type": "backend",
+   "label": "Royalties da concessão",
+   "explanation": "[C-RESOURCE-COMPENSATION ¶1] A concessionaire of petroleum and natural gas exploration and production, and the assignee under the onerous assignment regime, whatever their tax regime, MUST calculate the royalties monthly for each field, from the month its production starts, as the percentage its contract sets (10%, or the lower percentage, not below 5%, the bid notice or the executive act allows) of the field's total production of petroleum and natural gas in the month, including the quantities used in the field's own operations, gas flared to the detriment of its sale and product lost under its responsibility, and excluding gas reinjected into the reservoir and gas flared for safety or proven operational need that the ANP approved beforehand or that was justified to it in writing within 48 hours, valued at the reference prices of that month: for petroleum, the price the ANP sets; for natural gas, the weighted average of the sales prices in its supply contracts, free of the taxes on the sale, minus the transport tariffs to the delivery points, converted from foreign currency at the month's average official exchange rate, … (continua na RFC; cláusulas: C-RESOURCE-COMPENSATION ¶1)",
+   "sublabel": "10% ou ≥ 5%; gás: leitura do DAS"
+  },
+  {
+   "id": "pe",
+   "lane": "pg",
+   "col": 3,
+   "type": "backend",
+   "label": "Participação especial",
+   "explanation": "[C-RESOURCE-COMPENSATION ¶3] A concessionaire MUST calculate the special participation quarterly for each field, from the quarter its production starts, by applying the progressive rates and the amounts to deduct the regulation sets, as effective-dated data, for the field's location (onshore, lakes, rivers and islands; continental shelf up to 400 metres deep; deeper), its year of production and its quarterly measured production volume, to the quarter's net production revenue, which is the gross production revenue minus the royalties, exploration investments, operating costs, depreciation and the taxes the law allows. The deductions from the gross production revenue MUST be those actually disbursed while the contract is in force, determined under the ANP's rules, and a field's negative quarterly net production revenue MUST be offset against that field's net production revenue in later quarters. A field extending over several concession areas MUST be calculated on its whole revenue and volume, each concessionaire paying the share of the unitization agreement. In the quarter production starts, it MUST be proportional to the … (continua na RFC; cláusulas: C-RESOURCE-COMPENSATION ¶3)",
+   "sublabel": "trimestral, alíquota por volume"
+  },
+  {
+   "id": "ra",
+   "lane": "pg",
+   "col": 4,
+   "type": "backend",
+   "label": "Retenção de área",
+   "explanation": "[C-RESOURCE-COMPENSATION ¶4] A concessionaire MUST pay, for each calendar year from the contract's signing, by 15 January of the following year, or when the act ending or transferring the concession is signed, the payment for the occupation or retention of area: the area in square kilometres or fraction multiplied by the unit value its contract sets for each phase (exploration, its extension, the development period and production), readjusted yearly from the signing date by the index the regulation sets (the IGP-DI on 2027-01-01), each value proportional to the days it applied in the year. It MUST pay the signature bonus its contract sets, which is the amount offered in its winning bid, in a single payment when the contract is signed. For an onshore field, the concessionaire MUST pay monthly, from the month production starts, to the landowners the percentage its contract sets, within the range the law sets (0.5% to 1% on 2027-01-01), of the field's total monthly production valued at the reference prices of the royalties, divided among the properties in proportion to the production in each, minus the taxes withheld under … (continua na RFC; cláusulas: C-RESOURCE-COMPENSATION ¶4)",
+   "sublabel": "anual, por km², IGP-DI"
+  },
+  {
+   "id": "bc",
+   "lane": "pg",
+   "col": 5,
+   "type": "backend",
+   "label": "Bônus de assinatura",
+   "explanation": "[C-RESOURCE-COMPENSATION ¶4] A concessionaire MUST pay, for each calendar year from the contract's signing, by 15 January of the following year, or when the act ending or transferring the concession is signed, the payment for the occupation or retention of area: the area in square kilometres or fraction multiplied by the unit value its contract sets for each phase (exploration, its extension, the development period and production), readjusted yearly from the signing date by the index the regulation sets (the IGP-DI on 2027-01-01), each value proportional to the days it applied in the year. It MUST pay the signature bonus its contract sets, which is the amount offered in its winning bid, in a single payment when the contract is signed. For an onshore field, the concessionaire MUST pay monthly, from the month production starts, to the landowners the percentage its contract sets, within the range the law sets (0.5% to 1% on 2027-01-01), of the field's total monthly production valued at the reference prices of the royalties, divided among the properties in proportion to the production in each, minus the taxes withheld under … (continua na RFC; cláusulas: C-RESOURCE-COMPENSATION ¶4)",
+   "sublabel": "valor do lance, à vista",
+   "yOffset": 310
+  },
+  {
+   "id": "pc",
+   "lane": "pg",
+   "col": 4,
+   "type": "backend",
+   "label": "Proprietário da terra",
+   "explanation": "[C-RESOURCE-COMPENSATION ¶4] A concessionaire MUST pay, for each calendar year from the contract's signing, by 15 January of the following year, or when the act ending or transferring the concession is signed, the payment for the occupation or retention of area: the area in square kilometres or fraction multiplied by the unit value its contract sets for each phase (exploration, its extension, the development period and production), readjusted yearly from the signing date by the index the regulation sets (the IGP-DI on 2027-01-01), each value proportional to the days it applied in the year. It MUST pay the signature bonus its contract sets, which is the amount offered in its winning bid, in a single payment when the contract is signed. For an onshore field, the concessionaire MUST pay monthly, from the month production starts, to the landowners the percentage its contract sets, within the range the law sets (0.5% to 1% on 2027-01-01), of the field's total monthly production valued at the reference prices of the royalties, divided among the properties in proportion to the production in each, minus the taxes withheld under … (continua na RFC; cláusulas: C-RESOURCE-COMPENSATION ¶4)",
+   "sublabel": "0,5% a 1%, nada em terra própria",
+   "yOffset": 310
+  },
+  {
+   "id": "e1",
+   "lane": "pg",
+   "col": 3,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-RESOURCE-COMPENSATION ¶1] A concessionaire of petroleum and natural gas exploration and production, and the assignee under the onerous assignment regime, whatever their tax regime, MUST calculate the royalties monthly for each field, from the month its production starts, as the percentage its contract sets (10%, or the lower percentage, not below 5%, the bid notice or the executive act allows) of the field's total production of petroleum and natural gas in the month, including the quantities used in the field's own operations, gas flared to the detriment of its sale and product lost under its responsibility, and excluding gas reinjected into the reservoir and gas flared for safety or proven operational need that the ANP approved beforehand or that was justified to it in writing within 48 hours, valued at the reference prices of that month: for petroleum, the price the ANP sets; for natural gas, the weighted average of the sales prices in its supply contracts, free of the taxes on the sale, minus the transport tariffs to the delivery points, converted from foreign currency at the month's average official exchange rate, … (continua na RFC; cláusulas: C-RESOURCE-COMPENSATION ¶1)",
+   "sublabel": "volta aos recursos no Simples",
+   "yOffset": 310,
+   "drilldowns": [
+    {
+     "href": "recursos-simples.html",
+     "label": "Fluxo dos recursos naturais no Simples"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "qp",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "qp",
+   "to": "r15",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed",
+   "fromSide": "bottom",
+   "toSide": "top"
+  },
+  {
+   "id": "e2",
+   "from": "r15",
+   "to": "b15",
+   "role": "main",
+   "fromSide": "right",
+   "toSide": "left"
+  },
+  {
+   "id": "e3",
+   "from": "b15",
+   "to": "p15",
+   "role": "main",
+   "fromSide": "right",
+   "toSide": "left"
+  },
+  {
+   "id": "e4",
+   "from": "p15",
+   "to": "e1",
+   "role": "main",
+   "fromSide": "right",
+   "toSide": "left"
+  },
+  {
+   "id": "e5",
+   "from": "qp",
+   "to": "rc",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e6",
+   "from": "rc",
+   "to": "pe",
+   "role": "main"
+  },
+  {
+   "id": "e7",
+   "from": "pe",
+   "to": "ra",
+   "role": "main"
+  },
+  {
+   "id": "e8",
+   "from": "ra",
+   "to": "bc",
+   "role": "main",
+   "fromSide": "right",
+   "toSide": "top"
+  },
+  {
+   "id": "e9",
+   "from": "bc",
+   "to": "pc",
+   "role": "main",
+   "fromSide": "left",
+   "toSide": "right"
+  },
+  {
+   "id": "e10",
+   "from": "pc",
+   "to": "e1",
+   "role": "main",
+   "fromSide": "left",
+   "toSide": "right"
+  }
+ ]
+}
