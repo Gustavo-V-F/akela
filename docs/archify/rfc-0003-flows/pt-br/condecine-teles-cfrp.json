@@ -1,0 +1,376 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · Fluxo da Condecine teles e da CFRP",
+  "locale": "pt-BR",
+  "quality_profile": "showcase",
+  "output": "docs/archify/rfc-0003-flows/pt-br/condecine-teles-cfrp.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "tc",
+   "label": "Contribuições anuais por estação"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "q_can",
+  "q_m2m",
+  "q_sat",
+  "q_isen",
+  "s_cnt"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "tc",
+   "col": 0,
+   "type": "frontend",
+   "label": "Início",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶5-6] A concessionaire, permit holder or authorized provider of the telecommunications services able to distribute audiovisual content that the law lists MUST pay the Condecine once a year, by 31 March, for the services licensed by 31 December of the previous year, in the amount set for each service and kind of station. It MUST belong to the year in which it is due and MUST be calculated with the fiscal data valid on 1 January of that year; a service MUST leave the charge only from the year after its cancellation is requested. A service of that nature not listed MUST pay the amount of the first listed service until the law sets its own. Mobile stations of the personal mobile service that are part of machine-to-machine systems MUST be exempt, and small satellite earth stations able to transmit, with an antenna under 2.4 m in diameter and controlled by a central station, MUST pay the reduced amount, until the date the law sets (2030-12-31). A provider, licensed or not, of the telecommunications services the law lists MUST pay the contribution to public broadcasting (CFRP) once a year, by 31 March, in … (continua na RFC; cláusulas: C-TELECOM-AUDIOVISUAL ¶5-6)",
+   "sublabel": "tem estação na Anatel",
+   "drilldowns": [
+    {
+     "href": "telecom-audiovisual.html",
+     "label": "Fluxo de telecom"
+    }
+   ]
+  },
+  {
+   "id": "q_can",
+   "lane": "tc",
+   "col": 1,
+   "type": "security",
+   "label": "Pediu o cancelamento?",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶5] A concessionaire, permit holder or authorized provider of the telecommunications services able to distribute audiovisual content that the law lists MUST pay the Condecine once a year, by 31 March, for the services licensed by 31 December of the previous year, in the amount set for each service and kind of station. It MUST belong to the year in which it is due and MUST be calculated with the fiscal data valid on 1 January of that year; a service MUST leave the charge only from the year after its cancellation is requested. A service of that nature not listed MUST pay the amount of the first listed service until the law sets its own. Mobile stations of the personal mobile service that are part of machine-to-machine systems MUST be exempt, and small satellite earth stations able to transmit, with an antenna under 2.4 m in diameter and controlled by a central station, MUST pay the reduced amount, until the date the law sets (2030-12-31).",
+   "sublabel": "do serviço, à Anatel"
+  },
+  {
+   "id": "b_can",
+   "lane": "tc",
+   "col": 1,
+   "type": "backend",
+   "label": "Condecine só sai depois",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶5] A concessionaire, permit holder or authorized provider of the telecommunications services able to distribute audiovisual content that the law lists MUST pay the Condecine once a year, by 31 March, for the services licensed by 31 December of the previous year, in the amount set for each service and kind of station. It MUST belong to the year in which it is due and MUST be calculated with the fiscal data valid on 1 January of that year; a service MUST leave the charge only from the year after its cancellation is requested. A service of that nature not listed MUST pay the amount of the first listed service until the law sets its own. Mobile stations of the personal mobile service that are part of machine-to-machine systems MUST be exempt, and small satellite earth stations able to transmit, with an antenna under 2.4 m in diameter and controlled by a central station, MUST pay the reduced amount, until the date the law sets (2030-12-31).",
+   "sublabel": "no ano seguinte ao pedido",
+   "yOffset": 130
+  },
+  {
+   "id": "q_m2m",
+   "lane": "tc",
+   "col": 2,
+   "type": "security",
+   "label": "Estação M2M do SMP?",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶5-6] A concessionaire, permit holder or authorized provider of the telecommunications services able to distribute audiovisual content that the law lists MUST pay the Condecine once a year, by 31 March, for the services licensed by 31 December of the previous year, in the amount set for each service and kind of station. It MUST belong to the year in which it is due and MUST be calculated with the fiscal data valid on 1 January of that year; a service MUST leave the charge only from the year after its cancellation is requested. A service of that nature not listed MUST pay the amount of the first listed service until the law sets its own. Mobile stations of the personal mobile service that are part of machine-to-machine systems MUST be exempt, and small satellite earth stations able to transmit, with an antenna under 2.4 m in diameter and controlled by a central station, MUST pay the reduced amount, until the date the law sets (2030-12-31). A provider, licensed or not, of the telecommunications services the law lists MUST pay the contribution to public broadcasting (CFRP) once a year, by 31 March, in … (continua na RFC; cláusulas: C-TELECOM-AUDIOVISUAL ¶5-6)",
+   "sublabel": "máquina a máquina"
+  },
+  {
+   "id": "b_m2m",
+   "lane": "tc",
+   "col": 2,
+   "type": "backend",
+   "label": "Isenta até 2030",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶5-6] A concessionaire, permit holder or authorized provider of the telecommunications services able to distribute audiovisual content that the law lists MUST pay the Condecine once a year, by 31 March, for the services licensed by 31 December of the previous year, in the amount set for each service and kind of station. It MUST belong to the year in which it is due and MUST be calculated with the fiscal data valid on 1 January of that year; a service MUST leave the charge only from the year after its cancellation is requested. A service of that nature not listed MUST pay the amount of the first listed service until the law sets its own. Mobile stations of the personal mobile service that are part of machine-to-machine systems MUST be exempt, and small satellite earth stations able to transmit, with an antenna under 2.4 m in diameter and controlled by a central station, MUST pay the reduced amount, until the date the law sets (2030-12-31). A provider, licensed or not, of the telecommunications services the law lists MUST pay the contribution to public broadcasting (CFRP) once a year, by 31 March, in … (continua na RFC; cláusulas: C-TELECOM-AUDIOVISUAL ¶5-6)",
+   "sublabel": "Condecine e CFRP",
+   "yOffset": -130
+  },
+  {
+   "id": "q_sat",
+   "lane": "tc",
+   "col": 3,
+   "type": "security",
+   "label": "Estação satelital pequena?",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶5-6] A concessionaire, permit holder or authorized provider of the telecommunications services able to distribute audiovisual content that the law lists MUST pay the Condecine once a year, by 31 March, for the services licensed by 31 December of the previous year, in the amount set for each service and kind of station. It MUST belong to the year in which it is due and MUST be calculated with the fiscal data valid on 1 January of that year; a service MUST leave the charge only from the year after its cancellation is requested. A service of that nature not listed MUST pay the amount of the first listed service until the law sets its own. Mobile stations of the personal mobile service that are part of machine-to-machine systems MUST be exempt, and small satellite earth stations able to transmit, with an antenna under 2.4 m in diameter and controlled by a central station, MUST pay the reduced amount, until the date the law sets (2030-12-31). A provider, licensed or not, of the telecommunications services the law lists MUST pay the contribution to public broadcasting (CFRP) once a year, by 31 March, in … (continua na RFC; cláusulas: C-TELECOM-AUDIOVISUAL ¶5-6)",
+   "sublabel": "antena < 2,4 m, transmite"
+  },
+  {
+   "id": "b_sat",
+   "lane": "tc",
+   "col": 3,
+   "type": "backend",
+   "label": "Valor reduzido até 2030",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶5-6] A concessionaire, permit holder or authorized provider of the telecommunications services able to distribute audiovisual content that the law lists MUST pay the Condecine once a year, by 31 March, for the services licensed by 31 December of the previous year, in the amount set for each service and kind of station. It MUST belong to the year in which it is due and MUST be calculated with the fiscal data valid on 1 January of that year; a service MUST leave the charge only from the year after its cancellation is requested. A service of that nature not listed MUST pay the amount of the first listed service until the law sets its own. Mobile stations of the personal mobile service that are part of machine-to-machine systems MUST be exempt, and small satellite earth stations able to transmit, with an antenna under 2.4 m in diameter and controlled by a central station, MUST pay the reduced amount, until the date the law sets (2030-12-31). A provider, licensed or not, of the telecommunications services the law lists MUST pay the contribution to public broadcasting (CFRP) once a year, by 31 March, in … (continua na RFC; cláusulas: C-TELECOM-AUDIOVISUAL ¶5-6)",
+   "sublabel": "Condecine e CFRP",
+   "yOffset": 130
+  },
+  {
+   "id": "q_isen",
+   "lane": "tc",
+   "col": 4,
+   "type": "security",
+   "label": "Órgão isento?",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶6] A provider, licensed or not, of the telecommunications services the law lists MUST pay the contribution to public broadcasting (CFRP) once a year, by 31 March, in the amount set for each service and kind of station, as effective-dated data, on the number of its stations, licensed or not, on 1 January, the taxable event date; stations licensed in blocks MUST be counted as Anatel's rules set. A new kind of service MUST pay the amount of the first listed item until the law sets its own. Providers that share active station infrastructure MUST be jointly liable. Anatel, the armed forces, the police forces and the military fire brigades the law lists, and the entities exempt under international treaties to which Brazil is a party, MUST be exempt; until the date the law sets (2030-12-31), the mobile stations of the personal mobile service that are part of machine-to-machine systems MUST be exempt, and small satellite earth stations able to transmit, with an antenna under 2.4 m in diameter and controlled by a central station, MUST pay the reduced amount. [C-TELECOM-AUDIOVISUAL ¶8] … (continua na RFC; cláusulas: C-TELECOM-AUDIOVISUAL ¶6, C-TELECOM-AUDIOVISUAL ¶8)",
+   "sublabel": "Anatel, Forças, polícias"
+  },
+  {
+   "id": "b_isen",
+   "lane": "tc",
+   "col": 4,
+   "type": "backend",
+   "label": "Isento",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶6] A provider, licensed or not, of the telecommunications services the law lists MUST pay the contribution to public broadcasting (CFRP) once a year, by 31 March, in the amount set for each service and kind of station, as effective-dated data, on the number of its stations, licensed or not, on 1 January, the taxable event date; stations licensed in blocks MUST be counted as Anatel's rules set. A new kind of service MUST pay the amount of the first listed item until the law sets its own. Providers that share active station infrastructure MUST be jointly liable. Anatel, the armed forces, the police forces and the military fire brigades the law lists, and the entities exempt under international treaties to which Brazil is a party, MUST be exempt; until the date the law sets (2030-12-31), the mobile stations of the personal mobile service that are part of machine-to-machine systems MUST be exempt, and small satellite earth stations able to transmit, with an antenna under 2.4 m in diameter and controlled by a central station, MUST pay the reduced amount. [C-TELECOM-AUDIOVISUAL ¶8] … (continua na RFC; cláusulas: C-TELECOM-AUDIOVISUAL ¶6, C-TELECOM-AUDIOVISUAL ¶8)",
+   "sublabel": "tratado: só isenta a CFRP",
+   "yOffset": -130
+  },
+  {
+   "id": "s_cnt",
+   "lane": "tc",
+   "col": 5,
+   "type": "backend",
+   "label": "Conta as estações",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶5-6] A concessionaire, permit holder or authorized provider of the telecommunications services able to distribute audiovisual content that the law lists MUST pay the Condecine once a year, by 31 March, for the services licensed by 31 December of the previous year, in the amount set for each service and kind of station. It MUST belong to the year in which it is due and MUST be calculated with the fiscal data valid on 1 January of that year; a service MUST leave the charge only from the year after its cancellation is requested. A service of that nature not listed MUST pay the amount of the first listed service until the law sets its own. Mobile stations of the personal mobile service that are part of machine-to-machine systems MUST be exempt, and small satellite earth stations able to transmit, with an antenna under 2.4 m in diameter and controlled by a central station, MUST pay the reduced amount, until the date the law sets (2030-12-31). A provider, licensed or not, of the telecommunications services the law lists MUST pay the contribution to public broadcasting (CFRP) once a year, by 31 March, in … (continua na RFC; cláusulas: C-TELECOM-AUDIOVISUAL ¶5-6)",
+   "sublabel": "por serviço e tipo"
+  },
+  {
+   "id": "q_list",
+   "lane": "tc",
+   "col": 5,
+   "type": "security",
+   "label": "Serviço fora da lista?",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶5-6] A concessionaire, permit holder or authorized provider of the telecommunications services able to distribute audiovisual content that the law lists MUST pay the Condecine once a year, by 31 March, for the services licensed by 31 December of the previous year, in the amount set for each service and kind of station. It MUST belong to the year in which it is due and MUST be calculated with the fiscal data valid on 1 January of that year; a service MUST leave the charge only from the year after its cancellation is requested. A service of that nature not listed MUST pay the amount of the first listed service until the law sets its own. Mobile stations of the personal mobile service that are part of machine-to-machine systems MUST be exempt, and small satellite earth stations able to transmit, with an antenna under 2.4 m in diameter and controlled by a central station, MUST pay the reduced amount, until the date the law sets (2030-12-31). A provider, licensed or not, of the telecommunications services the law lists MUST pay the contribution to public broadcasting (CFRP) once a year, by 31 March, in … (continua na RFC; cláusulas: C-TELECOM-AUDIOVISUAL ¶5-6)",
+   "sublabel": "da lei de cada uma",
+   "yOffset": 310
+  },
+  {
+   "id": "b_list",
+   "lane": "tc",
+   "col": 5,
+   "type": "backend",
+   "label": "Paga o 1º item da lista",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶5-6] A concessionaire, permit holder or authorized provider of the telecommunications services able to distribute audiovisual content that the law lists MUST pay the Condecine once a year, by 31 March, for the services licensed by 31 December of the previous year, in the amount set for each service and kind of station. It MUST belong to the year in which it is due and MUST be calculated with the fiscal data valid on 1 January of that year; a service MUST leave the charge only from the year after its cancellation is requested. A service of that nature not listed MUST pay the amount of the first listed service until the law sets its own. Mobile stations of the personal mobile service that are part of machine-to-machine systems MUST be exempt, and small satellite earth stations able to transmit, with an antenna under 2.4 m in diameter and controlled by a central station, MUST pay the reduced amount, until the date the law sets (2030-12-31). A provider, licensed or not, of the telecommunications services the law lists MUST pay the contribution to public broadcasting (CFRP) once a year, by 31 March, in … (continua na RFC; cláusulas: C-TELECOM-AUDIOVISUAL ¶5-6)",
+   "sublabel": "até a lei fixar o valor",
+   "yOffset": 440
+  },
+  {
+   "id": "q_shr",
+   "lane": "tc",
+   "col": 4,
+   "type": "security",
+   "label": "Compartilha estação ativa?",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶6] A provider, licensed or not, of the telecommunications services the law lists MUST pay the contribution to public broadcasting (CFRP) once a year, by 31 March, in the amount set for each service and kind of station, as effective-dated data, on the number of its stations, licensed or not, on 1 January, the taxable event date; stations licensed in blocks MUST be counted as Anatel's rules set. A new kind of service MUST pay the amount of the first listed item until the law sets its own. Providers that share active station infrastructure MUST be jointly liable. Anatel, the armed forces, the police forces and the military fire brigades the law lists, and the entities exempt under international treaties to which Brazil is a party, MUST be exempt; until the date the law sets (2030-12-31), the mobile stations of the personal mobile service that are part of machine-to-machine systems MUST be exempt, and small satellite earth stations able to transmit, with an antenna under 2.4 m in diameter and controlled by a central station, MUST pay the reduced amount.",
+   "sublabel": "com outra prestadora",
+   "yOffset": 310
+  },
+  {
+   "id": "b_shr",
+   "lane": "tc",
+   "col": 4,
+   "type": "backend",
+   "label": "Responde junto na CFRP",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶6] A provider, licensed or not, of the telecommunications services the law lists MUST pay the contribution to public broadcasting (CFRP) once a year, by 31 March, in the amount set for each service and kind of station, as effective-dated data, on the number of its stations, licensed or not, on 1 January, the taxable event date; stations licensed in blocks MUST be counted as Anatel's rules set. A new kind of service MUST pay the amount of the first listed item until the law sets its own. Providers that share active station infrastructure MUST be jointly liable. Anatel, the armed forces, the police forces and the military fire brigades the law lists, and the entities exempt under international treaties to which Brazil is a party, MUST be exempt; until the date the law sets (2030-12-31), the mobile stations of the personal mobile service that are part of machine-to-machine systems MUST be exempt, and small satellite earth stations able to transmit, with an antenna under 2.4 m in diameter and controlled by a central station, MUST pay the reduced amount.",
+   "sublabel": "com as outras prestadoras",
+   "yOffset": 180
+  },
+  {
+   "id": "s_calc",
+   "lane": "tc",
+   "col": 3,
+   "type": "backend",
+   "label": "Valor fixo por estação",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶5-6] A concessionaire, permit holder or authorized provider of the telecommunications services able to distribute audiovisual content that the law lists MUST pay the Condecine once a year, by 31 March, for the services licensed by 31 December of the previous year, in the amount set for each service and kind of station. It MUST belong to the year in which it is due and MUST be calculated with the fiscal data valid on 1 January of that year; a service MUST leave the charge only from the year after its cancellation is requested. A service of that nature not listed MUST pay the amount of the first listed service until the law sets its own. Mobile stations of the personal mobile service that are part of machine-to-machine systems MUST be exempt, and small satellite earth stations able to transmit, with an antenna under 2.4 m in diameter and controlled by a central station, MUST pay the reduced amount, until the date the law sets (2030-12-31). A provider, licensed or not, of the telecommunications services the law lists MUST pay the contribution to public broadcasting (CFRP) once a year, by 31 March, in … (continua na RFC; cláusulas: C-TELECOM-AUDIOVISUAL ¶5-6)",
+   "sublabel": "dados de 1º de janeiro",
+   "yOffset": 310
+  },
+  {
+   "id": "s_pag",
+   "lane": "tc",
+   "col": 2,
+   "type": "backend",
+   "label": "Paga até 31 de março",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶5-6] A concessionaire, permit holder or authorized provider of the telecommunications services able to distribute audiovisual content that the law lists MUST pay the Condecine once a year, by 31 March, for the services licensed by 31 December of the previous year, in the amount set for each service and kind of station. It MUST belong to the year in which it is due and MUST be calculated with the fiscal data valid on 1 January of that year; a service MUST leave the charge only from the year after its cancellation is requested. A service of that nature not listed MUST pay the amount of the first listed service until the law sets its own. Mobile stations of the personal mobile service that are part of machine-to-machine systems MUST be exempt, and small satellite earth stations able to transmit, with an antenna under 2.4 m in diameter and controlled by a central station, MUST pay the reduced amount, until the date the law sets (2030-12-31). A provider, licensed or not, of the telecommunications services the law lists MUST pay the contribution to public broadcasting (CFRP) once a year, by 31 March, in … (continua na RFC; cláusulas: C-TELECOM-AUDIOVISUAL ¶5-6)",
+   "sublabel": "Condecine e CFRP",
+   "yOffset": 310
+  },
+  {
+   "id": "e1",
+   "lane": "tc",
+   "col": 1,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶5-6] A concessionaire, permit holder or authorized provider of the telecommunications services able to distribute audiovisual content that the law lists MUST pay the Condecine once a year, by 31 March, for the services licensed by 31 December of the previous year, in the amount set for each service and kind of station. It MUST belong to the year in which it is due and MUST be calculated with the fiscal data valid on 1 January of that year; a service MUST leave the charge only from the year after its cancellation is requested. A service of that nature not listed MUST pay the amount of the first listed service until the law sets its own. Mobile stations of the personal mobile service that are part of machine-to-machine systems MUST be exempt, and small satellite earth stations able to transmit, with an antenna under 2.4 m in diameter and controlled by a central station, MUST pay the reduced amount, until the date the law sets (2030-12-31). A provider, licensed or not, of the telecommunications services the law lists MUST pay the contribution to public broadcasting (CFRP) once a year, by 31 March, in … (continua na RFC; cláusulas: C-TELECOM-AUDIOVISUAL ¶5-6)",
+   "sublabel": "Fluxo de telecom",
+   "yOffset": 310,
+   "drilldowns": [
+    {
+     "href": "telecom-audiovisual.html",
+     "label": "Fluxo de telecom"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "q_can",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "q_can",
+   "to": "b_can",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e2",
+   "from": "b_can",
+   "to": "q_m2m",
+   "role": "main",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e3",
+   "from": "q_can",
+   "to": "q_m2m",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "q_m2m",
+   "to": "b_m2m",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e5",
+   "from": "b_m2m",
+   "to": "q_sat",
+   "role": "main",
+   "toSide": "top"
+  },
+  {
+   "id": "e6",
+   "from": "q_m2m",
+   "to": "q_sat",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e7",
+   "from": "q_sat",
+   "to": "b_sat",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e8",
+   "from": "b_sat",
+   "to": "q_isen",
+   "role": "main",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e9",
+   "from": "q_sat",
+   "to": "q_isen",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e10",
+   "from": "q_isen",
+   "to": "b_isen",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e11",
+   "from": "b_isen",
+   "to": "s_cnt",
+   "role": "main",
+   "toSide": "top"
+  },
+  {
+   "id": "e12",
+   "from": "q_isen",
+   "to": "s_cnt",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e13",
+   "from": "s_cnt",
+   "to": "q_list",
+   "role": "main",
+   "fromSide": "bottom",
+   "toSide": "top"
+  },
+  {
+   "id": "e14",
+   "from": "q_list",
+   "to": "b_list",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e15",
+   "from": "b_list",
+   "to": "q_shr",
+   "role": "main",
+   "fromSide": "left",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e16",
+   "from": "q_list",
+   "to": "q_shr",
+   "label": "não",
+   "role": "main",
+   "fromSide": "left",
+   "toSide": "right"
+  },
+  {
+   "id": "e17",
+   "from": "q_shr",
+   "to": "b_shr",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e18",
+   "from": "b_shr",
+   "to": "s_calc",
+   "role": "main",
+   "fromSide": "left",
+   "toSide": "top"
+  },
+  {
+   "id": "e19",
+   "from": "q_shr",
+   "to": "s_calc",
+   "label": "não",
+   "role": "main",
+   "fromSide": "left",
+   "toSide": "right"
+  },
+  {
+   "id": "e20",
+   "from": "s_calc",
+   "to": "s_pag",
+   "role": "main",
+   "fromSide": "left",
+   "toSide": "right"
+  },
+  {
+   "id": "e21",
+   "from": "s_pag",
+   "to": "e1",
+   "role": "main",
+   "fromSide": "left",
+   "toSide": "right"
+  }
+ ]
+}
