@@ -1,0 +1,227 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · Fluxo da Condecine remessa",
+  "locale": "pt-BR",
+  "quality_profile": "showcase",
+  "output": "docs/archify/rfc-0003-flows/pt-br/condecine-remessa.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "cr",
+   "label": "Condecine sobre remessa ao exterior"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "q_nat",
+  "q_70",
+  "q_3",
+  "s_calc",
+  "s_pag"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "cr",
+   "col": 0,
+   "type": "frontend",
+   "label": "Início",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶7] On the amounts paid, credited, used, remitted or delivered to producers, distributors or intermediaries abroad as income from the exploitation of audiovisual works or for their acquisition or import at a fixed price, the Condecine MUST be the rate the law sets (11% on 2027-01-01) on their gross amount, before the income tax withheld, due by the party responsible for the payment on the date of the payment, credit, use, remittance or delivery. It MUST NOT be charged on those amounts, nor on the acquisition or licensing of rights, when they refer to national programming. For international programming, it MUST NOT be charged when the programmer opts to invest the percentage the law sets (3% on 2027-01-01) of those amounts and of any amount for the acquisition or licensing of rights in Brazilian independent productions, other than advertising works, approved by Ancine; that percentage MUST be deposited in the special account on the same date, and the part not invested within the period the law sets from its deposit (270 days on 2027-01-01) MUST go to the National Culture Fund. Nor MUST it be charged on … (continua na RFC; cláusulas: C-TELECOM-AUDIOVISUAL ¶7)",
+   "sublabel": "paga obra ao exterior",
+   "drilldowns": [
+    {
+     "href": "telecom-audiovisual.html",
+     "label": "Fluxo de telecom"
+    }
+   ]
+  },
+  {
+   "id": "q_nat",
+   "lane": "cr",
+   "col": 1,
+   "type": "security",
+   "label": "Programação nacional?",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶7] On the amounts paid, credited, used, remitted or delivered to producers, distributors or intermediaries abroad as income from the exploitation of audiovisual works or for their acquisition or import at a fixed price, the Condecine MUST be the rate the law sets (11% on 2027-01-01) on their gross amount, before the income tax withheld, due by the party responsible for the payment on the date of the payment, credit, use, remittance or delivery. It MUST NOT be charged on those amounts, nor on the acquisition or licensing of rights, when they refer to national programming. For international programming, it MUST NOT be charged when the programmer opts to invest the percentage the law sets (3% on 2027-01-01) of those amounts and of any amount for the acquisition or licensing of rights in Brazilian independent productions, other than advertising works, approved by Ancine; that percentage MUST be deposited in the special account on the same date, and the part not invested within the period the law sets from its deposit (270 days on 2027-01-01) MUST go to the National Culture Fund. Nor MUST it be charged on … (continua na RFC; cláusulas: C-TELECOM-AUDIOVISUAL ¶7)",
+   "sublabel": "gerada e transmitida no Brasil"
+  },
+  {
+   "id": "e_nat",
+   "lane": "cr",
+   "col": 1,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶7] On the amounts paid, credited, used, remitted or delivered to producers, distributors or intermediaries abroad as income from the exploitation of audiovisual works or for their acquisition or import at a fixed price, the Condecine MUST be the rate the law sets (11% on 2027-01-01) on their gross amount, before the income tax withheld, due by the party responsible for the payment on the date of the payment, credit, use, remittance or delivery. It MUST NOT be charged on those amounts, nor on the acquisition or licensing of rights, when they refer to national programming. For international programming, it MUST NOT be charged when the programmer opts to invest the percentage the law sets (3% on 2027-01-01) of those amounts and of any amount for the acquisition or licensing of rights in Brazilian independent productions, other than advertising works, approved by Ancine; that percentage MUST be deposited in the special account on the same date, and the part not invested within the period the law sets from its deposit (270 days on 2027-01-01) MUST go to the National Culture Fund. Nor MUST it be charged on … (continua na RFC; cláusulas: C-TELECOM-AUDIOVISUAL ¶7)",
+   "sublabel": "sem Condecine",
+   "yOffset": -130,
+   "drilldowns": [
+    {
+     "href": "telecom-audiovisual.html",
+     "label": "Fluxo de telecom"
+    }
+   ]
+  },
+  {
+   "id": "q_70",
+   "lane": "cr",
+   "col": 2,
+   "type": "security",
+   "label": "Opta pelos 70% do IR?",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶7] On the amounts paid, credited, used, remitted or delivered to producers, distributors or intermediaries abroad as income from the exploitation of audiovisual works or for their acquisition or import at a fixed price, the Condecine MUST be the rate the law sets (11% on 2027-01-01) on their gross amount, before the income tax withheld, due by the party responsible for the payment on the date of the payment, credit, use, remittance or delivery. It MUST NOT be charged on those amounts, nor on the acquisition or licensing of rights, when they refer to national programming. For international programming, it MUST NOT be charged when the programmer opts to invest the percentage the law sets (3% on 2027-01-01) of those amounts and of any amount for the acquisition or licensing of rights in Brazilian independent productions, other than advertising works, approved by Ancine; that percentage MUST be deposited in the special account on the same date, and the part not invested within the period the law sets from its deposit (270 days on 2027-01-01) MUST go to the National Culture Fund. … (continua na RFC; cláusulas: C-TELECOM-AUDIOVISUAL ¶7, C-REMITTANCES-ABROAD ¶1)",
+   "sublabel": "renda da obra no Brasil"
+  },
+  {
+   "id": "e_70",
+   "lane": "cr",
+   "col": 2,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶7] On the amounts paid, credited, used, remitted or delivered to producers, distributors or intermediaries abroad as income from the exploitation of audiovisual works or for their acquisition or import at a fixed price, the Condecine MUST be the rate the law sets (11% on 2027-01-01) on their gross amount, before the income tax withheld, due by the party responsible for the payment on the date of the payment, credit, use, remittance or delivery. It MUST NOT be charged on those amounts, nor on the acquisition or licensing of rights, when they refer to national programming. For international programming, it MUST NOT be charged when the programmer opts to invest the percentage the law sets (3% on 2027-01-01) of those amounts and of any amount for the acquisition or licensing of rights in Brazilian independent productions, other than advertising works, approved by Ancine; that percentage MUST be deposited in the special account on the same date, and the part not invested within the period the law sets from its deposit (270 days on 2027-01-01) MUST go to the National Culture Fund. Nor MUST it be charged on … (continua na RFC; cláusulas: C-TELECOM-AUDIOVISUAL ¶7)",
+   "sublabel": "sem Condecine",
+   "yOffset": -130,
+   "drilldowns": [
+    {
+     "href": "telecom-audiovisual.html",
+     "label": "Fluxo de telecom"
+    }
+   ]
+  },
+  {
+   "id": "q_3",
+   "lane": "cr",
+   "col": 3,
+   "type": "security",
+   "label": "Opta pelos 3%?",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶7] On the amounts paid, credited, used, remitted or delivered to producers, distributors or intermediaries abroad as income from the exploitation of audiovisual works or for their acquisition or import at a fixed price, the Condecine MUST be the rate the law sets (11% on 2027-01-01) on their gross amount, before the income tax withheld, due by the party responsible for the payment on the date of the payment, credit, use, remittance or delivery. It MUST NOT be charged on those amounts, nor on the acquisition or licensing of rights, when they refer to national programming. For international programming, it MUST NOT be charged when the programmer opts to invest the percentage the law sets (3% on 2027-01-01) of those amounts and of any amount for the acquisition or licensing of rights in Brazilian independent productions, other than advertising works, approved by Ancine; that percentage MUST be deposited in the special account on the same date, and the part not invested within the period the law sets from its deposit (270 days on 2027-01-01) MUST go to the National Culture Fund. Nor MUST it be charged on … (continua na RFC; cláusulas: C-TELECOM-AUDIOVISUAL ¶7)",
+   "sublabel": "programação internacional"
+  },
+  {
+   "id": "b_3",
+   "lane": "cr",
+   "col": 3,
+   "type": "backend",
+   "label": "Deposita 3% no mesmo dia",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶7] On the amounts paid, credited, used, remitted or delivered to producers, distributors or intermediaries abroad as income from the exploitation of audiovisual works or for their acquisition or import at a fixed price, the Condecine MUST be the rate the law sets (11% on 2027-01-01) on their gross amount, before the income tax withheld, due by the party responsible for the payment on the date of the payment, credit, use, remittance or delivery. It MUST NOT be charged on those amounts, nor on the acquisition or licensing of rights, when they refer to national programming. For international programming, it MUST NOT be charged when the programmer opts to invest the percentage the law sets (3% on 2027-01-01) of those amounts and of any amount for the acquisition or licensing of rights in Brazilian independent productions, other than advertising works, approved by Ancine; that percentage MUST be deposited in the special account on the same date, and the part not invested within the period the law sets from its deposit (270 days on 2027-01-01) MUST go to the National Culture Fund. Nor MUST it be charged on … (continua na RFC; cláusulas: C-TELECOM-AUDIOVISUAL ¶7)",
+   "sublabel": "270 dias para aplicar",
+   "yOffset": 130
+  },
+  {
+   "id": "s_calc",
+   "lane": "cr",
+   "col": 4,
+   "type": "backend",
+   "label": "11% do valor bruto",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶7] On the amounts paid, credited, used, remitted or delivered to producers, distributors or intermediaries abroad as income from the exploitation of audiovisual works or for their acquisition or import at a fixed price, the Condecine MUST be the rate the law sets (11% on 2027-01-01) on their gross amount, before the income tax withheld, due by the party responsible for the payment on the date of the payment, credit, use, remittance or delivery. It MUST NOT be charged on those amounts, nor on the acquisition or licensing of rights, when they refer to national programming. For international programming, it MUST NOT be charged when the programmer opts to invest the percentage the law sets (3% on 2027-01-01) of those amounts and of any amount for the acquisition or licensing of rights in Brazilian independent productions, other than advertising works, approved by Ancine; that percentage MUST be deposited in the special account on the same date, and the part not invested within the period the law sets from its deposit (270 days on 2027-01-01) MUST go to the National Culture Fund. Nor MUST it be charged on … (continua na RFC; cláusulas: C-TELECOM-AUDIOVISUAL ¶7)",
+   "sublabel": "antes do IR retido"
+  },
+  {
+   "id": "s_pag",
+   "lane": "cr",
+   "col": 5,
+   "type": "backend",
+   "label": "Paga na data da remessa",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶7] On the amounts paid, credited, used, remitted or delivered to producers, distributors or intermediaries abroad as income from the exploitation of audiovisual works or for their acquisition or import at a fixed price, the Condecine MUST be the rate the law sets (11% on 2027-01-01) on their gross amount, before the income tax withheld, due by the party responsible for the payment on the date of the payment, credit, use, remittance or delivery. It MUST NOT be charged on those amounts, nor on the acquisition or licensing of rights, when they refer to national programming. For international programming, it MUST NOT be charged when the programmer opts to invest the percentage the law sets (3% on 2027-01-01) of those amounts and of any amount for the acquisition or licensing of rights in Brazilian independent productions, other than advertising works, approved by Ancine; that percentage MUST be deposited in the special account on the same date, and the part not invested within the period the law sets from its deposit (270 days on 2027-01-01) MUST go to the National Culture Fund. Nor MUST it be charged on … (continua na RFC; cláusulas: C-TELECOM-AUDIOVISUAL ¶7)",
+   "sublabel": "ou do crédito ou pagamento"
+  },
+  {
+   "id": "e1",
+   "lane": "cr",
+   "col": 5,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-TELECOM-AUDIOVISUAL ¶7] On the amounts paid, credited, used, remitted or delivered to producers, distributors or intermediaries abroad as income from the exploitation of audiovisual works or for their acquisition or import at a fixed price, the Condecine MUST be the rate the law sets (11% on 2027-01-01) on their gross amount, before the income tax withheld, due by the party responsible for the payment on the date of the payment, credit, use, remittance or delivery. It MUST NOT be charged on those amounts, nor on the acquisition or licensing of rights, when they refer to national programming. For international programming, it MUST NOT be charged when the programmer opts to invest the percentage the law sets (3% on 2027-01-01) of those amounts and of any amount for the acquisition or licensing of rights in Brazilian independent productions, other than advertising works, approved by Ancine; that percentage MUST be deposited in the special account on the same date, and the part not invested within the period the law sets from its deposit (270 days on 2027-01-01) MUST go to the National Culture Fund. Nor MUST it be charged on … (continua na RFC; cláusulas: C-TELECOM-AUDIOVISUAL ¶7)",
+   "sublabel": "Fluxo de telecom",
+   "yOffset": 130,
+   "drilldowns": [
+    {
+     "href": "telecom-audiovisual.html",
+     "label": "Fluxo de telecom"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "q_nat",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "q_nat",
+   "to": "e_nat",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed",
+   "fromSide": "top",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e2",
+   "from": "q_nat",
+   "to": "q_70",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e3",
+   "from": "q_70",
+   "to": "e_70",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed",
+   "fromSide": "top",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e4",
+   "from": "q_70",
+   "to": "q_3",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e5",
+   "from": "q_3",
+   "to": "b_3",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e6",
+   "from": "b_3",
+   "to": "e1",
+   "role": "main",
+   "fromSide": "right",
+   "toSide": "left"
+  },
+  {
+   "id": "e7",
+   "from": "q_3",
+   "to": "s_calc",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e8",
+   "from": "s_calc",
+   "to": "s_pag",
+   "role": "main"
+  },
+  {
+   "id": "e9",
+   "from": "s_pag",
+   "to": "e1",
+   "role": "main",
+   "fromSide": "bottom",
+   "toSide": "top"
+  }
+ ]
+}
