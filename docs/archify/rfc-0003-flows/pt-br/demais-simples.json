@@ -71,7 +71,7 @@
    "lane": "dm",
    "col": 2,
    "type": "security",
-   "label": "Aplicação, ganho ou retenção?",
+   "label": "Aplicação ou ganho?",
    "explanation": "[C-SIMPLES-OUTSIDE ¶1] A Simples Nacional company MUST pay, outside the single payment and under their own rules: IOF; import and export duty; ITR ([[RFC-0003:C-ITR]]); income tax on financial investments and capital gains, and the income tax it must withhold; the contributions withheld from its employees and individual contributors and, for the activities the law taxes under Annex IV, such as construction, surveillance, cleaning and law services, the employer contribution, the occupational-risk contribution and its additional rates for special retirement … [C-IRRF-DOMESTIC ¶1] A Location that pays or credits income MUST withhold income tax where the law makes the payer liable, at the rate or table the law sets as effective-dated data, including on: payments to legal entities for services as the next paragraph sets; payments to individuals for work with or without employment, on the monthly progressive table after the deductions the law allows, such as the social security contribution, dependants and alimony, or after the simplified discount, with the monthly reduction the law grants up to the income limit … (continua na RFC; cláusulas: C-SIMPLES-OUTSIDE ¶1, C-IRRF-DOMESTIC ¶1)",
    "sublabel": "IR fora do DAS"
   },
@@ -81,8 +81,8 @@
    "col": 2,
    "type": "backend",
    "label": "Imposto de renda",
-   "explanation": "[C-SIMPLES-OUTSIDE ¶1] A Simples Nacional company MUST pay, outside the single payment and under their own rules: IOF; import and export duty; ITR ([[RFC-0003:C-ITR]]); income tax on financial investments and capital gains, and the income tax it must withhold; the contributions withheld from its employees and individual contributors and, for the activities the law taxes under Annex IV, such as construction, surveillance, cleaning and law services, the employer contribution, the occupational-risk contribution and its additional rates for special retirement … [C-IRRF-DOMESTIC ¶1] A Location that pays or credits income MUST withhold income tax where the law makes the payer liable, at the rate or table the law sets as effective-dated data, including on: payments to legal entities for services as the next paragraph sets; payments to individuals for work with or without employment, on the monthly progressive table after the deductions the law allows, such as the social security contribution, dependants and alimony, or after the simplified discount, with the monthly reduction the law grants up to the income limit … (continua na RFC; cláusulas: C-SIMPLES-OUTSIDE ¶1, C-IRRF-DOMESTIC ¶1)",
-   "sublabel": "na fonte ou sobre o ganho",
+   "explanation": "[C-SIMPLES-OUTSIDE ¶1] A Simples Nacional company MUST pay, outside the single payment and under their own rules: IOF; import and export duty; ITR ([[RFC-0003:C-ITR]]); income tax on financial investments and capital gains, and the income tax it must withhold; the contributions withheld from its employees and individual contributors and, for the activities the law taxes under Annex IV, such as construction, surveillance, cleaning and law services, the employer contribution, the occupational-risk contribution and its additional rates for special retirement of [[RFC-0003:C-PAYROLL-CONTRIBUTIONS]]: in full on the remuneration of the employees, casual workers and individual contributors recorded as working only in those activities, and, on the remuneration of those recorded as working in those activities together with activities of the other annexes, multiplied by the share of its gross revenue from the Annex IV activities in its total gross revenue in the month or, for the thirteenth salary, in the twelve months before December; the FGTS deposits; IPI, CBS and IBS on imports; CBS and IBS on operations with goods without a fiscal … (continua na RFC; cláusulas: C-SIMPLES-OUTSIDE ¶1)",
+   "sublabel": "sobre a aplicação ou o ganho",
    "yOffset": -110
   },
   {
@@ -174,7 +174,7 @@
    "col": 4,
    "type": "security",
    "label": "Minério, petróleo ou gás?",
-   "explanation": "[C-CFEM ¶1] The CFEM MUST be paid, whatever the party's tax regime, Simples Nacional and MEI included, by: the holder of a mining right that carries on mining; whoever, for consideration or free of charge, exploits mineral resources on the original holder's rights; the purchaser of a mineral good at a public auction; and, for a mineral good extracted under the wildcat-mining permission regime, its first acquirer, as the party liable. The lessor of a mining right MUST be secondarily liable for the CFEM due while the lease is in force, and the assignee of a mining right MUST be jointly liable with the assignor for the CFEM due before the assignment is registered. [C-RESOURCE-COMPENSATION ¶1] A concessionaire of petroleum and natural gas exploration and production, and the assignee under the onerous assignment regime, whatever their tax regime, MUST calculate the royalties monthly for each field, from the month its production starts, as the percentage its contract sets (10%, or the lower percentage, not below 5%, the bid notice or the executive act allows) of the field's total production of petroleum and natural … (continua na RFC; cláusulas: C-CFEM ¶1, C-RESOURCE-COMPENSATION ¶1)",
+   "explanation": "[C-CFEM ¶1] The CFEM MUST be paid, whatever the party's tax regime, Simples Nacional and MEI included, by: the holder of a mining right that carries on mining; whoever, for consideration or free of charge, exploits mineral resources on the original holder's rights; the purchaser of a mineral good at a public auction; and, for a mineral good extracted under the wildcat-mining permission regime, its first acquirer, as the party liable. The lessor of a mining right MUST be secondarily liable for the CFEM due while the lease is in force, and the assignee of a … [C-RESOURCE-COMPENSATION ¶1] A concessionaire of petroleum and natural gas exploration and production, and the assignee under the onerous assignment regime, whatever their tax regime, MUST calculate the royalties monthly for each field, from the month its production starts, as the percentage its contract sets (10%, or the lower percentage, not below 5%, the bid notice or the executive act allows) of the field's total production of petroleum and natural gas in the month, including the quantities used in the field's own operations, gas flared to the … (continua na RFC; cláusulas: C-CFEM ¶1, C-RESOURCE-COMPENSATION ¶1)",
    "sublabel": "extrai, compra ou produz",
    "yOffset": 310
   },
@@ -184,7 +184,7 @@
    "col": 4,
    "type": "backend",
    "label": "CFEM ou petróleo",
-   "explanation": "[C-CFEM ¶1] The CFEM MUST be paid, whatever the party's tax regime, Simples Nacional and MEI included, by: the holder of a mining right that carries on mining; whoever, for consideration or free of charge, exploits mineral resources on the original holder's rights; the purchaser of a mineral good at a public auction; and, for a mineral good extracted under the wildcat-mining permission regime, its first acquirer, as the party liable. The lessor of a mining right MUST be secondarily liable for the CFEM due while the lease is in force, and the assignee of a mining right MUST be jointly liable with the assignor for the CFEM due before the assignment is registered. [C-RESOURCE-COMPENSATION ¶1] A concessionaire of petroleum and natural gas exploration and production, and the assignee under the onerous assignment regime, whatever their tax regime, MUST calculate the royalties monthly for each field, from the month its production starts, as the percentage its contract sets (10%, or the lower percentage, not below 5%, the bid notice or the executive act allows) of the field's total production of petroleum and natural … (continua na RFC; cláusulas: C-CFEM ¶1, C-RESOURCE-COMPENSATION ¶1)",
+   "explanation": "[C-CFEM ¶1] The CFEM MUST be paid, whatever the party's tax regime, Simples Nacional and MEI included, by: the holder of a mining right that carries on mining; whoever, for consideration or free of charge, exploits mineral resources on the original holder's rights; the purchaser of a mineral good at a public auction; and, for a mineral good extracted under the wildcat-mining permission regime, its first acquirer, as the party liable. The lessor of a mining right MUST be secondarily liable for the CFEM due while the lease is in force, and the assignee of a … [C-RESOURCE-COMPENSATION ¶1] A concessionaire of petroleum and natural gas exploration and production, and the assignee under the onerous assignment regime, whatever their tax regime, MUST calculate the royalties monthly for each field, from the month its production starts, as the percentage its contract sets (10%, or the lower percentage, not below 5%, the bid notice or the executive act allows) of the field's total production of petroleum and natural gas in the month, including the quantities used in the field's own operations, gas flared to the … (continua na RFC; cláusulas: C-CFEM ¶1, C-RESOURCE-COMPENSATION ¶1)",
    "sublabel": "compensação e participações",
    "yOffset": 200,
    "drilldowns": [
@@ -195,9 +195,35 @@
    ]
   },
   {
-   "id": "c0",
+   "id": "q_ret",
    "lane": "dm",
    "col": 3,
+   "type": "security",
+   "label": "Retém na fonte?",
+   "explanation": "[C-SIMPLES-OUTSIDE ¶1] A Simples Nacional company MUST pay, outside the single payment and under their own rules: IOF; import and export duty; ITR ([[RFC-0003:C-ITR]]); income tax on financial investments and capital gains, and the income tax it must withhold; the contributions withheld from its employees and individual contributors and, for the activities the law taxes under Annex IV, such as construction, surveillance, cleaning and law services, the employer contribution, the occupational-risk contribution and its additional rates for special retirement … [C-IRRF-DOMESTIC ¶1] A Location that pays or credits income MUST withhold income tax where the law makes the payer liable, at the rate or table the law sets as effective-dated data, including on: payments to legal entities for services as the next paragraph sets; payments to individuals for work with or without employment, on the monthly progressive table after the deductions the law allows, such as the social security contribution, dependants and alimony, or after the simplified discount, with the monthly reduction the law grants up to the income limit … (continua na RFC; cláusulas: C-SIMPLES-OUTSIDE ¶1, C-IRRF-DOMESTIC ¶1)",
+   "sublabel": "pagamento a terceiros",
+   "yOffset": 310
+  },
+  {
+   "id": "r_ret",
+   "lane": "dm",
+   "col": 3,
+   "type": "backend",
+   "label": "Retenções",
+   "explanation": "[C-SIMPLES-OUTSIDE ¶1] A Simples Nacional company MUST pay, outside the single payment and under their own rules: IOF; import and export duty; ITR ([[RFC-0003:C-ITR]]); income tax on financial investments and capital gains, and the income tax it must withhold; … [C-IRRF-DOMESTIC ¶1] A Location that pays or credits income MUST withhold income tax where the law makes the payer liable, at the rate or table the law sets as effective-dated data, including on: payments to legal entities for services as the next paragraph sets; … [C-SOCIAL-SECURITY-WITHHOLDING ¶1-2] A company that contracts, by labour assignment, temporary work included, or, for the services the regulation allows, by contract work, the services the law and its regulation list exhaustively MUST withhold the percentage the … [C-RURAL-WITHHOLDING ¶1] A company that buys, consumes or receives on consignment rural production, a cooperative and a public body, when it acquires rural production from an individual rural producer, whether one who is not a special insured, with or without … (continua na RFC; cláusulas: C-SIMPLES-OUTSIDE ¶1, C-IRRF-DOMESTIC ¶1, C-SOCIAL-SECURITY-WITHHOLDING ¶1-2, C-RURAL-WITHHOLDING ¶1)",
+   "sublabel": "IR, INSS e Funrural",
+   "yOffset": 420,
+   "drilldowns": [
+    {
+     "href": "retencoes-simples.html",
+     "label": "Fluxo das retenções no Simples"
+    }
+   ]
+  },
+  {
+   "id": "c0",
+   "lane": "dm",
+   "col": 2,
    "type": "frontend",
    "label": "Continuar",
    "explanation": "[C-SIMPLES-OUTSIDE ¶1] A Simples Nacional company MUST pay, outside the single payment and under their own rules: IOF; import and export duty; ITR ([[RFC-0003:C-ITR]]); income tax on financial investments and capital gains, and the income tax it must withhold; the contributions withheld from its employees and individual contributors and, for the activities the law taxes under Annex IV, such as construction, surveillance, cleaning and law services, the employer contribution, the occupational-risk contribution and its additional rates for special retirement of [[RFC-0003:C-PAYROLL-CONTRIBUTIONS]]: in full on the remuneration of the employees, casual workers and individual contributors recorded as working only in those activities, and, on the remuneration of those recorded as working in those activities together with activities of the other annexes, multiplied by the share of its gross revenue from the Annex IV activities in its total gross revenue in the month or, for the thirteenth salary, in the twelve months before December; the FGTS deposits; IPI, CBS and IBS on imports; CBS and IBS on operations with goods without a fiscal … (continua na RFC; cláusulas: C-SIMPLES-OUTSIDE ¶1)",
@@ -367,7 +393,7 @@
   {
    "id": "e20",
    "from": "r_rec",
-   "to": "c0",
+   "to": "q_ret",
    "role": "main",
    "fromSide": "left",
    "toSide": "top"
@@ -375,6 +401,33 @@
   {
    "id": "e21",
    "from": "q_rec",
+   "to": "q_ret",
+   "label": "não",
+   "role": "main",
+   "fromSide": "left",
+   "toSide": "right"
+  },
+  {
+   "id": "e22",
+   "from": "q_ret",
+   "to": "r_ret",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed",
+   "fromSide": "bottom",
+   "toSide": "top"
+  },
+  {
+   "id": "e23",
+   "from": "r_ret",
+   "to": "c0",
+   "role": "main",
+   "fromSide": "left",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e24",
+   "from": "q_ret",
    "to": "c0",
    "label": "não",
    "role": "main",
