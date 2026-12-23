@@ -75,7 +75,7 @@
    "type": "security",
    "label": "Tax outside the fixed amount?",
    "explanation": "[C-MEI ¶1] An individual entrepreneur whose gross revenue, as [[RFC-0003:C-SIMPLES-ELIGIBILITY]] defines it, in the calendar year does not exceed the MEI limit the law sets, proportional to the months of activity in the year it starts, who carries on only the activities the CGSN allows, has at most the number of employees the law allows and has opted for MEI, MUST pay a fixed monthly amount made of the social security contribution, at the percentage of the minimum wage the law sets or the higher percentage it sets for the MEI autonomous cargo carrier, and of … [C-SIMPLES-OUTSIDE ¶1] A Simples Nacional company MUST pay, outside the single payment and under their own rules: IOF; import and export duty; ITR ([[RFC-0003:C-ITR]]); income tax on financial investments and capital gains, and the income tax it must withhold; the contributions withheld from its employees and individual contributors and, for the activities the law taxes under Annex IV, such as construction, surveillance, cleaning and law services, the employer contribution, the occupational-risk contribution and its additional rates for special retirement of … (continued in the RFC; clauses: C-MEI ¶1, C-SIMPLES-OUTSIDE ¶1)",
-   "sublabel": "e.g. import, IS, ICMS-ST"
+   "sublabel": "e.g. imports, IOF, IS"
   },
   {
    "id": "m5",
@@ -102,7 +102,7 @@
    "col": 2,
    "type": "backend",
    "label": "Simples DAS on the excess",
-   "explanation": "[C-MEI ¶2] When its revenue exceeds the MEI limit by no more than the percentage the law sets, it MUST pay the single payment of [[RFC-0003:C-SIMPLES-CALCULATION]] on the excess and leave MEI from the next calendar year; when the excess is larger, it MUST pay that single payment on its whole revenue, retroactively to the start of the year or of its activities. When it leaves MEI retroactively, its operations from the date the exit takes effect MUST follow [[RFC-0003:C-SIMPLES-CALCULATION]] and [[RFC-0003:C-SIMPLES-OUTSIDE]] as for any Simples Nacional company, including the ICMS it owes as a substitute, and the ISS its customers did not withhold MUST be included in its single payment. [C-SIMPLES-CALCULATION ¶1] The gross revenue used for the month and for RBT12 MUST be as [[RFC-0003:C-SIMPLES-ELIGIBILITY]] defines it. The single monthly payment (DAS) MUST be, for each activity, the month's gross revenue from that activity multiplied by its effective rate: the nominal rate of the bracket of the gross revenue of the twelve months before the month calculated (RBT12) in that activity's annex applied to RBT12, minus … (continued in the RFC; clauses: C-MEI ¶2, C-SIMPLES-CALCULATION ¶1)",
+   "explanation": "[C-MEI ¶2] When its revenue exceeds the MEI limit by no more than the percentage the law sets, it MUST pay the single payment of [[RFC-0003:C-SIMPLES-CALCULATION]] on the excess and leave MEI from the next calendar year; when the excess is larger, it MUST pay that single payment on its whole revenue, retroactively to the start of the year or of its activities. When it leaves MEI retroactively, its operations from the date the exit takes effect MUST follow [[RFC-0003:C-SIMPLES-CALCULATION]] and [[RFC-0003:C-SIMPLES-OUTSIDE]] as for any Simples Nacional … [C-SIMPLES-CALCULATION ¶1] The gross revenue used for the month and for RBT12 MUST be as [[RFC-0003:C-SIMPLES-ELIGIBILITY]] defines it. The single monthly payment (DAS) MUST be, for each activity, the month's gross revenue from that activity multiplied by its effective rate: the nominal rate of the bracket of the gross revenue of the twelve months before the month calculated (RBT12) in that activity's annex applied to RBT12, minus that bracket's deduction, divided by RBT12. In the first month of activity, RBT12 MUST be the month's revenue times twelve and, … (continued in the RFC; clauses: C-MEI ¶2, C-SIMPLES-CALCULATION ¶1)",
    "sublabel": "leaves MEI the next year",
    "yOffset": 110
   },
@@ -112,7 +112,7 @@
    "col": 1,
    "type": "external",
    "label": "Simples flow",
-   "explanation": "[C-MEI ¶2] When its revenue exceeds the MEI limit by no more than the percentage the law sets, it MUST pay the single payment of [[RFC-0003:C-SIMPLES-CALCULATION]] on the excess and leave MEI from the next calendar year; when the excess is larger, it MUST pay that single payment on its whole revenue, retroactively to the start of the year or of its activities. When it leaves MEI retroactively, its operations from the date the exit takes effect MUST follow [[RFC-0003:C-SIMPLES-CALCULATION]] and [[RFC-0003:C-SIMPLES-OUTSIDE]] as for any Simples Nacional company, including the ICMS it owes as a substitute, and the ISS its customers did not withhold MUST be included in its single payment. [C-SIMPLES-CALCULATION ¶1] The gross revenue used for the month and for RBT12 MUST be as [[RFC-0003:C-SIMPLES-ELIGIBILITY]] defines it. The single monthly payment (DAS) MUST be, for each activity, the month's gross revenue from that activity multiplied by its effective rate: the nominal rate of the bracket of the gross revenue of the twelve months before the month calculated (RBT12) in that activity's annex applied to RBT12, minus … (continued in the RFC; clauses: C-MEI ¶2, C-SIMPLES-CALCULATION ¶1)",
+   "explanation": "[C-MEI ¶2] When its revenue exceeds the MEI limit by no more than the percentage the law sets, it MUST pay the single payment of [[RFC-0003:C-SIMPLES-CALCULATION]] on the excess and leave MEI from the next calendar year; when the excess is larger, it MUST pay that single payment on its whole revenue, retroactively to the start of the year or of its activities. When it leaves MEI retroactively, its operations from the date the exit takes effect MUST follow [[RFC-0003:C-SIMPLES-CALCULATION]] and [[RFC-0003:C-SIMPLES-OUTSIDE]] as for any Simples Nacional … [C-SIMPLES-CALCULATION ¶1] The gross revenue used for the month and for RBT12 MUST be as [[RFC-0003:C-SIMPLES-ELIGIBILITY]] defines it. The single monthly payment (DAS) MUST be, for each activity, the month's gross revenue from that activity multiplied by its effective rate: the nominal rate of the bracket of the gross revenue of the twelve months before the month calculated (RBT12) in that activity's annex applied to RBT12, minus that bracket's deduction, divided by RBT12. In the first month of activity, RBT12 MUST be the month's revenue times twelve and, … (continued in the RFC; clauses: C-MEI ¶2, C-SIMPLES-CALCULATION ¶1)",
    "sublabel": "Retroactive DAS on everything",
    "yOffset": 220,
    "drilldowns": [
@@ -149,7 +149,13 @@
    "label": "Pay separately",
    "explanation": "[C-SIMPLES-OUTSIDE ¶1] A Simples Nacional company MUST pay, outside the single payment and under their own rules: IOF; import and export duty; ITR ([[RFC-0003:C-ITR]]); income tax on financial investments and capital gains, and the income tax it must withhold; the contributions withheld from its employees and individual contributors and, for the activities the law taxes under Annex IV, such as construction, surveillance, cleaning and law services, the employer contribution, the occupational-risk contribution and its additional rates for special retirement of [[RFC-0003:C-PAYROLL-CONTRIBUTIONS]]: in full on the remuneration of the employees, casual workers and individual contributors recorded as working only in those activities, and, on the remuneration of those recorded as working in those activities together with activities of the other annexes, multiplied by the share of its gross revenue from the Annex IV activities in its total gross revenue in the month or, for the thirteenth salary, in the twelve months before December; the FGTS deposits; IPI, CBS and IBS on imports; CBS and IBS on operations with goods without a fiscal … (continued in the RFC; clauses: C-SIMPLES-OUTSIDE ¶1)",
    "sublabel": "rules of each tax",
-   "yOffset": -110
+   "yOffset": -110,
+   "drilldowns": [
+    {
+     "href": "mei-fora.html",
+     "label": "MEI outside the fixed amount flow"
+    }
+   ]
   }
  ],
  "edges": [
