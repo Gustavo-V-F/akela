@@ -19,8 +19,7 @@
  ],
  "mainPath": [
   "s0",
-  "q_imp",
-  "q_exp",
+  "q_ext",
   "q_iof",
   "q_ir",
   "q_itr"
@@ -29,7 +28,7 @@
   {
    "id": "s0",
    "lane": "mf",
-   "col": 0,
+   "col": 1,
    "type": "frontend",
    "label": "Início",
    "explanation": "[C-MEI ¶1] An individual entrepreneur whose gross revenue, as [[RFC-0003:C-SIMPLES-ELIGIBILITY]] defines it, in the calendar year does not exceed the MEI limit the law sets, proportional to the months of activity in the year it starts, who carries on only the activities the CGSN allows, has at most the number of employees the law allows and has opted for MEI, MUST pay a fixed monthly amount made of the social security contribution, at the percentage of the minimum wage the law sets or the higher percentage it sets for the MEI autonomous cargo carrier, and of the ICMS, ISS, IBS and CBS amounts the law sets for its activities, as effective-dated data. It MUST NOT calculate those taxes per operation, but MUST pay outside the fixed amount the taxes [[RFC-0003:C-SIMPLES-OUTSIDE]] places there, such as on imports. While it is in MEI, it MUST NOT owe ICMS or ISS as a tax substitute, including the ICMS a Simples Nacional company owes as a substitute and the ISS it must withhold at source as a customer or intermediary or pay as a substitute under [[RFC-0003:C-SIMPLES-OUTSIDE]], and its customers MUST NOT withhold ISS on the services it supplies. The … (continua na RFC; cláusulas: C-MEI ¶1)",
@@ -42,42 +41,29 @@
    ]
   },
   {
-   "id": "q_imp",
-   "lane": "mf",
-   "col": 1,
-   "type": "security",
-   "label": "Importa bem ou serviço?",
-   "explanation": "[C-MEI ¶1] An individual entrepreneur whose gross revenue, as [[RFC-0003:C-SIMPLES-ELIGIBILITY]] defines it, in the calendar year does not exceed the MEI limit the law sets, proportional to the months of activity in the year it starts, who carries on only the activities the CGSN allows, has at most the number of employees the law allows and has opted for MEI, MUST pay a fixed monthly amount made of the social … [C-SIMPLES-OUTSIDE ¶1] A Simples Nacional company MUST pay, outside the single payment and under their own rules: IOF; import and export duty; ITR ([[RFC-0003:C-ITR]]); income tax on financial investments and capital gains, and the income tax it must withhold; the contributions withheld from its employees and individual contributors and, for the activities the law taxes under Annex IV, such as construction, … [C-CBS-IBS-IMPORTS ¶1] CBS and IBS MUST be calculated on every import of goods or services, by any person or entity, registered or not, whatever its purpose. Except where this clause or a specific regime provides otherwise, imports MUST follow the rules for onerous operations. (continua na RFC; cláusulas: C-MEI ¶1, C-SIMPLES-OUTSIDE ¶1, C-CBS-IBS-IMPORTS ¶1)",
-   "sublabel": "ou bem imaterial"
-  },
-  {
-   "id": "r_imp",
-   "lane": "mf",
-   "col": 1,
-   "type": "backend",
-   "label": "Tributos da importação",
-   "explanation": "[C-SIMPLES-OUTSIDE ¶1-2] A Simples Nacional company MUST pay, outside the single payment and under their own rules: IOF; import and export duty; ITR … [C-IMPORT-DUTY ¶1-2] Import duty MUST be calculated on foreign goods that enter the customs territory, including travellers' baggage and goods sent as gifts, samples or … [C-IPI-CALCULATION ¶1] IPI MUST be levied on industrialized products, national or foreign, at the customs clearance of imported products and at the exit from an … [C-CBS-IBS-IMPORTS ¶1] CBS and IBS MUST be calculated on every import of goods or services, by any person or entity, registered or not, whatever its purpose. Except … [C-ICMS-IMPORTS-EXPORTS ¶1] On imports, the ICMS MUST be calculated on the base of [[RFC-0003:C-ICMS-BASE]], with the ICMS itself in the base, at the internal rate of … [C-ISS-PLACE ¶1] ISS MUST be due at the provider's establishment, the place where it carries on the activity of providing services, permanently or temporarily, as an … (continua na RFC; cláusulas: C-SIMPLES-OUTSIDE ¶1-2, C-IMPORT-DUTY ¶1-2, C-IPI-CALCULATION ¶1, C-CBS-IBS-IMPORTS ¶1, C-ICMS-IMPORTS-EXPORTS ¶1, C-ISS-PLACE ¶1)",
-   "sublabel": "II, IPI, CBS, IBS, ICMS ou ISS",
-   "yOffset": -110
-  },
-  {
-   "id": "q_exp",
+   "id": "q_ext",
    "lane": "mf",
    "col": 2,
    "type": "security",
-   "label": "Exporta bem listado?",
-   "explanation": "[C-SIMPLES-OUTSIDE ¶1] A Simples Nacional company MUST pay, outside the single payment and under their own rules: IOF; import and export duty; ITR ([[RFC-0003:C-ITR]]); income tax on financial investments and capital gains, and the income tax it must withhold; the contributions withheld from its employees and individual contributors and, for the activities the law taxes under Annex IV, such as construction, surveillance, cleaning and law services, the employer contribution, the occupational-risk contribution and its additional rates for special retirement … [C-EXPORT-DUTY ¶1] Export duty MUST be calculated on the export of the national or nationalized goods the executive's act lists, with the exporter, any person who causes the goods to leave the customs territory, as taxpayer, and the registration of the export declaration as the date of the taxable event. Its base MUST be the normal price, a required fact, that the goods or similar goods would reach at the time of export in a sale under free competition in the international market, of which the cash price FOB or delivered at the border is indicative, or, … (continua na RFC; cláusulas: C-SIMPLES-OUTSIDE ¶1, C-EXPORT-DUTY ¶1)",
-   "sublabel": "no ato do Executivo"
+   "label": "Opera com o exterior?",
+   "explanation": "[C-MEI ¶1] An individual entrepreneur whose gross revenue, as [[RFC-0003:C-SIMPLES-ELIGIBILITY]] defines it, in the calendar year does not exceed the MEI limit the law sets, proportional to the months of activity in the year it starts, who carries on only the activities the CGSN allows, has at most the number of employees the law allows and has opted for MEI, MUST pay a fixed monthly amount made of the social security contribution, at the percentage of the minimum wage the law sets or the higher percentage it sets for the MEI autonomous cargo carrier, and of … [C-SIMPLES-OUTSIDE ¶1-2] A Simples Nacional company MUST pay, outside the single payment and under their own rules: IOF; import and export duty; ITR ([[RFC-0003:C-ITR]]); income tax on financial investments and capital gains, and the income tax it must withhold; the contributions withheld from its employees and individual contributors and, for the activities the law taxes under Annex IV, such as construction, surveillance, cleaning and law services, the employer contribution, the occupational-risk contribution and its additional rates for special retirement … (continua na RFC; cláusulas: C-MEI ¶1, C-SIMPLES-OUTSIDE ¶1-2)",
+   "sublabel": "compra, vende ou remete"
   },
   {
-   "id": "r_exp",
+   "id": "r_ext",
    "lane": "mf",
    "col": 2,
    "type": "backend",
-   "label": "Imposto de exportação",
-   "explanation": "[C-EXPORT-DUTY ¶1] Export duty MUST be calculated on the export of the national or nationalized goods the executive's act lists, with the exporter, any person who causes the goods to leave the customs territory, as taxpayer, and the registration of the export declaration as the date of the taxable event. Its base MUST be the normal price, a required fact, that the goods or similar goods would reach at the time of export in a sale under free competition in the international market, of which the cash price FOB or delivered at the border is indicative, or, for goods whose price is hard to determine or subject to sudden swings in the international market, the value resulting from the specific criteria or minimum value list the act sets; the sale price MUST NOT be taken below the acquisition or production cost plus the taxes and contributions on it and a profit margin of 15% on the sum of costs, taxes and contributions. The base MUST be converted into reais at the exchange rate in force on that date. Its rate MUST be 30%, or the rate the act sets for the goods' classification and, where it sets one, their destination, as effective-dated … (continua na RFC; cláusulas: C-EXPORT-DUTY ¶1)",
-   "sublabel": "no registro da declaração",
-   "yOffset": -110
+   "label": "Tributos do exterior",
+   "explanation": "[C-SIMPLES-OUTSIDE ¶1-2] A Simples Nacional company MUST pay, outside the single payment and under their own rules: IOF; import and export duty; ITR ([[RFC-0003:C-ITR]]); income tax on financial investments … [C-IMPORT-DUTY ¶5] Goods in international postal parcels and express consignments under the simplified taxation regime, up to the value the law sets (US$ 3,000), MUST bear import duty on their value, … [C-CUSTOMS-CHARGES ¶1-2] An import MUST also carry: the merchant marine renewal charge (AFRMM) as the next paragraph sets; the Siscomex use fee, due on the registration of the import declaration, including … [C-REMITTANCES-ABROAD ¶1] On income, capital gains and other proceeds from sources in Brazil paid, credited, delivered, used or remitted to a resident or domiciliary abroad, to a resident absent abroad for … [C-EXPORT-DUTY ¶1] Export duty MUST be calculated on the export of the national or nationalized goods the executive's act lists, with the exporter, any person who causes the goods to leave the customs … (continua na RFC; cláusulas: C-SIMPLES-OUTSIDE ¶1-2, C-IMPORT-DUTY ¶5, C-CUSTOMS-CHARGES ¶1-2, C-REMITTANCES-ABROAD ¶1, C-EXPORT-DUTY ¶1)",
+   "sublabel": "no fluxo do exterior",
+   "yOffset": -110,
+   "drilldowns": [
+    {
+     "href": "exterior-mei.html",
+     "label": "Fluxo do exterior no MEI"
+    }
+   ]
   },
   {
    "id": "q_iof",
@@ -295,69 +281,47 @@
   {
    "id": "e0",
    "from": "s0",
-   "to": "q_imp",
+   "to": "q_ext",
    "role": "main"
   },
   {
    "id": "e1",
-   "from": "q_imp",
-   "to": "q_exp",
-   "label": "não",
-   "role": "main"
-  },
-  {
-   "id": "e2",
-   "from": "q_exp",
+   "from": "q_ext",
    "to": "q_iof",
    "label": "não",
    "role": "main"
   },
   {
-   "id": "e3",
+   "id": "e2",
    "from": "q_iof",
    "to": "q_ir",
    "label": "não",
    "role": "main"
   },
   {
-   "id": "e4",
+   "id": "e3",
    "from": "q_ir",
    "to": "q_itr",
    "label": "não",
    "role": "main"
   },
   {
+   "id": "e4",
+   "from": "q_ext",
+   "to": "r_ext",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
    "id": "e5",
-   "from": "q_imp",
-   "to": "r_imp",
-   "label": "sim",
-   "role": "branch",
-   "variant": "dashed"
-  },
-  {
-   "id": "e6",
-   "from": "r_imp",
-   "to": "q_exp",
-   "role": "main",
-   "toSide": "top"
-  },
-  {
-   "id": "e7",
-   "from": "q_exp",
-   "to": "r_exp",
-   "label": "sim",
-   "role": "branch",
-   "variant": "dashed"
-  },
-  {
-   "id": "e8",
-   "from": "r_exp",
+   "from": "r_ext",
    "to": "q_iof",
    "role": "main",
    "toSide": "top"
   },
   {
-   "id": "e9",
+   "id": "e6",
    "from": "q_iof",
    "to": "r_iof",
    "label": "sim",
@@ -365,14 +329,14 @@
    "variant": "dashed"
   },
   {
-   "id": "e10",
+   "id": "e7",
    "from": "r_iof",
    "to": "q_ir",
    "role": "main",
    "toSide": "top"
   },
   {
-   "id": "e11",
+   "id": "e8",
    "from": "q_ir",
    "to": "r_ir",
    "label": "sim",
@@ -380,14 +344,14 @@
    "variant": "dashed"
   },
   {
-   "id": "e12",
+   "id": "e9",
    "from": "r_ir",
    "to": "q_itr",
    "role": "main",
    "toSide": "top"
   },
   {
-   "id": "e13",
+   "id": "e10",
    "from": "q_itr",
    "to": "r_itr",
    "label": "sim",
@@ -395,7 +359,7 @@
    "variant": "dashed"
   },
   {
-   "id": "e14",
+   "id": "e11",
    "from": "r_itr",
    "to": "q_is",
    "role": "main",
@@ -403,16 +367,43 @@
    "toSide": "right"
   },
   {
-   "id": "e15",
+   "id": "e12",
    "from": "q_itr",
    "to": "q_is",
    "label": "não",
    "role": "main"
   },
   {
-   "id": "e16",
+   "id": "e13",
    "from": "q_is",
    "to": "q_doc",
+   "label": "não",
+   "role": "main",
+   "fromSide": "left",
+   "toSide": "right"
+  },
+  {
+   "id": "e14",
+   "from": "q_doc",
+   "to": "q_uf",
+   "label": "não",
+   "role": "main",
+   "fromSide": "left",
+   "toSide": "right"
+  },
+  {
+   "id": "e15",
+   "from": "q_uf",
+   "to": "q_ter",
+   "label": "não",
+   "role": "main",
+   "fromSide": "left",
+   "toSide": "right"
+  },
+  {
+   "id": "e16",
+   "from": "q_ter",
+   "to": "q_zfm",
    "label": "não",
    "role": "main",
    "fromSide": "left",
@@ -420,8 +411,8 @@
   },
   {
    "id": "e17",
-   "from": "q_doc",
-   "to": "q_uf",
+   "from": "q_zfm",
+   "to": "q_rec",
    "label": "não",
    "role": "main",
    "fromSide": "left",
@@ -429,33 +420,6 @@
   },
   {
    "id": "e18",
-   "from": "q_uf",
-   "to": "q_ter",
-   "label": "não",
-   "role": "main",
-   "fromSide": "left",
-   "toSide": "right"
-  },
-  {
-   "id": "e19",
-   "from": "q_ter",
-   "to": "q_zfm",
-   "label": "não",
-   "role": "main",
-   "fromSide": "left",
-   "toSide": "right"
-  },
-  {
-   "id": "e20",
-   "from": "q_zfm",
-   "to": "q_rec",
-   "label": "não",
-   "role": "main",
-   "fromSide": "left",
-   "toSide": "right"
-  },
-  {
-   "id": "e21",
    "from": "q_is",
    "to": "r_is",
    "label": "sim",
@@ -463,7 +427,7 @@
    "variant": "dashed"
   },
   {
-   "id": "e22",
+   "id": "e19",
    "from": "r_is",
    "to": "q_doc",
    "role": "main",
@@ -471,7 +435,7 @@
    "toSide": "bottom"
   },
   {
-   "id": "e23",
+   "id": "e20",
    "from": "q_doc",
    "to": "r_doc",
    "label": "sim",
@@ -479,7 +443,7 @@
    "variant": "dashed"
   },
   {
-   "id": "e24",
+   "id": "e21",
    "from": "r_doc",
    "to": "q_uf",
    "role": "main",
@@ -487,7 +451,7 @@
    "toSide": "top"
   },
   {
-   "id": "e25",
+   "id": "e22",
    "from": "q_uf",
    "to": "r_uf",
    "label": "sim",
@@ -495,7 +459,7 @@
    "variant": "dashed"
   },
   {
-   "id": "e26",
+   "id": "e23",
    "from": "r_uf",
    "to": "q_ter",
    "role": "main",
@@ -503,7 +467,7 @@
    "toSide": "bottom"
   },
   {
-   "id": "e27",
+   "id": "e24",
    "from": "q_ter",
    "to": "r_ter",
    "label": "sim",
@@ -511,7 +475,7 @@
    "variant": "dashed"
   },
   {
-   "id": "e28",
+   "id": "e25",
    "from": "r_ter",
    "to": "q_zfm",
    "role": "main",
@@ -519,7 +483,7 @@
    "toSide": "top"
   },
   {
-   "id": "e29",
+   "id": "e26",
    "from": "q_zfm",
    "to": "r_zfm",
    "label": "sim",
@@ -527,13 +491,13 @@
    "variant": "dashed"
   },
   {
-   "id": "e30",
+   "id": "e27",
    "from": "r_zfm",
    "to": "q_rec",
    "role": "main"
   },
   {
-   "id": "e31",
+   "id": "e28",
    "from": "q_rec",
    "to": "r_rec",
    "label": "sim",
@@ -541,7 +505,7 @@
    "variant": "dashed"
   },
   {
-   "id": "e32",
+   "id": "e29",
    "from": "r_rec",
    "to": "c0",
    "role": "main",
@@ -549,7 +513,7 @@
    "toSide": "top"
   },
   {
-   "id": "e33",
+   "id": "e30",
    "from": "q_rec",
    "to": "c0",
    "label": "não",
