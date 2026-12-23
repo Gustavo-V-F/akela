@@ -1,0 +1,431 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · CIDE-Digital withholding flow",
+  "locale": "en",
+  "quality_profile": "showcase",
+  "output": "docs/archify/rfc-0003-flows/en/cide-digital-retencao.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "cr",
+   "label": "CIDE-Digital withheld by the company paying abroad"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "q_dat",
+  "q_ext",
+  "q_srv",
+  "q_rem"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "cr",
+   "col": 0,
+   "type": "frontend",
+   "label": "Start",
+   "explanation": "[C-CIDE-DIGITAL ¶4] A legal entity domiciled in Brazil that pays, credits, delivers, employs or remits amounts to a beneficiary resident or domiciled abroad for those digital services, when the beneficiary is a large digital economic agent, MUST withhold and pay the CIDE-Digital on the operation. The withholding MUST NOT remove the liability of the beneficiary, as the taxpayer, for that CIDE-Digital. The legal entities domiciled in Brazil that belong to the same economic group as a taxpayer domiciled abroad MUST be jointly liable for that taxpayer's CIDE-Digital, fines and other legal additions. Whether the beneficiary is a large digital economic agent MUST be among the facts provided, such as from the list the Receita Federal publishes; without that fact, the result MUST be refused, naming it.",
+   "sublabel": "company in Brazil that pays",
+   "drilldowns": [
+    {
+     "href": "outros.html",
+     "label": "Other taxes flow"
+    }
+   ]
+  },
+  {
+   "id": "q_dat",
+   "lane": "cr",
+   "col": 1,
+   "type": "security",
+   "label": "Event from 2027-04-01?",
+   "explanation": "[C-CIDE-DIGITAL ¶1] From 2027-04-01, a large digital economic agent MUST calculate the CIDE-Digital on the gross revenue it earns each month, on the accrual basis, from the digital services the law defines: the exploitation of digital attention, when the advertising or the sponsored or boosted content is shown or made available on the device of a user located in Brazil; the digital intermediation of goods, services or content through a multilateral digital interface, when at least one of the parties is located in Brazil; and the economic exploitation of … [C-CIDE-DIGITAL ¶4] A legal entity domiciled in Brazil that pays, credits, delivers, employs or remits amounts to a beneficiary resident or domiciled abroad for those digital services, when the beneficiary is a large digital economic agent, MUST withhold and pay the CIDE-Digital on the operation. The withholding MUST NOT remove the liability of the beneficiary, as the taxpayer, for that CIDE-Digital. The legal entities domiciled in Brazil that belong to the same economic group as a taxpayer domiciled abroad MUST be jointly liable for that taxpayer's … (continued in the RFC; clauses: C-CIDE-DIGITAL ¶1, C-CIDE-DIGITAL ¶4)",
+   "sublabel": "payment, credit or remittance"
+  },
+  {
+   "id": "r_dat",
+   "lane": "cr",
+   "col": 1,
+   "type": "database",
+   "label": "No withholding",
+   "explanation": "[C-CIDE-DIGITAL ¶1] From 2027-04-01, a large digital economic agent MUST calculate the CIDE-Digital on the gross revenue it earns each month, on the accrual basis, from the digital services the law defines: the exploitation of digital attention, when the advertising or the sponsored or boosted content is shown or made available on the device of a user located in Brazil; the digital intermediation of goods, services or content through a multilateral digital interface, when at least one of the parties is located in Brazil; and the economic exploitation of data whose holder is located in Brazil, even when the buyer of the service is abroad and no service is provided to a person located in Brazil. A legal entity, in Brazil or abroad, MUST be a large digital economic agent when, in the previous calendar year, alone or together with the other legal entities of its economic group, it earned both a global gross revenue and a gross revenue from digital services with users or data holders located in Brazil at or above the thresholds the law sets, as effective-dated data, the global threshold being converted from euros as the regulation … (continued in the RFC; clauses: C-CIDE-DIGITAL ¶1)",
+   "sublabel": "before the law takes effect",
+   "yOffset": -110
+  },
+  {
+   "id": "c_dat",
+   "lane": "cr",
+   "col": 1,
+   "type": "frontend",
+   "label": "Continue",
+   "explanation": "[C-CIDE-DIGITAL ¶1] From 2027-04-01, a large digital economic agent MUST calculate the CIDE-Digital on the gross revenue it earns each month, on the accrual basis, from the digital services the law defines: the exploitation of digital attention, when the advertising or the sponsored or boosted content is shown or made available on the device of a user located in Brazil; the digital intermediation of goods, services or content through a multilateral digital interface, when at least one of the parties is located in Brazil; and the economic exploitation of data whose holder is located in Brazil, even when the buyer of the service is abroad and no service is provided to a person located in Brazil. A legal entity, in Brazil or abroad, MUST be a large digital economic agent when, in the previous calendar year, alone or together with the other legal entities of its economic group, it earned both a global gross revenue and a gross revenue from digital services with users or data holders located in Brazil at or above the thresholds the law sets, as effective-dated data, the global threshold being converted from euros as the regulation … (continued in the RFC; clauses: C-CIDE-DIGITAL ¶1)",
+   "sublabel": "Other taxes flow",
+   "yOffset": -220,
+   "drilldowns": [
+    {
+     "href": "outros.html",
+     "label": "Other taxes flow"
+    }
+   ]
+  },
+  {
+   "id": "q_ext",
+   "lane": "cr",
+   "col": 2,
+   "type": "security",
+   "label": "Beneficiary abroad?",
+   "explanation": "[C-CIDE-DIGITAL ¶4] A legal entity domiciled in Brazil that pays, credits, delivers, employs or remits amounts to a beneficiary resident or domiciled abroad for those digital services, when the beneficiary is a large digital economic agent, MUST withhold and pay the CIDE-Digital on the operation. The withholding MUST NOT remove the liability of the beneficiary, as the taxpayer, for that CIDE-Digital. The legal entities domiciled in Brazil that belong to the same economic group as a taxpayer domiciled abroad MUST be jointly liable for that taxpayer's CIDE-Digital, fines and other legal additions. Whether the beneficiary is a large digital economic agent MUST be among the facts provided, such as from the list the Receita Federal publishes; without that fact, the result MUST be refused, naming it.",
+   "sublabel": "resident or domiciled abroad"
+  },
+  {
+   "id": "r_ext",
+   "lane": "cr",
+   "col": 2,
+   "type": "database",
+   "label": "No withholding",
+   "explanation": "[C-CIDE-DIGITAL ¶4] A legal entity domiciled in Brazil that pays, credits, delivers, employs or remits amounts to a beneficiary resident or domiciled abroad for those digital services, when the beneficiary is a large digital economic agent, MUST withhold and pay the CIDE-Digital on the operation. The withholding MUST NOT remove the liability of the beneficiary, as the taxpayer, for that CIDE-Digital. The legal entities domiciled in Brazil that belong to the same economic group as a taxpayer domiciled abroad MUST be jointly liable for that taxpayer's CIDE-Digital, fines and other legal additions. Whether the beneficiary is a large digital economic agent MUST be among the facts provided, such as from the list the Receita Federal publishes; without that fact, the result MUST be refused, naming it.",
+   "sublabel": "beneficiary in Brazil",
+   "yOffset": -110
+  },
+  {
+   "id": "c_ext",
+   "lane": "cr",
+   "col": 2,
+   "type": "frontend",
+   "label": "Continue",
+   "explanation": "[C-CIDE-DIGITAL ¶4] A legal entity domiciled in Brazil that pays, credits, delivers, employs or remits amounts to a beneficiary resident or domiciled abroad for those digital services, when the beneficiary is a large digital economic agent, MUST withhold and pay the CIDE-Digital on the operation. The withholding MUST NOT remove the liability of the beneficiary, as the taxpayer, for that CIDE-Digital. The legal entities domiciled in Brazil that belong to the same economic group as a taxpayer domiciled abroad MUST be jointly liable for that taxpayer's CIDE-Digital, fines and other legal additions. Whether the beneficiary is a large digital economic agent MUST be among the facts provided, such as from the list the Receita Federal publishes; without that fact, the result MUST be refused, naming it.",
+   "sublabel": "Other taxes flow",
+   "yOffset": -220,
+   "drilldowns": [
+    {
+     "href": "outros.html",
+     "label": "Other taxes flow"
+    }
+   ]
+  },
+  {
+   "id": "q_srv",
+   "lane": "cr",
+   "col": 3,
+   "type": "security",
+   "label": "Digital service in the law?",
+   "explanation": "[C-CIDE-DIGITAL ¶1-2] From 2027-04-01, a large digital economic agent MUST calculate the CIDE-Digital on the gross revenue it earns each month, on the accrual basis, from the digital services the law defines: the exploitation of digital attention, when the advertising or the sponsored or boosted content is shown or made available on the device of a user located in Brazil; the digital intermediation of goods, services or content through a multilateral digital interface, when at least one of the parties is located in Brazil; and the economic exploitation of data whose holder is located in Brazil, even when the buyer of the service is abroad and no service is provided to a person located in Brazil. A legal entity, in Brazil or abroad, MUST be a large digital economic agent when, in the previous calendar year, alone or together with the other legal entities of its economic group, it earned both a global gross revenue and a gross revenue from digital services with users or data holders located in Brazil at or above the thresholds the law sets, as effective-dated data, the global threshold being converted from euros as the … (continued in the RFC; clauses: C-CIDE-DIGITAL ¶1-2)",
+   "sublabel": "attention, intermediation or data"
+  },
+  {
+   "id": "r_srv",
+   "lane": "cr",
+   "col": 3,
+   "type": "database",
+   "label": "No withholding",
+   "explanation": "[C-CIDE-DIGITAL ¶2] The following MUST NOT be digital services for the CIDE-Digital: financial and payment services of institutions authorized by the Banco Central do Brasil or the securities commission (CVM); telecommunications services; the supply of goods, services or digital content by the supplier itself and on its own account, even when contracted through a digital interface, including when incidental interaction between users is allowed; advertising creation, production and planning that neither buys space in a digital interface nor exploits user data; the supplier's own supply of digital content whose rights it licensed beforehand from an agent that is not a user, and the advertising shown in it; advertising in a digital interface whose main purpose is journalistic content under the editorial responsibility of the taxpayer or of its group; the intermediation of access to physical-activity and well-being services; and information-security and cybersecurity services when they are the main activity.",
+   "sublabel": "excluded or other service",
+   "yOffset": -110
+  },
+  {
+   "id": "c_srv",
+   "lane": "cr",
+   "col": 3,
+   "type": "frontend",
+   "label": "Continue",
+   "explanation": "[C-CIDE-DIGITAL ¶2] The following MUST NOT be digital services for the CIDE-Digital: financial and payment services of institutions authorized by the Banco Central do Brasil or the securities commission (CVM); telecommunications services; the supply of goods, services or digital content by the supplier itself and on its own account, even when contracted through a digital interface, including when incidental interaction between users is allowed; advertising creation, production and planning that neither buys space in a digital interface nor exploits user data; the supplier's own supply of digital content whose rights it licensed beforehand from an agent that is not a user, and the advertising shown in it; advertising in a digital interface whose main purpose is journalistic content under the editorial responsibility of the taxpayer or of its group; the intermediation of access to physical-activity and well-being services; and information-security and cybersecurity services when they are the main activity.",
+   "sublabel": "Other taxes flow",
+   "yOffset": -220,
+   "drilldowns": [
+    {
+     "href": "outros.html",
+     "label": "Other taxes flow"
+    }
+   ]
+  },
+  {
+   "id": "q_rem",
+   "lane": "cr",
+   "col": 4,
+   "type": "security",
+   "label": "In scope of remittance CIDE?",
+   "explanation": "[C-CIDE-DIGITAL ¶3] The base MUST exclude: the taxes on that revenue charged to the buyer; unconditional discounts and cancelled services; the amounts passed on, when proven as the regulation requires, to another CIDE-Digital taxpayer for showing, intermediating or buying advertising space for the same advertisement; and the amounts that belong to third parties, including those passed on to the user or final supplier in an intermediation, of which only the intermediation fee MUST be counted. The same revenue MUST be counted under only one of the three … [C-REMITTANCES-ABROAD ¶1] On income, capital gains and other proceeds from sources in Brazil paid, credited, delivered, used or remitted to a resident or domiciliary abroad, to a resident absent abroad for more than twelve months except those the law keeps as residents, to an individual from abroad holding a temporary visa while the law treats them as non-resident, or to an individual from the date they become a non-resident, the Location MUST withhold income tax when the first of those events occurs, on the gross amount except where the law sets … (continued in the RFC; clauses: C-CIDE-DIGITAL ¶3, C-REMITTANCES-ABROAD ¶1)",
+   "sublabel": "royalties and technical services"
+  },
+  {
+   "id": "r_rem",
+   "lane": "cr",
+   "col": 4,
+   "type": "database",
+   "label": "No withholding",
+   "explanation": "[C-CIDE-DIGITAL ¶3] The base MUST exclude: the taxes on that revenue charged to the buyer; unconditional discounts and cancelled services; the amounts passed on, when proven as the regulation requires, to another CIDE-Digital taxpayer for showing, intermediating or buying advertising space for the same advertisement; and the amounts that belong to third parties, including those passed on to the user or final supplier in an intermediation, of which only the intermediation fee MUST be counted. The same revenue MUST be counted under only one of the three services, the predominant one in the operation. Revenue from operations within the scope of the CIDE on remittances abroad ([[RFC-0003:C-REMITTANCES-ABROAD]]) MUST NOT be subject to the CIDE-Digital. The rate MUST be the one the law and the executive act in force set, as effective-dated data, with the reduction the regulation grants for the intensive use of employees in Brazil. A value in foreign currency MUST be converted at the Banco Central do Brasil rate for the last business day of the month of the taxable event. The contribution MUST be paid by the last business day of the … (continued in the RFC; clauses: C-CIDE-DIGITAL ¶3)",
+   "sublabel": "pays the remittance CIDE",
+   "yOffset": -110
+  },
+  {
+   "id": "c_rem",
+   "lane": "cr",
+   "col": 4,
+   "type": "frontend",
+   "label": "Continue",
+   "explanation": "[C-CIDE-DIGITAL ¶3] The base MUST exclude: the taxes on that revenue charged to the buyer; unconditional discounts and cancelled services; the amounts passed on, when proven as the regulation requires, to another CIDE-Digital taxpayer for showing, intermediating or buying advertising space for the same advertisement; and the amounts that belong to third parties, including those passed on to the user or final supplier in an intermediation, of which only the intermediation fee MUST be counted. The same revenue MUST be counted under only one of the three services, the predominant one in the operation. Revenue from operations within the scope of the CIDE on remittances abroad ([[RFC-0003:C-REMITTANCES-ABROAD]]) MUST NOT be subject to the CIDE-Digital. The rate MUST be the one the law and the executive act in force set, as effective-dated data, with the reduction the regulation grants for the intensive use of employees in Brazil. A value in foreign currency MUST be converted at the Banco Central do Brasil rate for the last business day of the month of the taxable event. The contribution MUST be paid by the last business day of the … (continued in the RFC; clauses: C-CIDE-DIGITAL ¶3)",
+   "sublabel": "Other taxes flow",
+   "yOffset": -220,
+   "drilldowns": [
+    {
+     "href": "outros.html",
+     "label": "Other taxes flow"
+    }
+   ]
+  },
+  {
+   "id": "q_dad",
+   "lane": "cr",
+   "col": 0,
+   "type": "security",
+   "label": "Size provided?",
+   "explanation": "[C-CIDE-DIGITAL ¶4] A legal entity domiciled in Brazil that pays, credits, delivers, employs or remits amounts to a beneficiary resident or domiciled abroad for those digital services, when the beneficiary is a large digital economic agent, MUST withhold and pay the CIDE-Digital on the operation. The withholding MUST NOT remove the liability of the beneficiary, as the taxpayer, for that CIDE-Digital. The legal entities domiciled in Brazil that belong to the same economic group as a taxpayer domiciled abroad MUST be jointly liable for that taxpayer's CIDE-Digital, fines and other legal additions. Whether the beneficiary is a large digital economic agent MUST be among the facts provided, such as from the list the Receita Federal publishes; without that fact, the result MUST be refused, naming it.",
+   "sublabel": "e.g. Receita Federal list",
+   "yOffset": 200
+  },
+  {
+   "id": "rec",
+   "lane": "cr",
+   "col": 0,
+   "type": "database",
+   "label": "Result refused",
+   "explanation": "[C-CIDE-DIGITAL ¶4] A legal entity domiciled in Brazil that pays, credits, delivers, employs or remits amounts to a beneficiary resident or domiciled abroad for those digital services, when the beneficiary is a large digital economic agent, MUST withhold and pay the CIDE-Digital on the operation. The withholding MUST NOT remove the liability of the beneficiary, as the taxpayer, for that CIDE-Digital. The legal entities domiciled in Brazil that belong to the same economic group as a taxpayer domiciled abroad MUST be jointly liable for that taxpayer's CIDE-Digital, fines and other legal additions. Whether the beneficiary is a large digital economic agent MUST be among the facts provided, such as from the list the Receita Federal publishes; without that fact, the result MUST be refused, naming it.",
+   "sublabel": "reports the missing data",
+   "yOffset": 310
+  },
+  {
+   "id": "f_rec",
+   "lane": "cr",
+   "col": 0,
+   "type": "frontend",
+   "label": "End",
+   "explanation": "[C-CIDE-DIGITAL ¶4] A legal entity domiciled in Brazil that pays, credits, delivers, employs or remits amounts to a beneficiary resident or domiciled abroad for those digital services, when the beneficiary is a large digital economic agent, MUST withhold and pay the CIDE-Digital on the operation. The withholding MUST NOT remove the liability of the beneficiary, as the taxpayer, for that CIDE-Digital. The legal entities domiciled in Brazil that belong to the same economic group as a taxpayer domiciled abroad MUST be jointly liable for that taxpayer's CIDE-Digital, fines and other legal additions. Whether the beneficiary is a large digital economic agent MUST be among the facts provided, such as from the list the Receita Federal publishes; without that fact, the result MUST be refused, naming it.",
+   "yOffset": 420
+  },
+  {
+   "id": "q_gra",
+   "lane": "cr",
+   "col": 1,
+   "type": "security",
+   "label": "Large digital company?",
+   "explanation": "[C-CIDE-DIGITAL ¶1] From 2027-04-01, a large digital economic agent MUST calculate the CIDE-Digital on the gross revenue it earns each month, on the accrual basis, from the digital services the law defines: the exploitation of digital attention, when the advertising or the sponsored or boosted content is shown or made available on the device of a user located in Brazil; the digital intermediation of goods, services or content through a multilateral digital interface, when at least one of the parties is located in Brazil; and the economic exploitation of … [C-CIDE-DIGITAL ¶4] A legal entity domiciled in Brazil that pays, credits, delivers, employs or remits amounts to a beneficiary resident or domiciled abroad for those digital services, when the beneficiary is a large digital economic agent, MUST withhold and pay the CIDE-Digital on the operation. The withholding MUST NOT remove the liability of the beneficiary, as the taxpayer, for that CIDE-Digital. The legal entities domiciled in Brazil that belong to the same economic group as a taxpayer domiciled abroad MUST be jointly liable for that taxpayer's … (continued in the RFC; clauses: C-CIDE-DIGITAL ¶1, C-CIDE-DIGITAL ¶4)",
+   "sublabel": "the beneficiary abroad",
+   "yOffset": 200
+  },
+  {
+   "id": "r_gra",
+   "lane": "cr",
+   "col": 1,
+   "type": "database",
+   "label": "No withholding",
+   "explanation": "[C-CIDE-DIGITAL ¶4] A legal entity domiciled in Brazil that pays, credits, delivers, employs or remits amounts to a beneficiary resident or domiciled abroad for those digital services, when the beneficiary is a large digital economic agent, MUST withhold and pay the CIDE-Digital on the operation. The withholding MUST NOT remove the liability of the beneficiary, as the taxpayer, for that CIDE-Digital. The legal entities domiciled in Brazil that belong to the same economic group as a taxpayer domiciled abroad MUST be jointly liable for that taxpayer's CIDE-Digital, fines and other legal additions. Whether the beneficiary is a large digital economic agent MUST be among the facts provided, such as from the list the Receita Federal publishes; without that fact, the result MUST be refused, naming it.",
+   "sublabel": "not a large digital agent",
+   "yOffset": 310
+  },
+  {
+   "id": "c_gra",
+   "lane": "cr",
+   "col": 1,
+   "type": "frontend",
+   "label": "Continue",
+   "explanation": "[C-CIDE-DIGITAL ¶4] A legal entity domiciled in Brazil that pays, credits, delivers, employs or remits amounts to a beneficiary resident or domiciled abroad for those digital services, when the beneficiary is a large digital economic agent, MUST withhold and pay the CIDE-Digital on the operation. The withholding MUST NOT remove the liability of the beneficiary, as the taxpayer, for that CIDE-Digital. The legal entities domiciled in Brazil that belong to the same economic group as a taxpayer domiciled abroad MUST be jointly liable for that taxpayer's CIDE-Digital, fines and other legal additions. Whether the beneficiary is a large digital economic agent MUST be among the facts provided, such as from the list the Receita Federal publishes; without that fact, the result MUST be refused, naming it.",
+   "sublabel": "Other taxes flow",
+   "yOffset": 420,
+   "drilldowns": [
+    {
+     "href": "outros.html",
+     "label": "Other taxes flow"
+    }
+   ]
+  },
+  {
+   "id": "aliq",
+   "lane": "cr",
+   "col": 2,
+   "type": "backend",
+   "label": "Rate set by law",
+   "explanation": "[C-CIDE-DIGITAL ¶3-4] The base MUST exclude: the taxes on that revenue charged to the buyer; unconditional discounts and cancelled services; the amounts passed on, when proven as the regulation requires, to another CIDE-Digital taxpayer for showing, intermediating or buying advertising space for the same advertisement; and the amounts that belong to third parties, including those passed on to the user or final supplier in an intermediation, of which only the intermediation fee MUST be counted. The same revenue MUST be counted under only one of the three services, the predominant one in the operation. Revenue from operations within the scope of the CIDE on remittances abroad ([[RFC-0003:C-REMITTANCES-ABROAD]]) MUST NOT be subject to the CIDE-Digital. The rate MUST be the one the law and the executive act in force set, as effective-dated data, with the reduction the regulation grants for the intensive use of employees in Brazil. A value in foreign currency MUST be converted at the Banco Central do Brasil rate for the last business day of the month of the taxable event. The contribution MUST be paid by the last business day of … (continued in the RFC; clauses: C-CIDE-DIGITAL ¶3-4)",
+   "sublabel": "on the operation",
+   "yOffset": 200
+  },
+  {
+   "id": "ret",
+   "lane": "cr",
+   "col": 3,
+   "type": "database",
+   "label": "Withholds and pays",
+   "explanation": "[C-CIDE-DIGITAL ¶4] A legal entity domiciled in Brazil that pays, credits, delivers, employs or remits amounts to a beneficiary resident or domiciled abroad for those digital services, when the beneficiary is a large digital economic agent, MUST withhold and pay the CIDE-Digital on the operation. The withholding MUST NOT remove the liability of the beneficiary, as the taxpayer, for that CIDE-Digital. The legal entities domiciled in Brazil that belong to the same economic group as a taxpayer domiciled abroad MUST be jointly liable for that taxpayer's CIDE-Digital, fines and other legal additions. Whether the beneficiary is a large digital economic agent MUST be among the facts provided, such as from the list the Receita Federal publishes; without that fact, the result MUST be refused, naming it.",
+   "sublabel": "the paying company",
+   "yOffset": 200
+  },
+  {
+   "id": "cont",
+   "lane": "cr",
+   "col": 4,
+   "type": "frontend",
+   "label": "Continue",
+   "explanation": "[C-CIDE-DIGITAL ¶4] A legal entity domiciled in Brazil that pays, credits, delivers, employs or remits amounts to a beneficiary resident or domiciled abroad for those digital services, when the beneficiary is a large digital economic agent, MUST withhold and pay the CIDE-Digital on the operation. The withholding MUST NOT remove the liability of the beneficiary, as the taxpayer, for that CIDE-Digital. The legal entities domiciled in Brazil that belong to the same economic group as a taxpayer domiciled abroad MUST be jointly liable for that taxpayer's CIDE-Digital, fines and other legal additions. Whether the beneficiary is a large digital economic agent MUST be among the facts provided, such as from the list the Receita Federal publishes; without that fact, the result MUST be refused, naming it.",
+   "sublabel": "Other taxes flow",
+   "yOffset": 200,
+   "drilldowns": [
+    {
+     "href": "outros.html",
+     "label": "Other taxes flow"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "q_dat",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "q_dat",
+   "to": "r_dat",
+   "label": "no",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e2",
+   "from": "r_dat",
+   "to": "c_dat",
+   "role": "main"
+  },
+  {
+   "id": "e3",
+   "from": "q_dat",
+   "to": "q_ext",
+   "label": "yes",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "q_ext",
+   "to": "r_ext",
+   "label": "no",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e5",
+   "from": "r_ext",
+   "to": "c_ext",
+   "role": "main"
+  },
+  {
+   "id": "e6",
+   "from": "q_ext",
+   "to": "q_srv",
+   "label": "yes",
+   "role": "main"
+  },
+  {
+   "id": "e7",
+   "from": "q_srv",
+   "to": "r_srv",
+   "label": "no",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e8",
+   "from": "r_srv",
+   "to": "c_srv",
+   "role": "main"
+  },
+  {
+   "id": "e9",
+   "from": "q_srv",
+   "to": "q_rem",
+   "label": "yes",
+   "role": "main"
+  },
+  {
+   "id": "e10",
+   "from": "q_rem",
+   "to": "r_rem",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e11",
+   "from": "r_rem",
+   "to": "c_rem",
+   "role": "main"
+  },
+  {
+   "id": "e12",
+   "from": "q_rem",
+   "to": "q_dad",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e13",
+   "from": "q_dad",
+   "to": "rec",
+   "label": "no",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e14",
+   "from": "rec",
+   "to": "f_rec",
+   "role": "main"
+  },
+  {
+   "id": "e15",
+   "from": "q_dad",
+   "to": "q_gra",
+   "label": "yes",
+   "role": "main"
+  },
+  {
+   "id": "e16",
+   "from": "q_gra",
+   "to": "r_gra",
+   "label": "no",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e17",
+   "from": "r_gra",
+   "to": "c_gra",
+   "role": "main"
+  },
+  {
+   "id": "e18",
+   "from": "q_gra",
+   "to": "aliq",
+   "label": "yes",
+   "role": "main"
+  },
+  {
+   "id": "e19",
+   "from": "aliq",
+   "to": "ret",
+   "role": "main"
+  },
+  {
+   "id": "e20",
+   "from": "ret",
+   "to": "cont",
+   "role": "main"
+  }
+ ]
+}
