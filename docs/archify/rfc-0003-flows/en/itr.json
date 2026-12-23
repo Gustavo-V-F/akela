@@ -1,0 +1,329 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · ITR flow",
+  "locale": "en",
+  "quality_profile": "showcase",
+  "output": "docs/archify/rfc-0003-flows/en/itr.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "it",
+   "label": "ITR"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "qi",
+  "qe",
+  "qd",
+  "sa",
+  "sv"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "it",
+   "col": 0,
+   "type": "frontend",
+   "label": "Start",
+   "explanation": "[C-ITR ¶1] A taxpayer that owns, holds the beneficial ownership of or possesses on any account a rural property, being a continuous area of land outside the urban zone of the municipality, on 1 January of a year MUST calculate the ITR of that year for each property, the property belonging to the municipality where its seat lies or, without one, where most of its area lies. A property declared of public utility or necessity or of social interest, including for agrarian reform, MUST remain subject to the ITR until the owner loses possession through the expropriating party's prior entry into possession or loses ownership through its transfer to the public authority; an expropriation promoted by a private delegate or concessionaire of a public service MUST NOT exclude it. The ITR MUST NOT be charged on a small rural plot worked by its owner alone or with the family, when the owner owns no other property, nor on the exempt properties the law lists: an agrarian-reform settlement worked by an association or cooperative whose share per settled family stays within the small-plot limit and whose settlers own no other property; the set of … (continued in the RFC; clauses: C-ITR ¶1)",
+   "sublabel": "per property, on 1 January",
+   "drilldowns": [
+    {
+     "href": "setoriais.html",
+     "label": "Sector taxes flow"
+    }
+   ]
+  },
+  {
+   "id": "qi",
+   "lane": "it",
+   "col": 1,
+   "type": "security",
+   "label": "Immune property?",
+   "explanation": "[C-ITR ¶1] A taxpayer that owns, holds the beneficial ownership of or possesses on any account a rural property, being a continuous area of land outside the urban zone of the municipality, on 1 January of a year MUST calculate the ITR of that year for each property, the property belonging to the municipality where its seat lies or, without one, where most of its area lies. A property declared of public utility or necessity or of social interest, including for agrarian reform, MUST remain subject to the ITR until the owner loses possession through the expropriating party's prior entry into possession or loses ownership through its transfer to the public authority; an expropriation promoted by a private delegate or concessionaire of a public service MUST NOT exclude it. The ITR MUST NOT be charged on a small rural plot worked by its owner alone or with the family, when the owner owns no other property, nor on the exempt properties the law lists: an agrarian-reform settlement worked by an association or cooperative whose share per settled family stays within the small-plot limit and whose settlers own no other property; the set of … (continued in the RFC; clauses: C-ITR ¶1)",
+   "sublabel": "public entity, religious, party…"
+  },
+  {
+   "id": "bi",
+   "lane": "it",
+   "col": 1,
+   "type": "backend",
+   "label": "No ITR",
+   "explanation": "[C-ITR ¶1] A taxpayer that owns, holds the beneficial ownership of or possesses on any account a rural property, being a continuous area of land outside the urban zone of the municipality, on 1 January of a year MUST calculate the ITR of that year for each property, the property belonging to the municipality where its seat lies or, without one, where most of its area lies. A property declared of public utility or necessity or of social interest, including for agrarian reform, MUST remain subject to the ITR until the owner loses possession through the expropriating party's prior entry into possession or loses ownership through its transfer to the public authority; an expropriation promoted by a private delegate or concessionaire of a public service MUST NOT exclude it. The ITR MUST NOT be charged on a small rural plot worked by its owner alone or with the family, when the owner owns no other property, nor on the exempt properties the law lists: an agrarian-reform settlement worked by an association or cooperative whose share per settled family stays within the small-plot limit and whose settlers own no other property; the set of … (continued in the RFC; clauses: C-ITR ¶1)",
+   "sublabel": "except a promissory buyer",
+   "yOffset": -110
+  },
+  {
+   "id": "ci",
+   "lane": "it",
+   "col": 1,
+   "type": "frontend",
+   "label": "Continue",
+   "explanation": "[C-ITR ¶1] A taxpayer that owns, holds the beneficial ownership of or possesses on any account a rural property, being a continuous area of land outside the urban zone of the municipality, on 1 January of a year MUST calculate the ITR of that year for each property, the property belonging to the municipality where its seat lies or, without one, where most of its area lies. A property declared of public utility or necessity or of social interest, including for agrarian reform, MUST remain subject to the ITR until the owner loses possession through the expropriating party's prior entry into possession or loses ownership through its transfer to the public authority; an expropriation promoted by a private delegate or concessionaire of a public service MUST NOT exclude it. The ITR MUST NOT be charged on a small rural plot worked by its owner alone or with the family, when the owner owns no other property, nor on the exempt properties the law lists: an agrarian-reform settlement worked by an association or cooperative whose share per settled family stays within the small-plot limit and whose settlers own no other property; the set of … (continued in the RFC; clauses: C-ITR ¶1)",
+   "sublabel": "back to sector taxes",
+   "yOffset": -220,
+   "drilldowns": [
+    {
+     "href": "setoriais.html",
+     "label": "Sector taxes flow"
+    }
+   ]
+  },
+  {
+   "id": "qe",
+   "lane": "it",
+   "col": 2,
+   "type": "security",
+   "label": "Small plot or exemption?",
+   "explanation": "[C-ITR ¶1] A taxpayer that owns, holds the beneficial ownership of or possesses on any account a rural property, being a continuous area of land outside the urban zone of the municipality, on 1 January of a year MUST calculate the ITR of that year for each property, the property belonging to the municipality where its seat lies or, without one, where most of its area lies. A property declared of public utility or necessity or of social interest, including for agrarian reform, MUST remain subject to the ITR until the owner loses possession through the expropriating party's prior entry into possession or loses ownership through its transfer to the public authority; an expropriation promoted by a private delegate or concessionaire of a public service MUST NOT exclude it. The ITR MUST NOT be charged on a small rural plot worked by its owner alone or with the family, when the owner owns no other property, nor on the exempt properties the law lists: an agrarian-reform settlement worked by an association or cooperative whose share per settled family stays within the small-plot limit and whose settlers own no other property; the set of … (continued in the RFC; clauses: C-ITR ¶1)",
+   "sublabel": "plot, settlement, quilombo"
+  },
+  {
+   "id": "be",
+   "lane": "it",
+   "col": 2,
+   "type": "backend",
+   "label": "No ITR",
+   "explanation": "[C-ITR ¶1] A taxpayer that owns, holds the beneficial ownership of or possesses on any account a rural property, being a continuous area of land outside the urban zone of the municipality, on 1 January of a year MUST calculate the ITR of that year for each property, the property belonging to the municipality where its seat lies or, without one, where most of its area lies. A property declared of public utility or necessity or of social interest, including for agrarian reform, MUST remain subject to the ITR until the owner loses possession through the expropriating party's prior entry into possession or loses ownership through its transfer to the public authority; an expropriation promoted by a private delegate or concessionaire of a public service MUST NOT exclude it. The ITR MUST NOT be charged on a small rural plot worked by its owner alone or with the family, when the owner owns no other property, nor on the exempt properties the law lists: an agrarian-reform settlement worked by an association or cooperative whose share per settled family stays within the small-plot limit and whose settlers own no other property; the set of … (continued in the RFC; clauses: C-ITR ¶1)",
+   "sublabel": "exemption by law",
+   "yOffset": -110
+  },
+  {
+   "id": "ce",
+   "lane": "it",
+   "col": 2,
+   "type": "frontend",
+   "label": "Continue",
+   "explanation": "[C-ITR ¶1] A taxpayer that owns, holds the beneficial ownership of or possesses on any account a rural property, being a continuous area of land outside the urban zone of the municipality, on 1 January of a year MUST calculate the ITR of that year for each property, the property belonging to the municipality where its seat lies or, without one, where most of its area lies. A property declared of public utility or necessity or of social interest, including for agrarian reform, MUST remain subject to the ITR until the owner loses possession through the expropriating party's prior entry into possession or loses ownership through its transfer to the public authority; an expropriation promoted by a private delegate or concessionaire of a public service MUST NOT exclude it. The ITR MUST NOT be charged on a small rural plot worked by its owner alone or with the family, when the owner owns no other property, nor on the exempt properties the law lists: an agrarian-reform settlement worked by an association or cooperative whose share per settled family stays within the small-plot limit and whose settlers own no other property; the set of … (continued in the RFC; clauses: C-ITR ¶1)",
+   "sublabel": "back to sector taxes",
+   "yOffset": -220,
+   "drilldowns": [
+    {
+     "href": "setoriais.html",
+     "label": "Sector taxes flow"
+    }
+   ]
+  },
+  {
+   "id": "qd",
+   "lane": "it",
+   "col": 3,
+   "type": "security",
+   "label": "Expropriated?",
+   "explanation": "[C-ITR ¶1] A taxpayer that owns, holds the beneficial ownership of or possesses on any account a rural property, being a continuous area of land outside the urban zone of the municipality, on 1 January of a year MUST calculate the ITR of that year for each property, the property belonging to the municipality where its seat lies or, without one, where most of its area lies. A property declared of public utility or necessity or of social interest, including for agrarian reform, MUST remain subject to the ITR until the owner loses possession through the expropriating party's prior entry into possession or loses ownership through its transfer to the public authority; an expropriation promoted by a private delegate or concessionaire of a public service MUST NOT exclude it. The ITR MUST NOT be charged on a small rural plot worked by its owner alone or with the family, when the owner owns no other property, nor on the exempt properties the law lists: an agrarian-reform settlement worked by an association or cooperative whose share per settled family stays within the small-plot limit and whose settlers own no other property; the set of … (continued in the RFC; clauses: C-ITR ¶1)",
+   "sublabel": "possession granted or transfer"
+  },
+  {
+   "id": "bd",
+   "lane": "it",
+   "col": 3,
+   "type": "backend",
+   "label": "No ITR",
+   "explanation": "[C-ITR ¶1] A taxpayer that owns, holds the beneficial ownership of or possesses on any account a rural property, being a continuous area of land outside the urban zone of the municipality, on 1 January of a year MUST calculate the ITR of that year for each property, the property belonging to the municipality where its seat lies or, without one, where most of its area lies. A property declared of public utility or necessity or of social interest, including for agrarian reform, MUST remain subject to the ITR until the owner loses possession through the expropriating party's prior entry into possession or loses ownership through its transfer to the public authority; an expropriation promoted by a private delegate or concessionaire of a public service MUST NOT exclude it. The ITR MUST NOT be charged on a small rural plot worked by its owner alone or with the family, when the owner owns no other property, nor on the exempt properties the law lists: an agrarian-reform settlement worked by an association or cooperative whose share per settled family stays within the small-plot limit and whose settlers own no other property; the set of … (continued in the RFC; clauses: C-ITR ¶1)",
+   "sublabel": "lost possession or ownership",
+   "yOffset": -110
+  },
+  {
+   "id": "cd",
+   "lane": "it",
+   "col": 3,
+   "type": "frontend",
+   "label": "Continue",
+   "explanation": "[C-ITR ¶1] A taxpayer that owns, holds the beneficial ownership of or possesses on any account a rural property, being a continuous area of land outside the urban zone of the municipality, on 1 January of a year MUST calculate the ITR of that year for each property, the property belonging to the municipality where its seat lies or, without one, where most of its area lies. A property declared of public utility or necessity or of social interest, including for agrarian reform, MUST remain subject to the ITR until the owner loses possession through the expropriating party's prior entry into possession or loses ownership through its transfer to the public authority; an expropriation promoted by a private delegate or concessionaire of a public service MUST NOT exclude it. The ITR MUST NOT be charged on a small rural plot worked by its owner alone or with the family, when the owner owns no other property, nor on the exempt properties the law lists: an agrarian-reform settlement worked by an association or cooperative whose share per settled family stays within the small-plot limit and whose settlers own no other property; the set of … (continued in the RFC; clauses: C-ITR ¶1)",
+   "sublabel": "back to sector taxes",
+   "yOffset": -220,
+   "drilldowns": [
+    {
+     "href": "setoriais.html",
+     "label": "Sector taxes flow"
+    }
+   ]
+  },
+  {
+   "id": "sa",
+   "lane": "it",
+   "col": 4,
+   "type": "backend",
+   "label": "Taxable area",
+   "explanation": "[C-ITR ¶2] The ITR MUST be the taxable bare-land value multiplied by the rate the law's table sets for the property's total area and degree of use, and MUST NOT be below the minimum amount the law sets. The bare-land value MUST be the market value of the property's land on 1 January, as the taxpayer assesses it, excluding buildings, installations and improvements, permanent and temporary crops, cultivated and improved pastures and planted forests. The taxable bare-land value MUST be the bare-land value multiplied by the ratio of the taxable area to the total area, the taxable area being the total area, as it stands on the filing date of the annual ITR return, less the permanent preservation and legal reserve areas, the areas a federal or state competent authority declares of ecological interest for the protection of ecosystems that extend the use restrictions of the permanent preservation and legal reserve areas, the areas proven unusable for any agricultural, livestock, poultry, aquaculture or forestry use that such an authority declares of ecological interest, the areas under environmental easement, the private natural heritage … (continued in the RFC; clauses: C-ITR ¶2)",
+   "sublabel": "total less excluded areas"
+  },
+  {
+   "id": "sv",
+   "lane": "it",
+   "col": 5,
+   "type": "backend",
+   "label": "Taxable VTN",
+   "explanation": "[C-ITR ¶2] The ITR MUST be the taxable bare-land value multiplied by the rate the law's table sets for the property's total area and degree of use, and MUST NOT be below the minimum amount the law sets. The bare-land value MUST be the market value of the property's land on 1 January, as the taxpayer assesses it, excluding buildings, installations and improvements, permanent and temporary crops, cultivated and improved pastures and planted forests. The taxable bare-land value MUST be the bare-land value multiplied by the ratio of the taxable area to the total area, the taxable area being the total area, as it stands on the filing date of the annual ITR return, less the permanent preservation and legal reserve areas, the areas a federal or state competent authority declares of ecological interest for the protection of ecosystems that extend the use restrictions of the permanent preservation and legal reserve areas, the areas proven unusable for any agricultural, livestock, poultry, aquaculture or forestry use that such an authority declares of ecological interest, the areas under environmental easement, the private natural heritage … (continued in the RFC; clauses: C-ITR ¶2)",
+   "sublabel": "VTN × taxable ÷ total"
+  },
+  {
+   "id": "sg",
+   "lane": "it",
+   "col": 5,
+   "type": "backend",
+   "label": "Degree of use",
+   "explanation": "[C-ITR ¶2] The ITR MUST be the taxable bare-land value multiplied by the rate the law's table sets for the property's total area and degree of use, and MUST NOT be below the minimum amount the law sets. The bare-land value MUST be the market value of the property's land on 1 January, as the taxpayer assesses it, excluding buildings, installations and improvements, permanent and temporary crops, cultivated and improved pastures and planted forests. The taxable bare-land value MUST be the bare-land value multiplied by the ratio of the taxable area to the total area, the taxable area being the total area, as it stands on the filing date of the annual ITR return, less the permanent preservation and legal reserve areas, the areas a federal or state competent authority declares of ecological interest for the protection of ecosystems that extend the use restrictions of the permanent preservation and legal reserve areas, the areas proven unusable for any agricultural, livestock, poultry, aquaculture or forestry use that such an authority declares of ecological interest, the areas under environmental easement, the private natural heritage … (continued in the RFC; clauses: C-ITR ¶2)",
+   "sublabel": "used area ÷ usable",
+   "yOffset": 310
+  },
+  {
+   "id": "sl",
+   "lane": "it",
+   "col": 4,
+   "type": "backend",
+   "label": "Table rate",
+   "explanation": "[C-ITR ¶2] The ITR MUST be the taxable bare-land value multiplied by the rate the law's table sets for the property's total area and degree of use, and MUST NOT be below the minimum amount the law sets. The bare-land value MUST be the market value of the property's land on 1 January, as the taxpayer assesses it, excluding buildings, installations and improvements, permanent and temporary crops, cultivated and improved pastures and planted forests. The taxable bare-land value MUST be the bare-land value multiplied by the ratio of the taxable area to the total area, the taxable area being the total area, as it stands on the filing date of the annual ITR return, less the permanent preservation and legal reserve areas, the areas a federal or state competent authority declares of ecological interest for the protection of ecosystems that extend the use restrictions of the permanent preservation and legal reserve areas, the areas proven unusable for any agricultural, livestock, poultry, aquaculture or forestry use that such an authority declares of ecological interest, the areas under environmental easement, the private natural heritage … (continued in the RFC; clauses: C-ITR ¶2)",
+   "sublabel": "total area and GU; minimum",
+   "yOffset": 310
+  },
+  {
+   "id": "sp",
+   "lane": "it",
+   "col": 3,
+   "type": "backend",
+   "label": "Payment",
+   "explanation": "[C-ITR ¶3] The ITR, or its first instalment, MUST be paid by the last business day of the month set for the annual return. The taxpayer MAY pay it in up to the number of equal, consecutive monthly instalments the law allows, none below the minimum the law sets; each later instalment MUST be due on the last business day of its month and MUST add interest at the Selic rate from the first day of the month after the first due date to the month before payment, plus the rate the law sets for the month of payment; the taxpayer MAY pay any instalment early. A payment after its due date MUST add a late-payment fine at the daily rate the law sets, from the day after the due date to the day of payment and up to the cap the law sets, and late-payment interest at the Selic rate from the first day of the month after that due date to the month before payment, plus the rate the law sets for the month of payment. The rate table, the area limits, the indexes, the minimum amounts, the number of instalments, the interest rate for the month of payment and the late-fine rate and cap MUST be effective-dated data. Filing the ITR cadastral and annual returns is … (continued in the RFC; clauses: C-ITR ¶3)",
+   "sublabel": "up to 3 instalments, with Selic",
+   "yOffset": 310
+  },
+  {
+   "id": "e1",
+   "lane": "it",
+   "col": 2,
+   "type": "frontend",
+   "label": "Continue",
+   "explanation": "[C-ITR ¶1] A taxpayer that owns, holds the beneficial ownership of or possesses on any account a rural property, being a continuous area of land outside the urban zone of the municipality, on 1 January of a year MUST calculate the ITR of that year for each property, the property belonging to the municipality where its seat lies or, without one, where most of its area lies. A property declared of public utility or necessity or of social interest, including for agrarian reform, MUST remain subject to the ITR until the owner loses possession through the expropriating party's prior entry into possession or loses ownership through its transfer to the public authority; an expropriation promoted by a private delegate or concessionaire of a public service MUST NOT exclude it. The ITR MUST NOT be charged on a small rural plot worked by its owner alone or with the family, when the owner owns no other property, nor on the exempt properties the law lists: an agrarian-reform settlement worked by an association or cooperative whose share per settled family stays within the small-plot limit and whose settlers own no other property; the set of … (continued in the RFC; clauses: C-ITR ¶1)",
+   "sublabel": "back to sector taxes",
+   "yOffset": 310,
+   "drilldowns": [
+    {
+     "href": "setoriais.html",
+     "label": "Sector taxes flow"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "qi",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "qi",
+   "to": "bi",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e2",
+   "from": "bi",
+   "to": "ci",
+   "role": "main",
+   "fromSide": "top",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e3",
+   "from": "qi",
+   "to": "qe",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "qe",
+   "to": "be",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e5",
+   "from": "be",
+   "to": "ce",
+   "role": "main",
+   "fromSide": "top",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e6",
+   "from": "qe",
+   "to": "qd",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e7",
+   "from": "qd",
+   "to": "bd",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e8",
+   "from": "bd",
+   "to": "cd",
+   "role": "main",
+   "fromSide": "top",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e9",
+   "from": "qd",
+   "to": "sa",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e10",
+   "from": "sa",
+   "to": "sv",
+   "role": "main"
+  },
+  {
+   "id": "e11",
+   "from": "sv",
+   "to": "sg",
+   "role": "main",
+   "fromSide": "bottom",
+   "toSide": "top"
+  },
+  {
+   "id": "e12",
+   "from": "sg",
+   "to": "sl",
+   "role": "main",
+   "fromSide": "left",
+   "toSide": "right"
+  },
+  {
+   "id": "e13",
+   "from": "sl",
+   "to": "sp",
+   "role": "main",
+   "fromSide": "left",
+   "toSide": "right"
+  },
+  {
+   "id": "e14",
+   "from": "sp",
+   "to": "e1",
+   "role": "main",
+   "fromSide": "left",
+   "toSide": "right"
+  }
+ ]
+}
