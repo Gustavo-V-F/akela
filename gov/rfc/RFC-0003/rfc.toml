@@ -26,6 +26,7 @@ clauses = [
     "clauses/C-CONSOLIDATED-RESULTS.toml",
     "clauses/C-PRE-2027-DOCUMENTS.toml",
     "clauses/C-FEDERAL-BENEFIT-REDUCTION.toml",
+    "clauses/C-TAXPAYER-ELIGIBILITY.toml",
 ]
 
 [[sections]]

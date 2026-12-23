@@ -1,0 +1,11 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-TAXPAYER-ELIGIBILITY"
+title = "Taxpayer eligibility"
+kind = "normative"
+status = "active"
+
+[content]
+text = """
+Whether the taxpayer is a public-law entity, and whether one or more public-law entities, domestic or foreign, control it directly or indirectly, MUST be among the facts provided. A calculation for a taxpayer that is a public-law entity or is so controlled MUST be refused, with a message saying that the taxpayer is outside the scope of this RFC. An interest held by a public-law entity that does not give control MUST NOT cause the refusal. A public-law entity or a controlled entity MUST be accepted as the counterparty of an operation."""
