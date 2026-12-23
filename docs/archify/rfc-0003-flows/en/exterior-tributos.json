@@ -1,0 +1,304 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · Foreign trade taxes flow",
+  "locale": "en",
+  "quality_profile": "showcase",
+  "output": "docs/archify/rfc-0003-flows/en/exterior-tributos.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "ex",
+   "label": "Regular-regime foreign trade taxes"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "q_imp",
+  "q_exp",
+  "q_rem",
+  "r_irrf",
+  "q_cide"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "ex",
+   "col": 0,
+   "type": "frontend",
+   "label": "Start",
+   "explanation": "[C-SCOPE ¶1] This RFC specifies how Akela's Brazil fiscal module calculates the taxes of a taxpayer from the facts its activity provides: which taxes and contributions apply, and the base, rate and amount of each, for every taxable event on or after 2027-01-01, and for the PIS/Pasep and Cofins due from that date on earlier taxable events ([[RFC-0003:C-PIS-COFINS-RECEIPTS]]), the IOF charged from that date on earlier credit operations ([[RFC-0003:C-IOF]]), and the CIDE on fuels charged from that date on an export trading company for products acquired earlier ([[RFC-0003:C-CIDE-FUELS]]).",
+   "sublabel": "regular regime, from 2027",
+   "drilldowns": [
+    {
+     "href": "outros.html",
+     "label": "Other taxes flow"
+    }
+   ]
+  },
+  {
+   "id": "q_imp",
+   "lane": "ex",
+   "col": 1,
+   "type": "security",
+   "label": "Imports goods?",
+   "explanation": "[C-IMPORT-DUTY ¶1] Import duty MUST be calculated on foreign goods that enter the customs territory, including travellers' baggage and goods sent as gifts, samples or free of charge, and on national or nationalized goods exported that return, except goods sent on consignment and not sold within the authorized period, or returned for technical defect, repair or replacement, because of changes in the importing country's import system, because of war or public calamity, or for other reasons beyond the exporter's will. National equipment, machines, vehicles, apparatus and instruments, and their parts, accessories and components, bought in Brazil by national engineering companies and exported to carry out works contracted abroad MUST also be treated as foreign when they return, the duty being calculated on their residual value under the depreciation scale the Minister of Finance sets, as effective-dated data. It MUST NOT be charged on: foreign goods correctly described in the transport documents that arrive by unequivocal shipping error and are redirected or returned abroad; identical goods, in equal quantity and value, replacing … (continued in the RFC; clauses: C-IMPORT-DUTY ¶1)",
+   "sublabel": "entry for consumption"
+  },
+  {
+   "id": "r_ii",
+   "lane": "ex",
+   "col": 1,
+   "type": "backend",
+   "label": "Import duty",
+   "explanation": "[C-IMPORT-DUTY ¶1-8] Import duty MUST be calculated on foreign goods that enter the customs territory, including travellers' baggage and goods sent as gifts, samples or free of charge, and on national or nationalized goods exported that return, except goods sent on consignment and not sold within the authorized period, or returned for technical defect, repair or replacement, because of changes in the importing country's import system, because of war or public calamity, or for other reasons beyond the exporter's will. National equipment, machines, vehicles, apparatus and instruments, and their parts, accessories and components, bought in Brazil by national engineering companies and exported to carry out works contracted abroad MUST also be treated as foreign when they return, the duty being calculated on their residual value under the depreciation scale the Minister of Finance sets, as effective-dated data. It MUST NOT be charged on: foreign goods correctly described in the transport documents that arrive by unequivocal shipping error and are redirected or returned abroad; identical goods, in equal quantity and value, replacing … (continued in the RFC; clauses: C-IMPORT-DUTY ¶1-8)",
+   "sublabel": "TEC, remittance, baggage; ZFM, ALC, ZPE",
+   "yOffset": -110
+  },
+  {
+   "id": "r_enc",
+   "lane": "ex",
+   "col": 2,
+   "type": "backend",
+   "label": "AFRMM, Siscomex and MERCANTE",
+   "explanation": "[C-CUSTOMS-CHARGES ¶1-2] An import MUST also carry: the merchant marine renewal charge (AFRMM) as the next paragraph sets; the Siscomex use fee, due on the registration of the import declaration, including the declaration of the unified taxation regime, per declaration and per addition of goods up to the limit the Receita Federal sets, in the amounts the act in force sets, as effective-dated data; the IOF on the exchange operation, as the financial institution charged it; and the other customs fees and charges the import incurs. The AFRMM MUST be charged on the freight of cargo unloaded in a Brazilian port, whether imported or carried in cabotage or inland navigation, with the consignee named in the bill of lading as taxpayer and the cargo owner jointly liable, when unloading starts or, in long-haul navigation, on the registration date of the import declaration for the goods of that bill of lading. Its base MUST be the port-to-port waterway freight, including the port handling expenses before and after that transport and the other expenses pertinent to it, shown in the bill of lading or, where none is required, in the … (continued in the RFC; clauses: C-CUSTOMS-CHARGES ¶1-2)",
+   "sublabel": "import charges",
+   "yOffset": -110
+  },
+  {
+   "id": "q_exp",
+   "lane": "ex",
+   "col": 2,
+   "type": "security",
+   "label": "Exports listed goods?",
+   "explanation": "[C-EXPORT-DUTY ¶1] Export duty MUST be calculated on the export of the national or nationalized goods the executive's act lists, with the exporter, any person who causes the goods to leave the customs territory, as taxpayer, and the registration of the export declaration as the date of the taxable event. Its base MUST be the normal price, a required fact, that the goods or similar goods would reach at the time of export in a sale under free competition in the international market, of which the cash price FOB or delivered at the border is indicative, or, for goods whose price is hard to determine or subject to sudden swings in the international market, the value resulting from the specific criteria or minimum value list the act sets; the sale price MUST NOT be taken below the acquisition or production cost plus the taxes and contributions on it and a profit margin of 15% on the sum of costs, taxes and contributions. The base MUST be converted into reais at the exchange rate in force on that date. Its rate MUST be 30%, or the rate the act sets for the goods' classification and, where it sets one, their destination, as … (continued in the RFC; clauses: C-EXPORT-DUTY ¶1)",
+   "sublabel": "in the Camex act"
+  },
+  {
+   "id": "r_ie",
+   "lane": "ex",
+   "col": 2,
+   "type": "backend",
+   "label": "Export duty",
+   "explanation": "[C-EXPORT-DUTY ¶1] Export duty MUST be calculated on the export of the national or nationalized goods the executive's act lists, with the exporter, any person who causes the goods to leave the customs territory, as taxpayer, and the registration of the export declaration as the date of the taxable event. Its base MUST be the normal price, a required fact, that the goods or similar goods would reach at the time of export in a sale under free competition in the international market, of which the cash price FOB or delivered at the border is indicative, or, for goods whose price is hard to determine or subject to sudden swings in the international market, the value resulting from the specific criteria or minimum value list the act sets; the sale price MUST NOT be taken below the acquisition or production cost plus the taxes and contributions on it and a profit margin of 15% on the sum of costs, taxes and contributions. The base MUST be converted into reais at the exchange rate in force on that date. Its rate MUST be 30%, or the rate the act sets for the goods' classification and, where it sets one, their destination, as … (continued in the RFC; clauses: C-EXPORT-DUTY ¶1)",
+   "sublabel": "on registering the declaration",
+   "yOffset": 110
+  },
+  {
+   "id": "q_rem",
+   "lane": "ex",
+   "col": 3,
+   "type": "security",
+   "label": "Pays abroad?",
+   "explanation": "[C-REMITTANCES-ABROAD ¶1] On income, capital gains and other proceeds from sources in Brazil paid, credited, delivered, used or remitted to a resident or domiciliary abroad, to a resident absent abroad for more than twelve months except those the law keeps as residents, to an individual from abroad holding a temporary visa while the law treats them as non-resident, or to an individual from the date they become a non-resident, the Location MUST withhold income tax when the first of those events occurs, on the gross amount except where the law sets another base, at the rate the law sets for each kind of income as effective-dated data, and MUST pay it by the deadline the law sets. When the payer bears the tax, the amount paid MUST be treated as net and grossed up. When the income from real estate in Brazil is paid to the attorney of a resident abroad, the attorney, and not the Location, MUST withhold, and so MUST an attorney who does not tell the payer that the owner resides abroad. A double taxation treaty's lower rate or exemption MUST apply when its conditions, including the beneficiary's residence, are among the facts … (continued in the RFC; clauses: C-REMITTANCES-ABROAD ¶1)",
+   "sublabel": "income to a non-resident"
+  },
+  {
+   "id": "r_irrf",
+   "lane": "ex",
+   "col": 4,
+   "type": "backend",
+   "label": "IRRF on the remittance",
+   "explanation": "[C-REMITTANCES-ABROAD ¶1-5] On income, capital gains and other proceeds from sources in Brazil paid, credited, delivered, used or remitted to a resident or domiciliary abroad, to a resident absent abroad for more than twelve months except those the law keeps as residents, to an individual from abroad holding a temporary visa while the law treats them as non-resident, or to an individual from the date they become a non-resident, the Location MUST withhold income tax when the first of those events occurs, on the gross amount except where the law sets another base, at the rate the law sets for each kind of income as effective-dated data, and MUST pay it by the deadline the law sets. When the payer bears the tax, the amount paid MUST be treated as net and grossed up. When the income from real estate in Brazil is paid to the attorney of a resident abroad, the attorney, and not the Location, MUST withhold, and so MUST an attorney who does not tell the payer that the owner resides abroad. A double taxation treaty's lower rate or exemption MUST apply when its conditions, including the beneficiary's residence, are among the facts … (continued in the RFC; clauses: C-REMITTANCES-ABROAD ¶1-5)",
+   "sublabel": "15%, 25% or zero rate"
+  },
+  {
+   "id": "q_cide",
+   "lane": "ex",
+   "col": 5,
+   "type": "security",
+   "label": "Royalties or tech service?",
+   "explanation": "[C-REMITTANCES-ABROAD ¶6] A Location that holds a licence of use or acquires technological knowledge from a resident abroad, signs a contract with one for the exploitation of patents, the use of trademarks, the supply of technology or technical assistance, or for technical services, administrative assistance and similar services, or pays, credits, delivers, uses or remits royalties of any kind to one, MUST also pay the CIDE on the amounts paid, credited, delivered, used or remitted to residents abroad each month under those contracts, at the rate the law sets (10% on 2027-01-01), by the deadline the law sets. A Simples Nacional company, MEI included, MUST NOT pay the CIDE of this paragraph, and MUST still withhold the income tax of this clause. The CIDE MUST NOT be charged on the remuneration for a licence of use or for the right to sell or distribute software, unless it involves the transfer of the corresponding technology, nor when a public entity contracts a foreign teaching or research institution to train its civil or military servants, nor on the remuneration of the conformity assessment, metrology, standardization, … (continued in the RFC; clauses: C-REMITTANCES-ABROAD ¶6)",
+   "sublabel": "contract under the CIDE law"
+  },
+  {
+   "id": "r_cide",
+   "lane": "ex",
+   "col": 5,
+   "type": "backend",
+   "label": "Remittance CIDE",
+   "explanation": "[C-REMITTANCES-ABROAD ¶6] A Location that holds a licence of use or acquires technological knowledge from a resident abroad, signs a contract with one for the exploitation of patents, the use of trademarks, the supply of technology or technical assistance, or for technical services, administrative assistance and similar services, or pays, credits, delivers, uses or remits royalties of any kind to one, MUST also pay the CIDE on the amounts paid, credited, delivered, used or remitted to residents abroad each month under those contracts, at the rate the law sets (10% on 2027-01-01), by the deadline the law sets. A Simples Nacional company, MEI included, MUST NOT pay the CIDE of this paragraph, and MUST still withhold the income tax of this clause. The CIDE MUST NOT be charged on the remuneration for a licence of use or for the right to sell or distribute software, unless it involves the transfer of the corresponding technology, nor when a public entity contracts a foreign teaching or research institution to train its civil or military servants, nor on the remuneration of the conformity assessment, metrology, standardization, … (continued in the RFC; clauses: C-REMITTANCES-ABROAD ¶6)",
+   "sublabel": "10% of the amount",
+   "yOffset": -110
+  },
+  {
+   "id": "q_dig",
+   "lane": "ex",
+   "col": 5,
+   "type": "security",
+   "label": "Digital service in the law?",
+   "explanation": "[C-CIDE-DIGITAL ¶1] From 2027-04-01, a large digital economic agent MUST calculate the CIDE-Digital on the gross revenue it earns each month, on the accrual basis, from the digital services the law defines: the exploitation of digital attention, when the advertising or the sponsored or boosted content is shown or made available on the device of a user located in Brazil; the digital intermediation of goods, services or content through a multilateral digital interface, when at least one of the parties is located in Brazil; and the economic exploitation of data whose holder is located in Brazil, even when the buyer of the service is abroad and no service is provided to a person located in Brazil. A legal entity, in Brazil or abroad, MUST be a large digital economic agent when, in the previous calendar year, alone or together with the other legal entities of its economic group, it earned both a global gross revenue and a gross revenue from digital services with users or data holders located in Brazil at or above the thresholds the law sets, as effective-dated data, the global threshold being converted from euros as the regulation … (continued in the RFC; clauses: C-CIDE-DIGITAL ¶1)",
+   "sublabel": "attention, intermediation, data",
+   "yOffset": 310
+  },
+  {
+   "id": "r_dig",
+   "lane": "ex",
+   "col": 5,
+   "type": "backend",
+   "label": "CIDE-Digital withholding",
+   "explanation": "[C-CIDE-DIGITAL ¶4] A legal entity domiciled in Brazil that pays, credits, delivers, employs or remits amounts to a beneficiary resident or domiciled abroad for those digital services, when the beneficiary is a large digital economic agent, MUST withhold and pay the CIDE-Digital on the operation. The withholding MUST NOT remove the liability of the beneficiary, as the taxpayer, for that CIDE-Digital. The legal entities domiciled in Brazil that belong to the same economic group as a taxpayer domiciled abroad MUST be jointly liable for that taxpayer's CIDE-Digital, fines and other legal additions. Whether the beneficiary is a large digital economic agent MUST be among the facts provided, such as from the list the Receita Federal publishes; without that fact, the result MUST be refused, naming it.",
+   "sublabel": "if the beneficiary is a large company",
+   "yOffset": 420,
+   "drilldowns": [
+    {
+     "href": "cide-digital-retencao.html",
+     "label": "CIDE-Digital withholding flow"
+    }
+   ]
+  },
+  {
+   "id": "c0",
+   "lane": "ex",
+   "col": 4,
+   "type": "frontend",
+   "label": "Continue",
+   "explanation": "[C-SCOPE ¶1] This RFC specifies how Akela's Brazil fiscal module calculates the taxes of a taxpayer from the facts its activity provides: which taxes and contributions apply, and the base, rate and amount of each, for every taxable event on or after 2027-01-01, and for the PIS/Pasep and Cofins due from that date on earlier taxable events ([[RFC-0003:C-PIS-COFINS-RECEIPTS]]), the IOF charged from that date on earlier credit operations ([[RFC-0003:C-IOF]]), and the CIDE on fuels charged from that date on an export trading company for products acquired earlier ([[RFC-0003:C-CIDE-FUELS]]).",
+   "sublabel": "Other taxes flow",
+   "yOffset": 310,
+   "drilldowns": [
+    {
+     "href": "outros.html",
+     "label": "Other taxes flow"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "q_imp",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "q_imp",
+   "to": "q_exp",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e2",
+   "from": "q_exp",
+   "to": "q_rem",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e3",
+   "from": "q_rem",
+   "to": "r_irrf",
+   "label": "yes",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "r_irrf",
+   "to": "q_cide",
+   "role": "main"
+  },
+  {
+   "id": "e5",
+   "from": "q_cide",
+   "to": "q_dig",
+   "label": "no",
+   "role": "main",
+   "fromSide": "bottom",
+   "toSide": "top"
+  },
+  {
+   "id": "e6",
+   "from": "q_dig",
+   "to": "c0",
+   "label": "no",
+   "role": "main",
+   "fromSide": "left",
+   "toSide": "right"
+  },
+  {
+   "id": "e7",
+   "from": "q_imp",
+   "to": "r_ii",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e8",
+   "from": "r_ii",
+   "to": "r_enc",
+   "role": "main"
+  },
+  {
+   "id": "e9",
+   "from": "r_enc",
+   "to": "q_exp",
+   "role": "main",
+   "fromSide": "bottom",
+   "toSide": "top"
+  },
+  {
+   "id": "e10",
+   "from": "q_exp",
+   "to": "r_ie",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e11",
+   "from": "r_ie",
+   "to": "q_rem",
+   "role": "main",
+   "toSide": "bottom",
+   "fromSide": "right"
+  },
+  {
+   "id": "e12",
+   "from": "q_rem",
+   "to": "c0",
+   "label": "no",
+   "role": "main",
+   "fromSide": "bottom",
+   "toSide": "left"
+  },
+  {
+   "id": "e13",
+   "from": "q_cide",
+   "to": "r_cide",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e14",
+   "from": "r_cide",
+   "to": "q_dig",
+   "role": "main",
+   "fromSide": "right",
+   "toSide": "right"
+  },
+  {
+   "id": "e15",
+   "from": "q_dig",
+   "to": "r_dig",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e16",
+   "from": "r_dig",
+   "to": "c0",
+   "role": "main",
+   "fromSide": "left",
+   "toSide": "bottom"
+  }
+ ]
+}
