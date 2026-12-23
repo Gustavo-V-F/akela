@@ -32,7 +32,7 @@
    "col": 0,
    "type": "frontend",
    "label": "Início",
-   "explanation": "[C-SCOPE ¶1] This RFC specifies how Akela's Brazil fiscal module calculates the taxes of a taxpayer from the facts its activity provides: which taxes and contributions apply, and the base, rate and amount of each, for every taxable event on or after 2027-01-01, and for the PIS/Pasep and Cofins due from that date on earlier taxable events ([[RFC-0003:C-PIS-COFINS-RECEIPTS]]).",
+   "explanation": "[C-SCOPE ¶1] This RFC specifies how Akela's Brazil fiscal module calculates the taxes of a taxpayer from the facts its activity provides: which taxes and contributions apply, and the base, rate and amount of each, for every taxable event on or after 2027-01-01, and for the PIS/Pasep and Cofins due from that date on earlier taxable events ([[RFC-0003:C-PIS-COFINS-RECEIPTS]]), the IOF charged from that date on earlier credit operations ([[RFC-0003:C-IOF]]), and the CIDE on fuels charged from that date on an export trading company for products acquired earlier ([[RFC-0003:C-CIDE-FUELS]]).",
    "sublabel": "regime regular, a partir de 2027",
    "drilldowns": [
     {
@@ -124,13 +124,13 @@
    "col": 3,
    "type": "backend",
    "label": "Tributos do exterior",
-   "explanation": "[C-IMPORT-DUTY ¶1] Import duty MUST be calculated on foreign goods that enter the customs territory, including travellers' baggage and goods sent as gifts, samples or free of charge, and on national or nationalized goods exported that return, except goods sent on consignment and not sold within the authorized period, or returned for technical defect, repair or replacement, because of changes in the importing country's import system, because of war or public calamity, or for other reasons beyond the exporter's will. National equipment, machines, vehicles, … [C-CIDE-DIGITAL ¶4] A legal entity domiciled in Brazil that pays, credits, delivers, employs or remits amounts to a beneficiary resident or domiciled abroad for those digital services, when the beneficiary is a large digital economic agent, MUST withhold and pay the CIDE-Digital on the operation. The withholding MUST NOT remove the liability of the beneficiary, as the taxpayer, for that CIDE-Digital. The legal entities domiciled in Brazil that belong to the same economic group as a taxpayer domiciled abroad MUST be jointly liable for that taxpayer's … (continua na RFC; cláusulas: C-IMPORT-DUTY ¶1, C-CIDE-DIGITAL ¶4)",
+   "explanation": "[C-IMPORT-DUTY ¶1] Import duty MUST be calculated on foreign goods that enter the customs territory, including travellers' baggage and goods sent as gifts, samples or free of charge, and on national or … [C-CUSTOMS-CHARGES ¶1] An import MUST also carry: the merchant marine renewal charge (AFRMM) as the next paragraph sets; the Siscomex use fee, due on the registration of the import declaration, per declaration … [C-EXPORT-DUTY ¶1] Export duty MUST be calculated on the export of the national or nationalized goods the executive's act lists, with the exporter, any person who causes the goods to leave the customs … [C-REMITTANCES-ABROAD ¶1] On income, capital gains and other proceeds from sources in Brazil paid, credited, delivered, used or remitted to a resident or domiciliary abroad, to a resident absent abroad for more … [C-CIDE-DIGITAL ¶4] A legal entity domiciled in Brazil that pays, credits, delivers, employs or remits amounts to a beneficiary resident or domiciled abroad for those digital services, when the beneficiary is a … (continua na RFC; cláusulas: C-IMPORT-DUTY ¶1, C-CUSTOMS-CHARGES ¶1, C-EXPORT-DUTY ¶1, C-REMITTANCES-ABROAD ¶1, C-CIDE-DIGITAL ¶4)",
    "sublabel": "II, IE, encargos, IRRF, CIDE",
    "yOffset": 110,
    "drilldowns": [
     {
-     "href": "cide-digital-retencao.html",
-     "label": "Fluxo da retenção da CIDE-Digital"
+     "href": "exterior-tributos.html",
+     "label": "Fluxo dos tributos do exterior"
     }
    ]
   },
