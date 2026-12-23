@@ -1,0 +1,326 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · Simples loan IOF flow up to 2026",
+  "locale": "en",
+  "quality_profile": "showcase",
+  "output": "docs/archify/rfc-0003-flows/en/anterior-2027-simples-iof.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "io",
+   "label": "IOF on a loan made up to 2026"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "q_dad",
+  "q_ren",
+  "q_rot",
+  "q_atr",
+  "q_con"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "io",
+   "col": 0,
+   "type": "frontend",
+   "label": "Start",
+   "explanation": "[C-SIMPLES-OUTSIDE ¶1] A Simples Nacional company MUST pay, outside the single payment and under their own rules: IOF; import and export duty; ITR ([[RFC-0003:C-ITR]]); income tax on financial investments and capital gains, and the income tax it must withhold; the contributions withheld from its employees and individual contributors and, for the activities the law taxes under Annex IV, such as construction, surveillance, cleaning and law services, the employer contribution, the occupational-risk contribution and its additional rates for special retirement of [[RFC-0003:C-PAYROLL-CONTRIBUTIONS]]: in full on the remuneration of the employees, casual workers and individual contributors recorded as working only in those activities, and, on the remuneration of those recorded as working in those activities together with … [C-IOF ¶6] The IOF charged from 2027-01-01 on an operation that began before that date, such as the complement on settlement or renegotiation or the monthly charge on daily balances, MUST be calculated under this clause, and the rates in force on the earlier dates this clause designates MUST be available. (continued in the RFC; clauses: C-SIMPLES-OUTSIDE ¶1, C-IOF ¶6)",
+   "sublabel": "loan, outside the DAS",
+   "drilldowns": [
+    {
+     "href": "anterior-2027-simples.html",
+     "label": "Simples flow up to 2026"
+    }
+   ]
+  },
+  {
+   "id": "q_dad",
+   "lane": "io",
+   "col": 1,
+   "type": "security",
+   "label": "Facts provided?",
+   "explanation": "[C-IOF ¶7] The following MUST be among the facts provided, each when the case needs it: the kind of borrower; whether the principal is defined; the date and amount of each release; the due date and principal of each instalment, or that there is no set term; the daily balances when they are the base; in a discount or factoring, its date, the due date of the title or credit right, the face value and the interest charged in advance; for an accounting entry or internal transfer, its date and amount; for amounts above the credit limit, the date and amount of each excess; for the operations this IOF does not apply to, the kind of entity and, where required, the link to its essential purposes; when a condition is not met or not proven, the funds are diverted or a rural credit is reclassified, the date it was established and the amount affected; for a reduced or zero rate or an exemption, the case and the declaration or document required; and, in a default or renegotiation, its date, the unsettled or renegotiated amount, the part repaid on that date, any new amounts, whether the debtor changed and the date of the initial operation. Without a … (continued in the RFC; clauses: C-IOF ¶7)",
+   "sublabel": "dates, amounts and balance"
+  },
+  {
+   "id": "r_dad",
+   "lane": "io",
+   "col": 1,
+   "type": "database",
+   "label": "Result refused",
+   "explanation": "[C-IOF ¶7] The following MUST be among the facts provided, each when the case needs it: the kind of borrower; whether the principal is defined; the date and amount of each release; the due date and principal of each instalment, or that there is no set term; the daily balances when they are the base; in a discount or factoring, its date, the due date of the title or credit right, the face value and the interest charged in advance; for an accounting entry or internal transfer, its date and amount; for amounts above the credit limit, the date and amount of each excess; for the operations this IOF does not apply to, the kind of entity and, where required, the link to its essential purposes; when a condition is not met or not proven, the funds are diverted or a rural credit is reclassified, the date it was established and the amount affected; for a reduced or zero rate or an exemption, the case and the declaration or document required; and, in a default or renegotiation, its date, the unsettled or renegotiated amount, the part repaid on that date, any new amounts, whether the debtor changed and the date of the initial operation. Without a … (continued in the RFC; clauses: C-IOF ¶7)",
+   "sublabel": "reports the missing data",
+   "yOffset": 110
+  },
+  {
+   "id": "f_dad",
+   "lane": "io",
+   "col": 1,
+   "type": "frontend",
+   "label": "End",
+   "explanation": "[C-IOF ¶7] The following MUST be among the facts provided, each when the case needs it: the kind of borrower; whether the principal is defined; the date and amount of each release; the due date and principal of each instalment, or that there is no set term; the daily balances when they are the base; in a discount or factoring, its date, the due date of the title or credit right, the face value and the interest charged in advance; for an accounting entry or internal transfer, its date and amount; for amounts above the credit limit, the date and amount of each excess; for the operations this IOF does not apply to, the kind of entity and, where required, the link to its essential purposes; when a condition is not met or not proven, the funds are diverted or a rural credit is reclassified, the date it was established and the amount affected; for a reduced or zero rate or an exemption, the case and the declaration or document required; and, in a default or renegotiation, its date, the unsettled or renegotiated amount, the part repaid on that date, any new amounts, whether the debtor changed and the date of the initial operation. Without a … (continued in the RFC; clauses: C-IOF ¶7)",
+   "yOffset": 220
+  },
+  {
+   "id": "q_ren",
+   "lane": "io",
+   "col": 2,
+   "type": "security",
+   "label": "Renegotiated in 2027?",
+   "explanation": "[C-IOF ¶3] When an operation with that limit is not settled at maturity and has not reached it, the IOF MUST be suspended from the maturity to the settlement or renegotiation and then charged for that period at the same rate on the unsettled amount, up to the limit. When the base is the sum of daily balances and the borrower's default is established, the IOF calculated from the last day of the month after the one in which it was established MUST be charged on the total or partial settlement or on the renegotiation, at the ordinary daily rates for the kind of borrower in force on the date of each daily balance, up to the limit of 365 days. Except when the original base is the sum of daily balances, in an extension, renewal, novation, composition, consolidation, acknowledgement of debt or similar transaction with the same … [C-IOF ¶6] The IOF charged from 2027-01-01 on an operation that began before that date, such as the complement on settlement or renegotiation or the monthly charge on daily balances, MUST be calculated under this clause, and the rates in force on the earlier dates this clause designates MUST be available. (continued in the RFC; clauses: C-IOF ¶3, C-IOF ¶6)",
+   "sublabel": "or renewed, or extended"
+  },
+  {
+   "id": "r_ren",
+   "lane": "io",
+   "col": 2,
+   "type": "database",
+   "label": "Renegotiation IOF",
+   "explanation": "[C-IOF ¶3] When an operation with that limit is not settled at maturity and has not reached it, the IOF MUST be suspended from the maturity to the settlement or renegotiation and then charged for that period at the same rate on the unsettled amount, up to the limit. When the base is the sum of daily balances and the borrower's default is established, the IOF calculated from the last day of the month after the one in which it was established MUST be charged on the total or partial settlement or on the renegotiation, at the ordinary daily rates for the kind of … [C-IOF ¶5] The IOF MUST be charged: on the delivery of the amount; on the date of the discount or factoring; on the first business day of the following month when the base is the sum of daily balances, except in the default stated above; on the date of the renegotiation; on payment, for an operation not settled at maturity; and by the tenth day after the failure to meet or to prove a condition of an exemption or zero rate, the diversion of the funds or the reclassification of a rural credit is established or its notice received. It MUST be paid by the third … (continued in the RFC; clauses: C-IOF ¶3, C-IOF ¶5)",
+   "sublabel": "on the balance, on that date",
+   "yOffset": 110
+  },
+  {
+   "id": "f_ren",
+   "lane": "io",
+   "col": 2,
+   "type": "frontend",
+   "label": "End",
+   "explanation": "[C-IOF ¶5] The IOF MUST be charged: on the delivery of the amount; on the date of the discount or factoring; on the first business day of the following month when the base is the sum of daily balances, except in the default stated above; on the date of the renegotiation; on payment, for an operation not settled at maturity; and by the tenth day after the failure to meet or to prove a condition of an exemption or zero rate, the diversion of the funds or the reclassification of a rural credit is established or its notice received. It MUST be paid by the third business day after the ten-day period in which it was charged or recorded, centrally by the head office of the legal entity that charged it.",
+   "yOffset": 220
+  },
+  {
+   "id": "q_rot",
+   "lane": "io",
+   "col": 3,
+   "type": "security",
+   "label": "Revolving account?",
+   "explanation": "[C-IOF ¶2] The base MUST be: when the principal is defined, the principal delivered or, when more than one payment is agreed, the principal of each instalment, or, when released in parts, even if repaid in instalments, the principal of each release; when the principal is not defined, such as in revolving credit, the sum of the daily debit balances, charges included, calculated on the last day of each month; in amounts above the credit limit, even after the contract has matured, the excesses counted in that sum when the principal is not defined, or each excess from new amounts delivered, charges not included, when it is defined; in a discount or factoring, the net amount obtained, being the face value less the interest charged in advance. Where the base is the sum of daily balances, the IOF MUST be the daily rate applied once … [C-IOF ¶6] The IOF charged from 2027-01-01 on an operation that began before that date, such as the complement on settlement or renegotiation or the monthly charge on daily balances, MUST be calculated under this clause, and the rates in force on the earlier dates this clause designates MUST be available. (continued in the RFC; clauses: C-IOF ¶2, C-IOF ¶6)",
+   "sublabel": "no set amount"
+  },
+  {
+   "id": "r_rot",
+   "lane": "io",
+   "col": 3,
+   "type": "database",
+   "label": "Month's IOF",
+   "explanation": "[C-IOF ¶2] The base MUST be: when the principal is defined, the principal delivered or, when more than one payment is agreed, the principal of each instalment, or, when released in parts, even if repaid in instalments, the principal of each release; when the principal is not defined, such as in revolving credit, the sum of the daily debit balances, charges included, calculated on the last day of each month; in amounts above the credit limit, even after the contract has matured, the excesses counted in that sum when the principal is not defined, or each excess from … [C-IOF ¶5] The IOF MUST be charged: on the delivery of the amount; on the date of the discount or factoring; on the first business day of the following month when the base is the sum of daily balances, except in the default stated above; on the date of the renegotiation; on payment, for an operation not settled at maturity; and by the tenth day after the failure to meet or to prove a condition of an exemption or zero rate, the diversion of the funds or the reclassification of a rural credit is established or its notice received. It MUST be paid by the third … (continued in the RFC; clauses: C-IOF ¶2, C-IOF ¶5)",
+   "sublabel": "sum of daily balances",
+   "yOffset": 110
+  },
+  {
+   "id": "f_rot",
+   "lane": "io",
+   "col": 3,
+   "type": "frontend",
+   "label": "End",
+   "explanation": "[C-IOF ¶5] The IOF MUST be charged: on the delivery of the amount; on the date of the discount or factoring; on the first business day of the following month when the base is the sum of daily balances, except in the default stated above; on the date of the renegotiation; on payment, for an operation not settled at maturity; and by the tenth day after the failure to meet or to prove a condition of an exemption or zero rate, the diversion of the funds or the reclassification of a rural credit is established or its notice received. It MUST be paid by the third business day after the ten-day period in which it was charged or recorded, centrally by the head office of the legal entity that charged it.",
+   "yOffset": 220
+  },
+  {
+   "id": "q_atr",
+   "lane": "io",
+   "col": 4,
+   "type": "security",
+   "label": "Paid after the due date?",
+   "explanation": "[C-IOF ¶3] When an operation with that limit is not settled at maturity and has not reached it, the IOF MUST be suspended from the maturity to the settlement or renegotiation and then charged for that period at the same rate on the unsettled amount, up to the limit. When the base is the sum of daily balances and the borrower's default is established, the IOF calculated from the last day of the month after the one in which it was established MUST be charged on the total or partial settlement or on the renegotiation, at the ordinary daily rates for the kind of borrower in force on the date of each daily balance, up to the limit of 365 days. Except when the original base is the sum of daily balances, in an extension, renewal, novation, composition, consolidation, acknowledgement of debt or similar transaction with the same … [C-IOF ¶6] The IOF charged from 2027-01-01 on an operation that began before that date, such as the complement on settlement or renegotiation or the monthly charge on daily balances, MUST be calculated under this clause, and the rates in force on the earlier dates this clause designates MUST be available. (continued in the RFC; clauses: C-IOF ¶3, C-IOF ¶6)",
+   "sublabel": "set amount"
+  },
+  {
+   "id": "r_atr",
+   "lane": "io",
+   "col": 4,
+   "type": "database",
+   "label": "Supplementary IOF",
+   "explanation": "[C-IOF ¶3] When an operation with that limit is not settled at maturity and has not reached it, the IOF MUST be suspended from the maturity to the settlement or renegotiation and then charged for that period at the same rate on the unsettled amount, up to the limit. When the base is the sum of daily balances and the borrower's default is established, the IOF calculated from the last day of the month after the one in which it was established MUST be charged on the total or partial settlement or on the renegotiation, at the ordinary daily rates for the kind of … [C-IOF ¶5] The IOF MUST be charged: on the delivery of the amount; on the date of the discount or factoring; on the first business day of the following month when the base is the sum of daily balances, except in the default stated above; on the date of the renegotiation; on payment, for an operation not settled at maturity; and by the tenth day after the failure to meet or to prove a condition of an exemption or zero rate, the diversion of the funds or the reclassification of a rural credit is established or its notice received. It MUST be paid by the third … (continued in the RFC; clauses: C-IOF ¶3, C-IOF ¶5)",
+   "sublabel": "rate at the time, up to 365 days",
+   "yOffset": 110
+  },
+  {
+   "id": "f_atr",
+   "lane": "io",
+   "col": 4,
+   "type": "frontend",
+   "label": "End",
+   "explanation": "[C-IOF ¶5] The IOF MUST be charged: on the delivery of the amount; on the date of the discount or factoring; on the first business day of the following month when the base is the sum of daily balances, except in the default stated above; on the date of the renegotiation; on payment, for an operation not settled at maturity; and by the tenth day after the failure to meet or to prove a condition of an exemption or zero rate, the diversion of the funds or the reclassification of a rural credit is established or its notice received. It MUST be paid by the third business day after the ten-day period in which it was charged or recorded, centrally by the head office of the legal entity that charged it.",
+   "yOffset": 220
+  },
+  {
+   "id": "q_con",
+   "lane": "io",
+   "col": 5,
+   "type": "security",
+   "label": "Lost the exemption?",
+   "explanation": "[C-IOF ¶4] The reduced daily rate MUST apply to a borrower under Simples Nacional, MEI included, in an operation up to the amount the law sets, when the borrower gives the lender the declaration the regulation requires. The rate MUST be zero, or the operation exempt, only in the cases the law and the regulation list, such as salary advances by a legal entity to its employees; the additional rate MUST still apply to the zero-rate cases the regulation names. The zero rate of a cooperative MUST require its declaration, and the other cases the documents their legislation requires. When, in an exempt or zero-rate operation, a condition is not met or not proven, or the funds are diverted from their purpose, in whole or in part, the IOF MUST be due from the taxable event at the rate of the operation, in a zero-rate operation with interest and late-payment fine. When a rural credit at the zero rate is reclassified, in whole or in part, the IOF MUST be due from the taxable event on the reclassified amount.",
+   "sublabel": "or the zero rate"
+  },
+  {
+   "id": "r_con",
+   "lane": "io",
+   "col": 5,
+   "type": "database",
+   "label": "IOF since the delivery",
+   "explanation": "[C-IOF ¶4] The reduced daily rate MUST apply to a borrower under Simples Nacional, MEI included, in an operation up to the amount the law sets, when the borrower gives the lender the declaration the regulation requires. The rate MUST be zero, or the operation exempt, only in the cases the law and the regulation list, such as salary advances by a legal entity to its employees; the additional rate MUST still apply to the zero-rate cases the regulation names. The zero rate of a cooperative MUST require its declaration, and the other cases the documents their … [C-IOF ¶5] The IOF MUST be charged: on the delivery of the amount; on the date of the discount or factoring; on the first business day of the following month when the base is the sum of daily balances, except in the default stated above; on the date of the renegotiation; on payment, for an operation not settled at maturity; and by the tenth day after the failure to meet or to prove a condition of an exemption or zero rate, the diversion of the funds or the reclassification of a rural credit is established or its notice received. It MUST be paid by the third … (continued in the RFC; clauses: C-IOF ¶4, C-IOF ¶5)",
+   "sublabel": "rate at the time",
+   "yOffset": 110
+  },
+  {
+   "id": "f_con",
+   "lane": "io",
+   "col": 5,
+   "type": "frontend",
+   "label": "End",
+   "explanation": "[C-IOF ¶5] The IOF MUST be charged: on the delivery of the amount; on the date of the discount or factoring; on the first business day of the following month when the base is the sum of daily balances, except in the default stated above; on the date of the renegotiation; on payment, for an operation not settled at maturity; and by the tenth day after the failure to meet or to prove a condition of an exemption or zero rate, the diversion of the funds or the reclassification of a rural credit is established or its notice received. It MUST be paid by the third business day after the ten-day period in which it was charged or recorded, centrally by the head office of the legal entity that charged it.",
+   "yOffset": 220
+  },
+  {
+   "id": "r_nada",
+   "lane": "io",
+   "col": 5,
+   "type": "database",
+   "label": "Nothing to charge",
+   "explanation": "[C-IOF ¶5] The IOF MUST be charged: on the delivery of the amount; on the date of the discount or factoring; on the first business day of the following month when the base is the sum of daily balances, except in the default stated above; on the date of the renegotiation; on payment, for an operation not settled at maturity; and by the tenth day after the failure to meet or to prove a condition of an exemption or zero rate, the diversion of the funds or the reclassification of a rural credit is established or its notice received. It MUST be paid by the third business day after the ten-day period in which it was charged or recorded, centrally by the head office of the legal entity that charged it.",
+   "sublabel": "IOF already charged on delivery",
+   "yOffset": -110
+  },
+  {
+   "id": "f_nada",
+   "lane": "io",
+   "col": 4,
+   "type": "frontend",
+   "label": "End",
+   "explanation": "[C-IOF ¶5] The IOF MUST be charged: on the delivery of the amount; on the date of the discount or factoring; on the first business day of the following month when the base is the sum of daily balances, except in the default stated above; on the date of the renegotiation; on payment, for an operation not settled at maturity; and by the tenth day after the failure to meet or to prove a condition of an exemption or zero rate, the diversion of the funds or the reclassification of a rural credit is established or its notice received. It MUST be paid by the third business day after the ten-day period in which it was charged or recorded, centrally by the head office of the legal entity that charged it.",
+   "yOffset": -110
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "q_dad",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "q_dad",
+   "to": "r_dad",
+   "label": "no",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e2",
+   "from": "r_dad",
+   "to": "f_dad",
+   "role": "main"
+  },
+  {
+   "id": "e3",
+   "from": "q_dad",
+   "to": "q_ren",
+   "label": "yes",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "q_ren",
+   "to": "r_ren",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e5",
+   "from": "r_ren",
+   "to": "f_ren",
+   "role": "main"
+  },
+  {
+   "id": "e6",
+   "from": "q_ren",
+   "to": "q_rot",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e7",
+   "from": "q_rot",
+   "to": "r_rot",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e8",
+   "from": "r_rot",
+   "to": "f_rot",
+   "role": "main"
+  },
+  {
+   "id": "e9",
+   "from": "q_rot",
+   "to": "q_atr",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e10",
+   "from": "q_atr",
+   "to": "r_atr",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e11",
+   "from": "r_atr",
+   "to": "f_atr",
+   "role": "main"
+  },
+  {
+   "id": "e12",
+   "from": "q_atr",
+   "to": "q_con",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e13",
+   "from": "q_con",
+   "to": "r_con",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e14",
+   "from": "r_con",
+   "to": "f_con",
+   "role": "main"
+  },
+  {
+   "id": "e15",
+   "from": "q_con",
+   "to": "r_nada",
+   "label": "no",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e16",
+   "from": "r_nada",
+   "to": "f_nada",
+   "role": "main",
+   "fromSide": "left",
+   "toSide": "right"
+  }
+ ]
+}
