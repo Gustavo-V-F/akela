@@ -100,7 +100,7 @@
    "label": "Retenções do pagador público",
    "explanation": "[C-PUBLIC-PAYER-WITHHOLDING ¶1-2] The bodies of the federal direct administration, the federal autarchies and foundations, the federal public companies, the federal mixed-capital companies, and the other entities in which the Union holds, directly or indirectly, the majority of the voting capital, that receive National Treasury funds and record their budget execution in Siafi (Siafi entities), MUST withhold income tax and CSLL on their payments to legal entities for goods, services and works, at the combined percentage for the kind of good or … [C-SOCIAL-SECURITY-WITHHOLDING ¶1] A company that contracts, by labour assignment, temporary work included, or, for the services the regulation allows, by contract work, the services the law and its regulation list exhaustively MUST withhold the percentage the law sets, as effective-dated data (11% on 2027-01-01), of the gross amount of the invoice, or the lower percentage the law sets while the provider is a service company of the sectors the law lists that pays the contribution on gross revenue under [[RFC-0003:C-CPRB]] (3.5% on … (continua na RFC; cláusulas: C-PUBLIC-PAYER-WITHHOLDING ¶1-2, C-SOCIAL-SECURITY-WITHHOLDING ¶1)",
    "sublabel": "IR, CSLL e INSS",
-   "yOffset": 110
+   "yOffset": -110
   },
   {
    "id": "b2",
@@ -120,7 +120,7 @@
    "label": "Retenções da pessoa física",
    "explanation": "[C-IRRF-DOMESTIC ¶1] A Location that pays or credits income MUST withhold income tax where the law makes the payer liable, at the rate or table the law sets as effective-dated data, including on: payments to legal entities for services as the next paragraph sets; payments to individuals for work with or without employment, on the monthly progressive table after the deductions the law allows, such as the social security contribution, dependants and alimony, or after the simplified discount, with the monthly reduction the law grants up to the income … [C-SOCIAL-SECURITY-WITHHOLDING ¶2] A company that pays an individual contributor MUST withhold that individual's contribution at the percentage the law sets, as effective-dated data (11% on 2027-01-01, or 20% when the payer is a beneficent social assistance entity that [[RFC-0003:C-IMMUNE-EXEMPT-ENTITIES]] exempts from the employer contribution), up to the contribution ceiling, taking into account the remuneration from other sources in the month that the contributor proves to the company, and pay it by the 20th of the following month, except when … (continua na RFC; cláusulas: C-IRRF-DOMESTIC ¶1, C-SOCIAL-SECURITY-WITHHOLDING ¶2)",
    "sublabel": "IR e INSS",
-   "yOffset": -110
+   "yOffset": 110
   },
   {
    "id": "b4",
@@ -130,7 +130,7 @@
    "label": "Funrural retido",
    "explanation": "[C-RURAL-WITHHOLDING ¶1] A company that buys, consumes or receives on consignment rural production, a cooperative and a public body, when it acquires rural production from an individual rural producer, whether one who is not a special insured, with or without employees (the employer producer), or a special insured person, directly or through an individual intermediary, and an individual who is not a rural producer and buys rural production to sell at retail to individual consumers, MUST withhold and pay, by the 20th of the month after the sale or consignment, or the previous business day when there is no banking that day, that producer's social security contribution, the occupational-risk contribution and the contribution to the rural learning service (SENAR) at the rates the law sets, as effective-dated data, which differ between the employer producer and the special insured (on 2027-01-01: 1.32%, 0.11% and 0.2% for the employer producer, and 1.2%, 0.1% and 0.2% for the special insured), the buyer telling the two apart from the producer's declaration of its category. The base is the gross revenue from the sale, which includes … (continua na RFC; cláusulas: C-RURAL-WITHHOLDING ¶1)",
    "sublabel": "RAT e Senar",
-   "yOffset": 110
+   "yOffset": -110
   }
  ],
  "edges": [
@@ -181,7 +181,7 @@
    "from": "b1",
    "to": "q3",
    "role": "main",
-   "toSide": "bottom"
+   "toSide": "top"
   },
   {
    "id": "e7",
@@ -196,7 +196,7 @@
    "from": "b2",
    "to": "q3",
    "role": "main",
-   "toSide": "bottom"
+   "toSide": "left"
   },
   {
    "id": "e9",
@@ -211,7 +211,7 @@
    "from": "b3",
    "to": "q4",
    "role": "main",
-   "toSide": "top"
+   "toSide": "bottom"
   },
   {
    "id": "e11",
@@ -226,7 +226,7 @@
    "from": "b4",
    "to": "e1",
    "role": "main",
-   "toSide": "bottom"
+   "toSide": "top"
   }
  ]
 }
