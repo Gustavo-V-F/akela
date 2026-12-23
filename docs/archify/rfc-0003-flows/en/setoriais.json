@@ -1,0 +1,358 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · Sector taxes flow",
+  "locale": "en",
+  "quality_profile": "showcase",
+  "output": "docs/archify/rfc-0003-flows/en/setoriais.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "st",
+   "label": "Regular-regime sector taxes"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "q_iof",
+  "q_cmb",
+  "q_dig",
+  "q_tel"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "st",
+   "col": 0,
+   "type": "frontend",
+   "label": "Start",
+   "explanation": "[C-SCOPE ¶1] This RFC specifies how Akela's Brazil fiscal module calculates the taxes of a taxpayer from the facts its activity provides: which taxes and contributions apply, and the base, rate and amount of each, for every taxable event on or after 2027-01-01, and for the PIS/Pasep and Cofins due from that date on earlier taxable events ([[RFC-0003:C-PIS-COFINS-RECEIPTS]]), the IOF charged from that date on earlier credit operations ([[RFC-0003:C-IOF]]), and the CIDE on fuels charged from that date on an export trading company for products acquired earlier ([[RFC-0003:C-CIDE-FUELS]]).",
+   "sublabel": "regular regime, from 2027",
+   "drilldowns": [
+    {
+     "href": "outros.html",
+     "label": "Other taxes flow"
+    }
+   ]
+  },
+  {
+   "id": "q_iof",
+   "lane": "st",
+   "col": 1,
+   "type": "security",
+   "label": "Loan or factoring?",
+   "explanation": "[C-IOF ¶1] A legal entity that lends money to another legal entity or to an individual, and a company that carries out factoring as the law defines it and acquires credit rights from sales on credit or from the provision of services, MUST calculate, collect and pay the IOF on the credit operation, under the rules for loans by financial institutions. The taxpayer of this IOF MUST be the borrower or, in factoring, the seller of the credit rights. The taxable event MUST be the delivery of the amount, or its being made available, for each release; in amounts above the credit limit, it MUST be on the date the excess occurs and, in a novation, composition, consolidation, acknowledgement of debt or similar transaction, on its date. Accounting entries and internal transfers without a specific classification that by their nature place funds at another's disposal MUST be treated as credit operations, with the taxable event on the date of the entry. An external credit operation (operação de crédito externo) MUST NOT bear this IOF, without prejudice to the IOF on the exchange. This IOF MUST NOT apply to operations carried out by bodies of the direct … (continued in the RFC; clauses: C-IOF ¶1)",
+   "sublabel": "the company grants the credit"
+  },
+  {
+   "id": "b_iof",
+   "lane": "st",
+   "col": 1,
+   "type": "backend",
+   "label": "IOF",
+   "explanation": "[C-IOF ¶1] A legal entity that lends money to another legal entity or to an individual, and a company that carries out factoring as the law defines it and acquires credit rights from sales on credit or from the provision of services, MUST calculate, collect and pay the IOF on the credit operation, under the rules for loans by financial institutions. The taxpayer of this IOF MUST be the borrower or, in factoring, the seller of the credit rights. The taxable event MUST be the delivery of the amount, or its being made available, for each release; in amounts above the credit limit, it MUST be on the date the excess occurs and, in a novation, composition, consolidation, acknowledgement of debt or similar transaction, on its date. Accounting entries and internal transfers without a specific classification that by their nature place funds at another's disposal MUST be treated as credit operations, with the taxable event on the date of the entry. An external credit operation (operação de crédito externo) MUST NOT bear this IOF, without prejudice to the IOF on the exchange. This IOF MUST NOT apply to operations carried out by bodies of the direct … (continued in the RFC; clauses: C-IOF ¶1)",
+   "sublabel": "on the credit granted",
+   "yOffset": -110,
+   "drilldowns": [
+    {
+     "href": "iof.html",
+     "label": "IOF flow"
+    }
+   ]
+  },
+  {
+   "id": "q_cmb",
+   "lane": "st",
+   "col": 2,
+   "type": "security",
+   "label": "Produces or imports fuel?",
+   "explanation": "[C-CIDE-FUELS ¶1] The CIDE on fuels MUST be calculated on the import and on the sale in the domestic market, by the producer, the formulator or the importer, individual or legal entity, of: gasoline and its streams; diesel and its streams; aviation and other kerosene; fuel oils; liquefied petroleum gas, including that derived from natural gas and naphtha; and fuel ethyl alcohol. Streams MUST be the liquid hydrocarbons derived from petroleum or natural gas used in mechanical blending to produce gasoline or diesel, under the ANP's rules. A cooperative engaged in joint sales MUST pay the CIDE on the sale of the fuel ethyl alcohol it receives from its members, and MUST NOT pay it on ethyl alcohol bought from a producer that is not a member, nor deduct the CIDE charged on that purchase. The party on whose account and order a legal entity imports the goods MUST be jointly liable for the CIDE on that import. A Simples Nacional company, MEI included, MUST NOT pay this CIDE.",
+   "sublabel": "blends, exports, uses as input"
+  },
+  {
+   "id": "b_cmb",
+   "lane": "st",
+   "col": 2,
+   "type": "backend",
+   "label": "Fuels CIDE",
+   "explanation": "[C-CIDE-FUELS ¶1] The CIDE on fuels MUST be calculated on the import and on the sale in the domestic market, by the producer, the formulator or the importer, individual or legal entity, of: gasoline and its streams; diesel and its streams; aviation and other kerosene; fuel oils; liquefied petroleum gas, including that derived from natural gas and naphtha; and fuel ethyl alcohol. Streams MUST be the liquid hydrocarbons derived from petroleum or natural gas used in mechanical blending to produce gasoline or diesel, under the ANP's rules. A cooperative engaged in joint sales MUST pay the CIDE on the sale of the fuel ethyl alcohol it receives from its members, and MUST NOT pay it on ethyl alcohol bought from a producer that is not a member, nor deduct the CIDE charged on that purchase. The party on whose account and order a legal entity imports the goods MUST be jointly liable for the CIDE on that import. A Simples Nacional company, MEI included, MUST NOT pay this CIDE.",
+   "sublabel": "fixed amount per unit",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "cide-combustiveis.html",
+     "label": "Fuels CIDE flow"
+    }
+   ]
+  },
+  {
+   "id": "q_dig",
+   "lane": "st",
+   "col": 3,
+   "type": "security",
+   "label": "Provides a digital service?",
+   "explanation": "[C-CIDE-DIGITAL ¶1-2] From 2027-04-01, a large digital economic agent MUST calculate the CIDE-Digital on the gross revenue it earns each month, on the accrual basis, from the digital services the law defines: the exploitation of digital attention, when the advertising or the sponsored or boosted content is shown or made available on the device of a user located in Brazil; the digital intermediation of goods, services or content through a multilateral digital interface, when at least one of the parties is located in Brazil; and the economic exploitation of data whose holder is located in Brazil, even when the buyer of the service is abroad and no service is provided to a person located in Brazil. A legal entity, in Brazil or abroad, MUST be a large digital economic agent when, in the previous calendar year, alone or together with the other legal entities of its economic group, it earned both a global gross revenue and a gross revenue from digital services with users or data holders located in Brazil at or above the thresholds the law sets, as effective-dated data, the global threshold being converted from euros as the … (continued in the RFC; clauses: C-CIDE-DIGITAL ¶1-2)",
+   "sublabel": "attention, intermediation or data"
+  },
+  {
+   "id": "b_dig",
+   "lane": "st",
+   "col": 3,
+   "type": "backend",
+   "label": "CIDE-Digital",
+   "explanation": "[C-CIDE-DIGITAL ¶1] From 2027-04-01, a large digital economic agent MUST calculate the CIDE-Digital on the gross revenue it earns each month, on the accrual basis, from the digital services the law defines: the exploitation of digital attention, when the advertising or the sponsored or boosted content is shown or made available on the device of a user located in Brazil; the digital intermediation of goods, services or content through a multilateral digital interface, when at least one of the parties is located in Brazil; and the economic exploitation of data whose holder is located in Brazil, even when the buyer of the service is abroad and no service is provided to a person located in Brazil. A legal entity, in Brazil or abroad, MUST be a large digital economic agent when, in the previous calendar year, alone or together with the other legal entities of its economic group, it earned both a global gross revenue and a gross revenue from digital services with users or data holders located in Brazil at or above the thresholds the law sets, as effective-dated data, the global threshold being converted from euros as the regulation … (continued in the RFC; clauses: C-CIDE-DIGITAL ¶1)",
+   "sublabel": "large digital company only",
+   "yOffset": -110,
+   "drilldowns": [
+    {
+     "href": "cide-digital.html",
+     "label": "CIDE-Digital flow"
+    }
+   ]
+  },
+  {
+   "id": "q_tel",
+   "lane": "st",
+   "col": 4,
+   "type": "security",
+   "label": "Telecom or audiovisual?",
+   "explanation": "[C-TELECOM-AUDIOVISUAL] A provider of telecommunications services, licensed or not, under the public or the private regime, MUST calculate each month the contribution to the universal service fund (FUST) on its gross operating revenue from those services and the contribution to the technological development fund (FUNTTEL) on its gross revenue from them, at the rates the law sets (1% and 0.5% on 2027-01-01). The taxable event date of both MUST be the last day of the month in which the revenue is earned. Both bases MUST be taken on the accrual basis and exclude cancelled sales, discounts granted, the ICMS, the PIS and the Cofins, and MUST NOT include the CBS and the IBS charged separately from the price. Value-added services MUST NOT count as telecommunications services for either contribution. The provision of satellite capacity, the activation or registration of users and equipment, and broadcasting MUST NOT count as such for the FUST; whether they count for the FUNTTEL MUST follow [[RFC-0003:C-CONTESTED-RULES]]. The two contributions MUST NOT be charged on amounts transferred from one provider to another on which the … (continued in the RFC; clauses: C-TELECOM-AUDIOVISUAL)",
+   "sublabel": "service, work or advertising"
+  },
+  {
+   "id": "b_tel",
+   "lane": "st",
+   "col": 5,
+   "type": "backend",
+   "label": "Telecom and audiovisual",
+   "explanation": "[C-TELECOM-AUDIOVISUAL] A provider of telecommunications services, licensed or not, under the public or the private regime, MUST calculate each month the contribution to the universal service fund (FUST) on its gross operating revenue from those services and the contribution to the technological development fund (FUNTTEL) on its gross revenue from them, at the rates the law sets (1% and 0.5% on 2027-01-01). The taxable event date of both MUST be the last day of the month in which the revenue is earned. Both bases MUST be taken on the accrual basis and exclude cancelled sales, discounts granted, the ICMS, the PIS and the Cofins, and MUST NOT include the CBS and the IBS charged separately from the price. Value-added services MUST NOT count as telecommunications services for either contribution. The provision of satellite capacity, the activation or registration of users and equipment, and broadcasting MUST NOT count as such for the FUST; whether they count for the FUNTTEL MUST follow [[RFC-0003:C-CONTESTED-RULES]]. The two contributions MUST NOT be charged on amounts transferred from one provider to another on which the … (continued in the RFC; clauses: C-TELECOM-AUDIOVISUAL)",
+   "sublabel": "FUST, FUNTTEL, CFRP, Condecine",
+   "drilldowns": [
+    {
+     "href": "telecom-audiovisual.html",
+     "label": "Telecom and audiovisual flow"
+    }
+   ]
+  },
+  {
+   "id": "q_rec",
+   "lane": "st",
+   "col": 4,
+   "type": "security",
+   "label": "Minerals, oil or water?",
+   "explanation": "[C-CFEM ¶1] The CFEM MUST be paid, whatever the party's tax regime, Simples Nacional and MEI included, by: the holder of a mining right that carries on mining; whoever, for consideration or free of charge, exploits mineral resources on the original holder's rights; the purchaser of a mineral good at a public auction; and, for a mineral good extracted under the wildcat-mining permission regime, its first acquirer, as the party liable. The lessor of a mining right MUST be secondarily liable for the CFEM due while the lease is in force, and the assignee of a … [C-RESOURCE-COMPENSATION ¶1] A concessionaire of petroleum and natural gas exploration and production, and the assignee under the onerous assignment regime, whatever their tax regime, MUST calculate the royalties monthly for each field, from the month its production starts, as the percentage its contract sets (10%, or the lower percentage, not below 5%, the bid notice or the executive act allows) of the field's total production of petroleum and natural gas in the month, including the quantities used in the field's own operations, gas flared to the … (continued in the RFC; clauses: C-CFEM ¶1, C-RESOURCE-COMPENSATION ¶1)",
+   "sublabel": "extracts or generates hydro power",
+   "yOffset": 310
+  },
+  {
+   "id": "b_rec",
+   "lane": "st",
+   "col": 4,
+   "type": "backend",
+   "label": "CFEM or compensation",
+   "explanation": "[C-CFEM ¶1] The CFEM MUST be paid, whatever the party's tax regime, Simples Nacional and MEI included, by: the holder of a mining right that carries on mining; whoever, for consideration or free of charge, exploits mineral resources on the original holder's rights; the purchaser of a mineral good at a public auction; and, for a mineral good extracted under the wildcat-mining permission regime, its first acquirer, as the party liable. The lessor of a mining right MUST be secondarily liable for the CFEM due while the lease is in force, and the assignee of a … [C-RESOURCE-COMPENSATION ¶1] A concessionaire of petroleum and natural gas exploration and production, and the assignee under the onerous assignment regime, whatever their tax regime, MUST calculate the royalties monthly for each field, from the month its production starts, as the percentage its contract sets (10%, or the lower percentage, not below 5%, the bid notice or the executive act allows) of the field's total production of petroleum and natural gas in the month, including the quantities used in the field's own operations, gas flared to the … (continued in the RFC; clauses: C-CFEM ¶1, C-RESOURCE-COMPENSATION ¶1)",
+   "sublabel": "royalties, participation, water",
+   "yOffset": 420,
+   "drilldowns": [
+    {
+     "href": "recursos.html",
+     "label": "Natural resources flow"
+    }
+   ]
+  },
+  {
+   "id": "q_itr",
+   "lane": "st",
+   "col": 3,
+   "type": "security",
+   "label": "Owns rural property?",
+   "explanation": "[C-ITR ¶1] A taxpayer that owns, holds the beneficial ownership of or possesses on any account a rural property, being a continuous area of land outside the urban zone of the municipality, on 1 January of a year MUST calculate the ITR of that year for each property, the property belonging to the municipality where its seat lies or, without one, where most of its area lies. A property declared of public utility or necessity or of social interest, including for agrarian reform, MUST remain subject to the ITR until the owner loses possession through the expropriating party's prior entry into possession or loses ownership through its transfer to the public authority; an expropriation promoted by a private delegate or concessionaire of a public service MUST NOT exclude it. The ITR MUST NOT be charged on a small rural plot worked by its owner alone or with the family, when the owner owns no other property, nor on the exempt properties the law lists: an agrarian-reform settlement worked by an association or cooperative whose share per settled family stays within the small-plot limit and whose settlers own no other property; the set of … (continued in the RFC; clauses: C-ITR ¶1)",
+   "sublabel": "on 1 January of the year",
+   "yOffset": 310
+  },
+  {
+   "id": "b_itr",
+   "lane": "st",
+   "col": 3,
+   "type": "backend",
+   "label": "ITR",
+   "explanation": "[C-ITR ¶1-2] A taxpayer that owns, holds the beneficial ownership of or possesses on any account a rural property, being a continuous area of land outside the urban zone of the municipality, on 1 January of a year MUST calculate the ITR of that year for each property, the property belonging to the municipality where its seat lies or, without one, where most of its area lies. A property declared of public utility or necessity or of social interest, including for agrarian reform, MUST remain subject to the ITR until the owner loses possession through the expropriating party's prior entry into possession or loses ownership through its transfer to the public authority; an expropriation promoted by a private delegate or concessionaire of a public service MUST NOT exclude it. The ITR MUST NOT be charged on a small rural plot worked by its owner alone or with the family, when the owner owns no other property, nor on the exempt properties the law lists: an agrarian-reform settlement worked by an association or cooperative whose share per settled family stays within the small-plot limit and whose settlers own no other property; the set of … (continued in the RFC; clauses: C-ITR ¶1-2)",
+   "sublabel": "per property, once a year",
+   "yOffset": 200,
+   "drilldowns": [
+    {
+     "href": "itr.html",
+     "label": "ITR flow"
+    }
+   ]
+  },
+  {
+   "id": "e1",
+   "lane": "st",
+   "col": 2,
+   "type": "frontend",
+   "label": "Continue",
+   "explanation": "[C-SCOPE ¶1] This RFC specifies how Akela's Brazil fiscal module calculates the taxes of a taxpayer from the facts its activity provides: which taxes and contributions apply, and the base, rate and amount of each, for every taxable event on or after 2027-01-01, and for the PIS/Pasep and Cofins due from that date on earlier taxable events ([[RFC-0003:C-PIS-COFINS-RECEIPTS]]), the IOF charged from that date on earlier credit operations ([[RFC-0003:C-IOF]]), and the CIDE on fuels charged from that date on an export trading company for products acquired earlier ([[RFC-0003:C-CIDE-FUELS]]).",
+   "sublabel": "Other taxes flow",
+   "yOffset": 310,
+   "drilldowns": [
+    {
+     "href": "outros.html",
+     "label": "Other taxes flow"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "q_iof",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "q_iof",
+   "to": "b_iof",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e2",
+   "from": "b_iof",
+   "to": "q_cmb",
+   "role": "main",
+   "toSide": "top"
+  },
+  {
+   "id": "e3",
+   "from": "q_iof",
+   "to": "q_cmb",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "q_cmb",
+   "to": "b_cmb",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e5",
+   "from": "b_cmb",
+   "to": "q_dig",
+   "role": "main",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e6",
+   "from": "q_cmb",
+   "to": "q_dig",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e7",
+   "from": "q_dig",
+   "to": "b_dig",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e8",
+   "from": "b_dig",
+   "to": "q_tel",
+   "role": "main",
+   "toSide": "top"
+  },
+  {
+   "id": "e9",
+   "from": "q_dig",
+   "to": "q_tel",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e10",
+   "from": "q_tel",
+   "to": "b_tel",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e11",
+   "from": "b_tel",
+   "to": "q_rec",
+   "role": "main",
+   "fromSide": "bottom",
+   "toSide": "right"
+  },
+  {
+   "id": "e12",
+   "from": "q_tel",
+   "to": "q_rec",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e13",
+   "from": "q_rec",
+   "to": "b_rec",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e14",
+   "from": "b_rec",
+   "to": "q_itr",
+   "role": "main",
+   "fromSide": "left",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e15",
+   "from": "q_rec",
+   "to": "q_itr",
+   "label": "no",
+   "role": "main",
+   "fromSide": "left",
+   "toSide": "right"
+  },
+  {
+   "id": "e16",
+   "from": "q_itr",
+   "to": "b_itr",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e17",
+   "from": "b_itr",
+   "to": "e1",
+   "role": "main",
+   "fromSide": "left",
+   "toSide": "top"
+  },
+  {
+   "id": "e18",
+   "from": "q_itr",
+   "to": "e1",
+   "label": "no",
+   "role": "main",
+   "fromSide": "left",
+   "toSide": "right"
+  }
+ ]
+}
