@@ -157,9 +157,35 @@
    "yOffset": 420
   },
   {
+   "id": "q_dig",
+   "lane": "ex",
+   "col": 2,
+   "type": "security",
+   "label": "Paga serviço digital?",
+   "explanation": "[C-CIDE-DIGITAL ¶1] From 2027-04-01, a large digital economic agent MUST calculate the CIDE-Digital on the gross revenue it earns each month, on the accrual basis, from the digital services the law defines: the exploitation of digital attention, when the advertising or the sponsored or boosted content is shown or made available on the device of a user located in Brazil; the digital intermediation of goods, services or content through a multilateral digital interface, when at least one of the parties is located in Brazil; and the economic exploitation of … [C-CIDE-DIGITAL ¶4] A legal entity domiciled in Brazil that pays, credits, delivers, employs or remits amounts to a beneficiary resident or domiciled abroad for those digital services, when the beneficiary is a large digital economic agent, MUST withhold and pay the CIDE-Digital on the operation. The withholding MUST NOT remove the liability of the beneficiary, as the taxpayer, for that CIDE-Digital. The legal entities domiciled in Brazil that belong to the same economic group as a taxpayer domiciled abroad MUST be jointly liable for that taxpayer's … (continua na RFC; cláusulas: C-CIDE-DIGITAL ¶1, C-CIDE-DIGITAL ¶4)",
+   "sublabel": "a beneficiário no exterior",
+   "yOffset": 310
+  },
+  {
+   "id": "r_dig",
+   "lane": "ex",
+   "col": 2,
+   "type": "backend",
+   "label": "Retenção da CIDE-Digital",
+   "explanation": "[C-CIDE-DIGITAL ¶4] A legal entity domiciled in Brazil that pays, credits, delivers, employs or remits amounts to a beneficiary resident or domiciled abroad for those digital services, when the beneficiary is a large digital economic agent, MUST withhold and pay the CIDE-Digital on the operation. The withholding MUST NOT remove the liability of the beneficiary, as the taxpayer, for that CIDE-Digital. The legal entities domiciled in Brazil that belong to the same economic group as a taxpayer domiciled abroad MUST be jointly liable for that taxpayer's … [C-SIMPLES-OUTSIDE ¶1] A Simples Nacional company MUST pay, outside the single payment and under their own rules: IOF; import and export duty; ITR ([[RFC-0003:C-ITR]]); income tax on financial investments and capital gains, and the income tax it must withhold; the contributions withheld from its employees and individual contributors and, for the activities the law taxes under Annex IV, such as construction, surveillance, cleaning and law services, the employer contribution, the occupational-risk contribution and its additional rates for special retirement … (continua na RFC; cláusulas: C-CIDE-DIGITAL ¶4, C-SIMPLES-OUTSIDE ¶1)",
+   "sublabel": "se o beneficiário é grande empresa",
+   "yOffset": 420,
+   "drilldowns": [
+    {
+     "href": "cide-digital-retencao-mei.html",
+     "label": "Fluxo da retenção da CIDE-Digital no MEI"
+    }
+   ]
+  },
+  {
    "id": "c0",
    "lane": "ex",
-   "col": 3,
+   "col": 1,
    "type": "frontend",
    "label": "Continuar",
    "explanation": "[C-MEI ¶1] An individual entrepreneur whose gross revenue, as [[RFC-0003:C-SIMPLES-ELIGIBILITY]] defines it, in the calendar year does not exceed the MEI limit the law sets, proportional to the months of activity in the year it starts, who carries on only the activities the CGSN allows, has at most the number of employees the law allows and has opted for MEI, MUST pay a fixed monthly amount made of the social security contribution, at the percentage of the minimum wage the law sets or the higher percentage it sets for the MEI autonomous cargo carrier, and of … [C-SIMPLES-OUTSIDE ¶1] A Simples Nacional company MUST pay, outside the single payment and under their own rules: IOF; import and export duty; ITR ([[RFC-0003:C-ITR]]); income tax on financial investments and capital gains, and the income tax it must withhold; the contributions withheld from its employees and individual contributors and, for the activities the law taxes under Annex IV, such as construction, surveillance, cleaning and law services, the employer contribution, the occupational-risk contribution and its additional rates for special retirement of … (continua na RFC; cláusulas: C-MEI ¶1, C-SIMPLES-OUTSIDE ¶1)",
@@ -274,7 +300,7 @@
   {
    "id": "e13",
    "from": "r_sis",
-   "to": "c0",
+   "to": "q_dig",
    "role": "main",
    "fromSide": "left",
    "toSide": "right"
@@ -300,19 +326,46 @@
   {
    "id": "e16",
    "from": "r_enc",
+   "to": "q_dig",
+   "role": "main",
+   "fromSide": "left",
+   "toSide": "right"
+  },
+  {
+   "id": "e17",
+   "from": "q_bem",
+   "to": "q_dig",
+   "label": "não",
+   "role": "main",
+   "fromSide": "bottom",
+   "toSide": "top"
+  },
+  {
+   "id": "e18",
+   "from": "q_dig",
+   "to": "r_dig",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed",
+   "fromSide": "bottom",
+   "toSide": "top"
+  },
+  {
+   "id": "e19",
+   "from": "r_dig",
    "to": "c0",
    "role": "main",
    "fromSide": "left",
    "toSide": "bottom"
   },
   {
-   "id": "e17",
-   "from": "q_bem",
+   "id": "e20",
+   "from": "q_dig",
    "to": "c0",
    "label": "não",
    "role": "main",
-   "fromSide": "bottom",
-   "toSide": "top"
+   "fromSide": "left",
+   "toSide": "right"
   }
  ]
 }
