@@ -1,0 +1,435 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · Petrochemical naphtha CIDE flow",
+  "locale": "en",
+  "quality_profile": "showcase",
+  "output": "docs/archify/rfc-0003-flows/en/cide-nafta.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "nf",
+   "label": "Petrochemical naphtha CIDE"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "q_cen",
+  "q_imp",
+  "q_prv",
+  "r_zi",
+  "c_zi"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "nf",
+   "col": 0,
+   "type": "frontend",
+   "label": "Start",
+   "explanation": "[C-CIDE-FUELS ¶2] The CIDE MUST be the quantity imported or sold, in the unit of measure of the product's rate, multiplied by that specific rate, as effective-dated data. The taxable event date MUST be the date of the sale or, on an import, the date the import declaration is registered. The quantity of a product that can serve to formulate gasoline or diesel, when measured in cubic metres or net kilograms, MUST be taken at 20 °C and 1 atmosphere. A stream that can be used only to formulate diesel MUST bear the diesel rate, and any other stream the gasoline rate. The streams the executive act lists MUST bear the zero rate when not intended for the formulation of gasoline or diesel. Petrochemical naphtha imported by a party other than a petrochemical plant MUST bear the zero rate only when its transfer to a petrochemical plant and its use there in products other than gasoline and diesel are proven; an importer that uses it to produce gasoline or diesel, or sells it to a party that is not a petrochemical plant, MUST pay the CIDE on the import at the rate in force on the import's taxable event date, with the late-payment additions and penalties the law sets.",
+   "sublabel": "petrochemical naphtha",
+   "drilldowns": [
+    {
+     "href": "cide-combustiveis.html",
+     "label": "Fuels CIDE flow"
+    }
+   ]
+  },
+  {
+   "id": "q_cen",
+   "lane": "nf",
+   "col": 1,
+   "type": "security",
+   "label": "Petrochemical plant?",
+   "explanation": "[C-CIDE-FUELS ¶2-3] The CIDE MUST be the quantity imported or sold, in the unit of measure of the product's rate, multiplied by that specific rate, as effective-dated data. The taxable event date MUST be the date of the sale or, on an import, the date the import declaration is registered. The quantity of a product that can serve to formulate gasoline or diesel, when measured in cubic metres or net kilograms, MUST be taken at 20 °C and 1 atmosphere. A stream that can be used only to formulate diesel MUST bear the diesel rate, and any other stream the gasoline rate. The streams the executive act lists MUST bear the zero rate when not intended for the formulation of gasoline or diesel. Petrochemical naphtha imported by a party other than a petrochemical plant MUST bear the zero rate only when its transfer to a petrochemical plant and its use there in products other than gasoline and diesel are proven; an importer that uses it to produce gasoline or diesel, or sells it to a party that is not a petrochemical plant, MUST pay the CIDE on the import at the rate in force on the import's taxable event date, with the late-payment additions … (continued in the RFC; clauses: C-CIDE-FUELS ¶2-3)",
+   "sublabel": "imports or buys the naphtha"
+  },
+  {
+   "id": "q_lim",
+   "lane": "nf",
+   "col": 1,
+   "type": "security",
+   "label": "Reached the limit?",
+   "explanation": "[C-CIDE-FUELS ¶3] Residual production of gasoline or diesel by a petrochemical plant from petrochemical naphtha, imported by it or bought from others, MUST NOT count as use in the formulation or production of gasoline or diesel for the zero rate while it is below the percentage of total production the executive act sets; once it reaches that percentage, the plant MUST calculate the CIDE on each import or purchase of naphtha made after the date the limit was exceeded, on the quantity in proportion to the fuels' share of total production, and pay it on the date of that import or purchase. The gasoline or diesel so produced MUST bear the CIDE on its sale in either case.",
+   "sublabel": "12% gasoline and diesel",
+   "yOffset": -110
+  },
+  {
+   "id": "r_zc",
+   "lane": "nf",
+   "col": 1,
+   "type": "database",
+   "label": "Zero rate",
+   "explanation": "[C-CIDE-FUELS ¶3] Residual production of gasoline or diesel by a petrochemical plant from petrochemical naphtha, imported by it or bought from others, MUST NOT count as use in the formulation or production of gasoline or diesel for the zero rate while it is below the percentage of total production the executive act sets; once it reaches that percentage, the plant MUST calculate the CIDE on each import or purchase of naphtha made after the date the limit was exceeded, on the quantity in proportion to the fuels' share of total production, and pay it on the date of that import or purchase. The gasoline or diesel so produced MUST bear the CIDE on its sale in either case.",
+   "sublabel": "on import or purchase",
+   "yOffset": -220
+  },
+  {
+   "id": "cal_c",
+   "lane": "nf",
+   "col": 2,
+   "type": "backend",
+   "label": "Proportional CIDE",
+   "explanation": "[C-CIDE-FUELS ¶3] Residual production of gasoline or diesel by a petrochemical plant from petrochemical naphtha, imported by it or bought from others, MUST NOT count as use in the formulation or production of gasoline or diesel for the zero rate while it is below the percentage of total production the executive act sets; once it reaches that percentage, the plant MUST calculate the CIDE on each import or purchase of naphtha made after the date the limit was exceeded, on the quantity in proportion to the fuels' share of total production, and pay it on the date of that import or purchase. The gasoline or diesel so produced MUST bear the CIDE on its sale in either case.",
+   "sublabel": "to the fuel share",
+   "yOffset": -110
+  },
+  {
+   "id": "r_c",
+   "lane": "nf",
+   "col": 3,
+   "type": "database",
+   "label": "Pays at each entry",
+   "explanation": "[C-CIDE-FUELS ¶3] Residual production of gasoline or diesel by a petrochemical plant from petrochemical naphtha, imported by it or bought from others, MUST NOT count as use in the formulation or production of gasoline or diesel for the zero rate while it is below the percentage of total production the executive act sets; once it reaches that percentage, the plant MUST calculate the CIDE on each import or purchase of naphtha made after the date the limit was exceeded, on the quantity in proportion to the fuels' share of total production, and pay it on the date of that import or purchase. The gasoline or diesel so produced MUST bear the CIDE on its sale in either case.",
+   "sublabel": "on the purchase or import date",
+   "yOffset": -110
+  },
+  {
+   "id": "ven",
+   "lane": "nf",
+   "col": 4,
+   "type": "backend",
+   "label": "CIDE on sale",
+   "explanation": "[C-CIDE-FUELS ¶3] Residual production of gasoline or diesel by a petrochemical plant from petrochemical naphtha, imported by it or bought from others, MUST NOT count as use in the formulation or production of gasoline or diesel for the zero rate while it is below the percentage of total production the executive act sets; once it reaches that percentage, the plant MUST calculate the CIDE on each import or purchase of naphtha made after the date the limit was exceeded, on the quantity in proportion to the fuels' share of total production, and pay it on the date of that import or purchase. The gasoline or diesel so produced MUST bear the CIDE on its sale in either case.",
+   "sublabel": "of the gasoline and diesel made",
+   "yOffset": -110
+  },
+  {
+   "id": "c_c",
+   "lane": "nf",
+   "col": 5,
+   "type": "frontend",
+   "label": "Continue",
+   "explanation": "[C-CIDE-FUELS ¶3] Residual production of gasoline or diesel by a petrochemical plant from petrochemical naphtha, imported by it or bought from others, MUST NOT count as use in the formulation or production of gasoline or diesel for the zero rate while it is below the percentage of total production the executive act sets; once it reaches that percentage, the plant MUST calculate the CIDE on each import or purchase of naphtha made after the date the limit was exceeded, on the quantity in proportion to the fuels' share of total production, and pay it on the date of that import or purchase. The gasoline or diesel so produced MUST bear the CIDE on its sale in either case.",
+   "sublabel": "Fuels CIDE flow",
+   "yOffset": -110,
+   "drilldowns": [
+    {
+     "href": "cide-combustiveis.html",
+     "label": "Fuels CIDE flow"
+    }
+   ]
+  },
+  {
+   "id": "q_imp",
+   "lane": "nf",
+   "col": 2,
+   "type": "security",
+   "label": "Imports the naphtha?",
+   "explanation": "[C-CIDE-FUELS ¶2] The CIDE MUST be the quantity imported or sold, in the unit of measure of the product's rate, multiplied by that specific rate, as effective-dated data. The taxable event date MUST be the date of the sale or, on an import, the date the import declaration is registered. The quantity of a product that can serve to formulate gasoline or diesel, when measured in cubic metres or net kilograms, MUST be taken at 20 °C and 1 atmosphere. A stream that can be used only to formulate diesel MUST bear the diesel rate, and any other stream the gasoline rate. The streams the executive act lists MUST bear the zero rate when not intended for the formulation of gasoline or diesel. Petrochemical naphtha imported by a party other than a petrochemical plant MUST bear the zero rate only when its transfer to a petrochemical plant and its use there in products other than gasoline and diesel are proven; an importer that uses it to produce gasoline or diesel, or sells it to a party that is not a petrochemical plant, MUST pay the CIDE on the import at the rate in force on the import's taxable event date, with the late-payment additions and penalties the law sets.",
+   "sublabel": "no: sells in Brazil"
+  },
+  {
+   "id": "q_prv",
+   "lane": "nf",
+   "col": 3,
+   "type": "security",
+   "label": "Proved delivery and use?",
+   "explanation": "[C-CIDE-FUELS ¶2-3] The CIDE MUST be the quantity imported or sold, in the unit of measure of the product's rate, multiplied by that specific rate, as effective-dated data. The taxable event date MUST be the date of the sale or, on an import, the date the import declaration is registered. The quantity of a product that can serve to formulate gasoline or diesel, when measured in cubic metres or net kilograms, MUST be taken at 20 °C and 1 atmosphere. A stream that can be used only to formulate diesel MUST bear the diesel rate, and any other stream the gasoline rate. The streams the executive act lists MUST bear the zero rate when not intended for the formulation of gasoline or diesel. Petrochemical naphtha imported by a party other than a petrochemical plant MUST bear the zero rate only when its transfer to a petrochemical plant and its use there in products other than gasoline and diesel are proven; an importer that uses it to produce gasoline or diesel, or sells it to a party that is not a petrochemical plant, MUST pay the CIDE on the import at the rate in force on the import's taxable event date, with the late-payment additions … (continued in the RFC; clauses: C-CIDE-FUELS ¶2-3)",
+   "sublabel": "at the plant, no fuel"
+  },
+  {
+   "id": "r_zi",
+   "lane": "nf",
+   "col": 4,
+   "type": "database",
+   "label": "Zero rate",
+   "explanation": "[C-CIDE-FUELS ¶2] The CIDE MUST be the quantity imported or sold, in the unit of measure of the product's rate, multiplied by that specific rate, as effective-dated data. The taxable event date MUST be the date of the sale or, on an import, the date the import declaration is registered. The quantity of a product that can serve to formulate gasoline or diesel, when measured in cubic metres or net kilograms, MUST be taken at 20 °C and 1 atmosphere. A stream that can be used only to formulate diesel MUST bear the diesel rate, and any other stream the gasoline rate. The streams the executive act lists MUST bear the zero rate when not intended for the formulation of gasoline or diesel. Petrochemical naphtha imported by a party other than a petrochemical plant MUST bear the zero rate only when its transfer to a petrochemical plant and its use there in products other than gasoline and diesel are proven; an importer that uses it to produce gasoline or diesel, or sells it to a party that is not a petrochemical plant, MUST pay the CIDE on the import at the rate in force on the import's taxable event date, with the late-payment additions and penalties the law sets.",
+   "sublabel": "on import"
+  },
+  {
+   "id": "c_zi",
+   "lane": "nf",
+   "col": 5,
+   "type": "frontend",
+   "label": "Continue",
+   "explanation": "[C-CIDE-FUELS ¶2] The CIDE MUST be the quantity imported or sold, in the unit of measure of the product's rate, multiplied by that specific rate, as effective-dated data. The taxable event date MUST be the date of the sale or, on an import, the date the import declaration is registered. The quantity of a product that can serve to formulate gasoline or diesel, when measured in cubic metres or net kilograms, MUST be taken at 20 °C and 1 atmosphere. A stream that can be used only to formulate diesel MUST bear the diesel rate, and any other stream the gasoline rate. The streams the executive act lists MUST bear the zero rate when not intended for the formulation of gasoline or diesel. Petrochemical naphtha imported by a party other than a petrochemical plant MUST bear the zero rate only when its transfer to a petrochemical plant and its use there in products other than gasoline and diesel are proven; an importer that uses it to produce gasoline or diesel, or sells it to a party that is not a petrochemical plant, MUST pay the CIDE on the import at the rate in force on the import's taxable event date, with the late-payment additions and penalties the law sets.",
+   "sublabel": "Fuels CIDE flow",
+   "drilldowns": [
+    {
+     "href": "cide-combustiveis.html",
+     "label": "Fuels CIDE flow"
+    }
+   ]
+  },
+  {
+   "id": "cal_i",
+   "lane": "nf",
+   "col": 3,
+   "type": "backend",
+   "label": "Import CIDE",
+   "explanation": "[C-CIDE-FUELS ¶2] The CIDE MUST be the quantity imported or sold, in the unit of measure of the product's rate, multiplied by that specific rate, as effective-dated data. The taxable event date MUST be the date of the sale or, on an import, the date the import declaration is registered. The quantity of a product that can serve to formulate gasoline or diesel, when measured in cubic metres or net kilograms, MUST be taken at 20 °C and 1 atmosphere. A stream that can be used only to formulate diesel MUST bear the diesel rate, and any other stream the gasoline rate. The streams the executive act lists MUST bear the zero rate when not intended for the formulation of gasoline or diesel. Petrochemical naphtha imported by a party other than a petrochemical plant MUST bear the zero rate only when its transfer to a petrochemical plant and its use there in products other than gasoline and diesel are proven; an importer that uses it to produce gasoline or diesel, or sells it to a party that is not a petrochemical plant, MUST pay the CIDE on the import at the rate in force on the import's taxable event date, with the late-payment additions and penalties the law sets.",
+   "sublabel": "rate on the registration date",
+   "yOffset": 110
+  },
+  {
+   "id": "r_i",
+   "lane": "nf",
+   "col": 4,
+   "type": "database",
+   "label": "Pays the CIDE",
+   "explanation": "[C-CIDE-FUELS ¶2] The CIDE MUST be the quantity imported or sold, in the unit of measure of the product's rate, multiplied by that specific rate, as effective-dated data. The taxable event date MUST be the date of the sale or, on an import, the date the import declaration is registered. The quantity of a product that can serve to formulate gasoline or diesel, when measured in cubic metres or net kilograms, MUST be taken at 20 °C and 1 atmosphere. A stream that can be used only to formulate diesel MUST bear the diesel rate, and any other stream the gasoline rate. The streams the executive act lists MUST bear the zero rate when not intended for the formulation of gasoline or diesel. Petrochemical naphtha imported by a party other than a petrochemical plant MUST bear the zero rate only when its transfer to a petrochemical plant and its use there in products other than gasoline and diesel are proven; an importer that uses it to produce gasoline or diesel, or sells it to a party that is not a petrochemical plant, MUST pay the CIDE on the import at the rate in force on the import's taxable event date, with the late-payment additions and penalties the law sets.",
+   "sublabel": "with a fine if it used the zero rate",
+   "yOffset": 110
+  },
+  {
+   "id": "c_i",
+   "lane": "nf",
+   "col": 5,
+   "type": "frontend",
+   "label": "Continue",
+   "explanation": "[C-CIDE-FUELS ¶2] The CIDE MUST be the quantity imported or sold, in the unit of measure of the product's rate, multiplied by that specific rate, as effective-dated data. The taxable event date MUST be the date of the sale or, on an import, the date the import declaration is registered. The quantity of a product that can serve to formulate gasoline or diesel, when measured in cubic metres or net kilograms, MUST be taken at 20 °C and 1 atmosphere. A stream that can be used only to formulate diesel MUST bear the diesel rate, and any other stream the gasoline rate. The streams the executive act lists MUST bear the zero rate when not intended for the formulation of gasoline or diesel. Petrochemical naphtha imported by a party other than a petrochemical plant MUST bear the zero rate only when its transfer to a petrochemical plant and its use there in products other than gasoline and diesel are proven; an importer that uses it to produce gasoline or diesel, or sells it to a party that is not a petrochemical plant, MUST pay the CIDE on the import at the rate in force on the import's taxable event date, with the late-payment additions and penalties the law sets.",
+   "sublabel": "Fuels CIDE flow",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "cide-combustiveis.html",
+     "label": "Fuels CIDE flow"
+    }
+   ]
+  },
+  {
+   "id": "q_des",
+   "lane": "nf",
+   "col": 2,
+   "type": "security",
+   "label": "Will it become fuel?",
+   "explanation": "[C-CIDE-FUELS ¶2] The CIDE MUST be the quantity imported or sold, in the unit of measure of the product's rate, multiplied by that specific rate, as effective-dated data. The taxable event date MUST be the date of the sale or, on an import, the date the import declaration is registered. The quantity of a product that can serve to formulate gasoline or diesel, when measured in cubic metres or net kilograms, MUST be taken at 20 °C and 1 atmosphere. A stream that can be used only to formulate diesel MUST bear the diesel rate, and any other stream the gasoline rate. The streams the executive act lists MUST bear the zero rate when not intended for the formulation of gasoline or diesel. Petrochemical naphtha imported by a party other than a petrochemical plant MUST bear the zero rate only when its transfer to a petrochemical plant and its use there in products other than gasoline and diesel are proven; an importer that uses it to produce gasoline or diesel, or sells it to a party that is not a petrochemical plant, MUST pay the CIDE on the import at the rate in force on the import's taxable event date, with the late-payment additions and penalties the law sets.",
+   "sublabel": "gasoline or diesel",
+   "yOffset": 220
+  },
+  {
+   "id": "r_zv",
+   "lane": "nf",
+   "col": 3,
+   "type": "database",
+   "label": "Zero rate",
+   "explanation": "[C-CIDE-FUELS ¶2] The CIDE MUST be the quantity imported or sold, in the unit of measure of the product's rate, multiplied by that specific rate, as effective-dated data. The taxable event date MUST be the date of the sale or, on an import, the date the import declaration is registered. The quantity of a product that can serve to formulate gasoline or diesel, when measured in cubic metres or net kilograms, MUST be taken at 20 °C and 1 atmosphere. A stream that can be used only to formulate diesel MUST bear the diesel rate, and any other stream the gasoline rate. The streams the executive act lists MUST bear the zero rate when not intended for the formulation of gasoline or diesel. Petrochemical naphtha imported by a party other than a petrochemical plant MUST bear the zero rate only when its transfer to a petrochemical plant and its use there in products other than gasoline and diesel are proven; an importer that uses it to produce gasoline or diesel, or sells it to a party that is not a petrochemical plant, MUST pay the CIDE on the import at the rate in force on the import's taxable event date, with the late-payment additions and penalties the law sets.",
+   "sublabel": "on sale",
+   "yOffset": 220
+  },
+  {
+   "id": "c_zv",
+   "lane": "nf",
+   "col": 4,
+   "type": "frontend",
+   "label": "Continue",
+   "explanation": "[C-CIDE-FUELS ¶2] The CIDE MUST be the quantity imported or sold, in the unit of measure of the product's rate, multiplied by that specific rate, as effective-dated data. The taxable event date MUST be the date of the sale or, on an import, the date the import declaration is registered. The quantity of a product that can serve to formulate gasoline or diesel, when measured in cubic metres or net kilograms, MUST be taken at 20 °C and 1 atmosphere. A stream that can be used only to formulate diesel MUST bear the diesel rate, and any other stream the gasoline rate. The streams the executive act lists MUST bear the zero rate when not intended for the formulation of gasoline or diesel. Petrochemical naphtha imported by a party other than a petrochemical plant MUST bear the zero rate only when its transfer to a petrochemical plant and its use there in products other than gasoline and diesel are proven; an importer that uses it to produce gasoline or diesel, or sells it to a party that is not a petrochemical plant, MUST pay the CIDE on the import at the rate in force on the import's taxable event date, with the late-payment additions and penalties the law sets.",
+   "sublabel": "Fuels CIDE flow",
+   "yOffset": 220,
+   "drilldowns": [
+    {
+     "href": "cide-combustiveis.html",
+     "label": "Fuels CIDE flow"
+    }
+   ]
+  },
+  {
+   "id": "cal_v",
+   "lane": "nf",
+   "col": 2,
+   "type": "backend",
+   "label": "CIDE on sale",
+   "explanation": "[C-CIDE-FUELS ¶2] The CIDE MUST be the quantity imported or sold, in the unit of measure of the product's rate, multiplied by that specific rate, as effective-dated data. The taxable event date MUST be the date of the sale or, on an import, the date the import declaration is registered. The quantity of a product that can serve to formulate gasoline or diesel, when measured in cubic metres or net kilograms, MUST be taken at 20 °C and 1 atmosphere. A stream that can be used only to formulate diesel MUST bear the diesel rate, and any other stream the gasoline rate. The streams the executive act lists MUST bear the zero rate when not intended for the formulation of gasoline or diesel. Petrochemical naphtha imported by a party other than a petrochemical plant MUST bear the zero rate only when its transfer to a petrochemical plant and its use there in products other than gasoline and diesel are proven; an importer that uses it to produce gasoline or diesel, or sells it to a party that is not a petrochemical plant, MUST pay the CIDE on the import at the rate in force on the import's taxable event date, with the late-payment additions and penalties the law sets.",
+   "sublabel": "gasoline or diesel rate",
+   "yOffset": 330
+  },
+  {
+   "id": "r_v",
+   "lane": "nf",
+   "col": 3,
+   "type": "database",
+   "label": "Paid the following month",
+   "explanation": "[C-CIDE-FUELS ¶6] On imports, the CIDE MUST be calculated per operation and paid on the date the import declaration is registered. On domestic sales, it MUST be calculated monthly and paid by the last business day of the first fortnight of the following month. From the CIDE on the domestic sales of a month, the taxpayer MAY deduct, up to that amount, the CIDE paid on its imports of these products made in that month, the CIDE charged when it bought them from another taxpayer and the CIDE a petrochemical plant itself paid on its domestic purchases of naphtha, by their total and without separating them by product. The CIDE due on a sale MUST be part of the seller's gross revenue.",
+   "sublabel": "by the end of the 1st fortnight",
+   "yOffset": 330
+  },
+  {
+   "id": "c_v",
+   "lane": "nf",
+   "col": 4,
+   "type": "frontend",
+   "label": "Continue",
+   "explanation": "[C-CIDE-FUELS ¶6] On imports, the CIDE MUST be calculated per operation and paid on the date the import declaration is registered. On domestic sales, it MUST be calculated monthly and paid by the last business day of the first fortnight of the following month. From the CIDE on the domestic sales of a month, the taxpayer MAY deduct, up to that amount, the CIDE paid on its imports of these products made in that month, the CIDE charged when it bought them from another taxpayer and the CIDE a petrochemical plant itself paid on its domestic purchases of naphtha, by their total and without separating them by product. The CIDE due on a sale MUST be part of the seller's gross revenue.",
+   "sublabel": "Fuels CIDE flow",
+   "yOffset": 330,
+   "drilldowns": [
+    {
+     "href": "cide-combustiveis.html",
+     "label": "Fuels CIDE flow"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "q_cen",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "q_cen",
+   "to": "q_imp",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e2",
+   "from": "q_imp",
+   "to": "q_prv",
+   "label": "yes",
+   "role": "main"
+  },
+  {
+   "id": "e3",
+   "from": "q_prv",
+   "to": "r_zi",
+   "label": "yes",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "r_zi",
+   "to": "c_zi",
+   "role": "main"
+  },
+  {
+   "id": "e5",
+   "from": "q_cen",
+   "to": "q_lim",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e6",
+   "from": "q_lim",
+   "to": "cal_c",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed",
+   "fromSide": "right",
+   "toSide": "left"
+  },
+  {
+   "id": "e7",
+   "from": "cal_c",
+   "to": "r_c",
+   "role": "main",
+   "fromSide": "right",
+   "toSide": "left"
+  },
+  {
+   "id": "e8",
+   "from": "r_c",
+   "to": "ven",
+   "role": "main",
+   "fromSide": "right",
+   "toSide": "left"
+  },
+  {
+   "id": "e9",
+   "from": "ven",
+   "to": "c_c",
+   "role": "main",
+   "fromSide": "right",
+   "toSide": "left"
+  },
+  {
+   "id": "e10",
+   "from": "q_lim",
+   "to": "r_zc",
+   "label": "no",
+   "role": "main"
+  },
+  {
+   "id": "e11",
+   "from": "r_zc",
+   "to": "ven",
+   "role": "main",
+   "fromSide": "right",
+   "toSide": "top"
+  },
+  {
+   "id": "e12",
+   "from": "q_prv",
+   "to": "cal_i",
+   "label": "no",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e13",
+   "from": "cal_i",
+   "to": "r_i",
+   "role": "main",
+   "fromSide": "right",
+   "toSide": "left"
+  },
+  {
+   "id": "e14",
+   "from": "r_i",
+   "to": "c_i",
+   "role": "main",
+   "fromSide": "right",
+   "toSide": "left"
+  },
+  {
+   "id": "e15",
+   "from": "q_imp",
+   "to": "q_des",
+   "label": "no",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e16",
+   "from": "q_des",
+   "to": "r_zv",
+   "label": "no",
+   "role": "main",
+   "fromSide": "right",
+   "toSide": "left"
+  },
+  {
+   "id": "e17",
+   "from": "r_zv",
+   "to": "c_zv",
+   "role": "main",
+   "fromSide": "right",
+   "toSide": "left"
+  },
+  {
+   "id": "e18",
+   "from": "q_des",
+   "to": "cal_v",
+   "label": "yes",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e19",
+   "from": "cal_v",
+   "to": "r_v",
+   "role": "main",
+   "fromSide": "right",
+   "toSide": "left"
+  },
+  {
+   "id": "e20",
+   "from": "r_v",
+   "to": "c_v",
+   "role": "main",
+   "fromSide": "right",
+   "toSide": "left"
+  }
+ ]
+}
