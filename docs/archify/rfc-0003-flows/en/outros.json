@@ -1,244 +1,250 @@
 {
- "schema_version": 2,
- "diagram_type": "workflow",
- "meta": {
-  "title": "RFC-0003 · Other taxes flow",
-  "locale": "en",
-  "quality_profile": "showcase",
-  "output": "docs/archify/rfc-0003-flows/en/outros.html",
-  "parentHref": "rfc-0003.html",
-  "legend": {
-   "mode": "hidden"
-  }
- },
- "lanes": [
-  {
-   "id": "out",
-   "label": "Other taxes of the regular regime"
-  }
- ],
- "mainPath": [
-  "s0",
-  "q1",
-  "q2",
-  "q3",
-  "q4",
-  "e1"
- ],
- "nodes": [
-  {
-   "id": "s0",
-   "lane": "out",
-   "col": 0,
-   "type": "frontend",
-   "label": "Start",
-   "explanation": "[C-SCOPE ¶1] This RFC specifies how Akela's Brazil fiscal module calculates the taxes of a taxpayer from the facts its activity provides: which taxes and contributions apply, and the base, rate and amount of each, for every taxable event on or after 2027-01-01, and for the PIS/Pasep and Cofins due from that date on earlier taxable events ([[RFC-0003:C-PIS-COFINS-RECEIPTS]]).",
-   "sublabel": "regular regime, from 2027",
-   "drilldowns": [
-    {
-     "href": "regular.html",
-     "label": "Regular regime flow"
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "RFC-0003 · Other taxes flow",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "output": "docs/archify/rfc-0003-flows/en/outros.html",
+    "parentHref": "rfc-0003.html",
+    "legend": {
+      "mode": "hidden"
     }
-   ]
   },
-  {
-   "id": "q1",
-   "lane": "out",
-   "col": 1,
-   "type": "security",
-   "label": "Withholding?",
-   "explanation": "[C-IRRF-DOMESTIC ¶1] A Location that pays or credits income MUST withhold income tax where the law makes the payer liable, at the rate or table the law sets as effective-dated data, including on: payments to legal entities for services as the next paragraph sets; payments to individuals for work with or without employment, on the monthly progressive table after the deductions the law allows, such as the social security contribution, dependants and alimony, or after the simplified discount, with the monthly reduction the law grants up to the income limit it sets, the holiday pay and the thirteenth salary each calculated separately from the other income of the month, and the profit-sharing exclusively at source, separately from any other income, on the annual table the law sets for it; payments to individuals for transport in their own, leased or financed vehicle, on the share of the gross income the law sets (10% for cargo and for services with tractors, earthmoving machines, harvesters and similar machines, and 60% for passengers, on 2027-01-01), and for the precious metals and stones a prospector (garimpeiro) extracts and … (continued in the RFC; clauses: C-IRRF-DOMESTIC ¶1)",
-   "sublabel": "payment to third parties"
-  },
-  {
-   "id": "q2",
-   "lane": "out",
-   "col": 2,
-   "type": "security",
-   "label": "Payroll?",
-   "explanation": "[C-PAYROLL-CONTRIBUTIONS ¶1] An employer MUST calculate, for each month and for the thirteenth salary separately: the employer contribution at the rate the law sets on the remuneration paid or due to employees and casual workers and on the remuneration paid to individual contributors, with the additional rate the law sets for financial institutions; the occupational-risk contribution at the rate the law sets for the risk of its main activity, multiplied by its accident prevention factor (FAP); the additional rates the law sets on the remuneration of employees exposed to agents that give right to special retirement; and the contributions to third parties the law sets for its activity code (FPAS), such as the education salary, INCRA and the social and learning services of its sector. It MUST withhold its employees' and casual workers' contribution at the progressive rates the law sets, up to the contribution ceiling. A company, or an entity the law treats as a company such as a building condominium or an association, that hires an MEI for plumbing, electrical, painting, masonry, carpentry or vehicle maintenance or repair … (continued in the RFC; clauses: C-PAYROLL-CONTRIBUTIONS ¶1)",
-   "sublabel": "employees and self-employed"
-  },
-  {
-   "id": "q3",
-   "lane": "out",
-   "col": 3,
-   "type": "security",
-   "label": "Abroad?",
-   "explanation": "[C-IMPORT-DUTY ¶1] Import duty MUST be calculated on foreign goods that enter the customs territory, including travellers' baggage and goods sent as gifts, samples or free of charge, and on national or nationalized goods exported that return, except goods sent on consignment and not sold within the authorized period, or returned for technical defect, repair or replacement, because of changes in the importing country's import system, because of war or public calamity, or for other reasons beyond the exporter's will. National equipment, machines, vehicles, … [C-CIDE-DIGITAL ¶4] A legal entity domiciled in Brazil that pays, credits, delivers, employs or remits amounts to a beneficiary resident or domiciled abroad for those digital services, when the beneficiary is a large digital economic agent, MUST withhold and pay the CIDE-Digital on the operation. The withholding MUST NOT remove the liability of the beneficiary, as the taxpayer, for that CIDE-Digital. The legal entities domiciled in Brazil that belong to the same economic group as a taxpayer domiciled abroad MUST be jointly liable for that taxpayer's … (continued in the RFC; clauses: C-IMPORT-DUTY ¶1, C-CIDE-DIGITAL ¶4)",
-   "sublabel": "import, export, parcel"
-  },
-  {
-   "id": "q4",
-   "lane": "out",
-   "col": 4,
-   "type": "security",
-   "label": "Sector tax?",
-   "explanation": "[C-IOF ¶1] A legal entity that lends money to another legal entity or to an individual, and a company that carries out factoring as the law defines it and acquires credit rights from sales on credit or from the provision of services, MUST calculate, collect and pay the IOF on the credit operation, under the rules for loans by financial institutions. The taxpayer of … [C-CIDE-FUELS ¶1] The CIDE on fuels MUST be calculated on the import and on the sale in the domestic market, by the producer, the formulator or the importer, individual or legal entity, of: gasoline and its streams; diesel and its streams; aviation and other kerosene; fuel oils; liquefied petroleum gas, including that derived from natural gas and naphtha; and fuel … [C-CIDE-DIGITAL ¶1] From 2027-04-01, a large digital economic agent MUST calculate the CIDE-Digital on the gross revenue it earns each month, on the accrual basis, from the digital services the law defines: the exploitation of digital attention, when the advertising or the sponsored or boosted content is shown or made available on the device of a user located in … (continued in the RFC; clauses: C-IOF ¶1, C-CIDE-FUELS ¶1, C-CIDE-DIGITAL ¶1)",
-   "sublabel": "IOF, CIDE, CFEM…"
-  },
-  {
-   "id": "e1",
-   "lane": "out",
-   "col": 5,
-   "type": "frontend",
-   "label": "Continue",
-   "explanation": "[C-IRPJ-CSLL-REGIMES ¶1] A legal entity outside Simples Nacional MUST calculate IRPJ and CSLL under Lucro Real, Lucro Presumido or Lucro Arbitrado. Lucro Real MUST apply to the entities the law obliges, such as those whose revenue exceeds the limit the law sets, financial institutions, those with profits, income or capital gains from abroad and those enjoying benefits the law conditions on it; the others MAY opt for Lucro Presumido by paying the first quota of the tax due for the first quarter, the option holding for the whole calendar year. Lucro Arbitrado MUST apply when the authority arbitrates the profit, and the taxpayer MAY opt for it, knowing its gross revenue, in the cases the law allows.",
-   "sublabel": "Regular regime flow",
-   "drilldowns": [
+  "lanes": [
     {
-     "href": "regular.html",
-     "label": "Regular regime flow"
+      "id": "out",
+      "label": "Other taxes of the regular regime"
     }
-   ]
-  },
-  {
-   "id": "b1",
-   "lane": "out",
-   "col": 1,
-   "type": "backend",
-   "label": "Withholding",
-   "explanation": "[C-IRRF-DOMESTIC ¶1] A Location that pays or credits income MUST withhold income tax where the law makes the payer liable, at the rate or table the law sets as effective-dated data, including on: payments to legal entities for services as the next paragraph sets; payments to individuals for work with or without employment, on the monthly progressive table after the deductions the law allows, such as the social security contribution, dependants and alimony, or after the simplified discount, with the monthly reduction the law grants up to the income limit it sets, the holiday pay and the thirteenth salary each calculated separately from the other income of the month, and the profit-sharing exclusively at source, separately from any other income, on the annual table the law sets for it; payments to individuals for transport in their own, leased or financed vehicle, on the share of the gross income the law sets (10% for cargo and for services with tractors, earthmoving machines, harvesters and similar machines, and 60% for passengers, on 2027-01-01), and for the precious metals and stones a prospector (garimpeiro) extracts and … (continued in the RFC; clauses: C-IRRF-DOMESTIC ¶1)",
-   "sublabel": "IRRF, CSLL, INSS, public body",
-   "yOffset": 110
-  },
-  {
-   "id": "b2",
-   "lane": "out",
-   "col": 2,
-   "type": "backend",
-   "label": "Payroll contributions",
-   "explanation": "[C-PAYROLL-CONTRIBUTIONS ¶1] An employer MUST calculate, for each month and for the thirteenth salary separately: the employer contribution at the rate the law sets on the remuneration paid or due to employees and casual workers and on the remuneration paid to individual contributors, with the additional rate the law sets for financial institutions; the occupational-risk contribution at the rate the law sets for the risk of its main activity, multiplied by its accident prevention factor (FAP); the additional rates the law sets on the remuneration of employees exposed to agents that give right to special retirement; and the contributions to third parties the law sets for its activity code (FPAS), such as the education salary, INCRA and the social and learning services of its sector. It MUST withhold its employees' and casual workers' contribution at the progressive rates the law sets, up to the contribution ceiling. A company, or an entity the law treats as a company such as a building condominium or an association, that hires an MEI for plumbing, electrical, painting, masonry, carpentry or vehicle maintenance or repair … (continued in the RFC; clauses: C-PAYROLL-CONTRIBUTIONS ¶1)",
-   "sublabel": "or CPRB on revenue",
-   "yOffset": -110,
-   "drilldowns": [
+  ],
+  "mainPath": [
+    "s0",
+    "q1",
+    "q2",
+    "q3",
+    "q4",
+    "e1"
+  ],
+  "nodes": [
     {
-     "href": "folha.html",
-     "label": "Regular-regime payroll flow"
-    }
-   ]
-  },
-  {
-   "id": "b3",
-   "lane": "out",
-   "col": 3,
-   "type": "backend",
-   "label": "Foreign trade taxes",
-   "explanation": "[C-IMPORT-DUTY ¶1] Import duty MUST be calculated on foreign goods that enter the customs territory, including travellers' baggage and goods sent as gifts, samples or free of charge, and on national or nationalized goods exported that return, except goods sent on consignment and not sold within the authorized period, or returned for technical defect, repair or replacement, because of changes in the importing country's import system, because of war or public calamity, or for other reasons beyond the exporter's will. National equipment, machines, vehicles, … [C-CIDE-DIGITAL ¶4] A legal entity domiciled in Brazil that pays, credits, delivers, employs or remits amounts to a beneficiary resident or domiciled abroad for those digital services, when the beneficiary is a large digital economic agent, MUST withhold and pay the CIDE-Digital on the operation. The withholding MUST NOT remove the liability of the beneficiary, as the taxpayer, for that CIDE-Digital. The legal entities domiciled in Brazil that belong to the same economic group as a taxpayer domiciled abroad MUST be jointly liable for that taxpayer's … (continued in the RFC; clauses: C-IMPORT-DUTY ¶1, C-CIDE-DIGITAL ¶4)",
-   "sublabel": "II, IE, charges, IRRF, CIDE",
-   "yOffset": 110
-  },
-  {
-   "id": "b4",
-   "lane": "out",
-   "col": 4,
-   "type": "backend",
-   "label": "Sector taxes",
-   "explanation": "[C-IOF ¶1] A legal entity that lends money to another legal entity or to an individual, and a company that carries out factoring as the law defines it and acquires credit rights from sales on credit or from the provision of services, MUST calculate, collect and pay the IOF on the credit operation, under the rules for loans by financial institutions. The taxpayer of … [C-CIDE-FUELS ¶1] The CIDE on fuels MUST be calculated on the import and on the sale in the domestic market, by the producer, the formulator or the importer, individual or legal entity, of: gasoline and its streams; diesel and its streams; aviation and other kerosene; fuel oils; liquefied petroleum gas, including that derived from natural gas and naphtha; and fuel … [C-CIDE-DIGITAL ¶1] From 2027-04-01, a large digital economic agent MUST calculate the CIDE-Digital on the gross revenue it earns each month, on the accrual basis, from the digital services the law defines: the exploitation of digital attention, when the advertising or the sponsored or boosted content is shown or made available on the device of a user located in … (continued in the RFC; clauses: C-IOF ¶1, C-CIDE-FUELS ¶1, C-CIDE-DIGITAL ¶1)",
-   "sublabel": "IOF, CIDE, CFEM, compensations…",
-   "yOffset": -110,
-   "drilldowns": [
+      "id": "s0",
+      "lane": "out",
+      "col": 0,
+      "type": "frontend",
+      "label": "Start",
+      "explanation": "[C-SCOPE ¶1] This RFC specifies how Akela's Brazil fiscal module calculates the taxes of a taxpayer from the facts its activity provides: which taxes and contributions apply, and the base, rate and amount of each, for every taxable event on or after 2027-01-01, and for the PIS/Pasep and Cofins due from that date on earlier taxable events ([[RFC-0003:C-PIS-COFINS-RECEIPTS]]).",
+      "sublabel": "regular regime, from 2027",
+      "drilldowns": [
+        {
+          "href": "regular.html",
+          "label": "Regular regime flow"
+        }
+      ]
+    },
     {
-     "href": "cide-digital.html",
-     "label": "CIDE-Digital flow"
+      "id": "q1",
+      "lane": "out",
+      "col": 1,
+      "type": "security",
+      "label": "Withholding?",
+      "explanation": "[C-IRRF-DOMESTIC ¶1] A Location that pays or credits income MUST withhold income tax where the law makes the payer liable, at the rate or table the law sets as effective-dated data, including on: payments to legal entities for services as the next paragraph sets; payments to individuals for work with or without employment, on the monthly progressive table after the deductions the law allows, such as the social security contribution, dependants and alimony, or after the simplified discount, with the monthly reduction the law grants up to the income limit it sets, the holiday pay and the thirteenth salary each calculated separately from the other income of the month, and the profit-sharing exclusively at source, separately from any other income, on the annual table the law sets for it; payments to individuals for transport in their own, leased or financed vehicle, on the share of the gross income the law sets (10% for cargo and for services with tractors, earthmoving machines, harvesters and similar machines, and 60% for passengers, on 2027-01-01), and for the precious metals and stones a prospector (garimpeiro) extracts and … (continued in the RFC; clauses: C-IRRF-DOMESTIC ¶1)",
+      "sublabel": "payment to third parties"
+    },
+    {
+      "id": "q2",
+      "lane": "out",
+      "col": 2,
+      "type": "security",
+      "label": "Payroll?",
+      "explanation": "[C-PAYROLL-CONTRIBUTIONS ¶1] An employer MUST calculate, for each month and for the thirteenth salary separately: the employer contribution at the rate the law sets on the remuneration paid or due to employees and casual workers and on the remuneration paid to individual contributors, with the additional rate the law sets for financial institutions; the occupational-risk contribution at the rate the law sets for the risk of its main activity, multiplied by its accident prevention factor (FAP); the additional rates the law sets on the remuneration of employees exposed to agents that give right to special retirement; and the contributions to third parties the law sets for its activity code (FPAS), such as the education salary, INCRA and the social and learning services of its sector. It MUST withhold its employees' and casual workers' contribution at the progressive rates the law sets, up to the contribution ceiling. A company, or an entity the law treats as a company such as a building condominium or an association, that hires an MEI for plumbing, electrical, painting, masonry, carpentry or vehicle maintenance or repair … (continued in the RFC; clauses: C-PAYROLL-CONTRIBUTIONS ¶1)",
+      "sublabel": "employees and self-employed"
+    },
+    {
+      "id": "q3",
+      "lane": "out",
+      "col": 3,
+      "type": "security",
+      "label": "Abroad?",
+      "explanation": "[C-IMPORT-DUTY ¶1] Import duty MUST be calculated on foreign goods that enter the customs territory, including travellers' baggage and goods sent as gifts, samples or free of charge, and on national or nationalized goods exported that return, except goods sent on consignment and not sold within the authorized period, or returned for technical defect, repair or replacement, because of changes in the importing country's import system, because of war or public calamity, or for other reasons beyond the exporter's will. National equipment, machines, vehicles, … [C-CIDE-DIGITAL ¶4] A legal entity domiciled in Brazil that pays, credits, delivers, employs or remits amounts to a beneficiary resident or domiciled abroad for those digital services, when the beneficiary is a large digital economic agent, MUST withhold and pay the CIDE-Digital on the operation. The withholding MUST NOT remove the liability of the beneficiary, as the taxpayer, for that CIDE-Digital. The legal entities domiciled in Brazil that belong to the same economic group as a taxpayer domiciled abroad MUST be jointly liable for that taxpayer's … (continued in the RFC; clauses: C-IMPORT-DUTY ¶1, C-CIDE-DIGITAL ¶4)",
+      "sublabel": "import, export, parcel"
+    },
+    {
+      "id": "q4",
+      "lane": "out",
+      "col": 4,
+      "type": "security",
+      "label": "Sector tax?",
+      "explanation": "[C-IOF ¶1] A legal entity that lends money to another legal entity or to an individual, and a company that carries out factoring as the law defines it and acquires credit rights from sales on credit or from the provision of services, MUST calculate, collect and pay the IOF on the credit operation, under the rules for loans by financial institutions. The taxpayer of … [C-CIDE-FUELS ¶1] The CIDE on fuels MUST be calculated on the import and on the sale in the domestic market, by the producer, the formulator or the importer, individual or legal entity, of: gasoline and its streams; diesel and its streams; aviation and other kerosene; fuel oils; liquefied petroleum gas, including that derived from natural gas and naphtha; and fuel … [C-CIDE-DIGITAL ¶1] From 2027-04-01, a large digital economic agent MUST calculate the CIDE-Digital on the gross revenue it earns each month, on the accrual basis, from the digital services the law defines: the exploitation of digital attention, when the advertising or the sponsored or boosted content is shown or made available on the device of a user located in … (continued in the RFC; clauses: C-IOF ¶1, C-CIDE-FUELS ¶1, C-CIDE-DIGITAL ¶1)",
+      "sublabel": "IOF, CIDE, CFEM…"
+    },
+    {
+      "id": "e1",
+      "lane": "out",
+      "col": 5,
+      "type": "frontend",
+      "label": "Continue",
+      "explanation": "[C-IRPJ-CSLL-REGIMES ¶1] A legal entity outside Simples Nacional MUST calculate IRPJ and CSLL under Lucro Real, Lucro Presumido or Lucro Arbitrado. Lucro Real MUST apply to the entities the law obliges, such as those whose revenue exceeds the limit the law sets, financial institutions, those with profits, income or capital gains from abroad and those enjoying benefits the law conditions on it; the others MAY opt for Lucro Presumido by paying the first quota of the tax due for the first quarter, the option holding for the whole calendar year. Lucro Arbitrado MUST apply when the authority arbitrates the profit, and the taxpayer MAY opt for it, knowing its gross revenue, in the cases the law allows.",
+      "sublabel": "Regular regime flow",
+      "drilldowns": [
+        {
+          "href": "regular.html",
+          "label": "Regular regime flow"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "lane": "out",
+      "col": 1,
+      "type": "backend",
+      "label": "Withholding",
+      "explanation": "[C-IRRF-DOMESTIC ¶1] A Location that pays or credits income MUST withhold income tax where the law makes the payer liable, at the rate or table the law sets as effective-dated data, including on: payments to legal entities for services as the next paragraph sets; payments to individuals for work with or without employment, on the monthly progressive table after the deductions the law allows, such as the social security contribution, dependants and alimony, or after the simplified discount, with the monthly reduction the law grants up to the income limit it sets, the holiday pay and the thirteenth salary each calculated separately from the other income of the month, and the profit-sharing exclusively at source, separately from any other income, on the annual table the law sets for it; payments to individuals for transport in their own, leased or financed vehicle, on the share of the gross income the law sets (10% for cargo and for services with tractors, earthmoving machines, harvesters and similar machines, and 60% for passengers, on 2027-01-01), and for the precious metals and stones a prospector (garimpeiro) extracts and … (continued in the RFC; clauses: C-IRRF-DOMESTIC ¶1)",
+      "sublabel": "IRRF, CSLL, INSS, public body",
+      "yOffset": 110,
+      "drilldowns": [
+        {
+          "href": "retencoes.html",
+          "label": "Regular-regime withholding flow"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "lane": "out",
+      "col": 2,
+      "type": "backend",
+      "label": "Payroll contributions",
+      "explanation": "[C-PAYROLL-CONTRIBUTIONS ¶1] An employer MUST calculate, for each month and for the thirteenth salary separately: the employer contribution at the rate the law sets on the remuneration paid or due to employees and casual workers and on the remuneration paid to individual contributors, with the additional rate the law sets for financial institutions; the occupational-risk contribution at the rate the law sets for the risk of its main activity, multiplied by its accident prevention factor (FAP); the additional rates the law sets on the remuneration of employees exposed to agents that give right to special retirement; and the contributions to third parties the law sets for its activity code (FPAS), such as the education salary, INCRA and the social and learning services of its sector. It MUST withhold its employees' and casual workers' contribution at the progressive rates the law sets, up to the contribution ceiling. A company, or an entity the law treats as a company such as a building condominium or an association, that hires an MEI for plumbing, electrical, painting, masonry, carpentry or vehicle maintenance or repair … (continued in the RFC; clauses: C-PAYROLL-CONTRIBUTIONS ¶1)",
+      "sublabel": "or CPRB on revenue",
+      "yOffset": -110,
+      "drilldowns": [
+        {
+          "href": "folha.html",
+          "label": "Regular-regime payroll flow"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "lane": "out",
+      "col": 3,
+      "type": "backend",
+      "label": "Foreign trade taxes",
+      "explanation": "[C-IMPORT-DUTY ¶1] Import duty MUST be calculated on foreign goods that enter the customs territory, including travellers' baggage and goods sent as gifts, samples or free of charge, and on national or nationalized goods exported that return, except goods sent on consignment and not sold within the authorized period, or returned for technical defect, repair or replacement, because of changes in the importing country's import system, because of war or public calamity, or for other reasons beyond the exporter's will. National equipment, machines, vehicles, … [C-CIDE-DIGITAL ¶4] A legal entity domiciled in Brazil that pays, credits, delivers, employs or remits amounts to a beneficiary resident or domiciled abroad for those digital services, when the beneficiary is a large digital economic agent, MUST withhold and pay the CIDE-Digital on the operation. The withholding MUST NOT remove the liability of the beneficiary, as the taxpayer, for that CIDE-Digital. The legal entities domiciled in Brazil that belong to the same economic group as a taxpayer domiciled abroad MUST be jointly liable for that taxpayer's … (continued in the RFC; clauses: C-IMPORT-DUTY ¶1, C-CIDE-DIGITAL ¶4)",
+      "sublabel": "II, IE, charges, IRRF, CIDE",
+      "yOffset": 110
+    },
+    {
+      "id": "b4",
+      "lane": "out",
+      "col": 4,
+      "type": "backend",
+      "label": "Sector taxes",
+      "explanation": "[C-IOF ¶1] A legal entity that lends money to another legal entity or to an individual, and a company that carries out factoring as the law defines it and acquires credit rights from sales on credit or from the provision of services, MUST calculate, collect and pay the IOF on the credit operation, under the rules for loans by financial institutions. The taxpayer of … [C-CIDE-FUELS ¶1] The CIDE on fuels MUST be calculated on the import and on the sale in the domestic market, by the producer, the formulator or the importer, individual or legal entity, of: gasoline and its streams; diesel and its streams; aviation and other kerosene; fuel oils; liquefied petroleum gas, including that derived from natural gas and naphtha; and fuel … [C-CIDE-DIGITAL ¶1] From 2027-04-01, a large digital economic agent MUST calculate the CIDE-Digital on the gross revenue it earns each month, on the accrual basis, from the digital services the law defines: the exploitation of digital attention, when the advertising or the sponsored or boosted content is shown or made available on the device of a user located in … (continued in the RFC; clauses: C-IOF ¶1, C-CIDE-FUELS ¶1, C-CIDE-DIGITAL ¶1)",
+      "sublabel": "IOF, CIDE, CFEM, compensations…",
+      "yOffset": -110,
+      "drilldowns": [
+        {
+          "href": "cide-digital.html",
+          "label": "CIDE-Digital flow"
+        }
+      ]
     }
-   ]
-  }
- ],
- "edges": [
-  {
-   "id": "e0",
-   "from": "s0",
-   "to": "q1",
-   "role": "main"
-  },
-  {
-   "id": "e1",
-   "from": "q1",
-   "to": "q2",
-   "label": "no",
-   "role": "main"
-  },
-  {
-   "id": "e2",
-   "from": "q2",
-   "to": "q3",
-   "label": "no",
-   "role": "main"
-  },
-  {
-   "id": "e3",
-   "from": "q3",
-   "to": "q4",
-   "label": "no",
-   "role": "main"
-  },
-  {
-   "id": "e4",
-   "from": "q4",
-   "to": "e1",
-   "label": "no",
-   "role": "main"
-  },
-  {
-   "id": "e5",
-   "from": "q1",
-   "to": "b1",
-   "label": "yes",
-   "role": "branch",
-   "variant": "dashed"
-  },
-  {
-   "id": "e6",
-   "from": "b1",
-   "to": "q2",
-   "role": "main",
-   "toSide": "bottom"
-  },
-  {
-   "id": "e7",
-   "from": "q2",
-   "to": "b2",
-   "label": "yes",
-   "role": "branch",
-   "variant": "dashed"
-  },
-  {
-   "id": "e8",
-   "from": "b2",
-   "to": "q3",
-   "role": "main",
-   "toSide": "top"
-  },
-  {
-   "id": "e9",
-   "from": "q3",
-   "to": "b3",
-   "label": "yes",
-   "role": "branch",
-   "variant": "dashed"
-  },
-  {
-   "id": "e10",
-   "from": "b3",
-   "to": "q4",
-   "role": "main",
-   "toSide": "bottom"
-  },
-  {
-   "id": "e11",
-   "from": "q4",
-   "to": "b4",
-   "label": "yes",
-   "role": "branch",
-   "variant": "dashed"
-  },
-  {
-   "id": "e12",
-   "from": "b4",
-   "to": "e1",
-   "role": "main",
-   "toSide": "top"
-  }
- ]
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "from": "s0",
+      "to": "q1",
+      "role": "main"
+    },
+    {
+      "id": "e1",
+      "from": "q1",
+      "to": "q2",
+      "label": "no",
+      "role": "main"
+    },
+    {
+      "id": "e2",
+      "from": "q2",
+      "to": "q3",
+      "label": "no",
+      "role": "main"
+    },
+    {
+      "id": "e3",
+      "from": "q3",
+      "to": "q4",
+      "label": "no",
+      "role": "main"
+    },
+    {
+      "id": "e4",
+      "from": "q4",
+      "to": "e1",
+      "label": "no",
+      "role": "main"
+    },
+    {
+      "id": "e5",
+      "from": "q1",
+      "to": "b1",
+      "label": "yes",
+      "role": "branch",
+      "variant": "dashed"
+    },
+    {
+      "id": "e6",
+      "from": "b1",
+      "to": "q2",
+      "role": "main",
+      "toSide": "bottom"
+    },
+    {
+      "id": "e7",
+      "from": "q2",
+      "to": "b2",
+      "label": "yes",
+      "role": "branch",
+      "variant": "dashed"
+    },
+    {
+      "id": "e8",
+      "from": "b2",
+      "to": "q3",
+      "role": "main",
+      "toSide": "top"
+    },
+    {
+      "id": "e9",
+      "from": "q3",
+      "to": "b3",
+      "label": "yes",
+      "role": "branch",
+      "variant": "dashed"
+    },
+    {
+      "id": "e10",
+      "from": "b3",
+      "to": "q4",
+      "role": "main",
+      "toSide": "bottom"
+    },
+    {
+      "id": "e11",
+      "from": "q4",
+      "to": "b4",
+      "label": "yes",
+      "role": "branch",
+      "variant": "dashed"
+    },
+    {
+      "id": "e12",
+      "from": "b4",
+      "to": "e1",
+      "role": "main",
+      "toSide": "top"
+    }
+  ]
 }
