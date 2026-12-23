@@ -72,7 +72,7 @@
    "col": 2,
    "type": "security",
    "label": "Prestador no Simples?",
-   "explanation": "[C-SIMPLES-CALCULATION ¶4] The ISS its customers withhold MUST be calculated at the effective ISS share of the provider's bracket in the month before the service or, for a service in the provider's first month of activity, at the rate the law sets for that case, within the minimum and maximum ISS rates the law sets, and the result MUST provide that rate. Accounting offices and the other activities the law lists MUST pay ISS in the fixed amount the municipality sets instead of the ISS share.",
+   "explanation": "[C-SIMPLES-CALCULATION ¶4] While the company pays ISS within the single payment, the ISS its customers withhold MUST be calculated at the provider's effective ISS rate in the month of the service or, for a service in the provider's first month of activity or the month after it, at the rate the law sets for that case, as effective-dated data (2% on 2027-01-01), within the minimum and maximum ISS rates the law sets, and the result MUST provide that rate. Accounting offices and the other activities the law lists MUST pay ISS in the fixed amount the municipality sets instead of the ISS share.",
    "sublabel": "informado no documento"
   },
   {
@@ -81,7 +81,7 @@
    "col": 2,
    "type": "backend",
    "label": "Alíquota efetiva",
-   "explanation": "[C-SIMPLES-CALCULATION ¶4] The ISS its customers withhold MUST be calculated at the effective ISS share of the provider's bracket in the month before the service or, for a service in the provider's first month of activity, at the rate the law sets for that case, within the minimum and maximum ISS rates the law sets, and the result MUST provide that rate. Accounting offices and the other activities the law lists MUST pay ISS in the fixed amount the municipality sets instead of the ISS share.",
+   "explanation": "[C-SIMPLES-CALCULATION ¶4] While the company pays ISS within the single payment, the ISS its customers withhold MUST be calculated at the provider's effective ISS rate in the month of the service or, for a service in the provider's first month of activity or the month after it, at the rate the law sets for that case, as effective-dated data (2% on 2027-01-01), within the minimum and maximum ISS rates the law sets, and the result MUST provide that rate. Accounting offices and the other activities the law lists MUST pay ISS in the fixed amount the municipality sets instead of the ISS share.",
    "sublabel": "da faixa do prestador",
    "yOffset": 110
   },
