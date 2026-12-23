@@ -1,0 +1,170 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "RFC-0003 · Fluxo do Pasep",
+  "locale": "pt-BR",
+  "quality_profile": "showcase",
+  "output": "docs/archify/rfc-0003-flows/pt-br/pasep.html",
+  "parentHref": "rfc-0003.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "pa",
+   "label": "Pasep do ente de direito público no regime regular"
+  }
+ ],
+ "mainPath": [
+  "s0",
+  "q_bc",
+  "base",
+  "exc",
+  "aliq",
+  "ret"
+ ],
+ "nodes": [
+  {
+   "id": "s0",
+   "lane": "pa",
+   "col": 0,
+   "type": "frontend",
+   "label": "Início",
+   "explanation": "[C-PASEP-PUBLIC ¶1] A public-law entity MUST calculate the Pasep monthly at the rate the law sets, as effective-dated data (1% on 2027-01-01), on its current revenues collected (for the Banco Central do Brasil, those collected and used to fund its appropriations in the federal Fiscal Budget), which include every tax revenue even when another public entity collects it in whole or in part, less the transfers it makes to other public entities, and on the current and capital transfers it receives. The base MUST exclude the transfers under an agreement, transfer contract or similar instrument with a defined object and, for an autarchy, the funds classified as revenues of the National Treasury in the federal Fiscal and Social Security Budgets. The Pasep the National Treasury withholds on a transfer it makes to the entity MUST be recorded per transfer and treated as paid on that transfer.",
+   "sublabel": "ente de direito público",
+   "drilldowns": [
+    {
+     "href": "outros.html",
+     "label": "Fluxo de outros tributos"
+    }
+   ]
+  },
+  {
+   "id": "q_bc",
+   "lane": "pa",
+   "col": 1,
+   "type": "security",
+   "label": "Banco Central?",
+   "explanation": "[C-PASEP-PUBLIC ¶1] A public-law entity MUST calculate the Pasep monthly at the rate the law sets, as effective-dated data (1% on 2027-01-01), on its current revenues collected (for the Banco Central do Brasil, those collected and used to fund its appropriations in the federal Fiscal Budget), which include every tax revenue even when another public entity collects it in whole or in part, less the transfers it makes to other public entities, and on the current and capital transfers it receives. The base MUST exclude the transfers under an agreement, transfer contract or similar instrument with a defined object and, for an autarchy, the funds classified as revenues of the National Treasury in the federal Fiscal and Social Security Budgets. The Pasep the National Treasury withholds on a transfer it makes to the entity MUST be recorded per transfer and treated as paid on that transfer.",
+   "sublabel": "base própria da lei"
+  },
+  {
+   "id": "b_bc",
+   "lane": "pa",
+   "col": 1,
+   "type": "backend",
+   "label": "Receitas das dotações",
+   "explanation": "[C-PASEP-PUBLIC ¶1] A public-law entity MUST calculate the Pasep monthly at the rate the law sets, as effective-dated data (1% on 2027-01-01), on its current revenues collected (for the Banco Central do Brasil, those collected and used to fund its appropriations in the federal Fiscal Budget), which include every tax revenue even when another public entity collects it in whole or in part, less the transfers it makes to other public entities, and on the current and capital transfers it receives. The base MUST exclude the transfers under an agreement, transfer contract or similar instrument with a defined object and, for an autarchy, the funds classified as revenues of the National Treasury in the federal Fiscal and Social Security Budgets. The Pasep the National Treasury withholds on a transfer it makes to the entity MUST be recorded per transfer and treated as paid on that transfer.",
+   "sublabel": "fonte do Orçamento Fiscal",
+   "yOffset": -110
+  },
+  {
+   "id": "base",
+   "lane": "pa",
+   "col": 2,
+   "type": "backend",
+   "label": "Receitas e transferências",
+   "explanation": "[C-PASEP-PUBLIC ¶1] A public-law entity MUST calculate the Pasep monthly at the rate the law sets, as effective-dated data (1% on 2027-01-01), on its current revenues collected (for the Banco Central do Brasil, those collected and used to fund its appropriations in the federal Fiscal Budget), which include every tax revenue even when another public entity collects it in whole or in part, less the transfers it makes to other public entities, and on the current and capital transfers it receives. The base MUST exclude the transfers under an agreement, transfer contract or similar instrument with a defined object and, for an autarchy, the funds classified as revenues of the National Treasury in the federal Fiscal and Social Security Budgets. The Pasep the National Treasury withholds on a transfer it makes to the entity MUST be recorded per transfer and treated as paid on that transfer.",
+   "sublabel": "receitas correntes; repasses recebidos"
+  },
+  {
+   "id": "exc",
+   "lane": "pa",
+   "col": 3,
+   "type": "backend",
+   "label": "Exclusões",
+   "explanation": "[C-PASEP-PUBLIC ¶1] A public-law entity MUST calculate the Pasep monthly at the rate the law sets, as effective-dated data (1% on 2027-01-01), on its current revenues collected (for the Banco Central do Brasil, those collected and used to fund its appropriations in the federal Fiscal Budget), which include every tax revenue even when another public entity collects it in whole or in part, less the transfers it makes to other public entities, and on the current and capital transfers it receives. The base MUST exclude the transfers under an agreement, transfer contract or similar instrument with a defined object and, for an autarchy, the funds classified as revenues of the National Treasury in the federal Fiscal and Social Security Budgets. The Pasep the National Treasury withholds on a transfer it makes to the entity MUST be recorded per transfer and treated as paid on that transfer.",
+   "sublabel": "repasses a entes, convênios, Tesouro"
+  },
+  {
+   "id": "aliq",
+   "lane": "pa",
+   "col": 4,
+   "type": "backend",
+   "label": "Alíquota da lei",
+   "explanation": "[C-PASEP-PUBLIC ¶1] A public-law entity MUST calculate the Pasep monthly at the rate the law sets, as effective-dated data (1% on 2027-01-01), on its current revenues collected (for the Banco Central do Brasil, those collected and used to fund its appropriations in the federal Fiscal Budget), which include every tax revenue even when another public entity collects it in whole or in part, less the transfers it makes to other public entities, and on the current and capital transfers it receives. The base MUST exclude the transfers under an agreement, transfer contract or similar instrument with a defined object and, for an autarchy, the funds classified as revenues of the National Treasury in the federal Fiscal and Social Security Budgets. The Pasep the National Treasury withholds on a transfer it makes to the entity MUST be recorded per transfer and treated as paid on that transfer.",
+   "sublabel": "1% sobre a base do mês"
+  },
+  {
+   "id": "ret",
+   "lane": "pa",
+   "col": 5,
+   "type": "backend",
+   "label": "Abate o retido",
+   "explanation": "[C-PASEP-PUBLIC ¶1] A public-law entity MUST calculate the Pasep monthly at the rate the law sets, as effective-dated data (1% on 2027-01-01), on its current revenues collected (for the Banco Central do Brasil, those collected and used to fund its appropriations in the federal Fiscal Budget), which include every tax revenue even when another public entity collects it in whole or in part, less the transfers it makes to other public entities, and on the current and capital transfers it receives. The base MUST exclude the transfers under an agreement, transfer contract or similar instrument with a defined object and, for an autarchy, the funds classified as revenues of the National Treasury in the federal Fiscal and Social Security Budgets. The Pasep the National Treasury withholds on a transfer it makes to the entity MUST be recorded per transfer and treated as paid on that transfer.",
+   "sublabel": "pelo Tesouro, por repasse"
+  },
+  {
+   "id": "e1",
+   "lane": "pa",
+   "col": 5,
+   "type": "frontend",
+   "label": "Continuar",
+   "explanation": "[C-PASEP-PUBLIC ¶1] A public-law entity MUST calculate the Pasep monthly at the rate the law sets, as effective-dated data (1% on 2027-01-01), on its current revenues collected (for the Banco Central do Brasil, those collected and used to fund its appropriations in the federal Fiscal Budget), which include every tax revenue even when another public entity collects it in whole or in part, less the transfers it makes to other public entities, and on the current and capital transfers it receives. The base MUST exclude the transfers under an agreement, transfer contract or similar instrument with a defined object and, for an autarchy, the funds classified as revenues of the National Treasury in the federal Fiscal and Social Security Budgets. The Pasep the National Treasury withholds on a transfer it makes to the entity MUST be recorded per transfer and treated as paid on that transfer.",
+   "sublabel": "Fluxo de outros tributos",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "outros.html",
+     "label": "Fluxo de outros tributos"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s0",
+   "to": "q_bc",
+   "role": "main"
+  },
+  {
+   "id": "e1",
+   "from": "q_bc",
+   "to": "base",
+   "label": "não",
+   "role": "main"
+  },
+  {
+   "id": "e2",
+   "from": "base",
+   "to": "exc",
+   "role": "main"
+  },
+  {
+   "id": "e3",
+   "from": "exc",
+   "to": "aliq",
+   "role": "main"
+  },
+  {
+   "id": "e4",
+   "from": "aliq",
+   "to": "ret",
+   "role": "main"
+  },
+  {
+   "id": "e5",
+   "from": "ret",
+   "to": "e1",
+   "role": "main"
+  },
+  {
+   "id": "e6",
+   "from": "q_bc",
+   "to": "b_bc",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e7",
+   "from": "b_bc",
+   "to": "aliq",
+   "role": "main",
+   "toSide": "top"
+  }
+ ]
+}

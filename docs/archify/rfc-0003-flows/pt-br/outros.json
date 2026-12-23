@@ -23,7 +23,7 @@
   "q2",
   "q3",
   "q4",
-  "e1"
+  "q5"
  ],
  "nodes": [
   {
@@ -78,6 +78,15 @@
    "sublabel": "IOF, CIDE, CFEM…"
   },
   {
+   "id": "q5",
+   "lane": "out",
+   "col": 5,
+   "type": "security",
+   "label": "Ente de direito público?",
+   "explanation": "[C-PASEP-PUBLIC ¶1] A public-law entity MUST calculate the Pasep monthly at the rate the law sets, as effective-dated data (1% on 2027-01-01), on its current revenues collected (for the Banco Central do Brasil, those collected and used to fund its appropriations in the federal Fiscal Budget), which include every tax revenue even when another public entity collects it in whole or in part, less the transfers it makes to other public entities, and on the current and capital transfers it receives. The base MUST exclude the transfers under an agreement, transfer contract or similar instrument with a defined object and, for an autarchy, the funds classified as revenues of the National Treasury in the federal Fiscal and Social Security Budgets. The Pasep the National Treasury withholds on a transfer it makes to the entity MUST be recorded per transfer and treated as paid on that transfer.",
+   "sublabel": "União, estado, município, autarquia"
+  },
+  {
    "id": "e1",
    "lane": "out",
    "col": 5,
@@ -85,6 +94,7 @@
    "label": "Continuar",
    "explanation": "[C-IRPJ-CSLL-REGIMES ¶1] A legal entity outside Simples Nacional MUST calculate IRPJ and CSLL under Lucro Real, Lucro Presumido or Lucro Arbitrado. Lucro Real MUST apply to the entities the law obliges, such as those whose revenue exceeds the limit the law sets, financial institutions, those with profits, income or capital gains from abroad and those enjoying benefits the law conditions on it; the others MAY opt for Lucro Presumido by paying the first quota of the tax due for the first quarter, the option holding for the whole calendar year. Lucro Arbitrado MUST apply when the authority arbitrates the profit, and the taxpayer MAY opt for it, knowing its gross revenue, in the cases the law allows.",
    "sublabel": "Fluxo do regime regular",
+   "yOffset": 220,
    "drilldowns": [
     {
      "href": "regular.html",
@@ -155,6 +165,22 @@
      "label": "Fluxo dos tributos setoriais"
     }
    ]
+  },
+  {
+   "id": "b5",
+   "lane": "out",
+   "col": 5,
+   "type": "backend",
+   "label": "Pasep",
+   "explanation": "[C-PASEP-PUBLIC ¶1] A public-law entity MUST calculate the Pasep monthly at the rate the law sets, as effective-dated data (1% on 2027-01-01), on its current revenues collected (for the Banco Central do Brasil, those collected and used to fund its appropriations in the federal Fiscal Budget), which include every tax revenue even when another public entity collects it in whole or in part, less the transfers it makes to other public entities, and on the current and capital transfers it receives. The base MUST exclude the transfers under an agreement, transfer contract or similar instrument with a defined object and, for an autarchy, the funds classified as revenues of the National Treasury in the federal Fiscal and Social Security Budgets. The Pasep the National Treasury withholds on a transfer it makes to the entity MUST be recorded per transfer and treated as paid on that transfer.",
+   "sublabel": "1% das receitas e repasses",
+   "yOffset": 110,
+   "drilldowns": [
+    {
+     "href": "pasep.html",
+     "label": "Fluxo do Pasep"
+    }
+   ]
   }
  ],
  "edges": [
@@ -188,7 +214,7 @@
   {
    "id": "e4",
    "from": "q4",
-   "to": "e1",
+   "to": "q5",
    "label": "não",
    "role": "main"
   },
@@ -248,9 +274,34 @@
   {
    "id": "e12",
    "from": "b4",
-   "to": "e1",
+   "to": "q5",
    "role": "main",
    "toSide": "top"
+  },
+  {
+   "id": "e13",
+   "from": "q5",
+   "to": "b5",
+   "label": "sim",
+   "role": "branch",
+   "variant": "dashed"
+  },
+  {
+   "id": "e14",
+   "from": "b5",
+   "to": "e1",
+   "role": "main",
+   "fromSide": "bottom",
+   "toSide": "top"
+  },
+  {
+   "id": "e15",
+   "from": "q5",
+   "to": "e1",
+   "label": "não",
+   "role": "main",
+   "fromSide": "right",
+   "toSide": "right"
   }
  ]
 }
