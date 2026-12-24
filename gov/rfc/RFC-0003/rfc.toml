@@ -207,7 +207,6 @@ title = "Payroll and revenue contributions"
 clauses = [
     "clauses/C-PAYROLL-CONTRIBUTIONS.toml",
     "clauses/C-CPRB.toml",
-    "clauses/C-PASEP-PUBLIC.toml",
 ]
 
 [[sections]]
