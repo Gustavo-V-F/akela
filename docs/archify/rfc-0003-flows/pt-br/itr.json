@@ -48,7 +48,7 @@
    "type": "security",
    "label": "Imóvel imune?",
    "explanation": "[C-ITR ¶1] A taxpayer that owns, holds the beneficial ownership of or possesses on any account a rural property, being a continuous area of land outside the urban zone of the municipality, on 1 January of a year MUST calculate the ITR of that year for each property, the property belonging to the municipality where its seat lies or, without one, where most of its area lies. A property declared of public utility or necessity or of social interest, including for agrarian reform, MUST remain subject to the ITR until the owner loses possession through the expropriating party's prior entry into possession or loses ownership through its transfer to the public authority; an expropriation promoted by a private delegate or concessionaire of a public service MUST NOT exclude it. The ITR MUST NOT be charged on a small rural plot worked by its owner alone or with the family, when the owner owns no other property, nor on the exempt properties the law lists: an agrarian-reform settlement worked by an association or cooperative whose share per settled family stays within the small-plot limit and whose settlers own no other property; the set of properties … (continua na RFC; cláusulas: C-ITR ¶1)",
-   "sublabel": "ente público, religiosa, partido…"
+   "sublabel": "religiosa, partido, sindicato…"
   },
   {
    "id": "bi",
@@ -57,7 +57,7 @@
    "type": "backend",
    "label": "Sem ITR",
    "explanation": "[C-ITR ¶1] A taxpayer that owns, holds the beneficial ownership of or possesses on any account a rural property, being a continuous area of land outside the urban zone of the municipality, on 1 January of a year MUST calculate the ITR of that year for each property, the property belonging to the municipality where its seat lies or, without one, where most of its area lies. A property declared of public utility or necessity or of social interest, including for agrarian reform, MUST remain subject to the ITR until the owner loses possession through the expropriating party's prior entry into possession or loses ownership through its transfer to the public authority; an expropriation promoted by a private delegate or concessionaire of a public service MUST NOT exclude it. The ITR MUST NOT be charged on a small rural plot worked by its owner alone or with the family, when the owner owns no other property, nor on the exempt properties the law lists: an agrarian-reform settlement worked by an association or cooperative whose share per settled family stays within the small-plot limit and whose settlers own no other property; the set of properties … (continua na RFC; cláusulas: C-ITR ¶1)",
-   "sublabel": "salvo compromissário comprador",
+   "sublabel": "imunidade constitucional",
    "yOffset": -110
   },
   {

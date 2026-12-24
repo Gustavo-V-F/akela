@@ -22,7 +22,6 @@
   "q1",
   "q2",
   "q3",
-  "q4",
   "e1"
  ],
  "nodes": [
@@ -46,41 +45,32 @@
    "lane": "ret",
    "col": 1,
    "type": "security",
-   "label": "Public payer?",
-   "explanation": "[C-PUBLIC-PAYER-WITHHOLDING ¶1-2] The bodies of the federal direct administration, the federal autarchies and foundations, the federal public companies, the federal mixed-capital companies, and the other entities in which the Union holds, directly or indirectly, the majority of the voting capital, that receive National Treasury funds and record their budget execution in Siafi (Siafi entities), MUST withhold income tax and CSLL on their payments to legal entities for goods, services and works, at the combined percentage for the kind of good or service the contract states, as effective-dated data, the income tax being 15% of the payment multiplied by the presumption percentage the law sets for that kind of revenue and the CSLL being 1% of the payment (on 2027-01-01: 2.2% for goods in general, food, electricity supply, construction by contract with all materials incorporated into the work, services with materials stated in the contract and on the invoice, hospital services and diagnostic and therapy services of business companies that meet the health-surveillance rules, national cargo transport and international cargo … (continued in the RFC; clauses: C-PUBLIC-PAYER-WITHHOLDING ¶1-2)",
-   "sublabel": "public entity or state company"
+   "label": "Pays a company?",
+   "explanation": "[C-IRRF-DOMESTIC ¶2] A private legal entity, other than a Simples Nacional company, MEI included, and an investment fund the securities commission authorizes, that pays or credits another private legal entity MUST withhold income tax, at the rates the law sets as effective-dated data, on: cleaning; conservation of real property, other than renovation, … [C-CSLL-WITHHOLDING ¶1] A private legal entity, including an association, union, federation, confederation, union central, autonomous social service, simple partnership, cooperative, private foundation and building condominium, other than a Simples Nacional company, MEI included, and an investment fund the securities commission authorizes, that pays another … [C-SOCIAL-SECURITY-WITHHOLDING ¶1] A company that contracts, by labour assignment, temporary work included, or, for the services the regulation allows, by contract work, the services the law and its regulation list exhaustively MUST withhold the percentage the law sets, as effective-dated data (11% on 2027-01-01), of the gross amount of the invoice, or the … (continued in the RFC; clauses: C-IRRF-DOMESTIC ¶2, C-CSLL-WITHHOLDING ¶1, C-SOCIAL-SECURITY-WITHHOLDING ¶1)",
+   "sublabel": "service or income"
   },
   {
    "id": "q2",
    "lane": "ret",
    "col": 2,
    "type": "security",
-   "label": "Pays a company?",
-   "explanation": "[C-IRRF-DOMESTIC ¶2] A private legal entity, including a public company, mixed-capital company or other entity in which a state, the Federal District or a municipality holds, directly or indirectly, the majority of the voting capital, which pays the tax it withholds to the Union, other than a Simples Nacional company, MEI included, and an investment fund the … [C-CSLL-WITHHOLDING ¶1] A private legal entity, including an association, union, federation, confederation, union central, autonomous social service, simple partnership, cooperative, private foundation and building condominium, and including a public company, mixed-capital company or other entity controlled by a state, the Federal District or a municipality, … [C-SOCIAL-SECURITY-WITHHOLDING ¶1] A company that contracts, by labour assignment, temporary work included, or, for the services the regulation allows, by contract work, the services the law and its regulation list exhaustively MUST withhold the percentage the law sets, as effective-dated data (11% on 2027-01-01), of the gross amount of the invoice, or the … (continued in the RFC; clauses: C-IRRF-DOMESTIC ¶2, C-CSLL-WITHHOLDING ¶1, C-SOCIAL-SECURITY-WITHHOLDING ¶1)",
-   "sublabel": "service or income"
+   "label": "Pays an individual?",
+   "explanation": "[C-IRRF-DOMESTIC ¶1] A Location that pays or credits income MUST withhold income tax where the law makes the payer liable, at the rate or table the law sets as effective-dated data, including on: payments to legal entities for services as the next paragraph sets; payments to individuals for work with or without employment, on the monthly progressive table after the deductions the law allows, such as the social security contribution, dependants and alimony, or after the simplified discount, with the monthly reduction the law grants up to the income … [C-SOCIAL-SECURITY-WITHHOLDING ¶2] A company that pays an individual contributor MUST withhold that individual's contribution at the percentage the law sets, as effective-dated data (11% on 2027-01-01, or 20% when the payer is a beneficent social assistance entity that [[RFC-0003:C-IMMUNE-EXEMPT-ENTITIES]] exempts from the employer contribution), up to the contribution ceiling, taking into account the remuneration from other sources in the month that the contributor proves to the company, and pay it by the 20th of the following month, except when … (continued in the RFC; clauses: C-IRRF-DOMESTIC ¶1, C-SOCIAL-SECURITY-WITHHOLDING ¶2)",
+   "sublabel": "work or income"
   },
   {
    "id": "q3",
    "lane": "ret",
    "col": 3,
    "type": "security",
-   "label": "Pays an individual?",
-   "explanation": "[C-IRRF-DOMESTIC ¶1] A Location that pays or credits income MUST withhold income tax where the law makes the payer liable, at the rate or table the law sets as effective-dated data, including on: payments to legal entities for services as the next paragraph sets; payments to individuals for work with or without employment, on the monthly progressive table after the deductions the law allows, such as the social security contribution, dependants and alimony, or after the simplified discount, with the monthly reduction the law grants up to the income … [C-SOCIAL-SECURITY-WITHHOLDING ¶2] A company that pays an individual contributor MUST withhold that individual's contribution at the percentage the law sets, as effective-dated data (11% on 2027-01-01, or 20% when the payer is a beneficent social assistance entity that [[RFC-0003:C-IMMUNE-EXEMPT-ENTITIES]] exempts from the employer contribution), up to the contribution ceiling, taking into account the remuneration from other sources in the month that the contributor proves to the company, and pay it by the 20th of the following month, except when … (continued in the RFC; clauses: C-IRRF-DOMESTIC ¶1, C-SOCIAL-SECURITY-WITHHOLDING ¶2)",
-   "sublabel": "work or income"
-  },
-  {
-   "id": "q4",
-   "lane": "ret",
-   "col": 4,
-   "type": "security",
    "label": "Buys rural production?",
-   "explanation": "[C-RURAL-WITHHOLDING ¶1] A company that buys, consumes or receives on consignment rural production, a cooperative and a public body, when it acquires rural production from an individual rural producer, whether one who is not a special insured, with or without employees (the employer producer), or a special insured person, directly or through an individual intermediary, and an individual who is not a rural producer and buys rural production to sell at retail to individual consumers, MUST withhold and pay, by the 20th of the month after the sale or consignment, or the previous business day when there is no banking that day, that producer's social security contribution, the occupational-risk contribution and the contribution to the rural learning service (SENAR) at the rates the law sets, as effective-dated data, which differ between the employer producer and the special insured (on 2027-01-01: 1.32%, 0.11% and 0.2% for the employer producer, and 1.2%, 0.1% and 0.2% for the special insured), the buyer telling the two apart from the producer's declaration of its category. The base is the gross revenue from the sale, which … (continued in the RFC; clauses: C-RURAL-WITHHOLDING ¶1)",
+   "explanation": "[C-RURAL-WITHHOLDING ¶1] A company that buys, consumes or receives on consignment rural production and a cooperative, when it acquires rural production from an individual rural producer, whether one who is not a special insured, with or without employees (the employer producer), or a special insured person, directly or through an individual intermediary, and an individual who is not a rural producer and buys rural production to sell at retail to individual consumers, MUST withhold and pay, by the 20th of the month after the sale or consignment, or the previous business day when there is no banking that day, that producer's social security contribution, the occupational-risk contribution and the contribution to the rural learning service (SENAR) at the rates the law sets, as effective-dated data, which differ between the employer producer and the special insured (on 2027-01-01: 1.32%, 0.11% and 0.2% for the employer producer, and 1.2%, 0.1% and 0.2% for the special insured), the buyer telling the two apart from the producer's declaration of its category. The base is the gross revenue from the sale, which includes the market … (continued in the RFC; clauses: C-RURAL-WITHHOLDING ¶1)",
    "sublabel": "from an individual producer"
   },
   {
    "id": "e1",
    "lane": "ret",
-   "col": 5,
+   "col": 4,
    "type": "frontend",
    "label": "Continue",
    "explanation": "[C-IRRF-DOMESTIC ¶1] A Location that pays or credits income MUST withhold income tax where the law makes the payer liable, at the rate or table the law sets as effective-dated data, including on: payments to legal entities for services as the next paragraph sets; payments to individuals for work with or without employment, on the monthly progressive table after the deductions the law allows, such as the social security contribution, dependants and alimony, or after the simplified discount, with the monthly reduction the law grants up to the income limit it sets, the holiday pay and the thirteenth salary each calculated separately from the other income of the month, and the profit-sharing exclusively at source, separately from any other income, on the annual table the law sets for it; payments to individuals for transport in their own, leased or financed vehicle, on the share of the gross income the law sets (10% for cargo and for services with tractors, earthmoving machines, harvesters and similar machines, and 60% for passengers, on 2027-01-01), and for the precious metals and stones a prospector (garimpeiro) extracts and … (continued in the RFC; clauses: C-IRRF-DOMESTIC ¶1)",
@@ -97,40 +87,30 @@
    "lane": "ret",
    "col": 1,
    "type": "backend",
-   "label": "Public payer withholding",
-   "explanation": "[C-PUBLIC-PAYER-WITHHOLDING ¶1-2] The bodies of the federal direct administration, the federal autarchies and foundations, the federal public companies, the federal mixed-capital companies, and the other entities in which the Union holds, directly or indirectly, the majority of the voting capital, that receive National Treasury funds and record their budget execution in Siafi (Siafi entities), MUST withhold income tax and CSLL on their payments to legal entities for goods, services and works, at the combined percentage for the kind of good … [C-SOCIAL-SECURITY-WITHHOLDING ¶1] A company that contracts, by labour assignment, temporary work included, or, for the services the regulation allows, by contract work, the services the law and its regulation list exhaustively MUST withhold the percentage the law sets, as effective-dated data (11% on 2027-01-01), of the gross amount of the invoice, or the lower percentage the law sets while the provider is a service company of the sectors the law lists that pays the contribution on gross revenue under [[RFC-0003:C-CPRB]] (3.5% on … (continued in the RFC; clauses: C-PUBLIC-PAYER-WITHHOLDING ¶1-2, C-SOCIAL-SECURITY-WITHHOLDING ¶1)",
+   "label": "Withholding on the invoice",
+   "explanation": "[C-IRRF-DOMESTIC ¶2] A private legal entity, other than a Simples Nacional company, MEI included, and an investment fund the securities commission authorizes, that pays or credits another private legal entity MUST withhold income tax, at the rates the law sets as effective-dated data, on: cleaning; conservation of real property, other than renovation, … [C-CSLL-WITHHOLDING ¶1] A private legal entity, including an association, union, federation, confederation, union central, autonomous social service, simple partnership, cooperative, private foundation and building condominium, other than a Simples Nacional company, MEI included, and an investment fund the securities commission authorizes, that pays another … [C-SOCIAL-SECURITY-WITHHOLDING ¶1] A company that contracts, by labour assignment, temporary work included, or, for the services the regulation allows, by contract work, the services the law and its regulation list exhaustively MUST withhold the percentage the law sets, as effective-dated data (11% on 2027-01-01), of the gross amount of the invoice, or the … (continued in the RFC; clauses: C-IRRF-DOMESTIC ¶2, C-CSLL-WITHHOLDING ¶1, C-SOCIAL-SECURITY-WITHHOLDING ¶1)",
    "sublabel": "IR, CSLL and INSS",
-   "yOffset": -110
+   "yOffset": 110
   },
   {
    "id": "b2",
    "lane": "ret",
    "col": 2,
    "type": "backend",
-   "label": "Withholding on the invoice",
-   "explanation": "[C-IRRF-DOMESTIC ¶2] A private legal entity, including a public company, mixed-capital company or other entity in which a state, the Federal District or a municipality holds, directly or indirectly, the majority of the voting capital, which pays the tax it withholds to the Union, other than a Simples Nacional company, MEI included, and an investment fund the … [C-CSLL-WITHHOLDING ¶1] A private legal entity, including an association, union, federation, confederation, union central, autonomous social service, simple partnership, cooperative, private foundation and building condominium, and including a public company, mixed-capital company or other entity controlled by a state, the Federal District or a municipality, … [C-SOCIAL-SECURITY-WITHHOLDING ¶1] A company that contracts, by labour assignment, temporary work included, or, for the services the regulation allows, by contract work, the services the law and its regulation list exhaustively MUST withhold the percentage the law sets, as effective-dated data (11% on 2027-01-01), of the gross amount of the invoice, or the … (continued in the RFC; clauses: C-IRRF-DOMESTIC ¶2, C-CSLL-WITHHOLDING ¶1, C-SOCIAL-SECURITY-WITHHOLDING ¶1)",
-   "sublabel": "IR, CSLL and INSS",
-   "yOffset": 110
+   "label": "Withholding on individuals",
+   "explanation": "[C-IRRF-DOMESTIC ¶1] A Location that pays or credits income MUST withhold income tax where the law makes the payer liable, at the rate or table the law sets as effective-dated data, including on: payments to legal entities for services as the next paragraph sets; payments to individuals for work with or without employment, on the monthly progressive table after the deductions the law allows, such as the social security contribution, dependants and alimony, or after the simplified discount, with the monthly reduction the law grants up to the income … [C-SOCIAL-SECURITY-WITHHOLDING ¶2] A company that pays an individual contributor MUST withhold that individual's contribution at the percentage the law sets, as effective-dated data (11% on 2027-01-01, or 20% when the payer is a beneficent social assistance entity that [[RFC-0003:C-IMMUNE-EXEMPT-ENTITIES]] exempts from the employer contribution), up to the contribution ceiling, taking into account the remuneration from other sources in the month that the contributor proves to the company, and pay it by the 20th of the following month, except when … (continued in the RFC; clauses: C-IRRF-DOMESTIC ¶1, C-SOCIAL-SECURITY-WITHHOLDING ¶2)",
+   "sublabel": "IR and INSS",
+   "yOffset": -110
   },
   {
    "id": "b3",
    "lane": "ret",
    "col": 3,
    "type": "backend",
-   "label": "Withholding on individuals",
-   "explanation": "[C-IRRF-DOMESTIC ¶1] A Location that pays or credits income MUST withhold income tax where the law makes the payer liable, at the rate or table the law sets as effective-dated data, including on: payments to legal entities for services as the next paragraph sets; payments to individuals for work with or without employment, on the monthly progressive table after the deductions the law allows, such as the social security contribution, dependants and alimony, or after the simplified discount, with the monthly reduction the law grants up to the income … [C-SOCIAL-SECURITY-WITHHOLDING ¶2] A company that pays an individual contributor MUST withhold that individual's contribution at the percentage the law sets, as effective-dated data (11% on 2027-01-01, or 20% when the payer is a beneficent social assistance entity that [[RFC-0003:C-IMMUNE-EXEMPT-ENTITIES]] exempts from the employer contribution), up to the contribution ceiling, taking into account the remuneration from other sources in the month that the contributor proves to the company, and pay it by the 20th of the following month, except when … (continued in the RFC; clauses: C-IRRF-DOMESTIC ¶1, C-SOCIAL-SECURITY-WITHHOLDING ¶2)",
-   "sublabel": "IR and INSS",
-   "yOffset": 110
-  },
-  {
-   "id": "b4",
-   "lane": "ret",
-   "col": 4,
-   "type": "backend",
    "label": "Funrural withheld",
-   "explanation": "[C-RURAL-WITHHOLDING ¶1] A company that buys, consumes or receives on consignment rural production, a cooperative and a public body, when it acquires rural production from an individual rural producer, whether one who is not a special insured, with or without employees (the employer producer), or a special insured person, directly or through an individual intermediary, and an individual who is not a rural producer and buys rural production to sell at retail to individual consumers, MUST withhold and pay, by the 20th of the month after the sale or consignment, or the previous business day when there is no banking that day, that producer's social security contribution, the occupational-risk contribution and the contribution to the rural learning service (SENAR) at the rates the law sets, as effective-dated data, which differ between the employer producer and the special insured (on 2027-01-01: 1.32%, 0.11% and 0.2% for the employer producer, and 1.2%, 0.1% and 0.2% for the special insured), the buyer telling the two apart from the producer's declaration of its category. The base is the gross revenue from the sale, which … (continued in the RFC; clauses: C-RURAL-WITHHOLDING ¶1)",
+   "explanation": "[C-RURAL-WITHHOLDING ¶1] A company that buys, consumes or receives on consignment rural production and a cooperative, when it acquires rural production from an individual rural producer, whether one who is not a special insured, with or without employees (the employer producer), or a special insured person, directly or through an individual intermediary, and an individual who is not a rural producer and buys rural production to sell at retail to individual consumers, MUST withhold and pay, by the 20th of the month after the sale or consignment, or the previous business day when there is no banking that day, that producer's social security contribution, the occupational-risk contribution and the contribution to the rural learning service (SENAR) at the rates the law sets, as effective-dated data, which differ between the employer producer and the special insured (on 2027-01-01: 1.32%, 0.11% and 0.2% for the employer producer, and 1.2%, 0.1% and 0.2% for the special insured), the buyer telling the two apart from the producer's declaration of its category. The base is the gross revenue from the sale, which includes the market … (continued in the RFC; clauses: C-RURAL-WITHHOLDING ¶1)",
    "sublabel": "RAT and SENAR",
-   "yOffset": -110
+   "yOffset": 110
   }
  ],
  "edges": [
@@ -157,19 +137,12 @@
   {
    "id": "e3",
    "from": "q3",
-   "to": "q4",
-   "label": "no",
-   "role": "main"
-  },
-  {
-   "id": "e4",
-   "from": "q4",
    "to": "e1",
    "label": "no",
    "role": "main"
   },
   {
-   "id": "e5",
+   "id": "e4",
    "from": "q1",
    "to": "b1",
    "label": "yes",
@@ -177,14 +150,14 @@
    "variant": "dashed"
   },
   {
-   "id": "e6",
+   "id": "e5",
    "from": "b1",
-   "to": "q3",
+   "to": "q2",
    "role": "main",
-   "toSide": "top"
+   "toSide": "bottom"
   },
   {
-   "id": "e7",
+   "id": "e6",
    "from": "q2",
    "to": "b2",
    "label": "yes",
@@ -192,14 +165,14 @@
    "variant": "dashed"
   },
   {
-   "id": "e8",
+   "id": "e7",
    "from": "b2",
    "to": "q3",
    "role": "main",
-   "toSide": "left"
+   "toSide": "top"
   },
   {
-   "id": "e9",
+   "id": "e8",
    "from": "q3",
    "to": "b3",
    "label": "yes",
@@ -207,26 +180,11 @@
    "variant": "dashed"
   },
   {
-   "id": "e10",
+   "id": "e9",
    "from": "b3",
-   "to": "q4",
-   "role": "main",
-   "toSide": "bottom"
-  },
-  {
-   "id": "e11",
-   "from": "q4",
-   "to": "b4",
-   "label": "yes",
-   "role": "branch",
-   "variant": "dashed"
-  },
-  {
-   "id": "e12",
-   "from": "b4",
    "to": "e1",
    "role": "main",
-   "toSide": "top"
+   "toSide": "bottom"
   }
  ]
 }

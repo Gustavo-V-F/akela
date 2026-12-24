@@ -23,7 +23,7 @@
   "q2",
   "q3",
   "q4",
-  "q5"
+  "e1"
  ],
  "nodes": [
   {
@@ -32,7 +32,7 @@
    "col": 0,
    "type": "frontend",
    "label": "Start",
-   "explanation": "[C-SCOPE ¶1] This RFC specifies how Akela's Brazil fiscal module calculates the taxes of a taxpayer from the facts its activity provides: which taxes and contributions apply, and the base, rate and amount of each, for every taxable event on or after 2027-01-01, and for the PIS/Pasep and Cofins due from that date on earlier taxable events ([[RFC-0003:C-PIS-COFINS-RECEIPTS]]), the IOF charged from that date on earlier credit operations ([[RFC-0003:C-IOF]]), and the CIDE on fuels charged from that date on an export trading company for products acquired earlier ([[RFC-0003:C-CIDE-FUELS]]).",
+   "explanation": "[C-SCOPE ¶1] This RFC specifies how Akela's Brazil fiscal module calculates the taxes of a taxpayer from the facts its activity provides: which taxes and contributions apply, and the base, rate and amount of each, for every taxable event on or after 2027-01-01, and for the PIS/Pasep and Cofins due from that date on earlier taxable events ([[RFC-0003:C-PIS-COFINS-RECEIPTS]]), the IOF charged from that date on earlier credit operations ([[RFC-0003:C-IOF]]), and the CIDE on fuels charged from that date on an export trading company for products acquired earlier ([[RFC-0003:C-CIDE-FUELS]]). It covers only taxpayers that are private individuals or private legal entities in which no public-law entity, domestic or foreign, holds control, alone or together with other public-law entities, directly or indirectly; an interest held by a public-law entity that does not give control does not exclude the taxpayer. The Union, the states, the Federal District, the municipalities, their autarchies, public foundations and public associations, public companies, mixed-capital companies and the other entities under the control of public-law entities are … (continued in the RFC; clauses: C-SCOPE ¶1)",
    "sublabel": "regular regime, from 2027",
    "drilldowns": [
     {
@@ -78,15 +78,6 @@
    "sublabel": "IOF, CIDE, CFEM…"
   },
   {
-   "id": "q5",
-   "lane": "out",
-   "col": 5,
-   "type": "security",
-   "label": "Public-law entity?",
-   "explanation": "[C-PASEP-PUBLIC ¶1] A public-law entity MUST calculate the Pasep monthly at the rate the law sets, as effective-dated data (1% on 2027-01-01), on its current revenues collected (for the Banco Central do Brasil, those collected and used to fund its appropriations in the federal Fiscal Budget), which include every tax revenue even when another public entity collects it in whole or in part, less the transfers it makes to other public entities, and on the current and capital transfers it receives. The base MUST exclude the transfers under an agreement, transfer contract or similar instrument with a defined object and, for an autarchy, the funds classified as revenues of the National Treasury in the federal Fiscal and Social Security Budgets. The Pasep the National Treasury withholds on a transfer it makes to the entity MUST be recorded per transfer and treated as paid on that transfer.",
-   "sublabel": "Union, state, municipality, autarchy"
-  },
-  {
    "id": "e1",
    "lane": "out",
    "col": 5,
@@ -94,7 +85,6 @@
    "label": "Continue",
    "explanation": "[C-IRPJ-CSLL-REGIMES ¶1] A legal entity outside Simples Nacional MUST calculate IRPJ and CSLL under Lucro Real, Lucro Presumido or Lucro Arbitrado. Lucro Real MUST apply to the entities the law obliges, such as those whose revenue exceeds the limit the law sets, financial institutions, those with profits, income or capital gains from abroad and those enjoying benefits the law conditions on it; the others MAY opt for Lucro Presumido by paying the first quota of the tax due for the first quarter, the option holding for the whole calendar year. Lucro Arbitrado MUST apply when the authority arbitrates the profit, and the taxpayer MAY opt for it, knowing its gross revenue, in the cases the law allows.",
    "sublabel": "Regular regime flow",
-   "yOffset": 220,
    "drilldowns": [
     {
      "href": "regular.html",
@@ -109,7 +99,7 @@
    "type": "backend",
    "label": "Withholding",
    "explanation": "[C-IRRF-DOMESTIC ¶1] A Location that pays or credits income MUST withhold income tax where the law makes the payer liable, at the rate or table the law sets as effective-dated data, including on: payments to legal entities for services as the next paragraph sets; payments to individuals for work with or without employment, on the monthly progressive table after the deductions the law allows, such as the social security contribution, dependants and alimony, or after the simplified discount, with the monthly reduction the law grants up to the income limit it sets, the holiday pay and the thirteenth salary each calculated separately from the other income of the month, and the profit-sharing exclusively at source, separately from any other income, on the annual table the law sets for it; payments to individuals for transport in their own, leased or financed vehicle, on the share of the gross income the law sets (10% for cargo and for services with tractors, earthmoving machines, harvesters and similar machines, and 60% for passengers, on 2027-01-01), and for the precious metals and stones a prospector (garimpeiro) extracts and … (continued in the RFC; clauses: C-IRRF-DOMESTIC ¶1)",
-   "sublabel": "IRRF, CSLL, INSS, public body",
+   "sublabel": "IRRF, CSLL and INSS",
    "yOffset": 110,
    "drilldowns": [
     {
@@ -165,22 +155,6 @@
      "label": "Sector taxes flow"
     }
    ]
-  },
-  {
-   "id": "b5",
-   "lane": "out",
-   "col": 5,
-   "type": "backend",
-   "label": "Pasep",
-   "explanation": "[C-PASEP-PUBLIC ¶1] A public-law entity MUST calculate the Pasep monthly at the rate the law sets, as effective-dated data (1% on 2027-01-01), on its current revenues collected (for the Banco Central do Brasil, those collected and used to fund its appropriations in the federal Fiscal Budget), which include every tax revenue even when another public entity collects it in whole or in part, less the transfers it makes to other public entities, and on the current and capital transfers it receives. The base MUST exclude the transfers under an agreement, transfer contract or similar instrument with a defined object and, for an autarchy, the funds classified as revenues of the National Treasury in the federal Fiscal and Social Security Budgets. The Pasep the National Treasury withholds on a transfer it makes to the entity MUST be recorded per transfer and treated as paid on that transfer.",
-   "sublabel": "1% of revenues and transfers",
-   "yOffset": 110,
-   "drilldowns": [
-    {
-     "href": "pasep.html",
-     "label": "Pasep flow"
-    }
-   ]
   }
  ],
  "edges": [
@@ -214,7 +188,7 @@
   {
    "id": "e4",
    "from": "q4",
-   "to": "q5",
+   "to": "e1",
    "label": "no",
    "role": "main"
   },
@@ -274,34 +248,9 @@
   {
    "id": "e12",
    "from": "b4",
-   "to": "q5",
-   "role": "main",
-   "toSide": "top"
-  },
-  {
-   "id": "e13",
-   "from": "q5",
-   "to": "b5",
-   "label": "yes",
-   "role": "branch",
-   "variant": "dashed"
-  },
-  {
-   "id": "e14",
-   "from": "b5",
    "to": "e1",
    "role": "main",
-   "fromSide": "bottom",
    "toSide": "top"
-  },
-  {
-   "id": "e15",
-   "from": "q5",
-   "to": "e1",
-   "label": "no",
-   "role": "main",
-   "fromSide": "right",
-   "toSide": "right"
   }
  ]
 }
