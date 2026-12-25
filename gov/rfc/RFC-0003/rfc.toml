@@ -218,6 +218,7 @@ title = "Simples Nacional and MEI"
 clauses = [
     "clauses/C-SIMPLES-ELIGIBILITY.toml",
     "clauses/C-SIMPLES-CALCULATION.toml",
+    "clauses/C-SIMPLES-LOCAL-BENEFITS.toml",
     "clauses/C-SIMPLES-OUTSIDE.toml",
     "clauses/C-MEI.toml",
 ]
