@@ -19,10 +19,17 @@ refs = [
     "RFC-0003:C-SIMPLES-LOCAL-BENEFITS",
     "RFC-0003:C-ICMS-BENEFITS",
     "RFC-0003:C-ISS-BASE-RATES",
+    "RFC-0003:C-TAXPAYER-ELIGIBILITY",
+    "RFC-0003:C-CLASSIFICATION",
+    "RFC-0003:C-PRE-2027-DOCUMENTS",
+    "RFC-0003:C-SIMPLES-CALCULATION",
+    "RFC-0003:C-PAYROLL-CONTRIBUTIONS",
+    "RFC-0003:C-IRPJ-CSLL-REGIMES",
+    "RFC-0003:C-CBS-IBS-SETTLEMENT",
 ]
 
 [content]
-description = "Model the branching and the calculation of every Brazil tax calculation scenario of [[RFC-0003]], for single operations and for the operations of a period, as SCXML statecharts, as [[ADR-0012]] decides, structured as [[ADR-0014]] decides, together with the worked cases that check them. The statecharts are built from the RFC's clauses and the law, in as many compound states as the scenarios need; they are not a copy of the reading diagrams. The inventory of the fiscal data the clauses need, the fiscal data itself, each item with its validity period, and the worked cases are kept in the Dolt database that [[ADR-0013]] decides. Each worked case carries the facts, the dates and the result the law gives; the chart must end in that result, and a reviewer can replay the case in the published chart to follow its path. The charts are built in this order: the entry through eligibility, date and regime with its refusals; Simples Nacional, with its brackets, annexes and local benefits; MEI; ISS under the regular regimes, with the municipal data it needs; ICMS under the regular regimes; then CBS, IBS, IS and the remaining taxes. The Rust library that will later use these charts as its test oracle is out of scope."
+description = "Model the branching and the calculation of every Brazil tax calculation scenario of [[RFC-0003]], for the operations and items of a period, as SCXML statecharts, as [[ADR-0012]] decides, structured as [[ADR-0014]] decides, together with the worked cases that check them. The statecharts are built from the RFC's clauses and the law, in as many compound states as the scenarios need; they are not a copy of the reading diagrams. The inventory of the fiscal data the clauses need, the fiscal data itself, each item with its validity period, and the worked cases are kept in the Dolt database that [[ADR-0013]] decides. Each worked case carries the facts, the dates and the result the law gives; the chart must end in that result, and a reviewer can replay the case in the published chart to follow its path. The chart is built in this order: the period, operation and item levels with their refusals; Simples Nacional, with its brackets, annexes and local benefits; MEI; ISS under the regular regimes, with the municipal data it needs; ICMS under the regular regimes; then CBS, IBS, IS, the remaining taxes and the period close. The Rust library that will later use these charts as its test oracle is out of scope."
 
 [[content.acceptance_criteria]]
 text = "Each item of the fiscal data inventory names the [[RFC-0003]] clause that needs it, its official source, its format and the periods it covers."
@@ -70,22 +77,22 @@ status = "pending"
 category = "chore"
 
 [[content.acceptance_criteria]]
-text = "A build step assembles the statecharts into two entry charts, one for an operation and one for a period, in which each subflow is a compound state and a rule that is the same in both is the same compound state ([[ADR-0014]]: operation and period charts)."
+text = "A build step assembles the statecharts into one chart whose input is a period with its facts and its operations, in which each subflow is a compound state ([[ADR-0014]]: one chart of a period's operations and items)."
 status = "pending"
 category = "chore"
 
 [[content.acceptance_criteria]]
-text = "scxmljs, pinned to one exact version, loads the assembled charts with no errors or warnings."
+text = "scxmljs, pinned to one exact version, loads the assembled chart with no errors or warnings."
 status = "pending"
 category = "chore"
 
 [[content.acceptance_criteria]]
-text = "Every final outcome of the charts is either a result as [[RFC-0003:C-TERMS]] defines it (the taxes that apply, with the base, rate and amount of each, and the other values and identifiers the determining clause requires), or a refusal that [[RFC-0003:C-EFFECTIVE-DATING]] (fiscal data with validity periods, chosen by the taxable event date) or [[RFC-0003:C-REQUIRED-FACTS]] (a missing or unknown required fact refuses the calculation unless the clause that requires it sets the outcome) requires."
+text = "Every final outcome of the chart is either a result as [[RFC-0003:C-TERMS]] defines it (the taxes that apply, with the base, rate and amount of each, and the other values and identifiers the determining clause requires), or a refusal that [[RFC-0003:C-EFFECTIVE-DATING]] (fiscal data with validity periods, chosen by the taxable event date) or [[RFC-0003:C-REQUIRED-FACTS]] (a missing or unknown required fact refuses the calculation unless the clause that requires it sets the outcome) requires."
 status = "pending"
 category = "chore"
 
 [[content.acceptance_criteria]]
-text = "A taxable event date before 2027-01-01 ends in a refusal that says the date is not supported, except for the PIS/Pasep and Cofins due on cash-basis receipts, as [[RFC-0003:C-EFFECTIVE-DATING]] (fiscal data with validity periods, chosen by the taxable event date) states."
+text = "A tax whose date falls before 2027-01-01 has its calculation refused with a message saying that the date is not supported, except the PIS/Pasep and Cofins due on cash-basis receipts, the IOF charged from 2027-01-01 on earlier credit operations and the CIDE charged from 2027-01-01 on an export trading company for products acquired earlier, as [[RFC-0003:C-EFFECTIVE-DATING]] (fiscal data with validity periods, chosen by the taxable event date) states."
 status = "pending"
 category = "chore"
 
@@ -105,7 +112,7 @@ status = "pending"
 category = "chore"
 
 [[content.acceptance_criteria]]
-text = "Running a worked case twice on the entry chart for its kind (operation or period) gives the same outcome."
+text = "Running a worked case twice on the chart gives the same outcome."
 status = "pending"
 category = "chore"
 
@@ -175,12 +182,12 @@ status = "pending"
 category = "chore"
 
 [[content.acceptance_criteria]]
-text = "A CI job runs every worked case on the assembled entry chart for its kind and fails when any case does not end in a final outcome, or ends in one whose result differs from the case's result."
+text = "A CI job runs every worked case on the assembled chart and fails when any case does not end in a final outcome, or ends in one whose result differs from the case's result."
 status = "pending"
 category = "chore"
 
 [[content.acceptance_criteria]]
-text = "The assembled charts are published with the project's documentation site and drawn by scxmljs's statechart view, which highlights the active states while it runs."
+text = "The assembled chart is published with the project's documentation site and drawn by scxmljs's statechart view, which highlights the active states while it runs."
 status = "pending"
 category = "chore"
 
@@ -195,7 +202,7 @@ status = "pending"
 category = "chore"
 
 [[content.acceptance_criteria]]
-text = "On the published page, a paginated form collects the facts of an operation, or of the operations of a period, and runs the chart with them."
+text = "On the published page, a paginated form collects the facts of a period and of its operations and items, and runs the chart with them."
 status = "pending"
 category = "chore"
 
@@ -225,11 +232,31 @@ status = "pending"
 category = "chore"
 
 [[content.acceptance_criteria]]
-text = "Inside each regime, the operation chart has one parallel region per tax the regime calculates, and a tax whose base depends on another's amount waits for that tax within the parallel state ([[ADR-0014]]: one parallel region per tax)."
+text = "For each item, the chart has one parallel region per tax the regime and the item bear, and a tax whose base depends on another's amount waits for that tax within the parallel state ([[ADR-0014]]: one parallel region per tax)."
 status = "pending"
 category = "chore"
 
 [[content.acceptance_criteria]]
 text = "The statecharts read fiscal data only through lookup functions by key and date, which contain no fiscal value ([[ADR-0014]]: data model)."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "The chart goes through a period level (the period, then the taxpayer's eligibility, then the tax regime), an operation level for each operation (its taxable event date, kind, parties and their places, and any reference to a document issued before 2027), an item level for each item (good, service, intangible or real estate with its code, then its classification, then its specific and differentiated regimes), the parallel regions per tax, and a period close that calculates the single payment, the settlements, the payroll taxes and the income taxes ([[ADR-0014]]: levels of the chart)."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "A worked case whose period holds an operation dated before 2027-01-01 and another dated on or after it ends in a refusal that names the refused date and the earlier operation's taxes it refuses, other than the taxes [[RFC-0003:C-EFFECTIVE-DATING]] exempts from that refusal, and its visited states show that the later operation's taxes were gone through ([[ADR-0014]]: a refused date refuses only its tax; [[RFC-0003:C-EFFECTIVE-DATING]])."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "A worked case with a required fact missing in each of two operations of its period ends in one refusal that names both missing facts ([[ADR-0014]]: the refusal names every missing fact it reached; [[RFC-0003:C-REQUIRED-FACTS]])."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "A worked case whose taxpayer is ineligible ends in the eligibility refusal, and its visited states end at the period level ([[ADR-0014]]: an eligibility refusal ends the run at once; [[RFC-0003:C-TAXPAYER-ELIGIBILITY]])."
 status = "pending"
 category = "chore"

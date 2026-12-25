@@ -1,0 +1,92 @@
+#:schema ../schema/adr.schema.json
+
+[govctl]
+id = "ADR-0014"
+title = "Structure the tax statecharts as one chart of a period's operations and items with one parallel region per tax"
+status = "accepted"
+date = "2026-12-25"
+refs = [
+    "ADR-0012",
+    "ADR-0013",
+    "RFC-0003",
+    "RFC-0003:C-EFFECTIVE-DATING",
+    "RFC-0003:C-ROUNDING",
+    "RFC-0003:C-REQUIRED-FACTS",
+    "RFC-0003:C-WORKED-CASES",
+    "RFC-0003:C-TAXPAYER-ELIGIBILITY",
+    "RFC-0003:C-CLASSIFICATION",
+    "RFC-0003:C-SIMPLES-CALCULATION",
+    "RFC-0003:C-ICMS-BENEFITS",
+    "RFC-0003:C-ISS-BASE-RATES",
+    "RFC-0003:C-SIMPLES-LOCAL-BENEFITS",
+    "RFC-0003:C-PRE-2027-DOCUMENTS",
+    "RFC-0003:C-IRPJ-CSLL-REGIMES",
+    "RFC-0003:C-CBS-IBS-SETTLEMENT",
+    "RFC-0003:C-PAYROLL-CONTRIBUTIONS",
+]
+
+[content]
+context = """
+[[ADR-0012]] models the branching of [[RFC-0003]] as SCXML statecharts that serve as the Rust library's test oracle, and leaves to implementation whether the charts carry the amounts or only the branching, and how the chart's outcome is compared with the library's. [[ADR-0013]] keeps the fiscal data and the worked cases in Dolt and has the site build export what the charts load, without fixing the shape of that export.
+
+Writing the first charts needs these settled, because every chart and every worked case depends on them: the shape of the outcome, where the facts and the fiscal data enter, and how the charts are split. Four rules of the RFC shape the answer. Every operation happens in a period whose facts it needs: the Simples Nacional rate of an operation's revenue depends on the revenue of the twelve months before the period ([[RFC-0003:C-SIMPLES-CALCULATION]]), and the single payment, the settlements, the payroll taxes and the income taxes take the operations of a month, a quarter or a year. The taxpayer's eligibility and tax regime hold for the period, while the date, the kind and the parties belong to each operation, and the kind of good or service and its classification belong to each item ([[RFC-0003:C-TAXPAYER-ELIGIBILITY]], [[RFC-0003:C-CLASSIFICATION]]). An item bears several taxes, each with its own incidence, place, base, rate and benefits. And local benefits are effective-dated data of a UF or a municipality whose conditions are required facts: a missing or unknown fact refuses the calculation and names the fact ([[RFC-0003:C-REQUIRED-FACTS]], [[RFC-0003:C-SIMPLES-LOCAL-BENEFITS]], [[RFC-0003:C-ICMS-BENEFITS]]); the ISS rates are data of each municipality ([[RFC-0003:C-ISS-BASE-RATES]])."""
+decision = """
+There is one chart, whose input is a period with its facts and the operations that happened in it. A worked case of a single operation is a period holding that operation and the period's facts it needs.
+
+The chart has five levels, each a compound state, and the decisions within each level follow the order below. The period level settles the period of the calculation, then the taxpayer's eligibility, then the tax regime in force in the period. The operation level, gone through for each operation of the period, settles its taxable event date, its kind, its parties and their places, and whether it refers to a document issued before 2027 ([[RFC-0003:C-PRE-2027-DOCUMENTS]]). The item level, gone through for each item of the operation, settles whether the item is a good, a service, an intangible or real estate, with its code, then its classification, then its specific regime and its differentiated regime, if any. For each item, a parallel state holds one region per tax that the regime and the item bear; each region passes through compound states for incidence, place, base, rate, benefits and amount. Each region settles the date [[RFC-0003:C-EFFECTIVE-DATING]] designates for its tax, which is the operation's taxable event date unless a clause names another, and a date that clause refuses refuses only that tax's calculation, so one operation before 2027 does not stop the other taxes, operations or items from being gone through. A tax whose base depends on another tax's amount waits for it within the parallel state. The period close then calculates the single payment, the settlements, the payroll taxes and the income taxes from the results of the operations and the period's facts.
+
+Each decision of these levels reads a required fact. A refusal for the taxpayer's eligibility ends the run at once. A level or region that lacks a required fact or refuses a date finishes with what it lacks or refuses instead of a value, and the chart ends in a refusal only after every operation, item and region it can reach is done, so the refusal names every missing fact and refused date it reached. A missing fact at a higher level, such as the regime or an operation's kind, leaves the levels and taxes below it undetermined, so their own facts are not reached in that run.
+
+Local benefits of ICMS and ISS, under Simples Nacional and under the regular regimes, go through one shared compound state that selects the benefits valid for the case by the selectors their fiscal data states and then checks each condition's fact; a condition's fact that is missing or unknown is handled as [[RFC-0003:C-REQUIRED-FACTS]] specifies. Applying a selected benefit (a share reduction under Simples Nacional, a base, rate or credit change under the regular regimes) stays in the region of its tax.
+
+The chart calculates the amounts, not only the branching. Each final outcome is either a result, with the taxes that apply to each item and to the period, the base, rate and amount of each, the other values the determining clauses require, and those clauses, or a refusal naming its kind and what it names under the RFC. The outcome is a JSON object compared field by field with the library's outcome for the same worked case ([[RFC-0003:C-WORKED-CASES]]), and each run also records the states it visited, so a reviewer can replay the case in the drawn chart.
+
+The data model receives two values: the facts of the period and its operations, and the fiscal data that the site build exports from a named commit of the Dolt database, holding the tables the chart reads. The chart reads fiscal data only through small lookup functions by key and date, which hold no fiscal value.
+
+Deferred to implementation: the tables in Dolt, the format of the export, how the chart goes through each operation and item, how a region waits for another tax's amount, and how the input's period length and scope are given, which must follow the clause of each period tax: the month for the single payment and the payroll taxes, the quarter or year for the income taxes ([[RFC-0003:C-IRPJ-CSLL-REGIMES]]), and all of the taxpayer's establishments for the CBS and IBS settlement ([[RFC-0003:C-CBS-IBS-SETTLEMENT]])."""
+consequences = """
+Benefits: every worked case checks amounts in the chart before the library exists, and its outcome can be compared with the library's without interpretation; each operation is calculated with the period's facts it depends on, and the regime and eligibility are settled once for the period; each tax can be read and tested in its own region; one shared state for local benefits keeps the ICMS and ISS rules on conditions and refusals identical across regimes and jurisdictions.
+
+Costs: the chart carries arithmetic and rounding in ECMAScript as well as the branching, so the logic kept twice under [[ADR-0012]] now includes the amounts. Every worked case, even of one operation, must carry the period's facts that operation needs, such as the regime and, under Simples Nacional, the revenue of the previous twelve months. Since a missing fact at a higher level hides the facts below it, a refused case may reveal further missing facts on its next run. Going through each operation and each item makes a run's list of visited states grow with the number of operations and items. Dependencies between taxes, such as one tax in another's base, must be expressed as waits between parallel regions, which makes those regions harder to read than independent ones. The export of fiscal data grows with the tables the chart reads, including the NCM table and the data of every surveyed municipality, and the published chart loads it whole. ECMAScript numbers are binary floating point, so amounts and the half-even rounding of [[RFC-0003:C-ROUNDING]] need exact decimal arithmetic in the chart, through helpers that, like the lookups, hold no fiscal value; plain number arithmetic would make chart and library disagree on ties. The comparison fixes the library's outcome to the same fields as the chart's, including the determining clauses and the kind of refusal, so a change to the outcome's shape changes both and every stored expected outcome."""
+
+[[content.alternatives]]
+text = "One chart of a period's operations and items, a parallel region per tax, the chart calculating amounts from a Dolt export"
+status = "accepted"
+pros = [
+    "Each operation is calculated with the facts of the period it happens in",
+    "Outcomes carry the amounts the worked cases check",
+    "Taxes stay independent regions under one regime, operation and item",
+]
+cons = [
+    "Arithmetic exists in the chart and in the library",
+    "Every worked case carries period facts, even for one operation",
+    "Dependencies between taxes become waits between regions",
+]
+
+[[content.alternatives]]
+text = "Two separate charts, one for an operation and one for a period"
+status = "rejected"
+pros = ["A case of one operation whose taxes depend on no period fact carries none"]
+cons = ["The operation chart would calculate without the period facts its taxes depend on", "Eligibility, date and regime would be repeated in both charts"]
+rejection_reason = "Every operation happens in a period, and its taxes depend on that period's facts, such as the Simples Nacional revenue of the previous twelve months."
+
+[[content.alternatives]]
+text = "One chart whose root chooses between an operation and a period"
+status = "rejected"
+pros = ["A single entry point with no repeated states"]
+cons = ["Treats an operation and a period as alternatives, when an operation always belongs to a period"]
+rejection_reason = "An operation is not an alternative to a period but part of one, so the choice would let an operation be calculated without its period."
+
+[[content.alternatives]]
+text = "One sequential chain of tax states inside each item"
+status = "rejected"
+pros = ["Dependencies between taxes follow the order of the chain"]
+cons = ["Imposes an order between taxes that the law does not set, and a reader cannot tell real dependencies from the chain's order"]
+rejection_reason = "The law calculates the taxes of an item independently except where one enters another's base; a fixed chain hides which dependencies are real."
+
+[[content.alternatives]]
+text = "The chart carries only the branching; the library alone calculates amounts"
+status = "rejected"
+pros = ["No arithmetic in ECMAScript"]
+cons = ["The chart could not be checked against the amounts of the worked cases, and the oracle would compare only paths"]
+rejection_reason = "The worked cases determine amounts, and an oracle without amounts would not check what the RFC requires."
