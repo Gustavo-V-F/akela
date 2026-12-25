@@ -12,4 +12,4 @@ The rate reductions and presumed credits of the differentiated regimes MUST be u
 
 A presumed credit of a differentiated regime MUST be taken only when the buyer has issued the electronic document of the acquisition identifying the supplier, and has actually paid the supplier.
 
-The goods and services of a differentiated regime that the law lists by NCM or NBS MUST be identified by those codes, through the classification of [[RFC-0003:C-CLASSIFICATION]]; a condition the law adds to the code, such as a registration with a public body or the kind of buyer, MUST be a fact required for the reduction, and the reduction MUST NOT apply when that fact is missing."""
+The goods and services of a differentiated regime that the law lists by NCM or NBS MUST be identified by those codes, through the classification of [[RFC-0003:C-CLASSIFICATION]]; a condition the law adds to the code, such as a registration with a public body or the kind of buyer, MUST be a required fact of the reduction under [[RFC-0003:C-REQUIRED-FACTS]], and the reduction MUST apply only when the facts establish that condition."""

@@ -1,0 +1,10 @@
+#:schema ../../../schema/clause.schema.json
+
+[govctl]
+id = "C-REQUIRED-FACTS"
+title = "Required facts"
+kind = "normative"
+status = "active"
+
+[content]
+text = "A fact that a clause of this RFC makes required, for an item, an operation or a period, MUST be provided unless the other facts, the date or the fiscal data already establish that the rule the fact decides does not apply to that item, operation or period. A required fact provided as unknown MUST be treated as missing. When a required fact is missing, the calculation MUST be refused and MUST name each missing fact, the clause that requires it and, when the fact is a benefit's condition, the benefit. The calculation MUST NOT assume a value for a missing fact, unless the clause that requires it, following the law, sets the outcome when the fact is absent."

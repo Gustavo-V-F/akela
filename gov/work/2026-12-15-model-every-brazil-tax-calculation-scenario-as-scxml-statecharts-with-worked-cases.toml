@@ -14,38 +14,43 @@ refs = [
     "RFC-0003:C-EFFECTIVE-DATING",
     "RFC-0003:C-ROUNDING",
     "RFC-0003:C-WORKED-CASES",
+    "ADR-0014",
+    "RFC-0003:C-REQUIRED-FACTS",
+    "RFC-0003:C-SIMPLES-LOCAL-BENEFITS",
+    "RFC-0003:C-ICMS-BENEFITS",
+    "RFC-0003:C-ISS-BASE-RATES",
 ]
 
 [content]
-description = "Model the branching and the calculation of every Brazil tax calculation scenario of [[RFC-0003]], for single operations and for the operations of a period, as SCXML statecharts, as [[ADR-0012]] decides, together with the worked cases that check them. The statecharts are built from the RFC's clauses and the law, in as many compound states as the scenarios need; they are not a copy of the reading diagrams. The inventory of the fiscal data the clauses need, the fiscal data itself, each item with its validity period, and the worked cases are kept in the Dolt database that [[ADR-0013]] decides. Each worked case carries the facts, the dates and the result the law gives; the chart must end in that result, and a reviewer can replay the case in the published chart to follow its path. The Rust library that will later use these charts as its test oracle is out of scope."
+description = "Model the branching and the calculation of every Brazil tax calculation scenario of [[RFC-0003]], for single operations and for the operations of a period, as SCXML statecharts, as [[ADR-0012]] decides, structured as [[ADR-0014]] decides, together with the worked cases that check them. The statecharts are built from the RFC's clauses and the law, in as many compound states as the scenarios need; they are not a copy of the reading diagrams. The inventory of the fiscal data the clauses need, the fiscal data itself, each item with its validity period, and the worked cases are kept in the Dolt database that [[ADR-0013]] decides. Each worked case carries the facts, the dates and the result the law gives; the chart must end in that result, and a reviewer can replay the case in the published chart to follow its path. The charts are built in this order: the entry through eligibility, date and regime with its refusals; Simples Nacional, with its brackets, annexes and local benefits; MEI; ISS under the regular regimes, with the municipal data it needs; ICMS under the regular regimes; then CBS, IBS, IS and the remaining taxes. The Rust library that will later use these charts as its test oracle is out of scope."
 
 [[content.acceptance_criteria]]
-text = """Each item of the fiscal data inventory names the [[RFC-0003]] clause that needs it, its official source, its format and the periods it covers."""
+text = "Each item of the fiscal data inventory names the [[RFC-0003]] clause that needs it, its official source, its format and the periods it covers."
 status = "pending"
 category = "chore"
 
 [[content.acceptance_criteria]]
-text = """The inventory, the fiscal data and the worked cases are in one Dolt database whose source is a Dolt remote in the project's Git repository, outside its branches ([[ADR-0013]]: fiscal data, inventory and worked cases in Dolt)."""
+text = "The inventory, the fiscal data and the worked cases are in one Dolt database whose source is a Dolt remote in the project's Git repository, outside its branches ([[ADR-0013]]: fiscal data, inventory and worked cases in Dolt)."
 status = "pending"
 category = "chore"
 
 [[content.acceptance_criteria]]
-text = """A query on the database lists the [[RFC-0003]] clauses that determine a result and still lack a worked case, and it returns no rows."""
+text = "A query on the database lists the [[RFC-0003]] clauses that determine a result and still lack a worked case, and it returns no rows."
 status = "pending"
 category = "chore"
 
 [[content.acceptance_criteria]]
-text = """A query on the database lists the cClassTrib codes valid on or after 2027-01-01 that still lack a CBS and IBS worked case, and it returns no rows."""
+text = "A query on the database lists the cClassTrib codes valid on or after 2027-01-01 that still lack a CBS and IBS worked case, and it returns no rows."
 status = "pending"
 category = "chore"
 
 [[content.acceptance_criteria]]
-text = """CI copies each new version of the database to the public DoltHub database."""
+text = "CI copies each new version of the database to the public DoltHub database."
 status = "pending"
 category = "chore"
 
 [[content.acceptance_criteria]]
-text = """The site build exports the statecharts' data from a named commit of the database, and the commit it used is recorded with the published chart."""
+text = "The site build exports the statecharts' data from a named commit of the database, and the commit it used is recorded with the published chart."
 status = "pending"
 category = "chore"
 
@@ -65,17 +70,17 @@ status = "pending"
 category = "chore"
 
 [[content.acceptance_criteria]]
-text = "A build step assembles the statecharts into one chart in which each subflow is a compound state."
+text = "A build step assembles the statecharts into two entry charts, one for an operation and one for a period, in which each subflow is a compound state and a rule that is the same in both is the same compound state ([[ADR-0014]]: operation and period charts)."
 status = "pending"
 category = "chore"
 
 [[content.acceptance_criteria]]
-text = "scxmljs, pinned to one exact version, loads the assembled chart with no errors or warnings."
+text = "scxmljs, pinned to one exact version, loads the assembled charts with no errors or warnings."
 status = "pending"
 category = "chore"
 
 [[content.acceptance_criteria]]
-text = "Every final outcome of the chart is either a result as [[RFC-0003:C-TERMS]] defines it (the taxes that apply, with the base, rate and amount of each, and the other values and identifiers the determining clause requires), or a refusal that [[RFC-0003:C-EFFECTIVE-DATING]] (fiscal data with validity periods, chosen by the taxable event date) requires."
+text = "Every final outcome of the charts is either a result as [[RFC-0003:C-TERMS]] defines it (the taxes that apply, with the base, rate and amount of each, and the other values and identifiers the determining clause requires), or a refusal that [[RFC-0003:C-EFFECTIVE-DATING]] (fiscal data with validity periods, chosen by the taxable event date) or [[RFC-0003:C-REQUIRED-FACTS]] (a missing or unknown required fact refuses the calculation unless the clause that requires it sets the outcome) requires."
 status = "pending"
 category = "chore"
 
@@ -90,12 +95,17 @@ status = "pending"
 category = "chore"
 
 [[content.acceptance_criteria]]
+text = "A required fact that is missing or provided as unknown, where neither the other facts, the date nor the fiscal data already establish that the rule it decides does not apply, ends in a refusal that names each missing fact, the clause that requires it and, for a benefit's condition, the benefit, unless the clause that requires the fact sets the outcome when it is absent ([[RFC-0003:C-REQUIRED-FACTS]]: required facts)."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
 text = "Every amount and value base in a chart outcome is rounded to 2 decimal places and every percentage rate to 4 when first calculated, with ties to the even digit ([[RFC-0003:C-ROUNDING]]: rounding of amounts, bases and rates)."
 status = "pending"
 category = "chore"
 
 [[content.acceptance_criteria]]
-text = "Running a worked case twice on the assembled chart gives the same outcome."
+text = "Running a worked case twice on the entry chart for its kind (operation or period) gives the same outcome."
 status = "pending"
 category = "chore"
 
@@ -165,12 +175,12 @@ status = "pending"
 category = "chore"
 
 [[content.acceptance_criteria]]
-text = "A CI job runs every worked case on the assembled chart and fails when any case does not end in a final outcome, or ends in one whose result differs from the case's result."
+text = "A CI job runs every worked case on the assembled entry chart for its kind and fails when any case does not end in a final outcome, or ends in one whose result differs from the case's result."
 status = "pending"
 category = "chore"
 
 [[content.acceptance_criteria]]
-text = "The assembled chart is published with the project's documentation site and drawn by scxmljs's statechart view, which highlights the active states while it runs."
+text = "The assembled charts are published with the project's documentation site and drawn by scxmljs's statechart view, which highlights the active states while it runs."
 status = "pending"
 category = "chore"
 
@@ -196,5 +206,30 @@ category = "chore"
 
 [[content.acceptance_criteria]]
 text = "On the published page, the chosen worked case's expected result is shown next to the chart's outcome."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "Each final outcome is a JSON object holding, for a result, each tax's base, rate, amount and determining clauses, or, for a refusal, its kind and what the RFC requires it to name ([[ADR-0014]]: outcome compared field by field)."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "Each run of a worked case records the ordered list of states it visited, and the published chart can replay that list ([[ADR-0014]]: replay by visited states)."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "ICMS and ISS local benefits, under Simples Nacional and under the regular regimes, are selected and their conditions checked in one shared compound state, and at least one worked case for each of ICMS and ISS ends in a refusal naming the benefit and its missing condition's fact ([[ADR-0014]]; [[RFC-0003:C-REQUIRED-FACTS]])."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "Inside each regime, the operation chart has one parallel region per tax the regime calculates, and a tax whose base depends on another's amount waits for that tax within the parallel state ([[ADR-0014]]: one parallel region per tax)."
+status = "pending"
+category = "chore"
+
+[[content.acceptance_criteria]]
+text = "The statecharts read fiscal data only through lookup functions by key and date, which contain no fiscal value ([[ADR-0014]]: data model)."
 status = "pending"
 category = "chore"

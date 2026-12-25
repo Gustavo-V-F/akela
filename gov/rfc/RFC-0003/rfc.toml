@@ -20,6 +20,7 @@ clauses = [
 title = "Common rules"
 clauses = [
     "clauses/C-EFFECTIVE-DATING.toml",
+    "clauses/C-REQUIRED-FACTS.toml",
     "clauses/C-ROUNDING.toml",
     "clauses/C-WORKED-CASES.toml",
     "clauses/C-CONTESTED-RULES.toml",
