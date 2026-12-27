@@ -164,6 +164,8 @@ clauses = [
     "clauses/C-ISS-INCIDENCE.toml",
     "clauses/C-ISS-PLACE.toml",
     "clauses/C-ISS-BASE-RATES.toml",
+    "clauses/C-ISS-FIXED-AMOUNTS.toml",
+    "clauses/C-ISS-FIXED-CASES.toml",
     "clauses/C-ISS-TAXPAYERS-WITHHOLDING.toml",
     "clauses/C-ISS-SETTLEMENT.toml",
 ]
