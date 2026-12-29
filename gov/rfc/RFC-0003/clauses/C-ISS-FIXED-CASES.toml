@@ -8,7 +8,7 @@ status = "active"
 
 [content]
 text = """
-This clause lists, for each special case of the municipal ISS within the fixed-amount regimes, the Simples Nacional benefits and the benefits and the other base and rate rules under the regular regimes found in the municipal laws surveyed up to 2026-12-29, the clauses that govern it and the municipalities where the survey found it, each with its UF and IBGE code. The list grows as more municipalities are surveyed; the clauses it cites remain the only source of obligations.
+This clause lists, for each special case of the municipal ISS within the fixed-amount regimes, the Simples Nacional benefits and the benefits and the other base and rate rules under the regular regimes found in the municipal laws surveyed up to 2026-12-29, the clauses that govern it and the municipalities where the survey found it. Each municipality is written as its name followed, in parentheses, by its UF and its seven-digit IBGE municipality code, and the municipalities of each case are listed in ascending order of that code. The list grows as more municipalities are surveyed; the clauses it cites remain the only source of obligations.
 
 1. The fixed amount of a Simples Nacional accounting office is due by the office as a whole, in a fiscal unit, by bands of its annual revenue ([[RFC-0003:C-ISS-FIXED-AMOUNTS]]): Guarulhos (SP, 3518800).
 2. The ISS is a rate applied to a revenue the law presumes per professional ([[RFC-0003:C-ISS-FIXED-AMOUNTS]]): Maceió (AL, 2704302), Salvador (BA, 2927408), Rio de Janeiro (RJ, 3304557), São Paulo (SP, 3550308).
